@@ -1,0 +1,20 @@
+# Every night on main: generate and the whole test suite, every UI story
+# included (the GitLab schedule "Nightly full test suite"). Can also be run
+# by hand from the Actions tab.
+name: Nightly
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    uses: ./.github/workflows/generate.yml
+
+  test:
+    needs: generate
+    uses: ./.github/workflows/test.yml

@@ -1,0 +1,16 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  '@nestjs/core': true
+  '@openapitools/openapi-generator-cli': true
+  esbuild: true
+  msw: true
+  unrs-resolver: true
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-react>eslint: '10'
+    '@typescript-eslint/typescript-estree>typescript': '6'
+    '@typescript-eslint/utils>typescript': '6'
+    '@typescript-eslint/project-service>typescript': '6'
+    '@typescript-eslint/tsconfig-utils>typescript': '6'

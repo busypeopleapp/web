@@ -1,0 +1,45 @@
+{
+    "name": "@busypeople/eslint-config",
+    "version": "0.0.0",
+    "type": "module",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/busypeopleapp/web.git",
+        "directory": "packages/eslintconfig"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "files": [
+        "base.js",
+        "rules",
+        "!rules/**/*.test.js"
+    ],
+    "scripts": {
+        "test": "node rules/sort-cn-classes.test.js && node rules/require-cn-classname.test.js && node rules/canonical-classes.test.js"
+    },
+    "exports": {
+        "./base": "./base.js"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.15.0",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-no-relative-import-paths": "^1.7.3",
+        "eslint-plugin-perfectionist": "^5.14.0",
+        "eslint-plugin-prettier": "^5.5.7",
+        "eslint-plugin-react": "^7.37.5",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-hooks-addons": "^0.6.0",
+        "eslint-plugin-react-refresh": "^0.5.8",
+        "eslint-plugin-tsdoc": "^0.5.4",
+        "eslint-plugin-turbo": "^2.11.13",
+        "eslint-plugin-unused-imports": "^4.4.1",
+        "globals": "^17.14.0",
+        "prettier": "^3.10.1",
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "typescript-eslint": "^8.73.0"
+    }
+}

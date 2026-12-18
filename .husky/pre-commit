@@ -1,0 +1,4 @@
+# Branch, generated files and CHANGELOG.md checks, then lint the staged files
+# (packages/githooks/README.md).
+node packages/githooks/src/pre-commit.ts
+pnpm exec lint-staged

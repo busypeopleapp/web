@@ -1,0 +1,66 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useWorkspace" />
+
+# useWorkspace
+
+Hook providing the current workspace.
+
+The `WorkspaceProvider` gets the slug of the workspace from the entry point (in a browser, `parseAppHost` reads it from the subdomain: `hello.busypeople.app` → `hello`), validates it against the API, and exposes the resulting workspace to the tree.
+
+## Import
+
+<Source
+    code={`import useWorkspace from '@busypeople/ui/hooks/workspace/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be wrapped in a `WorkspaceProvider`.
+
+<Source code={`import WorkspaceProvider from '@busypeople/ui/hooks/workspace/provider';
+
+function App() {
+return (
+
+<WorkspaceProvider appDomain="busypeople.app" host={{ kind: 'workspace', slug: 'hello' }} serverURL="https://api.busypeople.app">
+<MyComponent />
+</WorkspaceProvider>
+);
+}`} language="tsx" />
+
+## Usage
+
+<Source code={`function Dashboard() {
+    const { ready, workspace } = useWorkspace();
+
+    if (!ready) {
+        return <div>Loading...</div>;
+    }
+
+    if (!workspace) {
+        return <div>No workspace found</div>;
+    }
+
+    return <div>{workspace.name}</div>;
+
+}`} language="tsx" />
+
+## API Reference
+
+### Return value: `IWorkspaceValue`
+
+| Property    | Type                                        | Description                                                                 |
+| ----------- | ------------------------------------------- | --------------------------------------------------------------------------- |
+| `error`     | `'not-found' \| 'unavailable' \| undefined` | Why the host's workspace could not be resolved. `ready` then stays `false`. |
+| `ready`     | `boolean`                                   | Whether the workspace lookup has completed.                                 |
+| `workspace` | `Workspace \| undefined`                    | The resolved workspace, or `undefined` if not found.                        |
+
+### Provider props
+
+| Prop        | Type     | Required | Default                        | Description                                                     |
+| ----------- | -------- | -------- | ------------------------------ | --------------------------------------------------------------- |
+| `appDomain` | `string` | No       | `'busypeople.app'`             | Base domain, workspaces being its subdomains. |
+| `host` | `AppHost` | Yes | | What is open: a workspace, by its slug, or the instance's own pages. |
+| `serverURL` | `string` | No       | `'https://api.busypeople.app'` | Base URL of the API server used to validate the workspace slug. |

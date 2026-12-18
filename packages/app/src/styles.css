@@ -1,0 +1,3 @@
+/* The app's styles: the design system's, with the classes the pages use. */
+@import '@busypeople/ui/styles.css';
+@source "./";

@@ -1,0 +1,386 @@
+/*
+ * The rich text editor's content: headings, lists, quotes, code and links,
+ * in the app's own type and colours, in both themes. Read-only documents
+ * use the same editor, so they read the same.
+ */
+@layer components {
+  [data-slot="rich-text-editor"] .tiptap {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap > * + * {
+    margin-top: 0.5em;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap h1,
+  [data-slot="rich-text-editor"] .tiptap h2,
+  [data-slot="rich-text-editor"] .tiptap h3 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap h1 {
+    font-size: 1.5em;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap h2 {
+    font-size: 1.25em;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap h3 {
+    font-size: 1.1em;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap :is(h1, h2, h3):not(:first-child) {
+    margin-top: 1em;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap ul,
+  [data-slot="rich-text-editor"] .tiptap ol {
+    padding-left: 1.5em;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap ul {
+    list-style: disc;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap ol {
+    list-style: decimal;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap li > p {
+    margin: 0;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap li + li {
+    margin-top: 0.15em;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap blockquote {
+    border-left: 2px solid var(--color-border);
+    color: var(--color-muted-foreground);
+    padding-left: 0.75em;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  /* Dark theme: a softer tone than the primary, easier to read. */
+  .dark [data-slot="rich-text-editor"] .tiptap a {
+    color: color-mix(in oklab, var(--color-primary) 55%, var(--color-foreground));
+  }
+  /* Chips (references, widgets) keep their own look: a light tint. */
+  [data-slot="rich-text-editor"] .tiptap [data-slot="reference-chip"] a {
+    color: color-mix(in oklab, var(--color-primary) 35%, var(--color-foreground));
+    text-decoration: none;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-slot="reference-chip"] a:hover {
+    text-decoration: underline;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap :not(pre) > code {
+    background: var(--color-muted);
+    border-radius: 0.25rem;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.9em;
+    padding: 0.1em 0.3em;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap pre {
+    background: oklch(0.21 0.006 285.885);
+    border-radius: 0.375rem;
+    color: oklch(0.967 0.001 286.375);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.85em;
+    overflow-x: auto;
+    padding: 0.75em 1em;
+    tab-size: 4;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap pre code {
+    background: none;
+    padding: 0;
+  }
+
+  [data-slot="rich-text-editor"] .tiptap hr {
+    border-color: var(--color-border);
+    margin: 1em 0;
+  }
+
+  /* The placeholder of the empty document, and the hint on the empty line
+     being edited. */
+  [data-slot="rich-text-editor"] .tiptap .is-empty::before {
+    color: var(--color-muted-foreground);
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+
+  /* Highlight: a fixed palette, lighter in the dark theme. */
+  [data-slot="rich-text-editor"] .tiptap mark {
+    border-radius: 0.2em;
+    color: inherit;
+    padding: 0 0.1em;
+  }
+  [data-slot="rich-text-editor"] .tiptap mark[data-color="yellow"],
+  [data-slot="rich-text-editor-highlight-swatch"][data-color="yellow"] { background: oklch(0.93 0.12 95); }
+  [data-slot="rich-text-editor"] .tiptap mark[data-color="green"],
+  [data-slot="rich-text-editor-highlight-swatch"][data-color="green"] { background: oklch(0.92 0.09 150); }
+  [data-slot="rich-text-editor"] .tiptap mark[data-color="blue"],
+  [data-slot="rich-text-editor-highlight-swatch"][data-color="blue"] { background: oklch(0.91 0.06 240); }
+  [data-slot="rich-text-editor"] .tiptap mark[data-color="pink"],
+  [data-slot="rich-text-editor-highlight-swatch"][data-color="pink"] { background: oklch(0.92 0.07 350); }
+  [data-slot="rich-text-editor"] .tiptap mark[data-color="purple"],
+  [data-slot="rich-text-editor-highlight-swatch"][data-color="purple"] { background: oklch(0.91 0.07 300); }
+  [data-slot="rich-text-editor"] .tiptap mark[data-color="red"],
+  [data-slot="rich-text-editor-highlight-swatch"][data-color="red"] { background: oklch(0.9 0.08 25); }
+  [data-slot="rich-text-editor"] .tiptap mark[data-color="orange"],
+  [data-slot="rich-text-editor-highlight-swatch"][data-color="orange"] { background: oklch(0.92 0.09 65); }
+  [data-slot="rich-text-editor"] .tiptap mark[data-color="gray"],
+  [data-slot="rich-text-editor-highlight-swatch"][data-color="gray"] { background: oklch(0.92 0 0); }
+  .dark [data-slot="rich-text-editor"] .tiptap mark[data-color],
+  .dark [data-slot="rich-text-editor-highlight-swatch"][data-color] {
+    filter: brightness(0.45) saturate(1.4);
+  }
+  .dark [data-slot="rich-text-editor"] .tiptap mark[data-color] {
+    color: var(--color-foreground);
+  }
+
+  /* Callout: its blocks in a tinted box, the emoji first. */
+  [data-slot="rich-text-editor"] .tiptap [data-callout] {
+    --callout: oklch(0.62 0.15 250);
+    background: color-mix(in oklch, var(--callout) 10%, transparent);
+    border-left: 3px solid var(--callout);
+    border-radius: 0.375rem;
+    display: flex;
+    gap: 0.6em;
+    padding: 0.6em 0.8em;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-callout][data-variant="tip"] { --callout: oklch(0.65 0.15 150); }
+  [data-slot="rich-text-editor"] .tiptap [data-callout][data-variant="warning"] { --callout: oklch(0.75 0.15 75); }
+  [data-slot="rich-text-editor"] .tiptap [data-callout][data-variant="danger"] { --callout: oklch(0.6 0.2 25); }
+  [data-slot="rich-text-editor"] .tiptap [data-callout][data-variant="success"] { --callout: oklch(0.6 0.15 145); }
+  [data-slot="rich-text-editor"] .tiptap [data-callout][data-variant="neutral"] { --callout: oklch(0.6 0 0); }
+  [data-slot="rich-text-editor"] .tiptap [data-callout] > [data-node-view-content] > * + * {
+    margin-top: 0.4em;
+  }
+
+  /* Columns: side by side on one row, at their widths (the grid's template,
+     from the node), stacked only when the editor itself is narrow. */
+  [data-slot="rich-text-editor"] {
+    container-type: inline-size;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-columns] {
+    display: grid;
+    gap: 1em;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-column] {
+    min-width: 0;
+  }
+  @container (width < 28rem) {
+    [data-slot="rich-text-editor"] .tiptap [data-columns] {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+  [data-slot="rich-text-editor"].is-editable .tiptap [data-column],
+  [data-slot="rich-text-editor"] .tiptap[contenteditable="true"] [data-column] {
+    border: 1px dashed var(--color-border);
+    border-radius: 0.375rem;
+    padding: 0.4em 0.6em;
+  }
+
+  /* Toggle: a summary line that opens its blocks. */
+  [data-slot="rich-text-editor"] .tiptap [data-type="details"] {
+    display: flex;
+    gap: 0.25em;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-type="details"] > button {
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+    flex-shrink: 0;
+    height: 1.6em;
+    width: 1.2em;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-type="details"] > button::before {
+    content: "\25B8";
+    display: inline-block;
+    transition: transform 0.15s;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-type="details"].is-open > button::before {
+    transform: rotate(90deg);
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-type="details"] > div {
+    flex: 1;
+    min-width: 0;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-type="details"] summary {
+    font-weight: 500;
+    list-style: none;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-type="detailsContent"][hidden] {
+    display: none;
+  }
+
+  /* To-dos: a checkbox, then the item. */
+  [data-slot="rich-text-editor"] .tiptap ul[data-type="taskList"] {
+    list-style: none;
+    padding-left: 0.2em;
+  }
+  /* A to-do: its box, its blocks, then its task or the button making one. */
+  [data-slot="rich-text-editor"] .tiptap ul[data-type="taskList"] [data-type="taskItem"] {
+    align-items: flex-start;
+    display: flex;
+    gap: 0.5em;
+  }
+  /* The box centred on the first line of text, whatever its size. */
+  [data-slot="rich-text-editor"] .tiptap ul[data-type="taskList"] [data-type="taskItem"] > label {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    height: 1.6em;
+  }
+  [data-slot="rich-text-editor"] .tiptap ul[data-type="taskList"] [data-type="taskItem"] > label input {
+    margin: 0;
+  }
+  /* As wide as its text: its task, or the button making one, right after. */
+  [data-slot="rich-text-editor"] .tiptap ul[data-type="taskList"] [data-type="taskItem"] > [data-node-view-content] {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  [data-slot="rich-text-editor"] .tiptap ul[data-type="taskList"] [data-type="taskItem"] > :not(label, [data-node-view-content]) {
+    align-items: center;
+    display: flex;
+    height: 1.6em;
+  }
+  [data-slot="rich-text-editor"] .tiptap ul[data-type="taskList"] [data-type="taskItem"][data-checked="true"] > [data-node-view-content] {
+    color: var(--color-muted-foreground);
+    text-decoration: line-through;
+  }
+
+  /* Tables: ruled cells, a tinted header, scrolled when too wide. */
+  [data-slot="rich-text-editor"] .tiptap .tableWrapper {
+    overflow-x: auto;
+  }
+  [data-slot="rich-text-editor"] .tiptap table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+  }
+  /* Lines, in the theme's colour: every cell's by default. */
+  [data-slot="rich-text-editor"] .tiptap td,
+  [data-slot="rich-text-editor"] .tiptap th {
+    border: 1px solid var(--color-border);
+    min-width: 4em;
+    padding: 0.3em 0.5em;
+    position: relative;
+    vertical-align: top;
+  }
+  /* Its outline only: the table's border wins over the cells' none. */
+  [data-slot="rich-text-editor"] .tiptap table[data-borders="outer"] {
+    border: 1px solid var(--color-border);
+  }
+  [data-slot="rich-text-editor"] .tiptap table[data-borders="outer"] :is(td, th) {
+    border-style: none;
+  }
+  /* Between rows: no side lines. */
+  [data-slot="rich-text-editor"] .tiptap table[data-borders="rows"] :is(td, th) {
+    border-left-style: none;
+    border-right-style: none;
+  }
+  [data-slot="rich-text-editor"] .tiptap table[data-borders="none"] :is(td, th) {
+    border-style: none;
+  }
+  /* Lines left out: faint dashed guides while editing, to see the cells. */
+  [data-slot="rich-text-editor"] .tiptap[contenteditable="true"] table[data-borders="outer"] :is(td, th),
+  [data-slot="rich-text-editor"] .tiptap[contenteditable="true"] table[data-borders="none"] :is(td, th) {
+    border: 1px dashed color-mix(in oklch, var(--color-muted-foreground) 35%, transparent);
+  }
+  /* The cell the cursor is in, while editing. */
+  [data-slot="rich-text-editor"] .tiptap .is-current-cell {
+    box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--color-primary) 50%, transparent);
+  }
+  [data-slot="rich-text-editor"] .tiptap th {
+    background: var(--color-muted);
+    font-weight: 600;
+    text-align: left;
+  }
+  /* Cell colours: the highlight palette. */
+  [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="yellow"] { background: oklch(0.93 0.12 95); }
+  [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="green"] { background: oklch(0.92 0.09 150); }
+  [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="blue"] { background: oklch(0.91 0.06 240); }
+  [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="pink"] { background: oklch(0.92 0.07 350); }
+  [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="purple"] { background: oklch(0.91 0.07 300); }
+  [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="red"] { background: oklch(0.9 0.08 25); }
+  [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="orange"] { background: oklch(0.92 0.09 65); }
+  [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="gray"] { background: oklch(0.92 0 0); }
+  /* Dark theme: deeper tints, the text keeps its colour. */
+  .dark [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="yellow"] { background: oklch(0.4 0.08 95); }
+  .dark [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="green"] { background: oklch(0.38 0.07 150); }
+  .dark [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="blue"] { background: oklch(0.38 0.07 250); }
+  .dark [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="pink"] { background: oklch(0.38 0.08 350); }
+  .dark [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="purple"] { background: oklch(0.38 0.08 300); }
+  .dark [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="red"] { background: oklch(0.38 0.09 25); }
+  .dark [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="orange"] { background: oklch(0.4 0.08 60); }
+  .dark [data-slot="rich-text-editor"] .tiptap :is(td, th)[data-background="gray"] { background: oklch(0.35 0 0); }
+  [data-slot="rich-text-editor"] .tiptap .selectedCell::after {
+    background: color-mix(in oklch, var(--color-primary) 15%, transparent);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+  [data-slot="rich-text-editor"] .tiptap .column-resize-handle {
+    background: var(--color-primary);
+    bottom: 0;
+    pointer-events: none;
+    position: absolute;
+    right: -1px;
+    top: 0;
+    width: 3px;
+  }
+  [data-slot="rich-text-editor"] .tiptap.resize-cursor {
+    cursor: col-resize;
+  }
+
+  /* Code blocks: the dark block holds its header (language, back to
+     text) above the code, never over it. */
+  [data-slot="rich-text-editor"] .tiptap [data-slot="rich-text-editor-code-block"] {
+    background: oklch(0.21 0.006 285.885);
+    border-radius: 0.375rem;
+    color: oklch(0.967 0.001 286.375);
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-slot="rich-text-editor-code-block"] pre {
+    background: none;
+    border-radius: 0;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-slot="rich-text-editor-code-block-header"] {
+    color: oklch(0.75 0 0);
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-slot="rich-text-editor-code-block-header"] + pre {
+    padding-top: 0.25em;
+  }
+  [data-slot="rich-text-editor"] .tiptap [data-slot="rich-text-editor-code-block-header"] option {
+    background: var(--color-popover);
+    color: var(--color-popover-foreground);
+  }
+}
+
+/*
+ * A block a link led to (a mention in a notification): tinted, then back.
+ * Applied by a rule naming the block, so the editor's DOM is left alone.
+ */
+@keyframes block-focus {
+  0%, 45% {
+    background-color: oklch(0.9 0.15 95 / 0.45);
+    box-shadow: 0 0 0 0.25rem oklch(0.9 0.15 95 / 0.45);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.25rem transparent;
+  }
+}

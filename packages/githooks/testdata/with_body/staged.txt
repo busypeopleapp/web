@@ -1,0 +1,1 @@
+packages/locales/locales/fr_FR/default.po

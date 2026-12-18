@@ -1,0 +1,109 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useStorage" />
+
+# useStorage
+
+Persistent key-value storage hook with TTL support. Provides a `Storage` instance backed by `localStorage`, falling back to in-memory storage when `localStorage` is unavailable.
+
+## Import
+
+<Source
+    code={`import useStorage from '@busypeople/ui/hooks/storage/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be wrapped in a `StorageProvider`. The `StorageProvider` depends on `LoggerProvider` being available in the tree above it.
+
+<Source code={`import LoggerProvider from '@busypeople/ui/hooks/logger/provider';
+import StorageProvider from '@busypeople/ui/hooks/storage/provider';
+import { Logger } from 'tslog';
+
+const logger = new Logger({ name: 'app' });
+
+function App() {
+return (
+<LoggerProvider logger={logger}>
+<StorageProvider>
+<MyComponent />
+</StorageProvider>
+</LoggerProvider>
+);
+}`} language="tsx" />
+
+## Usage
+
+### Storing and retrieving values
+
+<Source code={`function Settings() {
+    const store = useStorage();
+
+    // Set a value (null TTL = no expiration)
+    store.set('theme', 'dark', null);
+
+    // Get a value
+    const theme = store.get('theme');
+
+    // Get with a default
+    const lang = store.getOrDefault('language', 'en_US');
+
+    return <div>Theme: {theme}, Language: {lang}</div>;
+
+}`} language="tsx" />
+
+### Using TTL (time-to-live)
+
+<Source code={`function CacheExample() {
+    const store = useStorage();
+
+    // Cache for 5 minutes (300 seconds)
+    store.set('api-result', JSON.stringify(data), 300);
+
+    // Returns undefined if expired
+    const cached = store.get('api-result');
+
+}`} language="tsx" />
+
+### Deleting and clearing
+
+<Source code={`function Cleanup() {
+    const store = useStorage();
+
+    // Delete a single key
+    store.delete('theme');
+
+    // Clear all keys
+    store.clear();
+
+}`} language="tsx" />
+
+## API Reference
+
+### Return value: `Storage`
+
+The hook returns a `Storage` instance with the following methods:
+
+| Method         | Signature                                                   | Description                                                      |
+| -------------- | ----------------------------------------------------------- | ---------------------------------------------------------------- |
+| `get`          | `(key: string) => string \| undefined`                      | Retrieve a value. Returns `undefined` if not found or expired.   |
+| `getOrDefault` | `(key: string, defaultValue: string) => string`             | Retrieve a value with a fallback default.                        |
+| `set`          | `(key: string, value: string, ttl: number \| null) => void` | Store a value. Pass `null` for no expiration, or TTL in seconds. |
+| `delete`       | `(key: string) => void`                                     | Remove a key from storage.                                       |
+| `clear`        | `() => void`                                                | Remove all keys from storage.                                    |
+| `exists`       | `(key: string) => boolean`                                  | Check if a key exists and is not expired.                        |
+
+### Provider props: `IStorageProviderProps`
+
+| Prop     | Type      | Required | Default                           | Description                                                  |
+| -------- | --------- | -------- | --------------------------------- | ------------------------------------------------------------ |
+| `storer` | `IStorer` | No       | `LocalStorage` or `MemoryStorage` | Custom storage backend implementing the `IStorer` interface. |
+
+### Available storers
+
+| Storer          | Import                                  | Description                                 |
+| --------------- | --------------------------------------- | ------------------------------------------- |
+| `LocalStorage`  | `@busypeople/lib/storage/LocalStorage`  | Uses `window.localStorage`.                 |
+| `MemoryStorage` | `@busypeople/lib/storage/MemoryStorage` | In-memory storage, cleared on page refresh. |
+| `NoStorage`     | `@busypeople/lib/storage/NoStorage`     | No-op storage, all operations are silent.   |

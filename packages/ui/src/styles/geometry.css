@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Base corner radius: the radius-* sizes below, so every rounded-sm to
+   rounded-xl class, derive from it. */
+:root {
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  /* Ours in Tailwind's theme too (its default is 4px, for `rounded`): what
+     it computes (canonical classes, suggestions) matches the page. */
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

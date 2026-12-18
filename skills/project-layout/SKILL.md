@@ -1,0 +1,59 @@
+---
+name: project-layout
+description: Map of this pnpm and Turborepo React monorepo. Covers @busypeople/app (pages, layouts, router, platform), apps/web (the browser's entry point), the @busypeople/ui export paths (components, layout, buttons, navbar, hooks, lib), @busypeople/lib, locales, server and the shared eslint and tsconfig packages, plus the matching import aliases. Use when looking for where something lives, deciding where new code belongs, adding a page or route, or working out the import path for a module.
+---
+
+# Project layout
+
+## Packages
+
+| Path                    | Name                        | Holds                                                                 |
+|-------------------------|-----------------------------|-----------------------------------------------------------------------|
+| `apps/web`              | `@busypeople/web`           | The browser's entry point (Vite)                                      |
+| `packages/app`          | `@busypeople/app`           | Pages, layouts, routes (React Router), shared with the desktop app    |
+| `packages/ui`           | `@busypeople/ui`            | Components, layouts, hooks and providers (Radix, Tailwind 4), stories |
+| `packages/lib`          | `@busypeople/lib`           | Non-UI utilities: assertions, i18n runtime, time, storage, strings…   |
+| `packages/server`       | `@busypeople/server`        | OpenAPI spec and generated client (see the `api-client` skill)        |
+| `packages/locales`      | `@busypeople/locales`       | Translation catalogs and locale scripts (see the `i18n` skill)        |
+| `packages/eslintconfig` | `@busypeople/eslint-config` | Shared ESLint config and custom `cn()` rules                          |
+| `packages/tsconfig`     | `@busypeople/tsconfig`      | Shared TypeScript configs                                             |
+| `packages/githooks`     | `@busypeople/githooks`      | Git hook scripts run by husky (`.husky/`)                             |
+
+## `packages/app/src`
+
+- `app-root.tsx`: `AppRoot`, what an entry point renders: the platform, the providers, then `App`.
+- `App.tsx`: picks the route set (loading, unauthenticated, admin, authenticated) from the session state.
+- `router.tsx` and `router/`: route definitions. Pages are lazy-loaded with `lazy()` from `@busypeople/app/router/lazy`.
+- Creation pages use `new/<what>` under their scope, never `<things>/create`, so they can't collide with a slug or id segment: `/new/project`, `/projects/:projectSlug/new/task`, `/projects/:projectSlug/new/milestone`, `/instance/new/user`.
+- `layouts/`: route wrappers around `@busypeople/ui` layouts (`single`, `dashboard`, `admin-dashboard`).
+- `pages/`: one folder per area: `anonymous/` (login, loading), `workspace/`, `admin/`, `common/`.
+- `platform/`: what differs between the browser and the desktop app, given by the entry point and read with `usePlatform()` from `@busypeople/app/platform/use`: which workspace is open (`host`), the addresses to share or go to (`pageURL`, `workspaceURL`, `instanceURL`), `openExternal`, `leave`, `reload`, `notify`, `setBadge`, `version`, and where the user's location is kept (`routing`: the browser's address, or a memory router). Pages never use `window.location`: go to a page with the router, read where the user is with `useLocation()` (`usePageLocation()` in `@busypeople/ui`, which knows no router). `AppRoot` also takes a `transport` (`@busypeople/ui/hooks/transport/context`), which sends the API requests and opens the realtime socket instead of the browser.
+- Import alias: `@busypeople/app/*` → `packages/app/src/*`. An app using it from its sources needs the same alias in its Vite config and `paths` (see `apps/web`): the package's `exports` only list what entry points import.
+
+## `apps/web/src`
+
+- `main.tsx`: the bootstrap: logger, mocks, then the app, the guests' pages (`guest-root.tsx`) or the way out of the bare app domain (`bare-domain.ts`).
+- `web-platform.ts`: the browser's platform, which reads the workspace from the subdomain.
+- `vault/`: the end-to-end encryption key vault (`e2ee-vault.html`).
+- Import alias: `@busypeople/web/*` → `apps/web/src/*`.
+
+## `@busypeople/ui` import paths
+
+| Import                              | Resolves to                                  |
+|-------------------------------------|----------------------------------------------|
+| `@busypeople/ui/components/<name>`  | `src/components/ui/<name>.tsx`               |
+| `@busypeople/ui/layout/<name>`      | `src/components/layout/<name>/index.tsx`     |
+| `@busypeople/ui/buttons/<name>`     | `src/components/buttons/<name>/index.tsx`    |
+| `@busypeople/ui/navbar/<name>`      | `src/components/navbar/<name>/index.tsx`     |
+| `@busypeople/ui/backgrounds/<name>` | `src/components/backgrounds/<name>.tsx`      |
+| `@busypeople/ui/hooks/<path>`       | `src/hooks/<path>.tsx`                       |
+| `@busypeople/ui/lib/<name>`         | `src/lib/<name>.ts` (`cn` is in `lib/utils`) |
+
+Other packages export `@busypeople/lib/<path>` → `src/<path>.ts` and `@busypeople/locales/<name>` → `src/<name>.ts`.
+
+## Where new code goes
+
+- A reusable component: `packages/ui/src/components/ui/`, with a story. A component file exports only components (and types), so Vite can hot-reload it: `cva` variants and helper functions go in `packages/ui/src/lib/`, contexts and hooks in `packages/ui/src/hooks/<name>/` (`context.tsx`, `use.tsx`). ESLint's `react-refresh/only-export-components` enforces it.
+- A component used by one page only: next to that page in `packages/app/src/pages/`.
+- Logic with no React: `packages/lib/src/`, with a `*.test.ts`.
+- A new export path: add it to the package's `exports` in `package.json`.

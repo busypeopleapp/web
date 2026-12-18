@@ -1,0 +1,24 @@
+# HTTPS for local development: the web app and the API on the names
+# *.busypeople.app has for 127.0.0.1. Run it from the repository root:
+#
+#   caddy run --config apps/web/dev/Caddyfile
+#
+# Caddy signs the certificates itself, with a local authority it adds to your
+# system's trust store the first time (it asks for your password): no domain,
+# DNS token or Let's Encrypt account needed. `caddy untrust` removes it.
+{
+	local_certs
+	auto_https disable_redirects
+}
+
+# The web app (pnpm dev): the instance's pages and the workspaces.
+local.busypeople.app, *.local.busypeople.app {
+	bind 127.0.0.1
+	reverse_proxy localhost:5173
+}
+
+# The API (community/server), WebSockets included.
+localapi.busypeople.app {
+	bind 127.0.0.1
+	reverse_proxy localhost:8000
+}

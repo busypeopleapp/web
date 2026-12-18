@@ -1,0 +1,29 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useWorkspaceSettings" />
+
+# useWorkspaceSettings
+
+The current workspace's settings, read from `GET /workspaces/settings` (every member can read them). Use its limits instead of hard-coding them. Until they are read, or when they can't be, the server's defaults apply.
+
+## Import
+
+<Source
+    code={`import WorkspaceSettingsProvider from '@busypeople/ui/hooks/workspace-settings/provider';
+import useWorkspaceSettings from '@busypeople/ui/hooks/workspace-settings/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Inside the API and workspace providers. The workspace dashboard mounts it.
+
+## Usage
+
+<Source
+    code={`function Composer() {
+    const { chats } = useWorkspaceSettings();
+    return <textarea maxLength={chats.messageMaxLength} />;
+}`}
+    language="tsx"
+/>

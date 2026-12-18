@@ -1,0 +1,12 @@
+{
+    "extends": "@busypeople/tsconfig/base.json",
+
+    "compilerOptions": {
+        "noEmit": true,
+        "resolveJsonModule": true,
+        "paths": {
+            "@busypeople/locales/*": ["./src/*"]
+        }
+    },
+    "include": ["src"]
+}

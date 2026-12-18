@@ -1,0 +1,1 @@
+fix(lib, web): sign out locally on failed logout

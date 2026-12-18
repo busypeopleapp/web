@@ -1,0 +1,556 @@
+import { useEffect, useRef, useState } from 'react';
+
+import { describeError } from '@busypeople/lib/error/describe';
+import { formatBytes } from '@busypeople/lib/numbers/format';
+import { Button } from '@busypeople/ui/components/button';
+import useI18N from '@busypeople/ui/hooks/i18n/use';
+import useLogger from '@busypeople/ui/hooks/logger/use';
+import { useFileAvailability } from '@busypeople/ui/hooks/references/use';
+import useEditorEditable from '@busypeople/ui/hooks/use-editor-editable';
+import {
+    FILE_ATTR,
+    type IFileNodeOptions,
+    useContentURL,
+} from '@busypeople/ui/lib/rich-text-files';
+import { cn } from '@busypeople/ui/lib/utils';
+
+import { NodeViewWrapper, type ReactNodeViewProps } from '@tiptap/react';
+import {
+    Download as DownloadIcon,
+    File as FileIcon,
+    ImageOff as ImageOffIcon,
+    Lock as LockIcon,
+    Loader2 as LoaderIcon,
+    MoveDiagonal2 as ResizeIcon,
+    X as XIcon,
+} from 'lucide-react';
+import { Dialog as DialogPrimitive } from 'radix-ui';
+
+/**
+ * Smallest width, in pixels, an image can be resized to.
+ */
+const MIN_IMAGE_WIDTH = 32;
+
+/**
+ * Width change, in pixels, of one arrow key press on the resize handle
+ * (four times as much with Shift).
+ */
+const RESIZE_STEP = 16;
+
+/**
+ * Tracks whether an element is rendered narrower than `width` pixels.
+ */
+const useIsNarrowerThan = (
+    ref: React.RefObject<HTMLElement | null>,
+    width: number | null,
+) => {
+    const [narrower, setNarrower] = useState(false);
+
+    useEffect(() => {
+        const element = ref.current;
+        if (!element || !width) return;
+        const check = () =>
+            setNarrower(element.getBoundingClientRect().width < width - 1);
+        check();
+        const observer = new ResizeObserver(check);
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, [ref, width]);
+
+    return narrower;
+};
+
+interface IImageLightboxProps extends React.PropsWithChildren {
+    alt: string | null;
+    height: number | null;
+    src: string;
+    title: string | null;
+    width: number | null;
+}
+
+/**
+ * Makes its children open the image at its original size, bounded by the
+ * viewport, in a dialog.
+ */
+const ImageLightbox = ({
+    alt,
+    children,
+    height,
+    src,
+    title,
+    width,
+}: IImageLightboxProps) => {
+    const { __ } = useI18N();
+
+    return (
+        <DialogPrimitive.Root>
+            <DialogPrimitive.Trigger asChild>
+                <button
+                    aria-label={__('View full size')}
+                    className={cn(
+                        'block',
+                        'cursor-pointer',
+                        'focus-visible:ring-[3px]',
+                        'focus-visible:ring-ring/50',
+                        'outline-none',
+                        'rounded-md',
+                        'w-full',
+                    )}
+                    type="button"
+                >
+                    {children}
+                </button>
+            </DialogPrimitive.Trigger>
+            <DialogPrimitive.Portal>
+                <DialogPrimitive.Overlay
+                    className={cn(
+                        'bg-black/80',
+                        'data-[state=closed]:animate-out',
+                        'data-[state=closed]:fade-out-0',
+                        'data-[state=open]:animate-in',
+                        'data-[state=open]:fade-in-0',
+                        'fixed',
+                        'inset-0',
+                        'z-50',
+                    )}
+                />
+                <DialogPrimitive.Content
+                    aria-describedby={undefined}
+                    className={cn(
+                        '-translate-x-1/2',
+                        '-translate-y-1/2',
+                        'data-[state=closed]:animate-out',
+                        'data-[state=closed]:fade-out-0',
+                        'data-[state=closed]:zoom-out-95',
+                        'data-[state=open]:animate-in',
+                        'data-[state=open]:fade-in-0',
+                        'data-[state=open]:zoom-in-95',
+                        'fixed',
+                        'left-1/2',
+                        'outline-none',
+                        'top-1/2',
+                        'z-50',
+                    )}
+                    data-slot="rich-text-editor-image-dialog"
+                >
+                    <DialogPrimitive.Title className={cn('sr-only')}>
+                        {alt || __('Image')}
+                    </DialogPrimitive.Title>
+                    <img
+                        alt={alt ?? ''}
+                        className={cn(
+                            'block',
+                            'h-auto',
+                            'max-h-[calc(100svh-4rem)]',
+                            'max-w-[calc(100vw-4rem)]',
+                            'rounded-md',
+                            'shadow-lg',
+                            'w-auto',
+                        )}
+                        height={height ?? undefined}
+                        src={src}
+                        title={title ?? undefined}
+                        width={width ?? undefined}
+                    />
+                    <DialogPrimitive.Close
+                        aria-label={__('Close')}
+                        className={cn(
+                            '-right-3',
+                            '-top-3',
+                            'absolute',
+                            'bg-background',
+                            'border',
+                            'border-input',
+                            'cursor-pointer',
+                            'flex',
+                            'focus-visible:ring-[3px]',
+                            'focus-visible:ring-ring/50',
+                            'items-center',
+                            'justify-center',
+                            'outline-none',
+                            'rounded-full',
+                            'shadow-md',
+                            'size-8',
+                        )}
+                    >
+                        <XIcon className={cn('size-4')} />
+                    </DialogPrimitive.Close>
+                </DialogPrimitive.Content>
+            </DialogPrimitive.Portal>
+        </DialogPrimitive.Root>
+    );
+};
+
+const ImageView = ({
+    editor,
+    extension,
+    node,
+    selected,
+    updateAttributes,
+}: ReactNodeViewProps) => {
+    const { __ } = useI18N();
+    const { getFiles } = extension.options as IFileNodeOptions;
+    const id = node.attrs[FILE_ATTR] as string | null;
+    const alt = node.attrs.alt as string | null;
+    const title = node.attrs.title as string | null;
+    const width = node.attrs.width as number | null;
+    const height = node.attrs.height as number | null;
+    const displayWidth = node.attrs.displayWidth as number | null;
+    // Loaded once the user may read it; never when restricted or deleted.
+    const availability = useFileAvailability(id);
+    const { error, url } = useContentURL(
+        getFiles(),
+        availability === 'ok' ? id : null,
+    );
+    const editable = useEditorEditable(editor);
+
+    const containerRef = useRef<HTMLDivElement>(null);
+    const frameRef = useRef<HTMLDivElement>(null);
+    const [dragWidth, setDragWidth] = useState<number | null>(null);
+    const shownWidth = dragWidth ?? displayWidth ?? width;
+
+    /**
+     * Bounds a width between the minimum and the smallest of the original
+     * width (images are never upscaled) and the available space.
+     */
+    const clampWidth = (value: number) => {
+        const available = containerRef.current?.clientWidth || Infinity;
+        const max = Math.min(width ?? Infinity, available);
+        return Math.round(Math.max(MIN_IMAGE_WIDTH, Math.min(value, max)));
+    };
+
+    /**
+     * Stores the display width in the document. The file is left
+     * untouched; the original size is stored as no display width at all.
+     */
+    const commitWidth = (value: number) => {
+        const next = clampWidth(value);
+        updateAttributes({
+            displayWidth: width !== null && next >= width ? null : next,
+        });
+    };
+
+    // A document being read can show an image smaller than its original,
+    // because it was resized or does not fit: it then opens full size.
+    const narrower = useIsNarrowerThan(frameRef, width);
+    const zoomable = !editable && narrower;
+
+    const renderedWidth = () =>
+        frameRef.current?.getBoundingClientRect().width ?? shownWidth ?? 0;
+
+    const startResize = (event: React.PointerEvent<HTMLButtonElement>) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const handle = event.currentTarget;
+        const startX = event.clientX;
+        const startWidth = renderedWidth();
+        let current = startWidth;
+        let moved = false;
+
+        const move = (e: PointerEvent) => {
+            moved = true;
+            current = clampWidth(startWidth + e.clientX - startX);
+            setDragWidth(current);
+        };
+        const end = () => {
+            handle.removeEventListener('pointermove', move);
+            handle.removeEventListener('pointerup', end);
+            handle.removeEventListener('pointercancel', end);
+            setDragWidth(null);
+            if (moved) commitWidth(current);
+        };
+
+        try {
+            handle.setPointerCapture(event.pointerId);
+        } catch {
+            // Not an active pointer (e.g. a synthetic event): moves are
+            // then only tracked while over the handle.
+        }
+        handle.addEventListener('pointermove', move);
+        handle.addEventListener('pointerup', end);
+        handle.addEventListener('pointercancel', end);
+    };
+
+    const resizeWithKeyboard = (
+        event: React.KeyboardEvent<HTMLButtonElement>,
+    ) => {
+        const direction =
+            event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+        if (direction === 0) return;
+        event.preventDefault();
+        const step = event.shiftKey ? RESIZE_STEP * 4 : RESIZE_STEP;
+        commitWidth(renderedWidth() + direction * step);
+    };
+
+    const outline = selected && [
+        'outline-2',
+        'outline-offset-2',
+        'outline-ring',
+    ];
+
+    return (
+        <NodeViewWrapper
+            className={cn('my-2')}
+            data-slot="rich-text-editor-image"
+            ref={containerRef}
+        >
+            <div
+                className={cn('group', 'max-w-full', 'relative', outline)}
+                data-drag-handle=""
+                ref={frameRef}
+                style={{
+                    aspectRatio:
+                        width && height ? `${width} / ${height}` : undefined,
+                    width: shownWidth ?? undefined,
+                }}
+            >
+                {url && zoomable ? (
+                    <ImageLightbox
+                        alt={alt}
+                        height={height}
+                        src={url}
+                        title={title}
+                        width={width}
+                    >
+                        <img
+                            alt={alt ?? ''}
+                            className={cn('h-auto', 'rounded-md', 'w-full')}
+                            draggable={false}
+                            height={height ?? undefined}
+                            src={url}
+                            title={title ?? undefined}
+                            width={width ?? undefined}
+                        />
+                    </ImageLightbox>
+                ) : url ? (
+                    <img
+                        alt={alt ?? ''}
+                        className={cn('h-auto', 'rounded-md', 'w-full')}
+                        draggable={false}
+                        height={height ?? undefined}
+                        src={url}
+                        title={title ?? undefined}
+                        width={width ?? undefined}
+                    />
+                ) : (
+                    <div
+                        className={cn(
+                            'bg-muted',
+                            'flex',
+                            'gap-2',
+                            'h-full',
+                            'items-center',
+                            'justify-center',
+                            'min-h-24',
+                            'rounded-md',
+                            'text-muted-foreground',
+                            'text-xs',
+                            'w-full',
+                        )}
+                    >
+                        {availability === 'restricted' ? (
+                            <>
+                                <LockIcon className={cn('size-4')} />
+                                {__("You can't see this image")}
+                            </>
+                        ) : availability === 'deleted' ? (
+                            <>
+                                <ImageOffIcon className={cn('size-4')} />
+                                {__('Image deleted')}
+                            </>
+                        ) : error ? (
+                            <>
+                                <ImageOffIcon className={cn('size-4')} />
+                                {__('Image unavailable')}
+                            </>
+                        ) : (
+                            <LoaderIcon
+                                aria-label={__('Loading…')}
+                                className={cn('animate-spin', 'size-4')}
+                            />
+                        )}
+                    </div>
+                )}
+                {dragWidth !== null && (
+                    <span
+                        className={cn(
+                            'absolute',
+                            'bg-background/90',
+                            'left-1',
+                            'px-1.5',
+                            'py-0.5',
+                            'rounded-sm',
+                            'text-[0.7rem]',
+                            'top-1',
+                        )}
+                    >
+                        {dragWidth} px
+                    </span>
+                )}
+                {editable && (
+                    <button
+                        aria-label={__('Resize image')}
+                        className={cn(
+                            '-bottom-2',
+                            '-right-2',
+                            'absolute',
+                            'bg-primary',
+                            'border-2',
+                            'border-background',
+                            'cursor-pointer',
+                            'flex',
+                            'focus-visible:opacity-100',
+                            'focus-visible:ring-[3px]',
+                            'focus-visible:ring-ring/50',
+                            'hover:opacity-100',
+                            'hover:scale-110',
+                            'items-center',
+                            'justify-center',
+                            'opacity-70',
+                            'outline-none',
+                            'rounded-full',
+                            'shadow-md',
+                            'size-6',
+                            'text-primary-foreground',
+                            'touch-none',
+                            'transition-[opacity,transform]',
+                            'z-10',
+
+                            (selected || dragWidth !== null) && 'opacity-100',
+                        )}
+                        data-slot="rich-text-editor-image-resize"
+                        draggable={false}
+                        title={__(
+                            'Drag or use arrow keys to resize, double-click to restore the original size',
+                        )}
+                        type="button"
+                        onDoubleClick={() =>
+                            updateAttributes({ displayWidth: null })
+                        }
+                        onDragStart={(event) => event.preventDefault()}
+                        onKeyDown={resizeWithKeyboard}
+                        onPointerDown={startResize}
+                    >
+                        <ResizeIcon
+                            aria-hidden
+                            className={cn('pointer-events-none', 'size-3.5')}
+                        />
+                    </button>
+                )}
+            </div>
+        </NodeViewWrapper>
+    );
+};
+
+const AttachmentView = ({ extension, node, selected }: ReactNodeViewProps) => {
+    const { __ } = useI18N();
+    const { getFiles } = extension.options as IFileNodeOptions;
+    const id = node.attrs[FILE_ATTR] as string | null;
+    const name = (node.attrs.name as string | null) ?? '';
+    const size = node.attrs.size as number | null;
+    const { getLogger } = useLogger();
+    const [downloading, setDownloading] = useState(false);
+    const [failed, setFailed] = useState(false);
+    const availability = useFileAvailability(id);
+    const unavailable =
+        availability === 'restricted' || availability === 'deleted';
+
+    const download = () => {
+        const files = getFiles();
+        if (!files || !id) return;
+        setDownloading(true);
+        setFailed(false);
+        files
+            .download(id)
+            .then((blob) => {
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = name;
+                link.click();
+                window.setTimeout(() => URL.revokeObjectURL(url), 0);
+            })
+            .catch((err: unknown) => {
+                getLogger(
+                    '@busypeople/ui/components/ui/rich-text-editor-file-views:download',
+                ).debug('failed to download attachment', {
+                    error: describeError(err),
+                    fileId: id,
+                });
+                setFailed(true);
+            })
+            .finally(() => setDownloading(false));
+    };
+
+    return (
+        <NodeViewWrapper
+            className={cn('my-2')}
+            data-drag-handle=""
+            data-slot="rich-text-editor-attachment"
+        >
+            <div
+                className={cn(
+                    'bg-muted/30',
+                    'border',
+                    'border-input',
+                    'flex',
+                    'gap-3',
+                    'items-center',
+                    'px-3',
+                    'py-2',
+                    'rounded-md',
+
+                    selected && 'outline-2',
+                    selected && 'outline-offset-2',
+                    selected && 'outline-ring',
+                )}
+                contentEditable={false}
+            >
+                <FileIcon
+                    className={cn(
+                        'shrink-0',
+                        'size-5',
+                        'text-muted-foreground',
+                    )}
+                />
+                <div className={cn('flex', 'flex-1', 'flex-col', 'min-w-0')}>
+                    <span className={cn('font-medium', 'text-sm', 'truncate')}>
+                        {name}
+                    </span>
+                    <span
+                        className={cn(
+                            'text-xs',
+                            failed
+                                ? 'text-destructive'
+                                : 'text-muted-foreground',
+                        )}
+                    >
+                        {availability === 'restricted'
+                            ? __("You can't see this file")
+                            : availability === 'deleted'
+                              ? __('File deleted')
+                              : failed
+                                ? __('Download failed')
+                                : size !== null && formatBytes(size)}
+                    </span>
+                </div>
+                <Button
+                    aria-label={__('Download')}
+                    disabled={!id || downloading || unavailable}
+                    size="icon-sm"
+                    type="button"
+                    variant="ghost"
+                    onClick={download}
+                >
+                    {downloading ? (
+                        <LoaderIcon className={cn('animate-spin', 'size-4')} />
+                    ) : (
+                        <DownloadIcon className={cn('size-4')} />
+                    )}
+                </Button>
+            </div>
+        </NodeViewWrapper>
+    );
+};
+
+export { AttachmentView, ImageView };

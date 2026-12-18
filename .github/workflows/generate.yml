@@ -1,0 +1,35 @@
+# Reusable: pnpm generate (the OpenAPI client and Zod schemas need Java for
+# openapi-generator), uploaded as the `generated` artifact for the jobs that
+# follow. Called by the checks, nightly and publish workflows.
+name: Generate
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: ./.github/actions/pnpm
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .openapi-generator-cli
+          key: openapi-generator-cli-${{ hashFiles('packages/server/package.json') }}
+      - run: pnpm generate
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: generated
+          retention-days: 1
+          path: |
+            packages/server/src/client/
+            packages/server/src/zod/
+            packages/locales/src/generated/
+            packages/ui/src/assets/call-effects/

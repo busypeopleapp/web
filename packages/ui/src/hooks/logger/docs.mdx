@@ -1,0 +1,128 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useLogger" />
+
+# useLogger
+
+Logging hook providing structured, named loggers powered by [tslog](https://tslog.js.org/).
+
+## Import
+
+<Source
+    code={`import useLogger from '@busypeople/ui/hooks/logger/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be wrapped in a `LoggerProvider`.
+
+<Source code={`import LoggerProvider from '@busypeople/ui/hooks/logger/provider';
+import { Logger } from 'tslog';
+
+const logger = new Logger({ name: 'app' });
+
+function App() {
+return (
+
+<LoggerProvider logger={logger}>
+  <MyComponent />
+</LoggerProvider>
+);
+}`} language="tsx" />
+
+When no provider is present, a hidden (no-op) logger is used as the default.
+
+## Usage
+
+### Using the root logger
+
+<Source code={`function MyComponent() {
+    const { logger } = useLogger();
+
+    logger.info('Component rendered');
+
+    return <div>Hello</div>;
+
+}`} language="tsx" />
+
+### Creating a named child logger
+
+<Source code={`function UserProfile({ userId }: { userId: string }) {
+    const { getLogger } = useLogger();
+    const logger = getLogger('UserProfile');
+
+    logger.debug('Rendering profile for', userId);
+
+    return <div>{userId}</div>;
+
+}`} language="tsx" />
+
+## Conventions
+
+### Logger names
+
+Name a logger after its module, then the function or effect it logs from:
+`@busypeople/<package>/<path under src, no extension>:<function>`.
+
+<Source
+    code={`getLogger('@busypeople/app/pages/workspace/projects/members:removeMember')`}
+    language="tsx"
+/>
+
+`getLogger` is stable: call it inside the handler or effect, and list it in
+hook dependencies when ESLint asks.
+
+### Levels
+
+| Level   | Use for                                                | Examples                                                       |
+| ------- | ------------------------------------------------------ | -------------------------------------------------------------- |
+| `trace` | Every API request and response, fetches, storage reads | Logged by the API client, query hooks and `Storage`            |
+| `debug` | Switching state, handled failures                      | Route, locale, theme or sidebar changed; a form shows an error |
+| `info`  | Rare events that matter for the whole app              | Session established, workspace resolved, project created       |
+| `warn`  | Recoverable failures                                   | API 4xx/5xx (logged once by the API client), a swallowed error |
+| `error` | Unexpected failures                                    | No response from the API, uncaught error, route crash          |
+
+The API client already logs every request, and every failed one at `warn`.
+A `catch` that shows the error to the user only adds a `debug` line; a
+`catch` that drops the error silently adds a `warn` saying what is lost.
+
+### Never log
+
+Tokens, passwords, emails, names, free text, request or response bodies, or a
+caught error object as is: an axios error holds the bearer token in its config.
+Log IDs, and summarize errors with `describeError`:
+
+<Source
+    code={`import { describeError } from '@busypeople/lib/error/describe';
+
+.catch((err: unknown) => {
+getLogger('@busypeople/app/pages/workspace/projects/members:addMember').debug(
+'adding member failed',
+{ ...describeError(err), userId },
+);
+});`}
+language="tsx"
+/>
+
+### Changing the level
+
+The web app logs from `debug` in development and from `info` in production.
+To change it in a browser, run this in the devtools console, then reload:
+
+<Source code={`localStorage['tslog:level'] = 'TRACE';`} language="js" />
+
+## API Reference
+
+### Return value: `ILoggerContextValue`
+
+| Property    | Type                                | Description                   |
+| ----------- | ----------------------------------- | ----------------------------- |
+| `logger`    | `Logger<unknown>`                   | The root logger instance.     |
+| `getLogger` | `(name: string) => Logger<unknown>` | Creates a named child logger. |
+
+### Provider props: `ILoggerProviderProps`
+
+| Prop     | Type              | Required | Description                                              |
+| -------- | ----------------- | -------- | -------------------------------------------------------- |
+| `logger` | `Logger<unknown>` | No       | The root tslog `Logger` instance to provide to the tree. |

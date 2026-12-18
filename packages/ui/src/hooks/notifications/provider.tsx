@@ -1,0 +1,90 @@
+import React from 'react';
+
+import { describeError } from '@busypeople/lib/error/describe';
+import useAPI from '@busypeople/ui/hooks/api/use';
+import useLogger from '@busypeople/ui/hooks/logger/use';
+import NotificationsContext, {
+    type INotificationsValue,
+} from '@busypeople/ui/hooks/notifications/context';
+import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useWorkspace from '@busypeople/ui/hooks/workspace/use';
+
+/**
+ * The member's notifications in the workspace: the unread count, read
+ * again on each `notification` frame and when the window comes back in
+ * focus; and marking them read.
+ */
+const NotificationsProvider = ({ children }: { children: React.ReactNode }) => {
+    const { notifications: api } = useAPI();
+    const { workspace } = useWorkspace();
+    const { getLogger } = useLogger();
+    const { subscribe } = useRealtime();
+    const workspaceId = workspace?.id;
+    const [unread, setUnread] = React.useState(0);
+    const [version, setVersion] = React.useState(0);
+
+    const refresh = React.useCallback(() => setVersion((v) => v + 1), []);
+
+    React.useEffect(() => {
+        if (!workspaceId) return;
+        let cancelled = false;
+        api.notificationsUnreadCountGet(workspaceId)
+            .then((res) => {
+                if (!cancelled) setUnread(res.data.unread);
+            })
+            .catch((err: unknown) => {
+                getLogger('@busypeople/ui/hooks/notifications/provider').debug(
+                    'unread count not read',
+                    describeError(err),
+                );
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [api, getLogger, workspaceId, /* effect dep */ version]);
+
+    // A notification for this member: count and lists read again.
+    React.useEffect(
+        () =>
+            subscribe((frame) => {
+                if (frame.type === 'notification') refresh();
+            }),
+        [refresh, subscribe],
+    );
+
+    React.useEffect(() => {
+        window.addEventListener('focus', refresh);
+        return () => window.removeEventListener('focus', refresh);
+    }, [refresh]);
+
+    const markRead = React.useCallback(
+        async (ids?: string[]) => {
+            if (!workspaceId) return;
+            try {
+                await api.notificationsReadPost(
+                    workspaceId,
+                    ids ? { ids } : {},
+                );
+            } catch (err) {
+                getLogger('@busypeople/ui/hooks/notifications/provider').debug(
+                    'notifications not marked read',
+                    describeError(err),
+                );
+            }
+            refresh();
+        },
+        [api, getLogger, refresh, workspaceId],
+    );
+
+    const value = React.useMemo<INotificationsValue>(
+        () => ({ markRead, refresh, unread, version }),
+        [markRead, refresh, unread, version],
+    );
+    return (
+        <NotificationsContext.Provider value={value}>
+            {children}
+        </NotificationsContext.Provider>
+    );
+};
+
+export default NotificationsProvider;

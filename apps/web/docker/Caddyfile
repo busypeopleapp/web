@@ -1,0 +1,78 @@
+# Serves the built web app (/srv) over plain HTTP on :8080. TLS, HSTS and
+# the domains are the front proxy's job (see ../DEPLOYMENT.md).
+#
+# The {$…} values come from entrypoint.sh, which builds them from the
+# container's environment before starting Caddy.
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		# The front proxy runs on the same host or network.
+		trusted_proxies static private_ranges
+	}
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		{$BUSYPEOPLE_CSP_HEADER} "{$BUSYPEOPLE_CSP}"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Cross-Origin-Opener-Policy same-origin
+		Permissions-Policy "camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=(), usb=()"
+	}
+	# Apart: a deletion defers its whole block to the end of the response,
+	# where it would override the vault's own policy below.
+	header -Server
+
+	# For the container's health check and the front proxy.
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	# Written at start from the environment (entrypoint.sh).
+	handle /config.js {
+		root * {$BUSYPEOPLE_RUNTIME_DIR}
+		header Cache-Control no-cache
+		file_server
+	}
+
+	# The key vault, embedded by the workspaces (subdomains of the app
+	# domain): its own policy lets them frame it. The vault itself refuses
+	# admin.<app domain>, which a CSP wildcard can't leave out.
+	# Served on the bare app domain, with the assets it loads: the one page
+	# that stays there (every other path loads the app, which sends the
+	# visitor to the instance's root redirect).
+	handle /e2ee-vault.html {
+		header {$BUSYPEOPLE_CSP_HEADER} "{$BUSYPEOPLE_VAULT_CSP}"
+		header Cache-Control no-cache
+		file_server
+	}
+
+	# Hashed file names: a new build has new names.
+	handle /assets/* {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# The pages for people outside the workspace, opened from a mail: their
+	# address goes nowhere, and they are in no search engine.
+	handle /guest/* {
+		header Referrer-Policy no-referrer
+		header X-Robots-Tag "noindex, nofollow"
+		header Cache-Control no-cache
+		try_files {path} /index.html
+		file_server
+	}
+
+	# Anything else is the app's own route: index.html, never cached so a
+	# new release is picked up at the next load.
+	handle {
+		header Cache-Control no-cache
+		try_files {path} /index.html
+		file_server
+	}
+}

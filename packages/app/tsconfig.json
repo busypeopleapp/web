@@ -1,0 +1,11 @@
+{
+    "extends": "@busypeople/tsconfig/react.json",
+
+    "compilerOptions": {
+        "noEmit": true,
+        "paths": {
+            "@busypeople/app/*": ["./src/*"]
+        }
+    },
+    "include": ["src", "vitest.config.ts", "../lib/src/types"]
+}

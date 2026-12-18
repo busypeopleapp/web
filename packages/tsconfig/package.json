@@ -1,0 +1,22 @@
+{
+    "name": "@busypeople/tsconfig",
+    "version": "0.0.0",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/busypeopleapp/web.git",
+        "directory": "packages/tsconfig"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "files": [
+        "base.json",
+        "react.json"
+    ],
+    "exports": {
+        "./base.json": "./base.json",
+        "./react.json": "./react.json"
+    }
+}

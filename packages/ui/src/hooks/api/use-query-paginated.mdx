@@ -1,0 +1,143 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useAPIQueryPaginated" />
+
+# useAPIQueryPaginated
+
+Hook for infinite-scroll pagination against a paginated API route.
+
+It fetches pages using HTTP `Range` headers, accumulates `list` items across pages,
+and automatically loads the next page when a sentinel element becomes visible.
+
+## Import
+
+<Source
+    code={`import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';`}
+    language="tsx"
+/>
+
+## How it works
+
+1. On mount (and whenever `deps` change), the hook fetches the first page with range `items=0-{pageSize-1}`.
+2. The response must include `status` (`200` = last page, `206` = more pages) and `data` containing at least a `list` array.
+3. A **sentinel ref** is attached to an element at the bottom of your list. When it becomes visible (via `IntersectionObserver`), the next page is fetched automatically.
+4. Items from each page are appended into the `items` array.
+5. Pagination stops when:
+    - The response status is `200` (complete).
+    - A page returns fewer items than `pageSize` (partial page).
+    - An error occurs.
+
+## Server contract
+
+The API route **must** support the `Range` header and return:
+
+| Status | Meaning                                 |
+| ------ | --------------------------------------- |
+| `206`  | Partial content — more pages available. |
+| `200`  | Complete — this is the last page.       |
+
+The response body must contain a `list` array. It may contain additional fields
+(e.g. `count_by_category`), which are accessible via the `data` return value.
+
+<Source
+    code={`// Example response shape
+{
+    status: 206,
+    data: {
+        list: [{ id: 1, name: "..." }, ...],
+        count_by_category: [{ key: "general", count: 5 }]
+    }
+}`}
+    language="ts"
+/>
+
+## Usage
+
+### Basic example
+
+<Source code={`const PAGE_SIZE = 10;
+
+function ItemList() {
+const { items: api } = useAPI();
+
+    const { items, loading, error, done, sentinelRef } =
+        useAPIQueryPaginated(
+            (range) => api.itemsGet(range),
+            PAGE_SIZE,
+            [api],
+        );
+
+    return (
+        <ScrollArea>
+            {items.map((item) => (
+                <div key={item.id}>{item.name}</div>
+            ))}
+            {loading && <Skeleton />}
+            {error && <Alert variant="destructive">{error.message}</Alert>}
+            {!done && <div ref={sentinelRef} />}
+        </ScrollArea>
+    );
+
+}`} language="tsx" />
+
+### Total
+
+`total` is how many items match in all, read from the response's `Content-Range` header (`items 0-19/40`), or the items loaded once the last page is in. It's `null` until known, and resets with the dependencies: show it as the count of a search.
+
+### With filters and resetKey
+
+When filter dependencies change, the hook resets and re-fetches from the beginning.
+Use `resetKey` to reset scroll position (e.g. as a `key` on `ScrollArea`).
+
+<Source code={`const { items, done, loading, resetKey, sentinelRef } =
+    useAPIQueryPaginated(
+        (range) => api.settingsGet(range, category, search),
+        PAGE_SIZE,
+        [api, category, search],
+    );
+
+return (
+<ScrollArea key={resetKey}>
+{items.map((setting) => (
+<Setting key={setting.key} setting={setting} />
+))}
+{!done && <div ref={sentinelRef} />}
+</ScrollArea>
+);`} language="tsx" />
+
+### Accessing the full response
+
+The `data` field contains the full response from the **last** fetched page,
+giving access to any fields beyond `list`.
+
+<Source code={`const { data, items } = useAPIQueryPaginated(
+    (range) => api.settingsGet(range),
+    PAGE_SIZE,
+    [api],
+);
+
+// data?.count_by_category is available from the latest page response
+const counts = data?.count_by_category ?? [];`} language="tsx" />
+
+## API Reference
+
+### Parameters
+
+| Parameter  | Type                                                      | Description                                                           |
+| ---------- | --------------------------------------------------------- | --------------------------------------------------------------------- |
+| `fetcher`  | `(range: string) => Promise<{ data: D; status: number }>` | Function that calls the API with a `Range` string (e.g. `items=0-9`). |
+| `pageSize` | `number`                                                  | Number of items per page.                                             |
+| `deps`     | `DependencyList`                                          | React dependency list. When deps change, pagination resets.           |
+| `name`     | `string` (optional)                                       | Logger name, to tell which query a log line comes from.               |
+
+### Return value
+
+| Property      | Type                       | Description                                                                       |
+| ------------- | -------------------------- | --------------------------------------------------------------------------------- |
+| `items`       | `D['list']`                | Accumulated items across all fetched pages.                                       |
+| `data`        | `D \| null`                | Full response data from the last fetched page. `null` before the first response.  |
+| `loading`     | `boolean`                  | Whether a page is currently being fetched.                                        |
+| `done`        | `boolean`                  | Whether all pages have been loaded (or an error occurred).                        |
+| `error`       | `Error \| null`            | Error from the last failed fetch, if any.                                         |
+| `resetKey`    | `number`                   | Increments when deps change. Use as `key` to reset scroll position.               |
+| `sentinelRef` | `RefCallback<HTMLElement>` | Attach to an element at the bottom of your list to trigger loading the next page. |

@@ -1,0 +1,31 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useAsyncStorage" />
+
+# useAsyncStorage
+
+Persistent key-value storage in IndexedDB, the asynchronous counterpart of `useStorage`: the same prefixed keys and time to live, for values kept as they are (arrays, objects) instead of JSON strings. It falls back to in-memory storage when IndexedDB is unavailable.
+
+## Import
+
+<Source
+    code={`import useAsyncStorage from '@busypeople/ui/hooks/async-storage/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be wrapped in an `AsyncStorageProvider`, mounted with the other providers by `@busypeople/ui/hooks`. It depends on `LoggerProvider`.
+
+## Usage
+
+<Source
+    code={`const storage = useAsyncStorage();
+
+// Every method is asynchronous.
+const open = await storage.getOrDefault<string[]>('docs-tree', []);
+await storage.set('docs-tree', [...open, folderId], null);`}
+    language="tsx"
+/>
+
+Reads and writes can fail (a private window may refuse IndexedDB): catch them and carry on without the stored value.

@@ -1,0 +1,35 @@
+{
+    "name": "community-web",
+    "private": true,
+    "license": "MIT",
+    "scripts": {
+        "prepare": "husky",
+        "bootstrap": "pnpm install && pnpm generate",
+        "generate": "pnpm --filter @busypeople/server generate && pnpm --filter @busypeople/locales compile && pnpm --filter @busypeople/ui generate",
+        "build": "turbo build && pnpm licenses:save",
+        "licenses:save": "pnpm --filter @busypeople/githooks licenses-save",
+        "dev": "turbo dev",
+        "type-check": "turbo type-check",
+        "check-generated": "pnpm --filter @busypeople/githooks check-generated",
+        "license-check": "pnpm --filter @busypeople/githooks license-check",
+        "lint": "pnpm check-generated && pnpm license-check && turbo lint && pnpm knip",
+        "lint:fix": "turbo lint:fix",
+        "test": "turbo test",
+        "storybook": "turbo storybook",
+        "update-locales": "pnpm --filter @busypeople/lib extract -- -o ../../packages/locales/locales -r ../.. '**/*.{ts,tsx}' && pnpm --filter @busypeople/locales update-locales",
+        "changelog": "git-cliff --config cliff.toml --output CHANGELOG.md",
+        "knip": "knip --no-gitignore"
+    },
+    "devDependencies": {
+        "@busypeople/githooks": "workspace:*",
+        "@commitlint/cli": "^21.2.4",
+        "@commitlint/config-conventional": "^21.2.4",
+        "git-cliff": "^2.14.2",
+        "husky": "^9.1.7",
+        "knip": "^6.48.0",
+        "lint-staged": "^17.6.2",
+        "turbo": "^2.11.13",
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
+    },
+    "packageManager": "pnpm@12.21.0"
+}

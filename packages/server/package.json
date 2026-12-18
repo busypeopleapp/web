@@ -1,0 +1,43 @@
+{
+    "name": "@busypeople/server",
+    "version": "0.0.0",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/busypeopleapp/web.git",
+        "directory": "packages/server"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "files": [
+        "src",
+        "openapi.yaml"
+    ],
+    "type": "module",
+    "exports": {
+        "./client/*": "./src/client/*.ts",
+        "./zod/*": "./src/zod/*.ts"
+    },
+    "scripts": {
+        "generate": "JAVA_OPTS=\"${JAVA_OPTS:-} -DmaxYamlCodePoints=50000000\" openapi-generator-cli generate && find src/client -type f ! -name \"*.ts\" -delete && find src/client -type d -empty -delete && openapi-ts",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "type-check": "tsc --noEmit",
+        "update-specs": "curl -sf \"${SPECS_API_URL:-https://api.busypeople.app/specs}\" -o openapi.yaml"
+    },
+    "devDependencies": {
+        "@busypeople/eslint-config": "workspace:*",
+        "@busypeople/tsconfig": "workspace:*",
+        "@hey-api/openapi-ts": "^0.99.0",
+        "@openapitools/openapi-generator-cli": "^2.42.2",
+        "@typescript/native": "npm:typescript@^7.0.2",
+        "eslint": "^10.15.0",
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
+    },
+    "dependencies": {
+        "axios": "^1.21.1",
+        "zod": "^4.6.7"
+    }
+}

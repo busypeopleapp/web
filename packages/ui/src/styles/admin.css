@@ -1,0 +1,41 @@
+/* Instance mode (`data-admin` on the dashboard): its colours and its
+   look, over the dashboard's. */
+
+/* A coral signal, and a warm tint behind the page header. */
+[data-admin] {
+  --admin-signal: 0.58 0.12 30;
+  --admin-tint: 0.965 0.014 35;
+}
+
+.dark [data-admin] {
+  --admin-signal: 0.74 0.1 35;
+  --admin-tint: 0.19 0.018 30;
+}
+
+@theme inline {
+  --color-admin-signal: oklch(var(--admin-signal));
+}
+
+/* Not in a layer: it must win over the dashboard's own rules (the dark
+   glows) and over Tailwind's utilities (the active rail button). */
+[data-admin] {
+  /* A warm tint instead of the header's glows, under a thin coral line
+     along the panel's top edge. */
+  .dashboard-wash {
+    background: linear-gradient(to bottom, oklch(var(--admin-tint)), transparent 85%);
+  }
+
+  .dashboard-wash::before {
+    background: linear-gradient(90deg, oklch(0.62 0.13 25), oklch(0.68 0.12 40) 55%, oklch(0.78 0.1 65));
+    content: "";
+    height: 2px;
+    inset: 0 0 auto;
+    position: absolute;
+  }
+
+  /* The active module in the rail, in the signal colour. */
+  [data-rail-module][data-active="true"] {
+    background: oklch(var(--admin-signal) / 0.12);
+    color: oklch(var(--admin-signal));
+  }
+}

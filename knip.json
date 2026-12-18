@@ -1,0 +1,55 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "ignore": [
+        "**/dist/**",
+        "**/storybook-static/**"
+    ],
+    "ignoreBinaries": [
+        "msgattrib",
+        "msgfilter",
+        "msginit",
+        "msgmerge"
+    ],
+    "ignoreExportsUsedInFile": {
+        "interface": true,
+        "type": true
+    },
+    "ignoreIssues": {
+        "packages/server/src/client/**": [
+            "exports",
+            "types",
+            "duplicates",
+            "files"
+        ],
+        "packages/server/src/zod/**": [
+            "exports",
+            "types",
+            "duplicates",
+            "files"
+        ],
+        "packages/locales/src/generated/**": [
+            "exports",
+            "types",
+            "duplicates",
+            "files"
+        ]
+    },
+    "includeEntryExports": true,
+    "workspaces": {
+        "apps/web": {
+            "ignoreDependencies": [
+                "tailwindcss"
+            ]
+        },
+        "packages/eslintconfig": {
+            "ignoreDependencies": [
+                "tailwindcss"
+            ]
+        },
+        "packages/ui": {
+            "ignoreDependencies": [
+                "shadcn"
+            ]
+        }
+    }
+}

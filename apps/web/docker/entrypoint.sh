@@ -1,0 +1,88 @@
+#!/bin/sh
+# Configures the web app from the container's environment, then starts Caddy:
+# writes /config.js and the Content-Security-Policy the Caddyfile serves.
+#
+#   BUSYPEOPLE_API_URL         required, the API's origin: https://api.example.com
+#   BUSYPEOPLE_APP_DOMAIN      required, the app's domain, whose subdomains are
+#                              the workspaces: example.com
+#   BUSYPEOPLE_EXTRA_ORIGINS   optional, space-separated origins the app may
+#                              also load images, media and data from (file
+#                              storage on another domain…)
+#   BUSYPEOPLE_SFU_URL         optional, the calls' media server (SFU) origin,
+#                              when not on the API: wss://sfu.example.com
+#   BUSYPEOPLE_CSP_REPORT_ONLY optional, "true" to report policy violations
+#                              in the browser console instead of blocking
+set -eu
+
+fail() {
+	echo "entrypoint: $*" >&2
+	exit 1
+}
+
+API_URL="${BUSYPEOPLE_API_URL:-}"
+APP_DOMAIN="${BUSYPEOPLE_APP_DOMAIN:-}"
+EXTRA="${BUSYPEOPLE_EXTRA_ORIGINS:-}"
+SFU_URL="${BUSYPEOPLE_SFU_URL:-}"
+
+# Strict checks: the values end up in a script and in headers.
+printf '%s' "$API_URL" | grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]+)?$' ||
+	fail "BUSYPEOPLE_API_URL must be an origin, like https://api.example.com (no path, no trailing slash); got '$API_URL'"
+printf '%s' "$APP_DOMAIN" | grep -Eq '^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$' ||
+	fail "BUSYPEOPLE_APP_DOMAIN must be a domain, like example.com; got '$APP_DOMAIN'"
+for origin in $EXTRA; do
+	printf '%s' "$origin" | grep -Eq '^https?://(\*\.)?[A-Za-z0-9.-]+(:[0-9]+)?$' ||
+		fail "BUSYPEOPLE_EXTRA_ORIGINS: '$origin' isn't an origin"
+done
+[ -z "$SFU_URL" ] || printf '%s' "$SFU_URL" | grep -Eq '^wss?://[A-Za-z0-9.-]+(:[0-9]+)?$' ||
+	fail "BUSYPEOPLE_SFU_URL must be an origin, like wss://sfu.example.com (no path, no trailing slash); got '$SFU_URL'"
+
+# The realtime socket is on the API, over ws(s); the calls' signaling on
+# the SFU, which may be elsewhere.
+case "$API_URL" in
+https://*) API_WS="wss://${API_URL#https://}" ;;
+*) API_WS="ws://${API_URL#http://}" ;;
+esac
+APP="https://$APP_DOMAIN"
+
+RUNTIME_DIR="${BUSYPEOPLE_RUNTIME_DIR:-/tmp/busypeople}"
+mkdir -p "$RUNTIME_DIR"
+cat >"$RUNTIME_DIR/config.js" <<CONFIG
+window.__BUSYPEOPLE_CONFIG__ = {
+    API_URL: '$API_URL',
+    APP_DOMAIN: '$APP_DOMAIN',
+};
+CONFIG
+
+# Scripts only from the app itself, and WebAssembly (the call effects).
+# Styles allow inline ones: the UI libraries inject <style> elements.
+CSP="default-src 'self'"
+CSP="$CSP; script-src 'self' 'wasm-unsafe-eval'"
+CSP="$CSP; style-src 'self' 'unsafe-inline'"
+CSP="$CSP; font-src 'self' data:"
+CSP="$CSP; img-src 'self' data: blob: $API_URL $EXTRA"
+CSP="$CSP; media-src 'self' data: blob: $API_URL $EXTRA"
+CSP="$CSP; connect-src 'self' data: blob: $API_URL $API_WS $SFU_URL $EXTRA"
+CSP="$CSP; worker-src 'self' blob:"
+CSP="$CSP; frame-src 'self' $APP"
+CSP="$CSP; object-src 'none'; base-uri 'self'; form-action 'self'"
+# The vault page: framed by the workspaces only. The wildcard also covers
+# admin.$APP_DOMAIN, which the vault refuses itself (a CSP can't leave one
+# subdomain out). The bare app domain serves no app any more.
+VAULT_CSP="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+VAULT_CSP="$VAULT_CSP; frame-ancestors https://*.$APP_DOMAIN"
+CSP="$CSP; frame-ancestors 'none'"
+
+if [ "${BUSYPEOPLE_CSP_REPORT_ONLY:-false}" = "true" ]; then
+	BUSYPEOPLE_CSP_HEADER=Content-Security-Policy-Report-Only
+else
+	BUSYPEOPLE_CSP_HEADER=Content-Security-Policy
+fi
+
+# Collapses the spaces left by an empty BUSYPEOPLE_EXTRA_ORIGINS.
+BUSYPEOPLE_CSP=$(printf '%s' "$CSP" | tr -s ' ' | sed 's/ ;/;/g')
+BUSYPEOPLE_VAULT_CSP="$VAULT_CSP"
+export BUSYPEOPLE_CSP BUSYPEOPLE_CSP_HEADER BUSYPEOPLE_VAULT_CSP
+export BUSYPEOPLE_RUNTIME_DIR="$RUNTIME_DIR"
+
+echo "entrypoint: API $API_URL, app domain $APP_DOMAIN ($BUSYPEOPLE_CSP_HEADER)"
+exec "$@"

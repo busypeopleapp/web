@@ -1,0 +1,540 @@
+import React from 'react';
+
+import {
+    isSameEventCall,
+    readEventCallChange,
+} from '@busypeople/lib/calendars/event-call';
+import { applyCallEvent, shouldRing } from '@busypeople/lib/chats/calls';
+import type { IChatEvent } from '@busypeople/lib/chats/sync';
+import { describeError } from '@busypeople/lib/error/describe';
+import { getServiceErrorCode } from '@busypeople/lib/error/service.error';
+import type {
+    CallsrestCallAccessOutput as CallAccess,
+    CallsrestCallOutput as Call,
+} from '@busypeople/server/client/api';
+import useAPI from '@busypeople/ui/hooks/api/use';
+import useAuth from '@busypeople/ui/hooks/auth/use';
+import CallsContext, {
+    type CallKind,
+    type IActiveCall,
+    type ICallsValue,
+    type IEventCall,
+} from '@busypeople/ui/hooks/calls/context';
+import useCallSession, {
+    type ICallTransport,
+} from '@busypeople/ui/hooks/calls/use-session';
+import useI18N from '@busypeople/ui/hooks/i18n/use';
+import useLogger from '@busypeople/ui/hooks/logger/use';
+import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useWorkspace from '@busypeople/ui/hooks/workspace/use';
+import { callRefusal } from '@busypeople/ui/lib/call-notices';
+import { playRingtone } from '@busypeople/ui/lib/ringtone';
+
+/** The tab title blinks this often while a call rings. */
+const BLINK_MS = 1_000;
+
+/** Where this tab keeps the call it is in, for a reload. */
+const CALL_KEY = 'busypeople-call';
+
+/**
+ * An event's call ended: the media server says why, unless it's slower
+ * than this (or there is none).
+ */
+const ENDED_GRACE_MS = 3_000;
+
+/** Where a call belongs: its chat, or its calendar event. */
+type CallPlace = { chatId: string; event?: undefined } | { event: IEventCall };
+
+/**
+ * Calls of the workspace's chats (§8 of the chats contract): the ones
+ * going on, the one ringing for the user (with a ringtone and a blinking
+ * tab title), and the one this tab is in (see `useCallSession`), a chat's
+ * or a calendar event's.
+ */
+export default function CallsProvider({ children }: React.PropsWithChildren) {
+    const { calendars: calendarsAPI, chats: api } = useAPI();
+    const { user } = useAuth();
+    const { workspace } = useWorkspace();
+    const { subscribe } = useRealtime();
+    const { __ } = useI18N();
+    const { getLogger } = useLogger();
+    const logger = React.useMemo(
+        () => getLogger('@busypeople/ui/hooks/calls'),
+        [getLogger],
+    );
+    const me = user?.id;
+    const workspaceId = workspace?.id;
+
+    const [ongoing, setOngoing] = React.useState<ReadonlyMap<string, Call>>(
+        new Map(),
+    );
+    const [incoming, setIncoming] = React.useState<Call | null>(null);
+    // Calls the user dismissed here: they ring no more.
+    const dismissed = React.useRef(new Set<string>());
+
+    // The call this tab is in, through its chat's or its event's routes.
+    const transport = React.useMemo<ICallTransport<CallPlace>>(
+        () => ({
+            end: async (place, callId) => {
+                if (!workspaceId) return;
+                if (place.event) {
+                    await calendarsAPI.calendarsEventsIdCallEndPost(
+                        workspaceId,
+                        place.event.event,
+                        place.event.occurrence,
+                    );
+                    return;
+                }
+                await api.chatsIdCallsCallIdEndPost(
+                    workspaceId,
+                    place.chatId,
+                    callId,
+                );
+            },
+            join: async (place, callId, device) => {
+                if (!workspaceId) throw new Error('no workspace');
+                if (place.event) {
+                    return (
+                        await calendarsAPI.calendarsEventsIdCallJoinPost(
+                            workspaceId,
+                            place.event.event,
+                            { device },
+                            place.event.occurrence,
+                        )
+                    ).data;
+                }
+                return (
+                    await api.chatsIdCallsCallIdJoinPost(
+                        workspaceId,
+                        place.chatId,
+                        callId,
+                        { device },
+                    )
+                ).data;
+            },
+            leave: async (place, callId, device) => {
+                if (!workspaceId) return;
+                if (place.event) {
+                    await calendarsAPI.calendarsEventsIdCallLeavePost(
+                        workspaceId,
+                        place.event.event,
+                        { device },
+                        place.event.occurrence,
+                    );
+                    return;
+                }
+                await api.chatsIdCallsCallIdLeavePost(
+                    workspaceId,
+                    place.chatId,
+                    callId,
+                    { device },
+                );
+            },
+        }),
+        [api, calendarsAPI, workspaceId],
+    );
+    const onEnter = React.useCallback((place: CallPlace, call: Call) => {
+        if (place.event) return;
+        setOngoing((calls) =>
+            applyCallEvent(calls, place.chatId, {
+                data: call,
+                type: 'call.updated',
+            }),
+        );
+    }, []);
+    const {
+        active: inSession,
+        backgroundsSupported,
+        cancelSetup,
+        clearNotice,
+        confirmSetup,
+        current,
+        device,
+        discard,
+        end,
+        enter,
+        leave,
+        notice,
+        notificationsVolume,
+        pin,
+        prepare,
+        say,
+        screenSharing,
+        setBackground,
+        setCentered,
+        setDevice,
+        setup,
+        setVolume,
+        toggleCamera,
+        toggleMicrophone,
+        toggleScreen,
+        update,
+        volumes,
+    } = useCallSession<CallPlace>({
+        me,
+        onEnter,
+        ready: !!workspaceId && !!me,
+        storageKey: CALL_KEY,
+        transport,
+    });
+    const active = React.useMemo<IActiveCall | null>(
+        () => inSession && { ...inSession, ...inSession.target },
+        [inSession],
+    );
+
+    // Follows the calls of every chat of the workspace.
+    React.useEffect(() => {
+        if (!workspaceId || !me) return;
+        return subscribe((frame) => {
+            if (
+                frame.type !== 'chat.event' ||
+                frame.workspace !== workspaceId ||
+                !frame.chat
+            ) {
+                return;
+            }
+            const event = frame.data as IChatEvent<Call>;
+            if (!event.type.startsWith('call.')) return;
+            const chatId = frame.chat;
+            setOngoing((calls) => applyCallEvent(calls, chatId, event));
+            const call = event.data;
+            if (event.type === 'call.declined' || !call?.id) return;
+            // Rings while it should, here; stops otherwise.
+            const rings =
+                shouldRing(call, me) &&
+                !dismissed.current.has(call.id) &&
+                current()?.call.id !== call.id;
+            setIncoming((known) =>
+                rings ? (known ?? call) : known?.id === call.id ? null : known,
+            );
+            update(call, !!call.ended_at || event.type === 'call.ended');
+        });
+    }, [current, me, subscribe, update, workspaceId]);
+
+    // Follows the event's call this tab is in: identifiers only, so who is
+    // in it is read again.
+    React.useEffect(() => {
+        if (!workspaceId) return;
+        const timers = new Set<ReturnType<typeof setTimeout>>();
+        const off = subscribe((frame) => {
+            if (
+                frame.type !== 'calendar.event' ||
+                frame.workspace !== workspaceId
+            ) {
+                return;
+            }
+            const change = readEventCallChange(frame.data);
+            const mine = current();
+            const event = mine?.target.event;
+            if (!mine || !event || change?.call !== mine.call.id) return;
+            if (change.ended) {
+                // Why comes from the media server; gone anyway after a bit.
+                const timer = setTimeout(() => {
+                    timers.delete(timer);
+                    const still = current();
+                    if (still?.call.id !== change.call) return;
+                    update({ ...still.call, end_reason: 'admin' }, true);
+                }, ENDED_GRACE_MS);
+                timers.add(timer);
+                return;
+            }
+            calendarsAPI
+                .calendarsEventsIdCallGet(
+                    workspaceId,
+                    event.event,
+                    event.occurrence,
+                )
+                .then(({ data }) => {
+                    if (data.call) update(data.call, false);
+                })
+                .catch((err: unknown) =>
+                    logger.debug(
+                        'could not read the call of an event',
+                        describeError(err),
+                    ),
+                );
+        });
+        return () => {
+            off();
+            timers.forEach(clearTimeout);
+        };
+    }, [calendarsAPI, current, logger, subscribe, update, workspaceId]);
+
+    // Ringing: the ringtone and a blinking tab title.
+    React.useEffect(() => {
+        if (!incoming) return;
+        const stop = playRingtone(notificationsVolume());
+        const title = document.title;
+        let on = false;
+        const timer = setInterval(() => {
+            on = !on;
+            document.title = on ? `📞 ${__('Incoming call')}` : title;
+        }, BLINK_MS);
+        return () => {
+            stop();
+            clearInterval(timer);
+            document.title = title;
+        };
+    }, [__, incoming, notificationsVolume]);
+
+    const refresh = React.useCallback(
+        (chatId: string) => {
+            if (!workspaceId) return;
+            const none = () =>
+                setOngoing((calls) =>
+                    applyCallEvent(calls, chatId, { type: 'call.ended' }),
+                );
+            api.chatsIdCallsCurrentGet(workspaceId, chatId)
+                .then((res) => {
+                    // `204`: no call going on.
+                    if (res.status === 204 || !res.data?.id) {
+                        none();
+                        return;
+                    }
+                    setOngoing((calls) =>
+                        applyCallEvent(calls, chatId, {
+                            data: res.data,
+                            type: 'call.updated',
+                        }),
+                    );
+                })
+                .catch((err: unknown) => {
+                    // Not found (an older server's "none"); other failures
+                    // leave what is known.
+                    if (
+                        (err as { response?: { status?: number } } | null)
+                            ?.response?.status === 404
+                    ) {
+                        none();
+                    } else {
+                        logger.debug(
+                            'could not read the current call',
+                            describeError(err),
+                        );
+                    }
+                });
+        },
+        [api, logger, workspaceId],
+    );
+
+    const join = React.useCallback(
+        async (chatId: string, kind: CallKind) => {
+            if (!workspaceId) return;
+            if (current()) await leave();
+            const going = ongoing.get(chatId);
+            const callKind = going?.kind ?? kind;
+            // The choices first: nobody rings while the user picks.
+            const prepared = await prepare(callKind, true);
+            if (!prepared) return;
+            let access: CallAccess;
+            try {
+                access = going
+                    ? (
+                          await api.chatsIdCallsCallIdJoinPost(
+                              workspaceId,
+                              chatId,
+                              going.id,
+                              { device },
+                          )
+                      ).data
+                    : (
+                          await api.chatsIdCallsPost(workspaceId, chatId, {
+                              device,
+                              kind,
+                          })
+                      ).data;
+            } catch (err) {
+                discard();
+                // The quota said clearly; the caller shows other failures.
+                if (getServiceErrorCode(err) === 'PlanQuota') {
+                    say({ kind: 'quota' });
+                    return;
+                }
+                throw err;
+            }
+            setIncoming((known) => (known?.chat === chatId ? null : known));
+            enter({ chatId }, callKind, access, prepared);
+        },
+        [
+            api,
+            current,
+            device,
+            discard,
+            enter,
+            leave,
+            ongoing,
+            prepare,
+            say,
+            workspaceId,
+        ],
+    );
+
+    const joinEvent = React.useCallback(
+        async (event: IEventCall, kind: CallKind) => {
+            if (!workspaceId) return;
+            const known = current()?.target.event;
+            // In it already.
+            if (known && isSameEventCall(known, event)) return;
+            // Out of it here, whatever the server answers.
+            if (current()) await leave().catch(() => undefined);
+            const prepared = await prepare(kind, true);
+            if (!prepared) return;
+            try {
+                // Starts it, or joins the one going on.
+                const access = (
+                    await calendarsAPI.calendarsEventsIdCallPost(
+                        workspaceId,
+                        event.event,
+                        { device, kind },
+                        event.occurrence,
+                    )
+                ).data;
+                enter({ event }, kind, access, prepared);
+            } catch (err) {
+                discard();
+                say(callRefusal(err));
+            }
+        },
+        [
+            calendarsAPI,
+            current,
+            device,
+            discard,
+            enter,
+            leave,
+            prepare,
+            say,
+            workspaceId,
+        ],
+    );
+
+    const answer = React.useCallback(
+        async (kind: CallKind) => {
+            const call = incoming;
+            // Only a chat's calls ring.
+            const chatId = call?.chat;
+            if (!chatId || !workspaceId) return;
+            setIncoming(null);
+            if (current()) await leave();
+            const prepared = await prepare(kind, true);
+            // Given up while choosing: it rings no more here.
+            if (!prepared) {
+                dismissed.current.add(call.id);
+                return;
+            }
+            let access: CallAccess;
+            try {
+                access = (
+                    await api.chatsIdCallsCallIdJoinPost(
+                        workspaceId,
+                        chatId,
+                        call.id,
+                        { device },
+                    )
+                ).data;
+            } catch (err) {
+                discard();
+                // Said here: nobody else shows why answering failed.
+                say(callRefusal(err));
+                return;
+            }
+            enter({ chatId }, kind, access, prepared);
+        },
+        [
+            api,
+            current,
+            device,
+            discard,
+            enter,
+            incoming,
+            leave,
+            prepare,
+            say,
+            workspaceId,
+        ],
+    );
+
+    const decline = React.useCallback(async () => {
+        const call = incoming;
+        if (!call?.chat || !workspaceId) return;
+        setIncoming(null);
+        dismissed.current.add(call.id);
+        await api.chatsIdCallsCallIdDeclinePost(
+            workspaceId,
+            call.chat,
+            call.id,
+        );
+    }, [api, incoming, workspaceId]);
+
+    const dismiss = React.useCallback(() => {
+        setIncoming((known) => {
+            if (known) dismissed.current.add(known.id);
+            return null;
+        });
+    }, []);
+
+    const value = React.useMemo<ICallsValue>(
+        () => ({
+            active,
+            answer,
+            backgroundsSupported,
+            cancelSetup,
+            clearNotice,
+            confirmSetup,
+            decline,
+            dismiss,
+            end,
+            incoming,
+            join,
+            joinEvent,
+            leave,
+            notice,
+            ongoing,
+            pin,
+            refresh,
+            screenSharing,
+            setBackground,
+            setCentered,
+            setDevice,
+            setup,
+            setVolume,
+            toggleCamera,
+            toggleMicrophone,
+            toggleScreen,
+            volumes,
+        }),
+        [
+            active,
+            answer,
+            backgroundsSupported,
+            cancelSetup,
+            confirmSetup,
+            clearNotice,
+            decline,
+            dismiss,
+            end,
+            incoming,
+            join,
+            joinEvent,
+            leave,
+            notice,
+            ongoing,
+            pin,
+            refresh,
+            screenSharing,
+            setBackground,
+            setCentered,
+            setDevice,
+            setup,
+            setVolume,
+            toggleCamera,
+            toggleMicrophone,
+            toggleScreen,
+            volumes,
+        ],
+    );
+
+    return (
+        <CallsContext.Provider value={value}>{children}</CallsContext.Provider>
+    );
+}

@@ -1,0 +1,112 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useI18N" />
+
+# useI18N
+
+Internationalization hook providing gettext-based translation functions and locale management.
+
+## Import
+
+<Source
+    code={`import useI18N from '@busypeople/ui/hooks/i18n/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be wrapped in an `I18NProvider`.
+
+<Source code={`import I18NProvider from '@busypeople/ui/hooks/i18n/provider';
+
+function App() {
+return (
+
+<I18NProvider>
+  <MyComponent />
+</I18NProvider>
+);
+}`} language="tsx" />
+
+The `I18NProvider` depends on `StorageProvider` and `LoggerProvider` being available in the tree above it.
+
+## Usage
+
+### Basic translation
+
+<Source code={`function Greeting() {
+    const { __ } = useI18N();
+
+    return <h1>{__('Hello, world!')}</h1>;
+
+}`} language="tsx" />
+
+### Translation with variables
+
+<Source code={`function Welcome({ name }: { name: string }) {
+    const { __ } = useI18N();
+
+    return <p>{__('Welcome, %s!', name)}</p>;
+
+}`} language="tsx" />
+
+### Pluralization
+
+<Source code={`function ItemCount({ count }: { count: number }) {
+    const { __n } = useI18N();
+
+    return <p>{__n('%d item', '%d items', count, count)}</p>;
+
+}`} language="tsx" />
+
+### Switching locale
+
+<Source code={`function LocaleSwitcher() {
+    const { locale, locales, setLocale } = useI18N();
+
+    return (
+        <select value={locale.code} onChange={(e) => setLocale(e.target.value)}>
+            {locales.map((l) => (
+                <option key={l.code} value={l.code}>
+                    {l.flag} {l.localizedName}
+                </option>
+            ))}
+        </select>
+    );
+
+}`} language="tsx" />
+
+## API Reference
+
+### Return value: `I18NContextValue`
+
+| Property    | Type                     | Description                           |
+| ----------- | ------------------------ | ------------------------------------- |
+| `locale`    | `ILocale`                | The current active locale.            |
+| `locales`   | `ILocale[]`              | All available locales.                |
+| `setLocale` | `(code: string) => void` | Switch to a different locale by code. |
+
+### Translation functions
+
+The hook exposes both shorthand (`__`, `__n`, `__p`, etc.) and full-name (`gettext`, `ngettext`, `pgettext`, etc.) aliases. They are interchangeable.
+
+| Shorthand | Full name    | Description                                            |
+| --------- | ------------ | ------------------------------------------------------ |
+| `__`      | `gettext`    | Translate a message.                                   |
+| `__n`     | `ngettext`   | Translate with pluralization.                          |
+| `__p`     | `pgettext`   | Translate with a context.                              |
+| `__np`    | `npgettext`  | Translate with context and pluralization.              |
+| `__d`     | `dgettext`   | Translate within a domain.                             |
+| `__dp`    | `dpgettext`  | Translate within a domain and context.                 |
+| `__dn`    | `dngettext`  | Translate within a domain with pluralization.          |
+| `__dnp`   | `dnpgettext` | Translate within a domain, context, and pluralization. |
+
+All translation functions support [`sprintf`](https://www.npmjs.com/package/sprintf-js)-style variable interpolation as trailing arguments.
+
+### Provider props
+
+The `I18NProvider` has no configurable props. It automatically detects the user's preferred locale from storage or browser settings and falls back to `en_US`.
+
+## Related components
+
+- [`LocaleButton`](?path=/docs/buttons-localebutton--docs) — A dropdown button that displays the current locale flag and allows the user to switch between available locales. Requires `I18NProvider`.

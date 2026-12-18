@@ -1,0 +1,28 @@
+{
+    "$schema": "https://ui.shadcn.com/schema.json",
+
+    "aliases": {
+        "components": "src/components",
+        "utils": "src/lib/utils",
+        "ui": "src/components/ui",
+        "lib": "src/lib",
+        "hooks": "src/hooks"
+    },
+    "registries": {
+        "@shadcnblocks": {
+            "url": "https://shadcnblocks.com/r/{name}",
+            "headers": {
+                "Authorization": "Bearer ${SHADCNBLOCKS_API_KEY}"
+            }
+        }
+    },
+    "rsc": false,
+    "style": "new-york",
+    "tailwind": {
+        "config": "",
+        "css": "src/styles/styles.css",
+        "baseColor": "neutral",
+        "cssVariables": true
+    },
+    "tsx": true
+}

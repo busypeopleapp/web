@@ -1,0 +1,66 @@
+/**
+ * Notification kinds the client knows how to show (`<domain>.<what>`);
+ * others are left out until it does.
+ */
+export const KNOWN_NOTIFICATION_KINDS = [
+    'document.approval',
+    'document.comment',
+    'document.updated',
+    'document.mention',
+    'document.review_due',
+    'document.reminder',
+    'chat.reminder',
+    'reminder',
+    'task.comment',
+    'calendar.invitation',
+    'calendar.answer',
+    'calendar.guest_waiting',
+    'member.picture_set',
+    'member.picture_removed',
+    'emoji.deleted',
+    'workspace.export_ready',
+    'workspace.export_failed',
+    'integration.update_pending',
+    'integration.manifest_warning',
+    'integration.terms_changed',
+    'integration.webhooks_paused',
+] as const;
+export type NotificationKind = (typeof KNOWN_NOTIFICATION_KINDS)[number];
+
+/** Whether the client knows how to show this kind of notification. */
+export function isKnownNotification(kind: string): kind is NotificationKind {
+    return (KNOWN_NOTIFICATION_KINDS as readonly string[]).includes(kind);
+}
+
+/**
+ * The address of who did it, for someone invited by email, from outside
+ * the workspace (`external`); null for a member.
+ */
+export function notificationExternal(
+    data: Record<string, unknown> | undefined,
+): null | string {
+    const external = data?.external as { email?: unknown } | null | undefined;
+    return typeof external?.email === 'string' && external.email
+        ? external.email
+        : null;
+}
+
+/**
+ * The name of who did it, for a guest of a page (`guest`); null for a
+ * member.
+ */
+export function notificationGuest(
+    data: Record<string, unknown> | undefined,
+): null | string {
+    const guest = data?.guest as { name?: unknown } | null | undefined;
+    return typeof guest?.name === 'string' && guest.name ? guest.name : null;
+}
+
+/** The id a notification's data names under `key`, if any. */
+export function notificationTarget(
+    data: Record<string, unknown> | undefined,
+    key: string,
+): null | string {
+    const value = data?.[key];
+    return typeof value === 'string' && value !== '' ? value : null;
+}

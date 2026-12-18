@@ -1,0 +1,91 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useAPIQueryAll" />
+
+# useAPIQueryAll
+
+Hook that eagerly fetches **all pages** of a paginated API endpoint and returns the accumulated items.
+
+Unlike `useAPIQueryPaginated` (which uses infinite-scroll), this hook fetches every page sequentially on mount and returns the complete list. Use it when you need the full dataset upfront (e.g. to populate a `<Select>`).
+
+## Import
+
+<Source
+    code={`import useAPIQueryAll from '@busypeople/ui/hooks/api/use-query-all';`}
+    language="tsx"
+/>
+
+## How it works
+
+1. On mount (and whenever `deps` change), the hook starts fetching from offset `0`.
+2. Each page is fetched with range `items={offset}-{offset+49}` (page size of 50).
+3. Items are accumulated internally.
+4. Fetching stops when a page returns fewer items than the page size or status `200`.
+5. The full list is returned in `items` once all pages are loaded.
+
+## Server contract
+
+Same as `useAPIQueryPaginated` — the API route must support the `Range` header and return `206` for partial content or `200` for the last page, with a `list` array in the response body.
+
+## Usage
+
+### Populating a select with all workspaces
+
+<Source code={`function WorkspaceFilter() {
+    const { workspaces: wsApi } = useAPI();
+
+    const { items, loading } = useAPIQueryAll(
+        (range) => wsApi.workspacesGet(range),
+        [wsApi],
+    );
+
+    return (
+        <Select>
+            <SelectTrigger>
+                <SelectValue placeholder="All workspaces" />
+            </SelectTrigger>
+            <SelectContent>
+                {items.map((ws) => (
+                    <SelectItem key={ws.id} value={ws.id}>
+                        {ws.name}
+                    </SelectItem>
+                ))}
+            </SelectContent>
+        </Select>
+    );
+}`} language="tsx" />
+
+### Computing a derived value from the full list
+
+<Source code={`const { items: allUsers, loading } = useAPIQueryAll(
+    (range) => usersApi.usersGet(range),
+    [usersApi],
+);
+
+const adminCount = allUsers.filter((u) => u.instance_admin).length;`} language="tsx" />
+
+## API Reference
+
+### Parameters
+
+| Parameter | Type                                                              | Description                                                           |
+| --------- | ----------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `fetcher` | `(range: string) => Promise<{ data: { list: T[] }; status: number }>` | Function that calls the API with a `Range` string (e.g. `items=0-49`). |
+| `deps`    | `DependencyList`                                                  | React dependency list. When deps change, fetching restarts.           |
+| `name`    | `string` (optional)                                               | Logger name, to tell which query a log line comes from.               |
+
+### Return value
+
+| Property  | Type           | Description                                          |
+| --------- | -------------- | ---------------------------------------------------- |
+| `items`   | `T[]`          | Accumulated items across all fetched pages.          |
+| `loading` | `boolean`      | Whether pages are still being fetched.               |
+| `error`   | `Error \| null` | Error from a failed fetch, if any.                  |
+
+## When to use which hook
+
+| Hook                     | Use case                                  | Example                        |
+| ------------------------ | ----------------------------------------- | ------------------------------ |
+| `useAPIQuery`            | Single, non-paginated request             | Fetch user details by ID       |
+| `useAPIQueryPaginated`   | Infinite-scroll list in the UI            | Users list, settings list      |
+| `useAPIQueryAll`         | Need the full dataset (selects, lookups)  | Workspace select, admin checks |

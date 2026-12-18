@@ -1,0 +1,100 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useTheme" />
+
+# useTheme
+
+Theme hook for toggling between light, dark, and system color schemes. Persists the user's preference in `localStorage` and automatically applies the appropriate CSS class to the document root.
+
+## Import
+
+<Source
+    code={`import { useTheme } from '@busypeople/ui/hooks/theme/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be wrapped in a `ThemeProvider`. Throws an error if used outside of one.
+
+<Source code={`import { ThemeProvider } from '@busypeople/ui/hooks/theme/provider';
+
+function App() {
+return (
+<ThemeProvider defaultTheme="system">
+<MyComponent />
+</ThemeProvider>
+);
+}`} language="tsx" />
+
+## Usage
+
+### Reading the current theme
+
+<Source code={`function ThemeDisplay() {
+    const { theme } = useTheme();
+
+    return <p>Current theme: {theme}</p>;
+
+}`} language="tsx" />
+
+### Switching themes
+
+<Source code={`function ThemeSwitcher() {
+    const { theme, setTheme } = useTheme();
+
+    return (
+        <select value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
+        </select>
+    );
+
+}`} language="tsx" />
+
+### Toggle button
+
+<Source code={`function ThemeToggle() {
+    const { theme, setTheme } = useTheme();
+
+    return (
+        <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+            {theme === 'dark' ? '☀️' : '🌙'}
+        </button>
+    );
+
+}`} language="tsx" />
+
+## How it works
+
+1. On mount, the provider reads the stored theme from `localStorage` (key: `ui-theme`).
+2. If no stored value is found, it falls back to `defaultTheme`.
+3. When `setTheme` is called, the new value is persisted to `localStorage`.
+4. The provider toggles the `dark` CSS class on `<html>` based on the resolved theme.
+5. When set to `system`, the provider listens for `prefers-color-scheme` media query changes and updates automatically.
+
+## API Reference
+
+### Return value: `IThemeContextValue`
+
+| Property   | Type                            | Description                                                           |
+| ---------- | ------------------------------- | --------------------------------------------------------------------- |
+| `theme`    | `'light' \| 'dark' \| 'system'` | The current theme setting.                                            |
+| `setTheme` | `(theme: Theme) => void`        | Update the theme. Persists to `localStorage` and applies immediately. |
+
+### Provider props
+
+| Prop           | Type                            | Required | Default    | Description                                                  |
+| -------------- | ------------------------------- | -------- | ---------- | ------------------------------------------------------------ |
+| `defaultTheme` | `'light' \| 'dark' \| 'system'` | No       | `'system'` | The initial theme when no value is stored in `localStorage`. |
+
+### Exported utilities
+
+These are available from `@busypeople/ui/hooks/theme/context`:
+
+| Export           | Type                      | Description                                             |
+| ---------------- | ------------------------- | ------------------------------------------------------- |
+| `Theme`          | Type                      | `'light' \| 'dark' \| 'system'`                         |
+| `STORAGE_KEY`    | `string`                  | The `localStorage` key used (`'ui-theme'`).             |
+| `applyTheme`     | `(theme: Theme) => void`  | Toggles the `dark` class on `document.documentElement`. |

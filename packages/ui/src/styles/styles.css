@@ -1,0 +1,162 @@
+/* Served by the app itself: nothing asked of a font service. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/rubik';
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@source "../components";
+/* Classes built outside components too: variants (`avatar.ts`…), hooks. */
+@source "../lib";
+@source "../hooks";
+@import './colors/light.css';
+@import './colors/dark.css';
+@import './geometry.css';
+@import './typography.css';
+@import './admin.css';
+@import './editor.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Soft colour glows behind the dashboard page header, on every page: they
+   give glass surfaces (the glass tab bar) something to blur. Fades out
+   downwards. */
+@layer components {
+    .dashboard-wash {
+        background:
+            radial-gradient(
+                60% 170% at 12% 0%,
+                rgb(132 120 255 / 0.35),
+                transparent 75%
+            ),
+            radial-gradient(
+                50% 160% at 85% 10%,
+                rgb(64 196 170 / 0.3),
+                transparent 75%
+            ),
+            radial-gradient(
+                70% 120% at 60% 100%,
+                rgb(255 168 120 / 0.18),
+                transparent 70%
+            );
+        mask-image: linear-gradient(to bottom, black 70%, rgb(0 0 0 / 0.35));
+    }
+
+    .dark .dashboard-wash {
+        background:
+            radial-gradient(
+                60% 170% at 12% 0%,
+                rgb(110 96 255 / 0.4),
+                transparent 75%
+            ),
+            radial-gradient(
+                50% 160% at 85% 10%,
+                rgb(40 170 145 / 0.28),
+                transparent 75%
+            ),
+            radial-gradient(
+                70% 120% at 60% 100%,
+                rgb(255 140 90 / 0.12),
+                transparent 70%
+            );
+    }
+}
+
+@theme inline {
+    --color-background: oklch(var(--background));
+    --color-foreground: oklch(var(--foreground));
+    --color-card: oklch(var(--card));
+    --color-card-foreground: oklch(var(--card-foreground));
+    --color-popover: oklch(var(--popover));
+    --color-popover-foreground: oklch(var(--popover-foreground));
+    --color-primary: oklch(var(--primary));
+    --color-primary-foreground: oklch(var(--primary-foreground));
+    --color-secondary: oklch(var(--secondary));
+    --color-secondary-foreground: oklch(var(--secondary-foreground));
+    --color-muted: oklch(var(--muted));
+    --color-muted-foreground: oklch(var(--muted-foreground));
+    --color-accent: oklch(var(--accent));
+    --color-accent-foreground: oklch(var(--accent-foreground));
+    --color-destructive: oklch(var(--destructive));
+    --color-destructive-foreground: oklch(var(--destructive-foreground));
+    --color-warning: oklch(var(--warning));
+    --color-warning-foreground: oklch(var(--warning-foreground));
+    --color-success: oklch(var(--success));
+    --color-success-foreground: oklch(var(--success-foreground));
+    --color-border: oklch(var(--border));
+    --color-input: oklch(var(--input));
+    --color-ring: oklch(var(--ring));
+    --color-chart-1: oklch(var(--chart-1));
+    --color-chart-2: oklch(var(--chart-2));
+    --color-chart-3: oklch(var(--chart-3));
+    --color-chart-4: oklch(var(--chart-4));
+    --color-chart-5: oklch(var(--chart-5));
+    --color-sidebar: oklch(var(--sidebar));
+    --color-sidebar-foreground: oklch(var(--sidebar-foreground));
+    --color-sidebar-primary: oklch(var(--sidebar-primary));
+    --color-sidebar-primary-foreground: oklch(
+        var(--sidebar-primary-foreground)
+    );
+    --color-sidebar-accent: oklch(var(--sidebar-accent));
+    --color-sidebar-accent-foreground: oklch(var(--sidebar-accent-foreground));
+    --color-sidebar-border: oklch(var(--sidebar-border));
+    --color-sidebar-ring: oklch(var(--sidebar-ring));
+
+    --animate-collapsible-down: collapsible-down 0.2s ease-out;
+    --animate-collapsible-up: collapsible-up 0.2s ease-out;
+
+    @keyframes collapsible-down {
+        from {
+            height: 0;
+        }
+        to {
+            height: var(--radix-collapsible-content-height);
+        }
+    }
+    @keyframes collapsible-up {
+        from {
+            height: var(--radix-collapsible-content-height);
+        }
+        to {
+            height: 0;
+        }
+    }
+
+    /* A chat someone just reacted in: tinted yellow, then back. */
+    --animate-reaction-flash: reaction-flash 2s ease-in-out;
+
+    @keyframes reaction-flash {
+        0%,
+        100% {
+            background-color: transparent;
+        }
+        50% {
+            background-color: oklch(0.9 0.15 95 / 0.45);
+        }
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Reduce motion asked for in the system: no animation anywhere, dialogs,
+   menus, fades, folds and spinners included. Last, and important, so no
+   component's own transition comes back. Except what's marked
+   `data-keep-motion`. */
+@media (prefers-reduced-motion: reduce) {
+    :not([data-keep-motion], [data-keep-motion] *),
+    :not([data-keep-motion], [data-keep-motion] *)::before,
+    :not([data-keep-motion], [data-keep-motion] *)::after {
+        animation-delay: 0s !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+    }
+}

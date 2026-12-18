@@ -1,0 +1,4 @@
+# Conventional Commits format and allowed scopes, then the scope auto-fix
+# (packages/githooks/README.md).
+pnpm exec commitlint --edit "$1"
+node packages/githooks/src/commit-msg.ts "$1"

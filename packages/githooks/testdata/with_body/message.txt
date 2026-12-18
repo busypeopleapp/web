@@ -1,0 +1,3 @@
+chore(ui): translate errors
+
+Some body text.

@@ -1,0 +1,37 @@
+{
+    "$schema": "https://turbo.build/schema.json",
+    "globalDependencies": [".editorconfig", ".prettierrc"],
+    "tasks": {
+        "build": {
+            "dependsOn": ["^build"],
+            "env": ["BUSYPEOPLE_VERSION"],
+            "outputs": ["dist/**"]
+        },
+        "transit": {
+            "dependsOn": ["^transit"]
+        },
+        "dev": {
+            "persistent": true,
+            "cache": false
+        },
+        "type-check": {
+            "dependsOn": ["transit"]
+        },
+        "lint": {
+            "dependsOn": ["transit"]
+        },
+        "lint:fix": {},
+        "test": {
+            "dependsOn": ["transit"],
+            "outputs": ["junit.xml"],
+            "passThroughEnv": [
+                "PLAYWRIGHT_BROWSERS_PATH",
+                "VITEST_MAX_WORKERS"
+            ]
+        },
+        "storybook": {
+            "persistent": true,
+            "cache": false
+        }
+    }
+}

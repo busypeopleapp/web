@@ -1,0 +1,114 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useDashboard" />
+
+# useDashboard
+
+Hook exposing atomic setters to control the page metadata (title, description, breadcrumb, action buttons, views) rendered by the surrounding `Dashboard` layout.
+
+Most pages should prefer [`useDashboardPage`](?path=/docs/hooks-usedashboardpage--docs) for the typical "set on mount, clear on unmount" pattern. Reach for `useDashboard` directly when you need to update individual fields imperatively (e.g. flip a single action label after a state change without redeclaring the whole page).
+
+## Import
+
+<Source
+    code={`import useDashboard from '@busypeople/ui/hooks/dashboard/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be rendered inside the `Dashboard` layout component, which provides the context.
+
+<Source code={`import { Dashboard } from '@busypeople/ui/layout/dashboard';
+
+function App() {
+return (
+<Dashboard modules={modules} utilities={utilities}>
+<MyPage />
+</Dashboard>
+);
+}`} language="tsx" />
+
+When called outside a `Dashboard`, the setters are no-ops — safe but ineffective.
+
+## Usage
+
+### Imperative title update
+
+<Source code={`function ReportPage() {
+    const { setTitle } = useDashboard();
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        setTitle(\`Reports (\${count})\`);
+        return () => setTitle(null);
+    }, [count, setTitle]);
+
+    return <div>...</div>;
+
+}`} language="tsx" />
+
+### Replacing actions in response to a selection
+
+<Source code={`function ItemsPage() {
+    const { setActions } = useDashboard();
+    const [selected, setSelected] = useState<string[]>([]);
+
+    useEffect(() => {
+        if (selected.length === 0) {
+            setActions([{ href: '/items/new', label: 'New', icon: Plus }]);
+        } else {
+            setActions([{ onClick: handleDelete, label: 'Delete selection' }]);
+        }
+        return () => setActions(null);
+    }, [selected, setActions]);
+
+    return <div>...</div>;
+
+}`} language="tsx" />
+
+## API Reference
+
+### Return value: `IDashboardContextValue`
+
+Each setter accepts the new value or `null` to clear that field.
+
+| Property         | Type                                                       | Description                          |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------ |
+| `setTitle`       | `(title: ReactNode \| null) => void`                       | Set or remove the page title (`<h1>`).        |
+| `setDescription` | `(description: ReactNode \| null) => void`                 | Set or remove the description paragraph.      |
+| `setBreadcrumb`  | `(items: IDashboardBreadcrumbItem[] \| null) => void`      | Set or remove the breadcrumb segments.        |
+| `setActions`     | `(actions: IDashboardAction[] \| null) => void`            | Set or remove the action buttons.             |
+| `setViews`       | `(views: IDashboardView[] \| null) => void`                | Set or remove the views switch.               |
+
+### `IDashboardAction`
+
+| Property    | Type                                       | Description                                   |
+| ----------- | ------------------------------------------ | --------------------------------------------- |
+| `label`     | `ReactNode`                                | Visible label / content of the button.        |
+| `href`      | `string \| undefined`                      | Navigation target (renders as a link).        |
+| `onClick`   | `(() => void) \| undefined`                | Click handler for non-link actions.           |
+| `icon`      | `ComponentType<{ className?: string }>`    | Optional leading icon (lucide or similar).    |
+| `className` | `string \| undefined`                      | Extra classes merged into the button.         |
+
+### `IDashboardView`
+
+A page's views (a list, its code…), shown as a switch beside the title.
+
+| Property | Type                                    | Description                           |
+| -------- | --------------------------------------- | ------------------------------------- |
+| `label`  | `string`                                | Visible label.                        |
+| `href`   | `string`                                | The view's link.                      |
+| `active` | `boolean \| undefined`                  | The view shown now (marked current).  |
+| `icon`   | `ComponentType<{ className?: string }>` | Optional leading icon.                |
+
+### `IDashboardBreadcrumbItem`
+
+| Property | Type                  | Description                                                           |
+| -------- | --------------------- | --------------------------------------------------------------------- |
+| `label`  | `ReactNode`           | Visible label.                                                        |
+| `href`   | `string \| undefined` | Navigation target. The last segment is always rendered as plain text. |
+
+## Related
+
+- [`useDashboardPage`](?path=/docs/hooks-usedashboardpage--docs) — declarative wrapper that sets all four fields on mount and clears them on unmount.

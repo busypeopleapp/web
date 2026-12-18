@@ -1,0 +1,115 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useDashboardPage" />
+
+# useDashboardPage
+
+Declarative hook for setting the page metadata rendered by the surrounding `Dashboard` layout. Title, description, breadcrumb, and action buttons are applied on mount and cleared on unmount.
+
+Wraps [`useDashboard`](?path=/docs/hooks-usedashboard--docs) — the atomic setters underneath — and adds change-detection so passing inline arrays/objects is safe.
+
+## Import
+
+<Source
+    code={`import useDashboardPage from '@busypeople/ui/hooks/dashboard/use-page';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be rendered inside the `Dashboard` layout component. Without it, the call is a no-op.
+
+## How it works
+
+1. The hook serializes the `title`, `description`, `breadcrumb`, and the visible parts of `actions` (label, href, className) into a JSON snapshot.
+2. The snapshot is used as the `useEffect` dependency, so the dashboard header re-renders only when something meaningful changes — passing inline arrays is fine.
+3. Functions and components in the metadata (`icon`, `onClick`) are **not** part of the snapshot. If you change just the click handler without changing labels or hrefs, the header will not refresh.
+4. On unmount, all four fields are cleared so the next page can declare its own metadata.
+
+## Usage
+
+### List page with a Create action
+
+<Source code={`function StoragesList() {
+    const { __ } = useI18N();
+
+    useDashboardPage({
+        actions: [
+            {
+                href: '/instance/new/storage',
+                icon: Plus,
+                label: __('Create'),
+            },
+        ],
+        description: __('Manage storage backends for this instance.'),
+        title: __('Storages'),
+    });
+
+    return <div>...</div>;
+
+}`} language="tsx" />
+
+### Create page with a breadcrumb instead of a back arrow
+
+<Source code={`function StorageCreate() {
+    const { __ } = useI18N();
+
+    useDashboardPage({
+        breadcrumb: [
+            { href: '/instance/storages', label: __('Storages') },
+            { label: __('New Storage') },
+        ],
+        description: __('Create a new storage backend on this instance.'),
+        title: __('New Storage'),
+    });
+
+    return <div>...</div>;
+
+}`} language="tsx" />
+
+### Edit page where the title comes from loaded data
+
+Call the hook before any conditional `loading`/`error` early returns so it runs every render.
+
+<Source code={`function StorageEdit() {
+    const { __ } = useI18N();
+    const { data, loading, error } = useAPIQuery(...);
+
+    useDashboardPage({
+        breadcrumb: [
+            { href: '/instance/storages', label: __('Storages') },
+            { label: data?.name ?? '' },
+        ],
+        description: __('Edit storage properties and settings.'),
+        title: data?.name ?? '',
+    });
+
+    if (loading) return <Spinner />;
+    if (error) return <Alert />;
+
+    return <div>...</div>;
+
+}`} language="tsx" />
+
+## API Reference
+
+### Parameters: `IDashboardPage`
+
+All fields are optional. Omit one to leave it unset (the dashboard hides empty zones).
+
+| Property      | Type                              | Description                                                |
+| ------------- | --------------------------------- | ---------------------------------------------------------- |
+| `title`       | `ReactNode \| undefined`          | Page title rendered as `<h1>`.                             |
+| `description` | `ReactNode \| undefined`          | Description paragraph below the title.                     |
+| `breadcrumb`  | `IDashboardBreadcrumbItem[]`      | Breadcrumb trail; last segment renders as plain text.      |
+| `actions`     | `IDashboardAction[]`              | Action buttons rendered after the title.                   |
+
+See [`useDashboard`](?path=/docs/hooks-usedashboard--docs) for the shapes of `IDashboardAction` and `IDashboardBreadcrumbItem`.
+
+### Return value
+
+`void`. The hook only writes into the surrounding context.
+
+## Related
+
+- [`useDashboard`](?path=/docs/hooks-usedashboard--docs) — atomic setters for imperative updates.

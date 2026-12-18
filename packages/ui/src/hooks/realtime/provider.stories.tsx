@@ -1,0 +1,345 @@
+import * as React from 'react';
+
+import {
+    type IRealtimeFrame,
+    type IWebSocketLike,
+    RealtimeUnavailableError,
+} from '@busypeople/lib/realtime/client';
+import type { RealtimeApi } from '@busypeople/server/client/api';
+import APIContext from '@busypeople/ui/hooks/api/context';
+import apiDefault from '@busypeople/ui/hooks/api/default';
+import AuthContext, { type Session } from '@busypeople/ui/hooks/auth/context';
+import authDefault from '@busypeople/ui/hooks/auth/default';
+import PublicSettingsContext from '@busypeople/ui/hooks/public-settings/context';
+import RealtimeProvider from '@busypeople/ui/hooks/realtime/provider';
+import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import usePresence from '@busypeople/ui/hooks/realtime/use-presence';
+import WorkspaceContext, {
+    type Workspace,
+} from '@busypeople/ui/hooks/workspace/context';
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
+
+/** A socket the story drives: it opens on the next tick. */
+class FakeSocket implements IWebSocketLike {
+    onclose: ((event: { code: number; reason?: string }) => void) | null = null;
+    onerror: ((event: unknown) => void) | null = null;
+    onmessage: ((event: { data: unknown }) => void) | null = null;
+    onopen: ((event: unknown) => void) | null = null;
+    sent: IRealtimeFrame[] = [];
+
+    constructor(readonly url: string) {
+        setTimeout(() => this.onopen?.({}), 0);
+    }
+
+    close() {}
+    receive(frame: IRealtimeFrame) {
+        this.onmessage?.({ data: JSON.stringify(frame) });
+    }
+    send(data: string) {
+        this.sent.push(JSON.parse(data) as IRealtimeFrame);
+    }
+}
+
+/** A story's world: its sockets, its expire spy and its providers. */
+function createEnv(
+    getTicket: () => Promise<string>,
+    { realtimeEnabled = true }: { realtimeEnabled?: boolean } = {},
+) {
+    const sockets: FakeSocket[] = [];
+    const expire = fn();
+    const createSocket = (url: string) => {
+        const socket = new FakeSocket(url);
+        sockets.push(socket);
+        return socket;
+    };
+    const realtime = {
+        realtimePresenceGet: (_: string, users: string[] = []) =>
+            Promise.resolve({
+                data: {
+                    list: users.map((user) => ({ status: 'away', user })),
+                },
+            }),
+    } as unknown as RealtimeApi;
+    const decorator = (Story: React.ComponentType) => (
+        <APIContext.Provider
+            value={{
+                ...apiDefault,
+                ready: true,
+                realtime,
+                serverURL: 'https://api.example.com',
+            }}
+        >
+            <AuthContext.Provider
+                value={{
+                    ...authDefault,
+                    expire,
+                    ready: true,
+                    session: { token: 'token' } as Session,
+                }}
+            >
+                <WorkspaceContext.Provider
+                    value={{
+                        ready: true,
+                        workspace: { id: 'w1' } as Workspace,
+                    }}
+                >
+                    <PublicSettingsContext.Provider
+                        value={{
+                            get: () => undefined,
+                            mailingEnabled: false,
+                            pdfEnabled: false,
+                            ready: true,
+                            realtimeEnabled,
+                            refresh: () => undefined,
+                            settings: [],
+                        }}
+                    >
+                        <RealtimeProvider
+                            createSocket={createSocket}
+                            getTicket={getTicket}
+                        >
+                            <Story />
+                        </RealtimeProvider>
+                    </PublicSettingsContext.Provider>
+                </WorkspaceContext.Provider>
+            </AuthContext.Provider>
+        </APIContext.Provider>
+    );
+    return { decorator, expire, sockets };
+}
+
+const Harness = () => {
+    const { sendTyping, status, subscribe } = useRealtime();
+    const presence = usePresence(['u1']);
+    const [last, setLast] = React.useState('');
+    React.useEffect(
+        () => subscribe((frame) => setLast(frame.type)),
+        [subscribe],
+    );
+
+    return (
+        <div>
+            <span data-testid="status">{status}</span>
+            <span data-testid="presence">{presence.u1?.status ?? 'none'}</span>
+            <span data-testid="last">{last}</span>
+            <button type="button" onClick={() => sendTyping('c1')}>
+                Type
+            </button>
+        </div>
+    );
+};
+
+const meta: Meta<typeof Harness> = {
+    component: Harness,
+    title: 'Hooks/useRealtime',
+};
+
+export default meta;
+type Story = StoryObj<typeof Harness>;
+
+const live = createEnv(() => Promise.resolve('ticket'));
+
+export const FollowsPresence: Story = {
+    decorators: [live.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        const socket = live.sockets.at(-1)!;
+        await expect(socket.url).toBe(
+            'wss://api.example.com/realtime?ticket=ticket',
+        );
+        // Fetched once through REST…
+        await waitFor(() =>
+            expect(canvas.getByTestId('presence').textContent).toBe('away'),
+        );
+        // …then followed through frames.
+        socket.receive({
+            data: { status: 'online', user: 'u1' },
+            type: 'presence',
+        });
+        await waitFor(() =>
+            expect(canvas.getByTestId('presence').textContent).toBe('online'),
+        );
+        await expect(canvas.getByTestId('last').textContent).toBe('presence');
+    },
+};
+
+const typing = createEnv(() => Promise.resolve('ticket'));
+
+export const SendsTyping: Story = {
+    decorators: [typing.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        await userEvent.click(canvas.getByRole('button', { name: 'Type' }));
+        await userEvent.click(canvas.getByRole('button', { name: 'Type' }));
+        // Throttled: one frame.
+        await expect(
+            typing.sockets.at(-1)!.sent.filter((f) => f.type === 'typing'),
+        ).toEqual([{ chat: 'c1', data: {}, type: 'typing', workspace: 'w1' }]);
+    },
+};
+
+const ending = createEnv(() => Promise.resolve('ticket'));
+
+export const SignsOutWhenTheSessionEnds: Story = {
+    decorators: [ending.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        ending.sockets
+            .at(-1)!
+            .onclose?.({ code: 4401, reason: 'ended_elsewhere' });
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('ended'),
+        );
+        // Why, for the sign-in page.
+        await expect(ending.expire).toHaveBeenCalledOnce();
+        await expect(ending.expire).toHaveBeenCalledWith('ended_elsewhere');
+    },
+};
+
+const signedOut = createEnv(() => Promise.resolve('ticket'));
+
+export const SaysNothingWhenItSignedItselfOut: Story = {
+    decorators: [signedOut.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        signedOut.sockets
+            .at(-1)!
+            .onclose?.({ code: 4401, reason: 'signed_out' });
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('ended'),
+        );
+        await expect(signedOut.expire).toHaveBeenCalledOnce();
+        await expect(signedOut.expire).toHaveBeenCalledWith(undefined);
+    },
+};
+
+const off = createEnv(() => Promise.reject(new RealtimeUnavailableError()));
+
+export const Unavailable: Story = {
+    decorators: [off.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe(
+                'unavailable',
+            ),
+        );
+        await expect(canvas.getByTestId('presence').textContent).toBe('none');
+        await expect(off.sockets).toHaveLength(0);
+    },
+};
+
+const disabledTicket = fn(() => Promise.resolve('ticket'));
+const disabled = createEnv(disabledTicket, { realtimeEnabled: false });
+
+/**
+ * The instance says it runs no live updates: no ticket is asked and no
+ * socket opened, and the app polls instead.
+ */
+export const DisabledOnTheInstance: Story = {
+    decorators: [disabled.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe(
+                'unavailable',
+            ),
+        );
+        await expect(disabledTicket).not.toHaveBeenCalled();
+        await expect(disabled.sockets).toHaveLength(0);
+    },
+};
+
+/** Follows chat c9 while shown (a preview). */
+const WatchHarness = () => {
+    const { status, watchChat } = useRealtime();
+    const [on, setOn] = React.useState(true);
+    React.useEffect(() => (on ? watchChat('c9') : undefined), [on, watchChat]);
+    return (
+        <div>
+            <span data-testid="status">{status}</span>
+            <button type="button" onClick={() => setOn(false)}>
+                Leave
+            </button>
+        </div>
+    );
+};
+
+const watching = createEnv(() => Promise.resolve('ticket'));
+const watchFrame = (type: string) => ({ chat: 'c9', type, workspace: 'w1' });
+
+/**
+ * A preview follows its chat: watched once open, again after a reconnect
+ * (the server forgets it with the socket), unwatched on leaving.
+ */
+export const WatchesAChat: Story = {
+    decorators: [watching.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        const first = watching.sockets.at(-1)!;
+        await waitFor(() =>
+            expect(first.sent).toContainEqual(watchFrame('chat.watch')),
+        );
+        // Lost, then back: watched again on the new socket.
+        first.onclose?.({ code: 1006 });
+        await waitFor(
+            () => {
+                const second = watching.sockets.at(-1)!;
+                expect(second).not.toBe(first);
+                expect(second.sent).toContainEqual(watchFrame('chat.watch'));
+            },
+            { timeout: 5_000 },
+        );
+        await userEvent.click(canvas.getByRole('button', { name: 'Leave' }));
+        await expect(watching.sockets.at(-1)!.sent).toContainEqual(
+            watchFrame('chat.unwatch'),
+        );
+    },
+    render: () => <WatchHarness />,
+};
+
+const backTicket = fn(() => Promise.reject(new Error('offline')));
+const back = createEnv(backTicket);
+
+/**
+ * Waiting to reconnect when the page comes back (resumed from a freeze,
+ * restored from the back/forward cache, back online): it tries again at
+ * once, not after its backoff.
+ */
+export const TriesAgainWhenThePageComesBack: Story = {
+    decorators: [back.decorator],
+    play: async ({ canvas }) => {
+        const tries = async (n: number) => {
+            await waitFor(() =>
+                expect(canvas.getByTestId('status').textContent).toBe(
+                    'reconnecting',
+                ),
+            );
+            await expect(backTicket).toHaveBeenCalledTimes(n);
+        };
+        await tries(1);
+        document.dispatchEvent(new Event('resume'));
+        await tries(2);
+        window.dispatchEvent(
+            new PageTransitionEvent('pageshow', { persisted: true }),
+        );
+        await tries(3);
+        window.dispatchEvent(new Event('online'));
+        await tries(4);
+        // A first load shows the page too: not a return.
+        window.dispatchEvent(
+            new PageTransitionEvent('pageshow', { persisted: false }),
+        );
+        await tries(4);
+    },
+};

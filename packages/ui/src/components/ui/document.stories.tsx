@@ -1,0 +1,516 @@
+import * as React from 'react';
+
+import type { IRealtimeFrame } from '@busypeople/lib/realtime/client';
+import type { DocumentsApi } from '@busypeople/server/client/api';
+import { Document } from '@busypeople/ui/components/document';
+import APIContext from '@busypeople/ui/hooks/api/context';
+import apiDefault from '@busypeople/ui/hooks/api/default';
+import RealtimeContext from '@busypeople/ui/hooks/realtime/context';
+import realtimeDefault from '@busypeople/ui/hooks/realtime/default';
+import WorkspaceSettingsContext from '@busypeople/ui/hooks/workspace-settings/context';
+import workspaceSettingsDefault from '@busypeople/ui/hooks/workspace-settings/default';
+import WorkspaceContext, {
+    type Workspace,
+} from '@busypeople/ui/hooks/workspace/context';
+import { cn } from '@busypeople/ui/lib/utils';
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+
+const paragraph = (text: string) => ({
+    content: [{ content: [{ text, type: 'text' }], type: 'paragraph' }],
+    type: 'doc',
+});
+
+/** A service error, as the API answers it. */
+const refused = (type: string, status: number, details?: string[]) => ({
+    response: { data: { details, message: type, type }, status },
+});
+
+/** An insertion of text at a position, as a step's JSON. */
+const insert = (at: number, text: string) => ({
+    from: at,
+    slice: { content: [{ text, type: 'text' }] },
+    stepType: 'replace',
+    to: at,
+});
+
+/**
+ * The server of co-editing, in memory: it orders the steps (refusing
+ * those not after the latest), keeps the versions, and tells the editors
+ * of each new step. Two editors of the "same" document use the ids `d1`
+ * and `d1-b` (one tab gives one document one client id).
+ */
+class FakeServer {
+    /** Sends and saves answered once it resolves (see `hold`). */
+    held: Promise<void> = Promise.resolve();
+    listeners = new Set<(frame: IRealtimeFrame) => void>();
+    /** How many times steps were sent. */
+    pushes = 0;
+    snapshot = { steps: 0, version: 1 };
+    snapshotError: null | object = null;
+    steps: { client_id: string; step: object; version: number }[] = [];
+    versions: { content: object; id: string; version: number }[] = [];
+
+    constructor(content: object) {
+        this.versions = [{ content, id: 'v1', version: 1 }];
+    }
+
+    /** Steps added by someone not on screen, and said (or not). */
+    add(step: object, tell = true) {
+        const version = this.steps.length + 1;
+        this.steps.push({ client_id: 'someone', step, version });
+        if (tell) this.tell(version);
+    }
+
+    api(): DocumentsApi {
+        return {
+            documentsDocumentIdCollabGet: async () => ({
+                data: {
+                    base_version: 0,
+                    document_version: this.snapshot.version,
+                    snapshot_steps: this.snapshot.steps,
+                    version: this.steps.length,
+                },
+            }),
+            documentsDocumentIdStepsGet: async (
+                _ws: string,
+                _doc: string,
+                since: number,
+            ) => ({
+                data: { steps: this.steps.filter((s) => s.version > since) },
+            }),
+            documentsDocumentIdStepsPost: async (
+                _ws: string,
+                _doc: string,
+                input: {
+                    client_id: string;
+                    steps: object[];
+                    version: number;
+                },
+            ) => {
+                this.pushes += 1;
+                await this.held;
+                if (input.version !== this.steps.length) {
+                    throw refused('StaleSteps', 409);
+                }
+                for (const step of input.steps) {
+                    this.steps.push({
+                        client_id: input.client_id,
+                        step,
+                        version: this.steps.length + 1,
+                    });
+                }
+                const version = this.steps.length;
+                setTimeout(() => this.tell(version));
+                return { data: { version } };
+            },
+            documentsDocumentIdVersionsGet: async (
+                _ws: string,
+                _doc: string,
+                range: string,
+            ) => {
+                const [from] = /\d+/.exec(range) ?? ['0'];
+                const newest = [...this.versions].reverse();
+                return { data: { list: newest.slice(+from, +from + 1) } };
+            },
+            documentsDocumentIdVersionsPost: async (
+                _ws: string,
+                _doc: string,
+                input: { content: object; steps_version?: number },
+            ) => {
+                await this.held;
+                if (this.snapshotError) throw this.snapshotError;
+                const version = this.versions.length + 1;
+                this.versions.push({
+                    content: input.content,
+                    id: `v${version}`,
+                    version,
+                });
+                // Saved outside co-editing: it starts again from there.
+                this.snapshot = {
+                    steps: input.steps_version ?? this.steps.length,
+                    version,
+                };
+                return { data: { version } };
+            },
+            documentsDocumentIdVersionsVersionIdGet: async (
+                _ws: string,
+                _doc: string,
+                id: string,
+            ) => ({
+                data: {
+                    content: this.versions.find((v) => v.id === id)?.content,
+                },
+            }),
+        } as unknown as DocumentsApi;
+    }
+
+    /** Answers no send nor save until the function given back is called. */
+    hold(): () => void {
+        let release = () => undefined as void;
+        this.held = new Promise((resolve) => {
+            release = resolve;
+        });
+        return release;
+    }
+
+    /** A cursor sent by one editor, given to the other. */
+    relay(type: string, data: unknown) {
+        if (type !== 'document.awareness') return false;
+        const frame = data as { document: string };
+        const other = frame.document === 'd1' ? 'd1-b' : 'd1';
+        setTimeout(() => {
+            for (const listener of this.listeners) {
+                listener({
+                    data: { ...frame, document: other },
+                    type,
+                    workspace: 'w1',
+                } as unknown as IRealtimeFrame);
+            }
+        });
+        return true;
+    }
+
+    tell(version: number) {
+        for (const document of ['d1', 'd1-b']) {
+            for (const listener of this.listeners) {
+                listener({
+                    data: { client_id: 'x', document, version },
+                    type: 'document.steps',
+                    workspace: 'w1',
+                } as unknown as IRealtimeFrame);
+            }
+        }
+    }
+}
+
+let server = new FakeServer(paragraph('First version'));
+
+const withServer = (Story: React.ComponentType) => {
+    server = new FakeServer(paragraph('First version'));
+    return (
+        <APIContext.Provider
+            value={{ ...apiDefault, documents: server.api(), ready: true }}
+        >
+            <WorkspaceContext.Provider
+                value={{ ready: true, workspace: { id: 'w1' } as Workspace }}
+            >
+                <RealtimeContext.Provider
+                    value={{
+                        ...realtimeDefault,
+                        send: (type, data) => server.relay(type, data),
+                        subscribe: (listener) => {
+                            server.listeners.add(listener);
+                            return () => server.listeners.delete(listener);
+                        },
+                    }}
+                >
+                    <Story />
+                </RealtimeContext.Provider>
+            </WorkspaceContext.Provider>
+        </APIContext.Provider>
+    );
+};
+
+const meta: Meta<typeof Document> = {
+    args: { canEdit: true, documentId: 'd1', profile: 'page' },
+    component: Document,
+    decorators: [withServer],
+    title: 'UI/Document',
+};
+
+export default meta;
+type Story = StoryObj<typeof Document>;
+
+/** Two people on the same document, side by side. */
+function TwoEditors() {
+    return (
+        <div className={cn('gap-4', 'grid', 'grid-cols-2', 'w-240')}>
+            <section aria-label="Ann">
+                <Document canEdit documentId="d1" profile="page" />
+            </section>
+            <section aria-label="Bob">
+                <Document canEdit documentId="d1-b" profile="page" />
+            </section>
+        </div>
+    );
+}
+
+/** Puts the caret at the end of an editor's first line. */
+function placeCaret(section: HTMLElement) {
+    const editor = section.querySelector('.tiptap') as HTMLElement;
+    editor.focus();
+    // The caret at the end of the first block, as a click there would.
+    const range = document.createRange();
+    range.selectNodeContents(editor.firstElementChild!);
+    range.collapse(false);
+    const selection = window.getSelection()!;
+    selection.removeAllRanges();
+    selection.addRange(range);
+}
+
+/** Types at the end of an editor's first line. */
+async function typeIn(section: HTMLElement, text: string) {
+    placeCaret(section);
+    await userEvent.keyboard(text);
+}
+
+/** What one types shows at the other's, and back; both saved. */
+export const TwoEditorsStayInStep: Story = {
+    play: async ({ canvas }) => {
+        const ann = canvas.getByRole('region', { name: 'Ann' });
+        const bob = canvas.getByRole('region', { name: 'Bob' });
+        await within(ann).findByText('First version');
+        await within(bob).findByText('First version');
+
+        await typeIn(ann, ' from Ann');
+        await waitFor(() =>
+            expect(
+                within(bob).getByText('First version from Ann'),
+            ).toBeVisible(),
+        );
+        // Ann's cursor at Bob's: in her line, not beside it.
+        await waitFor(() => {
+            const caret = bob.querySelector('[data-slot="remote-cursor"]');
+            expect(caret?.closest('p')?.textContent).toContain(
+                'First version from Ann',
+            );
+        });
+        await typeIn(bob, ' and Bob');
+        await waitFor(() =>
+            expect(
+                within(ann).getByText('First version from Ann and Bob'),
+            ).toBeVisible(),
+        );
+        // Saved once the server took both editors' steps: slower on a
+        // busy machine.
+        await waitFor(
+            () =>
+                expect(
+                    ann.querySelector('[data-slot="document-status"]'),
+                ).toHaveAttribute('data-status', 'saved'),
+            { timeout: 5000 },
+        );
+    },
+    render: () => <TwoEditors />,
+};
+
+/** The save status shown. */
+const shownStatus = (root: HTMLElement) =>
+    root.querySelector('[data-slot="document-status"]');
+
+/**
+ * A slow send: "Saving…" shows (the document renders again) while it's on
+ * the way, and "Saved" once answered; the steps are sent only once.
+ */
+export const SavedAfterASlowSend: Story = {
+    play: async ({ canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        const release = server.hold();
+        await typeIn(canvasElement, '!');
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saving',
+            ),
+        );
+        release();
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saved',
+            ),
+        );
+        await expect(server.pushes).toBe(1);
+    },
+};
+
+/**
+ * A paste too big for a step: saved as a version, co-editing starts again
+ * from it, and the status says it's saved.
+ */
+export const SavedAfterAHugePaste: Story = {
+    play: async ({ canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        const release = server.hold();
+        placeCaret(canvasElement);
+        const clipboardData = new DataTransfer();
+        clipboardData.setData('text/plain', 'a'.repeat(40_000));
+        canvasElement.querySelector('.tiptap')!.dispatchEvent(
+            new ClipboardEvent('paste', {
+                bubbles: true,
+                cancelable: true,
+                clipboardData,
+            }),
+        );
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saving',
+            ),
+        );
+        release();
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saved',
+            ),
+        );
+        await expect(server.versions).toHaveLength(2);
+        await expect(canvas.getByText(/a{1000}/)).toBeInTheDocument();
+    },
+};
+
+/**
+ * Someone's step reached the server first, unsaid: the user's are
+ * refused, rebased on it and sent again; both stay.
+ */
+export const RebasesOnStepsMissed: Story = {
+    play: async ({ canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        // At the start, before the user's.
+        server.add(insert(1, 'Their '), false);
+        await typeIn(canvasElement, '!');
+        await waitFor(() =>
+            expect(canvas.getByText('Their First version!')).toBeVisible(),
+        );
+        await waitFor(() =>
+            expect(server.steps.length).toBeGreaterThanOrEqual(2),
+        );
+    },
+};
+
+/** A reader sees the others' changes come, and no save status. */
+export const ReaderFollows: Story = {
+    args: { canEdit: false },
+    play: async ({ canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        await expect(
+            canvasElement.querySelector('[data-slot="document-status"]'),
+        ).toBeNull();
+        server.add(insert(1, 'New: '));
+        await waitFor(() =>
+            expect(canvas.getByText('New: First version')).toBeVisible(),
+        );
+    },
+};
+
+/** A snapshot the server refuses for its content: said, and why. */
+export const SnapshotRefused: Story = {
+    play: async ({ canvas }) => {
+        server.snapshotError = refused('InvalidDocumentContent', 422, [
+            'not allowed in this document: "table"',
+            'doc.content[2]',
+        ]);
+        // Enough steps since the last snapshot for one to be due.
+        await canvas.findByText('First version');
+        for (let i = 0; i < 100; i += 1) server.add(insert(1, 'a'), i === 99);
+        await waitFor(() =>
+            expect(
+                canvas.getByText('Your changes were not saved'),
+            ).toBeVisible(),
+        );
+        await expect(
+            canvas.getByText(/not allowed in this document: "table"/),
+        ).toBeVisible();
+    },
+};
+
+/** The save status in a page's header. */
+export const StatusInAHeader: Story = {
+    play: async ({ canvas }) => {
+        const header = canvas.getByRole('banner');
+        await waitFor(() =>
+            expect(within(header).getByText('Saved')).toBeVisible(),
+        );
+    },
+    render: function Render(args) {
+        const [controls, setControls] = React.useState<HTMLElement | null>(
+            null,
+        );
+        return (
+            <div className={cn('w-160')}>
+                <header>
+                    <span ref={setControls} />
+                </header>
+                <Document {...args} controlsContainer={controls} />
+            </div>
+        );
+    },
+};
+
+/**
+ * Co-editing off in the workspace (its plan): the latest version shown,
+ * saved whole a moment after a change, no steps sent.
+ */
+export const PlainSavesWithoutCoediting: Story = {
+    decorators: [
+        (Story) => (
+            <WorkspaceSettingsContext.Provider
+                value={{
+                    ...workspaceSettingsDefault,
+                    documents: {
+                        ...workspaceSettingsDefault.documents,
+                        coediting: false,
+                    },
+                    ready: true,
+                }}
+            >
+                <Story />
+            </WorkspaceSettingsContext.Provider>
+        ),
+    ],
+    play: async ({ canvasElement }) => {
+        const view = within(canvasElement);
+        await view.findByText('First version');
+        await typeIn(canvasElement, ' edited');
+        await waitFor(
+            () => {
+                expect(server.versions).toHaveLength(2);
+                expect(JSON.stringify(server.versions[1]?.content)).toContain(
+                    'First version edited',
+                );
+            },
+            { timeout: 5_000 },
+        );
+        // No step sent: only plain saves.
+        await expect(server.steps).toHaveLength(0);
+    },
+};
+
+/**
+ * A read-only workspace: even an editor only reads; no save status, and
+ * nothing typed nor sent.
+ */
+export const ReadOnlyWorkspaceSendsNothing: Story = {
+    decorators: [
+        (Story) => (
+            <WorkspaceContext.Provider
+                value={{
+                    ready: true,
+                    state: 'read_only',
+                    workspace: { id: 'w1' } as Workspace,
+                }}
+            >
+                <Story />
+            </WorkspaceContext.Provider>
+        ),
+    ],
+    play: async ({ canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        const editor = canvasElement.querySelector('.tiptap') as HTMLElement;
+        await expect(editor).toHaveAttribute('contenteditable', 'false');
+        await expect(
+            canvasElement.querySelector('[data-slot="document-status"]'),
+        ).toBeNull();
+        await typeIn(canvasElement, ' edited');
+        // The others' changes still come in.
+        server.add(insert(1, 'New: '));
+        await waitFor(() =>
+            expect(canvas.getByText('New: First version')).toBeVisible(),
+        );
+        await expect(server.steps).toHaveLength(1);
+        await expect(server.versions).toHaveLength(1);
+    },
+};

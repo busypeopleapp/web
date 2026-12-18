@@ -1,0 +1,3 @@
+# Tells the commit-msg hook when the commit is an amend
+# (packages/githooks/README.md).
+node packages/githooks/src/prepare-commit-msg.ts "$@"

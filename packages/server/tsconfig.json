@@ -1,0 +1,13 @@
+{
+    "extends": "@busypeople/tsconfig/base.json",
+
+    "compilerOptions": {
+        "noEmit": true,
+        "lib": ["ES2022", "DOM"],
+        "paths": {
+            "@busypeople/server/*": ["./src/*"]
+        },
+        "rootDir": "src"
+    },
+    "include": ["src"]
+}

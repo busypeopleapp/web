@@ -1,0 +1,160 @@
+# A release (tag v1.2.3, made by the release workflow): generate, build the
+# app with the tag as its version, then the image is built from it, checked
+# and published on GitHub's container registry, ghcr.io/busypeopleapp/web:
+# pushed by commit, checked, then tagged like the git tag and latest. The
+# tag's GitHub release keeps the built app (web-v1.2.3.tar.gz) and the tag's
+# section of the changelog. The npm packages are published at the tag's
+# version on npmjs.com, through npm's trusted publishing (no npm token: npm
+# trusts this workflow of this repository).
+#
+# The image inherits the repository's visibility (public), through its
+# org.opencontainers.image.source label.
+name: Publish
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  HUSKY: '0'
+  REF: ghcr.io/busypeopleapp/web
+  VERSION: ${{ github.ref_name }}
+
+jobs:
+  # Tags are put on merged, tested commits of main.
+  tag-on-main:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "${VERSION} is not on main: tag a commit of main"; exit 1
+          fi
+
+  generate:
+    needs: tag-on-main
+    uses: ./.github/workflows/generate.yml
+
+  build:
+    needs: generate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/pnpm
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated
+      - run: pnpm build
+        env:
+          BUSYPEOPLE_VERSION: ${{ github.ref_name }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-dist
+          retention-days: 7
+          path: apps/web/dist/
+
+  image:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web-dist
+          path: apps/web/dist/
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push by commit
+        run: |
+          docker build --platform linux/amd64 --file apps/web/docker/Dockerfile \
+            --build-arg VERSION="$VERSION" --build-arg REVISION="$GITHUB_SHA" \
+            --label org.opencontainers.image.source="https://github.com/${GITHUB_REPOSITORY}" \
+            --tag "${REF}:${GITHUB_SHA}" apps/web
+          docker push "${REF}:${GITHUB_SHA}"
+      - name: Check the image
+        run: |
+          docker run --rm --entrypoint sh -e VERSION \
+            -e BUSYPEOPLE_API_URL=https://api.example.com -e BUSYPEOPLE_APP_DOMAIN=example.com \
+            -v "$PWD/.github/scripts/check-image.sh:/tmp/check-image.sh:ro" \
+            "${REF}:${GITHUB_SHA}" /tmp/check-image.sh
+      - name: Tag the version and latest
+        run: |
+          for tag in "$VERSION" latest; do
+            docker tag "${REF}:${GITHUB_SHA}" "${REF}:${tag}"
+            docker push "${REF}:${tag}"
+          done
+
+  # The workspace packages, at the tag's version, on npmjs.com under
+  # @busypeople. `pnpm pack` turns the workspace: dependencies into that
+  # version; npm publish authenticates with this workflow's OIDC token
+  # (trusted publishing, npm 11.5.1 or later) and adds provenance.
+  # Off until the packages are publishable (see MIGRATION.md, npm): set the
+  # repository variable NPM_PUBLISH to true.
+  npm:
+    needs: [generate, image]
+    if: vars.NPM_PUBLISH == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      # Every workspace package but the web app itself (apps/web), so other
+      # apps (desktop, mobile) can import them.
+      PACKAGES: ui lib server locales app eslint-config tsconfig githooks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/pnpm
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated
+      - run: npm install --global --no-audit --no-fund npm@11
+      - run: |
+          set -e
+          mkdir -p dist/npm
+          for p in $PACKAGES; do
+            pnpm --filter "@busypeople/${p}" exec npm pkg set version="${VERSION#v}"
+          done
+          for p in $PACKAGES; do
+            pnpm --filter "@busypeople/${p}" pack --pack-destination "$PWD/dist/npm"
+          done
+          for tgz in dist/npm/*.tgz; do
+            npm publish "$tgz" --access public --provenance
+          done
+
+  # The tag's GitHub release: the built app and the changelog section.
+  release:
+    needs: [build, image]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/pnpm
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web-dist
+          path: apps/web/dist/
+      - run: |
+          tar -czf "web-${VERSION}.tar.gz" -C apps/web/dist .
+          pnpm exec git-cliff --config cliff.toml --latest --strip all > RELEASE_NOTES.md
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$VERSION" --verify-tag --title "$VERSION" --notes-file RELEASE_NOTES.md "web-${VERSION}.tar.gz"

@@ -1,0 +1,90 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useAuth" />
+
+# useAuth
+
+Hook providing authentication state and methods (login token, session, user, logout).
+
+The `Provider` validates the stored token on mount, checks workspace permissions, and schedules automatic session refreshes every 60 seconds.
+
+## Import
+
+<Source
+    code={`import useAuth from '@busypeople/ui/hooks/auth/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be wrapped in an auth `Provider`, which itself requires `LoggerProvider`, `StorageProvider`, and `WorkspaceProvider`.
+
+<Source code={`import AuthProvider from '@busypeople/ui/hooks/auth/provider';
+
+function App() {
+return (
+<AuthProvider serverURL="https://api.busypeople.app">
+    <MyComponent />
+</AuthProvider>
+);
+}`} language="tsx" />
+
+## Usage
+
+### Checking authentication readiness
+
+<Source code={`function Dashboard() {
+    const { ready, user } = useAuth();
+
+    if (!ready) {
+        return <div>Loading...</div>;
+    }
+
+    if (!user) {
+        return <div>Not logged in</div>;
+    }
+
+    return <div>Welcome back</div>;
+
+}`} language="tsx" />
+
+### Setting a token after login
+
+<Source code={`function LoginForm() {
+    const { setToken } = useAuth();
+
+    const handleLogin = (token: string) => {
+        setToken(token);
+    };
+
+    return <button onClick={() => handleLogin('...')}>Log in</button>;
+
+}`} language="tsx" />
+
+### Logging out
+
+<Source code={`function LogoutButton() {
+    const { logout } = useAuth();
+
+    return <button onClick={logout}>Log out</button>;
+
+}`} language="tsx" />
+
+## API Reference
+
+### Return value: `IAuthValue`
+
+| Property   | Type                     | Description                                                              |
+| ---------- | ------------------------ | ------------------------------------------------------------------------ |
+| `ready`    | `boolean`                | Whether authentication has been resolved.                                |
+| `session`  | `Session \| undefined`   | Current session, or `undefined` if not authenticated.                    |
+| `token`    | `string \| undefined`    | Current session token.                                                   |
+| `user`     | `User \| undefined`      | Current user, or `undefined` if not authenticated.                       |
+| `setToken` | `(token: string) => void`| Set a session token (must be non-empty; use `logout()` to clear).        |
+| `logout`   | `() => void`             | Delete the session on the server and clear local auth state.             |
+
+### Provider props: `IAPIProviderProps`
+
+| Prop        | Type     | Required | Default                      | Description                 |
+| ----------- | -------- | -------- | ---------------------------- | --------------------------- |
+| `serverURL` | `string` | No       | `https://api.busypeople.app` | Base URL of the API server. |

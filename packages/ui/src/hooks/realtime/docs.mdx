@@ -1,0 +1,61 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useRealtime" />
+
+# useRealtime
+
+The realtime socket of the logged-in user: chat events, typing and presence for all their workspaces.
+
+`RealtimeProvider` gets a ticket (`POST /realtime/tickets`), opens the socket, pings it and reconnects with backoff. It logs out when the server ends the session (close code `4401`). Delivery is at most once: after a reconnect, catch up through REST.
+
+## Import
+
+<Source
+    code={`import RealtimeProvider from '@busypeople/ui/hooks/realtime/provider';
+import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import usePresence from '@busypeople/ui/hooks/realtime/use-presence';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Inside the API, auth and workspace providers. The dashboards mount it.
+
+## Usage
+
+<Source
+    code={`function ChatEvents({ chat }: { chat: string }) {
+    const { onConnected, status, subscribe } = useRealtime();
+
+    React.useEffect(
+        () =>
+            subscribe((frame) => {
+                if (frame.type === 'chat.event' && frame.chat === chat) {
+                    // apply frame.data
+                }
+            }),
+        [chat, subscribe],
+    );
+    // status === 'unavailable': realtime is off, poll instead.
+
+}
+
+function Avatar({ user }: { user: string }) {
+const presence = usePresence([user]);
+return <span>{presence[user]?.status}</span>;
+}`}
+language="tsx"
+/>
+
+## Following a chat without being a member
+
+The socket gets the events of the user's own chats. To get those of a public channel they only preview, follow it while it is shown: `watchChat` sends `chat.watch`, sends it again after each reconnect, and `chat.unwatch` when the returned function is called. The server ends it by itself when the user joins (events then come as a member), is banned, or the channel is made closed, private or deleted.
+
+<Source
+    code={`const { watchChat } = useRealtime();
+React.useEffect(
+    () => (previewing ? watchChat(chatId) : undefined),
+    [chatId, previewing, watchChat],
+);`}
+    language="tsx"
+/>

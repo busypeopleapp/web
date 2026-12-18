@@ -1,0 +1,46 @@
+{
+    "name": "@busypeople/githooks",
+    "version": "0.0.0",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/busypeopleapp/web.git",
+        "directory": "packages/githooks"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "files": [
+        "src",
+        "!src/**/*.test.ts"
+    ],
+    "type": "module",
+    "exports": {
+        "./*": "./src/*.ts"
+    },
+    "scripts": {
+        "check-generated": "node src/check-generated.ts",
+        "commit-msg": "node src/commit-msg.ts",
+        "license-check": "node src/licenses.ts check",
+        "licenses-save": "node src/licenses.ts save apps/web/dist/THIRD_PARTY_LICENSES.md",
+        "pre-commit": "node src/pre-commit.ts",
+        "type-check": "tsc --noEmit",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "picomatch": "^4.0.7"
+    },
+    "devDependencies": {
+        "@busypeople/eslint-config": "workspace:*",
+        "@busypeople/tsconfig": "workspace:*",
+        "@types/node": "^26.6.6",
+        "@types/picomatch": "^4.0.3",
+        "@typescript/native": "npm:typescript@^7.0.2",
+        "eslint": "^10.15.0",
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "vitest": "^5.1.1"
+    }
+}

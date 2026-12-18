@@ -1,0 +1,82 @@
+import type { IPackageLicense } from '@busypeople/githooks/licenses';
+import {
+    disallowed,
+    effectiveLicense,
+    isAllowed,
+    thirdPartyNotice,
+} from '@busypeople/githooks/licenses';
+
+import { describe, it } from 'vitest';
+
+const pkg = (
+    name: string,
+    license: string,
+    version = '1.0.0',
+): IPackageLicense => ({
+    license,
+    name,
+    paths: ['/nonexistent'],
+    versions: [version],
+});
+
+describe('@busypeople/githooks/licenses', () => {
+    describe.concurrent('isAllowed', () => {
+        it.concurrent.for<[string, boolean]>([
+            ['MIT', true],
+            ['Apache-2.0', true],
+            ['MPL-2.0', true],
+            ['MIT/X11', true],
+            ['(MIT OR GPL-3.0-or-later)', true],
+            ['(MPL-2.0 OR Apache-2.0)', true],
+            ['(MIT AND Zlib)', true],
+            ['OFL-1.1', true],
+            ['(MIT AND GPL-3.0-only)', false],
+            ['GPL-3.0-only', false],
+            ['AGPL-3.0-or-later', false],
+            ['LGPL-2.1-or-later', false],
+            ['BSD', false],
+            ['Unknown', false],
+            ['', false],
+        ])('%s', ([license, allowed], { expect }) => {
+            expect(isAllowed(license)).toBe(allowed);
+        });
+    });
+
+    describe.concurrent('effectiveLicense', () => {
+        it.concurrent(
+            'applies a reviewed override for its version only',
+            ({ expect }) => {
+                expect(effectiveLicense(pkg('duck', 'BSD', '0.1.12'))).toBe(
+                    'BSD-2-Clause',
+                );
+                expect(effectiveLicense(pkg('duck', 'BSD', '0.2.0'))).toBe(
+                    'BSD',
+                );
+            },
+        );
+    });
+
+    describe.concurrent('disallowed', () => {
+        it.concurrent('lists the packages to review', ({ expect }) => {
+            expect(
+                disallowed([
+                    pkg('ok', 'MIT'),
+                    pkg('copyleft', 'GPL-2.0-only'),
+                    pkg('nothing', ''),
+                ]),
+            ).toEqual([
+                'copyleft@1.0.0: GPL-2.0-only',
+                'nothing@1.0.0: unknown',
+            ]);
+        });
+    });
+
+    describe.concurrent('thirdPartyNotice', () => {
+        it.concurrent('has one section per package', ({ expect }) => {
+            const notice = thirdPartyNotice([pkg('a', 'MIT'), pkg('b', 'ISC')]);
+            expect(notice).toContain('## a 1.0.0\n\nLicense: MIT');
+            expect(notice).toContain('## b 1.0.0\n\nLicense: ISC');
+            expect(notice).toContain('ships no license file');
+        });
+    });
+});

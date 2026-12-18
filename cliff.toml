@@ -1,0 +1,103 @@
+# git-cliff configuration: `pnpm changelog` writes CHANGELOG.md. Same format
+# as the server's git-chglog output. Nobody edits CHANGELOG.md by hand: the
+# `Changelog` workflow regenerates it after each merge, and the `Release` workflow
+# writes a version's section before tagging it (`pnpm changelog --tag
+# v1.2.3`).
+
+[changelog]
+header = """
+# Changelog
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
+and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
+"""
+body = """
+{% if version -%}
+<a name="{{ version }}"></a>
+
+## {% if previous.version %}[{{ version }}]{% else %}{{ version }}{% endif %} - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else -%}
+<a name="unreleased"></a>
+
+## [Unreleased]
+
+{% endif -%}
+{#- One line per commit: its subject and a link to it on GitHub. -#}
+{% macro line(commit) -%}
+- {{ commit.message | split(pat="\n") | first | trim }} ([{{ commit.id | truncate(length=7, end="") }}](<REPO>/commit/{{ commit.id }}))
+{% endmacro line -%}
+{#- By type (the parsers group them case-insensitively), then by scope:
+    unscoped commits first, then one section per scope, sorted. A commit
+    with several scopes is listed under each of them. -#}
+{% for group, commits in commits | group_by(attribute="group") -%}
+### {{ group | upper_first }}
+{% set_global scopes = [] -%}
+{% for commit in commits -%}
+{% if commit.scope -%}
+{% for scope in commit.scope | replace(from=" ", to="") | split(pat=",") -%}
+{% if scope -%}{% set_global scopes = scopes | concat(with=scope) -%}{% endif -%}
+{% endfor -%}
+{% else -%}
+{{ self::line(commit=commit) -}}
+{% endif -%}
+{% endfor -%}
+{% for scope in scopes | unique | sort %}
+#### {{ scope }}
+{% for commit in commits -%}
+{% if commit.scope -%}
+{% set commit_scopes = commit.scope | replace(from=" ", to="") | split(pat=",") -%}
+{% if scope in commit_scopes -%}
+{{ self::line(commit=commit) -}}
+{% endif -%}
+{% endif -%}
+{% endfor -%}
+{% endfor %}
+{% endfor %}
+"""
+footer = """
+{%- for release in releases %}
+{%- if not release.version and release.previous.version -%}
+[Unreleased]: <REPO>/compare/{{ release.previous.version }}...HEAD
+{%- elif release.version and release.previous.version %}{% if not loop.first %}
+{% endif %}[{{ release.version }}]: <REPO>/compare/{{ release.previous.version }}...{{ release.version }}
+{%- endif %}
+{%- endfor %}"""
+trim = false
+render_always = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+split_commits = false
+protect_breaking_commits = false
+filter_commits = true
+tag_pattern = '^v[0-9]+\.[0-9]+\.[0-9]+$'
+sort_commits = "newest"
+# The first matching parser wins: the skips come first. The regexes only
+# look at the subject (the first line).
+commit_parsers = [
+  { message = '^docs\(documentation\): update changelog', skip = true },
+  { message = '^docs\(documentation\): changelog of ', skip = true },
+  # The CI's own commits.
+  { message = '^[^\n]*\[skip ci\]', skip = true },
+  # "wip" commits, whatever the type, scope and case: the description is
+  # "wip", or starts with "wip " or "wip:".
+  { message = '(?i)^[ \t]*(?:[a-z]+(?:\([^)\n]*\))?!?:[ \t]*)?wip(?:[ \t:\n]|$)', skip = true },
+  { message = "(?i)^build[(!:]", group = "Build", default_scope = "" },
+  { message = "(?i)^chore[(!:]", group = "Chore", default_scope = "" },
+  { message = "(?i)^ci[(!:]", group = "Ci", default_scope = "" },
+  { message = "(?i)^docs[(!:]", group = "Docs", default_scope = "" },
+  { message = "(?i)^feat[(!:]", group = "Feat", default_scope = "" },
+  { message = "(?i)^fix[(!:]", group = "Fix", default_scope = "" },
+  { message = "(?i)^perf[(!:]", group = "Perf", default_scope = "" },
+  { message = "(?i)^refactor[(!:]", group = "Refactor", default_scope = "" },
+  { message = "(?i)^revert[(!:]", group = "Revert", default_scope = "" },
+  { message = "(?i)^style[(!:]", group = "Style", default_scope = "" },
+  { message = "(?i)^test[(!:]", group = "Test", default_scope = "" },
+]
+
+[[changelog.postprocessors]]
+# The repository's web address, for the commit and compare links.
+pattern = '<REPO>'
+replace = "https://github.com/busypeopleapp/web"

@@ -1,0 +1,16 @@
+{
+    "extends": "@busypeople/tsconfig/base.json",
+
+    "compilerOptions": {
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
+        "erasableSyntaxOnly": true,
+        "verbatimModuleSyntax": true,
+        "paths": {
+            "@busypeople/githooks/*": ["./src/*"]
+        },
+        "rootDir": "src",
+        "types": ["node"]
+    },
+    "include": ["src"]
+}

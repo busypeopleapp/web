@@ -1,0 +1,40 @@
+{
+    "name": "@busypeople/locales",
+    "version": "0.0.0",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/busypeopleapp/web.git",
+        "directory": "packages/locales"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "files": [
+        "src",
+        "locales",
+        "!src/**/*.test.ts"
+    ],
+    "type": "module",
+    "exports": {
+        "./types/*": "./src/types/*.ts",
+        "./*": "./src/*.ts"
+    },
+    "scripts": {
+        "create-locale": "tsx src/cmd/create.ts",
+        "update-locales": "tsx src/cmd/update.ts",
+        "compile": "tsx src/cmd/compile.ts",
+        "test": "vitest run"
+    },
+    "devDependencies": {
+        "@busypeople/tsconfig": "workspace:*",
+        "@types/node": "^26.6.6",
+        "tsx": "^4.23.15",
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "vitest": "^5.1.1"
+    },
+    "dependencies": {
+        "date-fns": "^4.4.0"
+    }
+}

@@ -1,0 +1,880 @@
+import type { ComponentType, ReactNode } from 'react';
+
+import type {
+    CalendarsApi,
+    CalendarsCalendarOutput,
+} from '@busypeople/server/client/api';
+import {
+    type Notification,
+    NotificationItem,
+} from '@busypeople/ui/components/notification-item';
+import APIContext from '@busypeople/ui/hooks/api/context';
+import apiDefault from '@busypeople/ui/hooks/api/default';
+import AuthContext, { type User } from '@busypeople/ui/hooks/auth/context';
+import authDefault from '@busypeople/ui/hooks/auth/default';
+import CalendarsContext from '@busypeople/ui/hooks/calendars/context';
+import calendarsDefault from '@busypeople/ui/hooks/calendars/default';
+import CallsContext from '@busypeople/ui/hooks/calls/context';
+import callsDefault from '@busypeople/ui/hooks/calls/default';
+import PageLocationContext from '@busypeople/ui/hooks/page-location/context';
+import ReferencesContext from '@busypeople/ui/hooks/references/context';
+import referencesDefault from '@busypeople/ui/hooks/references/default';
+import WorkspaceContext, {
+    type Workspace,
+} from '@busypeople/ui/hooks/workspace/context';
+import { cn } from '@busypeople/ui/lib/utils';
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, userEvent } from 'storybook/test';
+
+const onOpen = fn();
+
+/** The documents mentioned: a page, a task's description, a comment… */
+const DOCUMENTS: Record<string, object> = {
+    comment: { name: '', profile: 'comment' },
+    deleted: { deleted: true },
+    milestone: { name: '', profile: 'milestone_description' },
+    page: { name: 'Specs', profile: 'page' },
+    task: { name: '', profile: 'task_description' },
+};
+
+/** The tasks commented on. */
+const TASKS: Record<string, object> = {
+    gone: { deleted: true },
+    t42: { name: 'Ship it', number: 42 },
+};
+
+const mention = (document: string, block = 'b1'): Notification => ({
+    actor: 'u1',
+    created_at: new Date().toISOString(),
+    data: { block, document, version: 3 },
+    id: `n-${document}`,
+    kind: 'document.mention',
+    read_at: null,
+});
+
+const Link = ({
+    children,
+    className,
+    href,
+}: {
+    children: ReactNode;
+    className?: string;
+    href: string;
+}) => (
+    <a className={className} href={href} onClick={(e) => e.preventDefault()}>
+        {children}
+    </a>
+);
+
+const withReferences = (Story: ComponentType) => (
+    <ReferencesContext.Provider
+        value={{
+            ...referencesDefault,
+            active: true,
+            get: ((kind: string, id: string) =>
+                kind === 'document'
+                    ? DOCUMENTS[id]
+                    : kind === 'task'
+                      ? TASKS[id]
+                      : kind === 'member'
+                        ? { first_name: 'Ada' }
+                        : undefined) as typeof referencesDefault.get,
+            // As the app does: descriptions open through their owner.
+            href: ((
+                kind: string,
+                id: string,
+                value: {
+                    chat?: { id: string };
+                    number?: number;
+                    profile?: string;
+                },
+            ) =>
+                kind === 'task'
+                    ? `/t/${value.number}`
+                    : kind === 'message' && value.chat
+                      ? `/chats/${value.chat.id}${id ? `?message=${id}` : ''}`
+                      : kind !== 'document' || value.profile === 'comment'
+                        ? null
+                        : value.profile === 'page'
+                          ? `/docs/${id}`
+                          : `/docs/${id}/open`) as typeof referencesDefault.href,
+            linkComponent: Link,
+        }}
+    >
+        <ul className={cn('w-96')}>
+            <Story />
+        </ul>
+    </ReferencesContext.Provider>
+);
+
+const meta: Meta<typeof NotificationItem> = {
+    args: { onOpen },
+    component: NotificationItem,
+    decorators: [withReferences],
+    title: 'UI/NotificationItem',
+};
+
+export default meta;
+type Story = StoryObj<typeof NotificationItem>;
+
+/** A page: its name, a link to the mention's block, read when opened. */
+export const InAPage: Story = {
+    args: { notification: mention('page') },
+    play: async ({ canvas }) => {
+        const link = canvas.getByRole('link', {
+            name: /Ada mentioned you in Specs/,
+        });
+        await expect(link).toHaveAttribute('href', '/docs/page#block-b1');
+        onOpen.mockClear();
+        await userEvent.click(link);
+        await expect(onOpen).toHaveBeenCalledOnce();
+    },
+};
+
+/** A task's description (no name of its own): said so, opened through its task. */
+export const InATask: Story = {
+    args: { notification: mention('task') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada mentioned you in a task/,
+            }),
+        ).toHaveAttribute('href', '/docs/task/open#block-b1');
+    },
+};
+
+/** A milestone's description. */
+export const InAMilestone: Story = {
+    args: { notification: mention('milestone') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada mentioned you in a milestone/,
+            }),
+        ).toBeVisible();
+    },
+};
+
+/** A comment: said so; nothing to open yet, still marked read. */
+export const InAComment: Story = {
+    args: { notification: mention('comment') },
+    play: async ({ canvas }) => {
+        await expect(canvas.queryByRole('link')).toBeNull();
+        onOpen.mockClear();
+        await userEvent.click(
+            canvas.getByRole('button', {
+                name: /Ada mentioned you in a comment/,
+            }),
+        );
+        await expect(onOpen).toHaveBeenCalledOnce();
+    },
+};
+
+/** A deleted document: named so, no link. */
+export const Deleted: Story = {
+    args: { notification: mention('deleted') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByText('Ada mentioned you in a deleted document'),
+        ).toBeVisible();
+        await expect(canvas.queryByRole('link')).toBeNull();
+    },
+};
+
+/** A page due for review: named, a link to the page. */
+export const ReviewDue: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: { document: 'page', review_date: '2026-11-30' },
+            id: 'n-review',
+            kind: 'document.review_due',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /Specs is due for review/ }),
+        ).toHaveAttribute('href', '/docs/page');
+    },
+};
+
+/** A reminder: its date (and time) and page, a link to the page. */
+export const Reminder: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: { date: '2026-12-03', document: 'page', time: '14:30' },
+            id: 'n-reminder',
+            kind: 'document.reminder',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Reminder: Dec 3, 2026 14:30 in Specs/,
+            }),
+        ).toHaveAttribute('href', '/docs/page');
+    },
+};
+
+/** A chat reminder: its note, a link to the chat at its message. */
+export const ChatReminderWithNote: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                chat: 'c1',
+                date: '2026-12-03',
+                message: 'm1',
+                note: 'Call Bob',
+            },
+            id: 'n-chat-reminder',
+            kind: 'chat.reminder',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /Reminder: Call Bob/ }),
+        ).toHaveAttribute('href', '/chats/c1?message=m1');
+    },
+};
+
+/** Without a note: about a message, or from its chat. */
+export const ChatReminderWithoutNote: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: { chat: 'c1', date: '2026-12-03' },
+            id: 'n-chat-reminder-2',
+            kind: 'chat.reminder',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /Reminder from a chat/ }),
+        ).toHaveAttribute('href', '/chats/c1');
+    },
+};
+
+/** Set by another member (with /remind): says who. */
+export const ChatReminderFromSomeone: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                chat: 'c1',
+                created_by: 'u2',
+                date: '2026-12-03',
+                note: 'Send the quote',
+            },
+            id: 'n-chat-reminder-3',
+            kind: 'chat.reminder',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada reminds you: Send the quote/,
+            }),
+        ).toHaveAttribute('href', '/chats/c1');
+    },
+};
+
+/** A comment in a page: who, where; the link opens it at the thread. */
+export const DocumentComment: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: { comment: 'c1', document: 'page', thread: 't1' },
+            id: 'n-comment',
+            kind: 'document.comment',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /Ada commented in Specs/ }),
+        ).toHaveAttribute('href', '/docs/page?thread=t1');
+    },
+};
+
+/**
+ * A comment on a task assigned to the member: the link opens the task at
+ * the thread.
+ */
+export const TaskComment: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                comment: 'c1',
+                project: 'p1',
+                reason: 'assignee',
+                task: 't42',
+                thread: 'th1',
+            },
+            id: 'n-task-comment',
+            kind: 'task.comment',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada commented on #42 Ship it, assigned to you/,
+            }),
+        ).toHaveAttribute('href', '/t/42?thread=th1');
+    },
+};
+
+/** A comment on a task the member created. */
+export const TaskCommentCreator: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                comment: 'c1',
+                project: 'p1',
+                reason: 'creator',
+                task: 't42',
+                thread: 'th1',
+            },
+            id: 'n-task-creator',
+            kind: 'task.comment',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada commented on #42 Ship it, which you created/,
+            }),
+        ).toBeVisible();
+    },
+};
+
+/** A reply in a thread of a task the member takes part in. */
+export const TaskCommentParticipant: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                comment: 'c1',
+                project: 'p1',
+                reason: 'participant',
+                task: 't42',
+                thread: 'th1',
+            },
+            id: 'n-task-participant',
+            kind: 'task.comment',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada replied in a thread you follow on #42 Ship it/,
+            }),
+        ).toBeVisible();
+    },
+};
+
+/** Mentioned in a task comment; the task gone: no link. */
+export const TaskCommentMention: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                comment: 'c1',
+                project: 'p1',
+                reason: 'mention',
+                task: 'gone',
+                thread: 'th1',
+            },
+            id: 'n-task-mention',
+            kind: 'task.comment',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByText(
+                'Ada mentioned you in a comment on a deleted task',
+            ),
+        ).toBeVisible();
+        await expect(canvas.queryByRole('link')).toBeNull();
+    },
+};
+
+/** A reviewer's decision on a page: approved, or changes asked for. */
+export const DocumentApproval: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                decision: 'changes_requested',
+                document: 'page',
+                version: 4,
+            },
+            id: 'n-approval',
+            kind: 'document.approval',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada asked for changes to Specs/,
+            }),
+        ).toHaveAttribute('href', '/docs/page');
+    },
+};
+
+/** A guest's approval: named as they gave it, and said to be external. */
+export const GuestApproval: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: {
+                decision: 'approved',
+                document: 'page',
+                guest: { id: 'g1', name: 'Joe' },
+                version: 4,
+            },
+            id: 'n-guest-approval',
+            kind: 'document.approval',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Joe \(external\) approved Specs/,
+            }),
+        ).toHaveAttribute('href', '/docs/page');
+    },
+};
+
+/** A guest asked for changes: no actor, named as they gave it. */
+export const GuestChangesRequested: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: {
+                decision: 'changes_requested',
+                document: 'page',
+                guest: { id: 'g1', name: 'Joe' },
+                version: 4,
+            },
+            id: 'n-guest-changes',
+            kind: 'document.approval',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Joe \(external\) asked for changes to Specs/,
+            }),
+        ).toHaveAttribute('href', '/docs/page');
+    },
+};
+
+/** A followed page updated: the link opens its version history. */
+export const DocumentUpdated: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: { document: 'page', version: 12 },
+            id: 'n-updated',
+            kind: 'document.updated',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /Ada updated Specs/ }),
+        ).toHaveAttribute('href', '/docs/page?history=1');
+    },
+};
+
+/**
+ * The calendar side: the event route (its title, or gone), the user and
+ * their default calendar, where invitations show.
+ */
+const withCalendars = (Story: ComponentType) => (
+    <APIContext.Provider
+        value={{
+            ...apiDefault,
+            calendars: {
+                calendarsEventsIdGet: (_w: string, id: string) =>
+                    id === 'gone'
+                        ? Promise.reject(new Error('not found'))
+                        : Promise.resolve({ data: { id, title: 'Kickoff' } }),
+            } as unknown as CalendarsApi,
+        }}
+    >
+        <AuthContext.Provider
+            value={{ ...authDefault, ready: true, user: { id: 'me' } as User }}
+        >
+            <WorkspaceContext.Provider
+                value={{ ready: true, workspace: { id: 'w1' } as Workspace }}
+            >
+                <CalendarsContext.Provider
+                    value={{
+                        ...calendarsDefault,
+                        calendars: [
+                            {
+                                default: true,
+                                id: 'mine',
+                                kind: 'personal',
+                                owner: 'me',
+                            } as CalendarsCalendarOutput,
+                        ],
+                        enabled: true,
+                    }}
+                >
+                    <Story />
+                </CalendarsContext.Provider>
+            </WorkspaceContext.Provider>
+        </AuthContext.Provider>
+    </APIContext.Provider>
+);
+
+/**
+ * Invited: who, to what; it opens the event's dialog on the page the user
+ * is on, to answer it there.
+ */
+export const CalendarInvitation: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: { calendar: 'theirs', event: 'e1' },
+            id: 'n-invitation',
+            kind: 'calendar.invitation',
+        },
+    },
+    decorators: [withCalendars],
+    play: async ({ canvas }) => {
+        const link = await canvas.findByRole('link', {
+            name: /Ada invited you to Kickoff/,
+        });
+        const href = new URL(link.getAttribute('href')!, location.href);
+        await expect(href.pathname).toBe(location.pathname);
+        await expect(href.searchParams.get('event')).toBe('e1');
+        await expect(href.searchParams.get('event_calendar')).toBeNull();
+    },
+};
+
+/**
+ * With a router of the app that keeps the location to itself (the desktop
+ * app): the page it is on, not the browser's address.
+ */
+export const CalendarInvitationInRouter: Story = {
+    args: CalendarInvitation.args,
+    decorators: [
+        withCalendars,
+        (Story) => (
+            <PageLocationContext.Provider
+                value={{ pathname: '/projects/apollo', search: '?tab=board' }}
+            >
+                <Story />
+            </PageLocationContext.Provider>
+        ),
+    ],
+    play: async ({ canvas }) => {
+        const link = await canvas.findByRole('link', {
+            name: /Ada invited you to Kickoff/,
+        });
+        await expect(link).toHaveAttribute(
+            'href',
+            '/projects/apollo?tab=board&event=e1',
+        );
+    },
+};
+
+/**
+ * A guest's answer to one occurrence: its day said, the event's dialog
+ * opened where the user is, as the organizer's calendar shows it.
+ */
+export const CalendarAnswerForOneDay: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                answer: 'accepted',
+                attendee: 'u1',
+                calendar: 'theirs',
+                event: 'e1',
+                occurrence: '2026-12-03T09:00:00',
+            },
+            id: 'n-answer',
+            kind: 'calendar.answer',
+        },
+    },
+    decorators: [withCalendars],
+    play: async ({ canvas }) => {
+        const link = await canvas.findByRole('link', {
+            name: /Ada accepted Kickoff on Dec 3, 2026/,
+        });
+        const href = new URL(link.getAttribute('href')!, location.href);
+        await expect(href.pathname).toBe(location.pathname);
+        await expect(href.searchParams.get('event')).toBe('e1');
+        await expect(href.searchParams.get('event_calendar')).toBe('theirs');
+    },
+};
+
+/** The answer of someone invited by email: named by their address. */
+export const CalendarAnswerFromOutside: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: {
+                answer: 'declined',
+                calendar: 'theirs',
+                event: 'e1',
+                external: { email: 'joe@client.example', id: 'x1' },
+            },
+            id: 'n-external',
+            kind: 'calendar.answer',
+        },
+    },
+    decorators: [withCalendars],
+    play: async ({ canvas }) => {
+        await expect(
+            await canvas.findByRole('link', {
+                name: /joe@client.example declined Kickoff/,
+            }),
+        ).toBeVisible();
+    },
+};
+
+/** "Maybe", for an event since deleted. */
+export const CalendarMaybeToADeletedEvent: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                answer: 'tentative',
+                attendee: 'u1',
+                calendar: 'theirs',
+                event: 'gone',
+            },
+            id: 'n-maybe',
+            kind: 'calendar.answer',
+        },
+    },
+    decorators: [withCalendars],
+    play: async ({ canvas }) => {
+        await expect(
+            await canvas.findByText(/Ada answered maybe to a deleted event/),
+        ).toBeInTheDocument();
+    },
+};
+
+const joinEvent = fn(() => Promise.resolve());
+
+const withCalls = (Story: ComponentType) => (
+    <CallsContext.Provider value={{ ...callsDefault, joinEvent }}>
+        <Story />
+    </CallsContext.Provider>
+);
+
+/**
+ * Someone invited by email waits in the call of one occurrence: a click
+ * joins that occurrence's call, as its organizer.
+ */
+export const CalendarGuestWaiting: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: {
+                calendar: 'mine',
+                event: 'e1',
+                external: { email: 'joe@client.example', id: 'x1' },
+                occurrence: '2026-12-03T09:00:00Z',
+            },
+            id: 'n-waiting',
+            kind: 'calendar.guest_waiting',
+        },
+    },
+    decorators: [withCalls, withCalendars],
+    play: async ({ args, canvas }) => {
+        joinEvent.mockClear();
+        await userEvent.click(
+            await canvas.findByRole('button', {
+                name: /joe@client.example is waiting in the call of Kickoff/,
+            }),
+        );
+        await expect(args.onOpen).toHaveBeenCalledWith(args.notification);
+        await expect(joinEvent).toHaveBeenCalledWith(
+            {
+                event: 'e1',
+                occurrence: '2026-12-03T09:00:00Z',
+                organizer: true,
+                title: 'Kickoff',
+            },
+            'video',
+        );
+    },
+};
+
+/** For a single event: no occurrence asked for. */
+export const CalendarGuestWaitingForAnEvent: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: {
+                calendar: 'mine',
+                event: 'e1',
+                external: { email: 'joe@client.example', id: 'x1' },
+            },
+            id: 'n-waiting-event',
+            kind: 'calendar.guest_waiting',
+        },
+    },
+    decorators: [withCalls, withCalendars],
+    play: async ({ canvas }) => {
+        joinEvent.mockClear();
+        await userEvent.click(
+            await canvas.findByRole('button', {
+                name: /joe@client.example is waiting in the call of Kickoff/,
+            }),
+        );
+        await expect(joinEvent).toHaveBeenCalledWith(
+            expect.objectContaining({ event: 'e1', occurrence: undefined }),
+            'video',
+        );
+    },
+};
+
+/** A reminder set by hand, by someone else: who, and its note. */
+export const NoteReminderFromSomeone: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: 'u1',
+            data: { created_by: 'u1', note: 'Send the quote' },
+            id: 'n-note',
+            kind: 'reminder',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada reminds you: Send the quote/,
+            }),
+        ).toHaveAttribute('href', '/reminders');
+    },
+};
+
+/** The user's own: "Reminder: …". */
+export const NoteReminderOwn: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: { created_by: 'me', note: 'Water the plants' },
+            id: 'n-own-note',
+            kind: 'reminder',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /Reminder: Water the plants/ }),
+        ).toBeInTheDocument();
+    },
+};
+
+/** An admin changed the user's picture: who, linked to their picture. */
+export const PictureSet: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: 'u1',
+            data: {},
+            id: 'n-picture-set',
+            kind: 'member.picture_set',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada changed your profile picture/,
+            }),
+        ).toHaveAttribute('href', '/preferences#picture');
+    },
+};
+
+/** An admin deleted the user's custom emoji: who, which, linked to the list. */
+export const EmojiDeleted: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: 'u1',
+            data: { shortcode: 'party_parrot' },
+            id: 'n-emoji-deleted',
+            kind: 'emoji.deleted',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada deleted your emoji :party_parrot:/,
+            }),
+        ).toHaveAttribute('href', '/workspace/emoji');
+    },
+};
+
+/** Removed by someone no longer known: said without them. */
+export const PictureRemovedWithoutActor: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: {},
+            id: 'n-picture-removed',
+            kind: 'member.picture_removed',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Your profile picture was removed/,
+            }),
+        ).toBeVisible();
+    },
+};
+
+/** The user's data export is ready: opens their exports. */
+export const ExportReady: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: { export: 'e1' },
+            id: 'n-export-ready',
+            kind: 'workspace.export_ready',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /Your data export is ready/ }),
+        ).toHaveAttribute('href', '/exports');
+    },
+};
+
+/** It could not be built: opens their exports too, to ask again. */
+export const ExportFailed: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: { export: 'e1' },
+            id: 'n-export-failed',
+            kind: 'workspace.export_failed',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /Your data export failed/ }),
+        ).toHaveAttribute('href', '/exports');
+    },
+};

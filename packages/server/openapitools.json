@@ -1,0 +1,15 @@
+{
+    "$schema": "node_modules/@openapitools/openapi-generator-cli/config.schema.json",
+    "spaces": 4,
+    "generator-cli": {
+        "version": "7.13.0",
+        "storageDir": "../../.openapi-generator-cli",
+        "generators": {
+            "client": {
+                "generatorName": "typescript-axios",
+                "inputSpec": "openapi.yaml",
+                "output": "src/client"
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "extends": "@busypeople/tsconfig/react.json",
+
+    "compilerOptions": {
+        "noEmit": true,
+        "paths": {
+            "@busypeople/ui/hooks": ["./src/hooks/index.tsx"],
+            "@busypeople/ui/buttons/*": ["./src/components/buttons/*/index.tsx"],
+            "@busypeople/ui/components/*": ["./src/components/ui/*.tsx"],
+            "@busypeople/ui/layout/*": ["./src/components/layout/*/index.tsx"],
+            "@busypeople/ui/navbar/*": ["./src/components/navbar/*/index.tsx"],
+            "@busypeople/ui/hooks/*": ["./src/hooks/*.tsx"],
+            "@busypeople/ui/lib/*": ["./src/lib/*.ts"]
+        }
+    },
+    "include": ["src", "../lib/src/types"]
+}

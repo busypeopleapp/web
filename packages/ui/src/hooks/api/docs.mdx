@@ -1,0 +1,93 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useAPI" />
+
+# useAPI
+
+Hook providing access to the configured BusyPeople API clients (plans, projects, sessions, settings, storages, users, validations, workspaces).
+
+## Import
+
+<Source
+    code={`import useAPI from '@busypeople/ui/hooks/api/use';`}
+    language="tsx"
+/>
+
+## Requirements
+
+Must be wrapped in an `APIProvider`.
+
+<Source code={`import APIProvider from '@busypeople/ui/hooks/api/provider';
+
+function App() {
+return (
+<APIProvider>
+<MyComponent />
+</APIProvider>
+);
+}`} language="tsx" />
+
+To point to a custom server:
+
+<Source
+    code={`<APIProvider serverURL="https://localapi.busypeople.app">
+    <MyComponent />
+</APIProvider>`}
+    language="tsx"
+/>
+
+The provider reads the current locale and auth token from their respective
+providers and reconfigures the API clients whenever they change.
+
+## Usage
+
+### Calling an API
+
+<Source code={`function UserProfile() {
+    const { users } = useAPI();
+
+    React.useEffect(() => {
+        users.usersGet().then((res) => {
+            console.log(res.data);
+        });
+    }, [users]);
+
+    return <div>Profile</div>;
+
+}`} language="tsx" />
+
+### Checking readiness
+
+<Source code={`function Dashboard() {
+    const { ready, settings } = useAPI();
+
+    if (!ready) {
+        return <div>Loading...</div>;
+    }
+
+    return <div>Dashboard</div>;
+
+}`} language="tsx" />
+
+## API Reference
+
+### Return value: `IAPIValue`
+
+| Property      | Type             | Description               |
+| ------------- | ---------------- | ------------------------- |
+| `plans`       | `PlansApi`       | Plans API client.         |
+| `projectGroups` | `ProjectGroupsApi` | Project groups API client. |
+| `projects`    | `ProjectsApi`    | Projects API client.      |
+| `ready`       | `boolean`        | Whether the API is ready. |
+| `sessions`    | `SessionsApi`    | Sessions API client.      |
+| `settings`    | `SettingsApi`    | Settings API client.      |
+| `storages`    | `StoragesApi`    | Storages API client.      |
+| `users`       | `UsersApi`       | Users API client.         |
+| `validations` | `ValidationsApi` | Validations API client.   |
+| `workspaces`  | `WorkspacesApi`  | Workspaces API client.    |
+
+### Provider props: `IAPIProviderProps`
+
+| Prop        | Type     | Required | Default                      | Description                 |
+| ----------- | -------- | -------- | ---------------------------- | --------------------------- |
+| `serverURL` | `string` | No       | `https://api.busypeople.app` | Base URL of the API server. |

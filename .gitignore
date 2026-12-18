@@ -1,0 +1,25 @@
+node_modules
+.turbo
+.vite
+
+# Generated files: never committed, `pnpm generate` rebuilds them. Keep this
+# list in sync with packages/githooks/src/generated.ts.
+packages/server/src/client/
+packages/server/src/zod/
+packages/locales/src/generated/
+packages/ui/src/assets/call-effects/*.tflite
+
+# Build, test and tool output
+dist
+storybook-static
+coverage
+junit.xml
+*.tsbuildinfo
+*.mo
+.openapi-generator-cli/
+.pnpm-store/
+
+# Claude Code: track only the skills symlink
+!.claude/
+.claude/*
+!.claude/skills

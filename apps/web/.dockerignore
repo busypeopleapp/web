@@ -1,0 +1,5 @@
+# The image only takes the built site and the docker/ files.
+*
+!dist/
+!docker/Caddyfile
+!docker/entrypoint.sh

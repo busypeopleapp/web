@@ -1,0 +1,34 @@
+import { DEFAULT_CALL_VOLUMES } from '@busypeople/lib/chats/call-setup';
+import type { ICallsValue } from '@busypeople/ui/hooks/calls/context';
+
+const unavailable = () => Promise.reject(new Error('no calls provider'));
+
+export default {
+    active: null,
+    answer: unavailable,
+    backgroundsSupported: false,
+    cancelSetup: () => undefined,
+    clearNotice: () => undefined,
+    confirmSetup: () => undefined,
+    decline: unavailable,
+    dismiss: () => undefined,
+    end: unavailable,
+    incoming: null,
+    join: unavailable,
+    joinEvent: unavailable,
+    leave: unavailable,
+    notice: null,
+    ongoing: new Map(),
+    pin: () => undefined,
+    refresh: () => undefined,
+    screenSharing: false,
+    setBackground: unavailable,
+    setCentered: unavailable,
+    setDevice: unavailable,
+    setup: null,
+    setVolume: () => undefined,
+    toggleCamera: () => undefined,
+    toggleMicrophone: () => undefined,
+    toggleScreen: unavailable,
+    volumes: DEFAULT_CALL_VOLUMES,
+} as ICallsValue;
