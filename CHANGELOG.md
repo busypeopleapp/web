@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### tooling
 - authenticate the release bot by its client ID (#3) ([07d51d2](https://github.com/busypeopleapp/web/commit/07d51d29d8b3e05e0c182496b2763fbb0eb80934))
 
+### Docs
+
+#### documentation
+- logo, title and badges in the README (#4) ([a9b1230](https://github.com/busypeopleapp/web/commit/a9b1230987f8eadd6b4d147ada724d66e161f47c))
+
 
 <a name="v1.0.1"></a>
 
