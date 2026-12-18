@@ -126,6 +126,7 @@ jobs:
           name: generated
           # Its files are stored relative to packages/, their common folder.
           path: packages/
+      # npm 11.15 or later, for staged publishing.
       - run: npm install --global --no-audit --no-fund npm@11
       - run: |
           set -e
@@ -136,8 +137,10 @@ jobs:
           for p in $PACKAGES; do
             pnpm --filter "@busypeople/${p}" pack --pack-destination "$PWD/dist/npm"
           done
+          # Staged: each version waits on npmjs.com until a maintainer
+          # approves it (npm stage approve, with two-factor).
           for tgz in dist/npm/*.tgz; do
-            npm publish "$tgz" --access public --provenance
+            npm stage publish "$tgz" --access public --provenance
           done
 
   # The tag's GitHub release: the built app and the changelog section.
