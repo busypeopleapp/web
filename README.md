@@ -1,4 +1,15 @@
-# BusyPeople — Web Monorepo
+<p align="center">
+  <img src=".github/assets/logo.svg" alt="BusyPeople" width="120">
+</p>
+
+<h1 align="center">BusyPeople Web</h1>
+
+<p align="center">
+  <a href="https://github.com/busypeopleapp/web/actions/workflows/checks.yml"><img src="https://github.com/busypeopleapp/web/actions/workflows/checks.yml/badge.svg?branch=main" alt="Checks"></a>
+  <a href="https://github.com/busypeopleapp/web/releases/latest"><img src="https://img.shields.io/github/v/release/busypeopleapp/web" alt="Latest release"></a>
+  <a href="https://www.npmjs.com/org/busypeople"><img src="https://img.shields.io/npm/v/@busypeople/ui?label=%40busypeople%2Fui" alt="npm"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
+</p>
 
 The web app of BusyPeople, an open source workspace for teams that you can host yourself: projects and tasks, documents, chats, calls and calendars in one place. You can use it, deploy it, change it and contribute to it under the [MIT License](LICENSE.md).
 
