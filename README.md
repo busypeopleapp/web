@@ -186,7 +186,7 @@ The changelog and release workflows commit to `main` and tag as the organization
 
 ### npm packages
 
-Every package of `packages/` is public on npm under `@busypeople/` (`@busypeople/ui`, `@busypeople/lib`, `@busypeople/server`, `@busypeople/locales`, `@busypeople/app`, and the `eslint-config`, `tsconfig` and `githooks` tooling), at the version of the release, so other apps can use them. They ship their TypeScript sources, generated code included: use them from a bundler that compiles TypeScript (Vite, for example). The `Publish` workflow publishes them with npm's trusted publishing, with provenance, once the `NPM_PUBLISH` variable is `true`.
+Every package of `packages/` is public on npm under `@busypeople/` (`@busypeople/ui`, `@busypeople/lib`, `@busypeople/server`, `@busypeople/locales`, `@busypeople/app`, and the `eslint-config`, `tsconfig` and `githooks` tooling), at the version of the release, so other apps can use them. They ship their TypeScript sources, generated code included: use them from a bundler that compiles TypeScript (Vite, for example). The `Publish` workflow stages them with npm's trusted publishing, with provenance, once the `NPM_PUBLISH` variable is `true`: each version waits on npmjs.com until a maintainer approves it (`npm stage approve`, with two-factor), and only then can it be installed.
 
 ## Configuration
 
