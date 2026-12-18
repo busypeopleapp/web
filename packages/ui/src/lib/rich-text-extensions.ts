@@ -89,6 +89,45 @@ import { Plugin, PluginKey } from '@tiptap/pm/state';
 import { ReactNodeViewRenderer } from '@tiptap/react';
 import { Suggestion, type SuggestionOptions } from '@tiptap/suggestion';
 
+/**
+ * Links. A plain click places the caret in the text so it can be edited, and
+ * a click with Cmd (macOS) or Ctrl opens the link in a new tab, as in most
+ * editors. A read-only editor needs neither: the browser follows its links.
+ */
+const EditorLink = Link.extend({
+    addProseMirrorPlugins() {
+        return [
+            ...(this.parent?.() ?? []),
+            new Plugin({
+                key: new PluginKey('openLinkOnModClick'),
+                props: {
+                    // The DOM's own click, not `handleClick`: ProseMirror
+                    // takes a second click on the same spot for a double
+                    // click, and would drop a Cmd + click right after a
+                    // click into the link.
+                    handleDOMEvents: {
+                        click: (view, event) => {
+                            if (event.button !== 0) return false;
+                            if (!view.editable) return false;
+                            if (!event.metaKey && !event.ctrlKey) return false;
+                            const target = event.target as HTMLElement | null;
+                            const anchor = target?.closest('a');
+                            if (!anchor || !view.dom.contains(anchor)) {
+                                return false;
+                            }
+                            const href = anchor.getAttribute('href');
+                            if (!href) return false;
+                            event.preventDefault();
+                            window.open(href, '_blank', 'noopener,noreferrer');
+                            return true;
+                        },
+                    },
+                },
+            }),
+        ];
+    },
+});
+
 /** Heading levels the schema allows. */
 export const HEADING_LEVELS = [1, 2, 3] as const;
 
@@ -341,7 +380,7 @@ export function editorExtensions({
         ['bold', Bold],
         ['italic', Italic],
         ['strike', Strike],
-        ['link', Link.configure({ openOnClick: false })],
+        ['link', EditorLink.configure({ openOnClick: false })],
         ['underline', Underline],
         ['code', Code],
         ['highlight', PaletteHighlight],
