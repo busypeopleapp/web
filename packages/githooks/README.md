@@ -41,7 +41,7 @@ tell the commit-msg hook about amends: `.husky/prepare-commit-msg`
 | `documentation` | `README.md`, `**/README.md`, `**/*.mdx`, `CHANGELOG.md`, `LICENSE.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` |
 | `general`       | none: add it by hand, it is never removed                                                                                     |
 | `lib`           | `packages/lib/**`                                                                                                             |
-| `tooling`       | root config files, `.husky/**`, `.github/**`, `.gitlab-ci.yml`, `packages/{eslintconfig,githooks,tsconfig}/**`, `skills/**`, `AGENTS.md`… |
+| `tooling`       | root config files, `.husky/**`, `.github/**`, `packages/{eslintconfig,githooks,tsconfig}/**`, `skills/**`, `AGENTS.md`… |
 | `translations`  | `packages/locales/**`                                                                                                         |
 | `ui`            | `packages/ui/**`                                                                                                              |
 | `web`           | `apps/web/**`                                                                                                                 |

@@ -1,7 +1,7 @@
 import { generatedPaths } from '@busypeople/githooks/generated';
 import { git, stagedPaths } from '@busypeople/githooks/git';
 
-/** Branch nobody commits on: every change goes through a merge request. */
+/** Branch nobody commits on: every change goes through a pull request. */
 export const PROTECTED_BRANCH = 'main';
 
 /** Files only automated tools may change, with the reason. */
@@ -18,7 +18,7 @@ export class CheckError extends Error {
 export function checkBranch(branch: string): void {
     if (branch === PROTECTED_BRANCH) {
         throw new CheckError(
-            `Committing on ${PROTECTED_BRANCH} is not allowed: every change goes through a merge request.\n` +
+            `Committing on ${PROTECTED_BRANCH} is not allowed: every change goes through a pull request.\n` +
                 'Move your work to a branch with: git switch -c <branch>',
         );
     }

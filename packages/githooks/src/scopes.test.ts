@@ -50,7 +50,6 @@ describe('@busypeople/githooks/scopes', () => {
             ['packages/locales/locales/fr_FR/default.po', ['translations']],
             ['packages/githooks/src/scopes.ts', ['tooling']],
             ['.husky/pre-commit', ['tooling']],
-            ['.gitlab-ci.yml', ['tooling']],
             ['knip.json', ['tooling']],
             ['pnpm-lock.yaml', ['tooling']],
             ['skills/i18n/SKILL.md', ['tooling']],

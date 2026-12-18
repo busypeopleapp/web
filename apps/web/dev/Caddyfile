@@ -17,7 +17,7 @@ local.busypeople.app, *.local.busypeople.app {
 	reverse_proxy localhost:5173
 }
 
-# The API (community/server), WebSockets included.
+# The API (busypeopleapp/server), WebSockets included.
 localapi.busypeople.app {
 	bind 127.0.0.1
 	reverse_proxy localhost:8000

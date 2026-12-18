@@ -1,2 +1,2 @@
 packages/lib/src/error/describe.ts
-.gitlab-ci.yml
+.github/workflows/checks.yml
