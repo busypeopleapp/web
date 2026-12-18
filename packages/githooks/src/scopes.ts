@@ -27,7 +27,6 @@ export const PATH_TO_SCOPE: Readonly<Record<string, Scope>> = {
     '.editorconfig': 'tooling',
     '.github/**': 'tooling',
     '.gitignore': 'tooling',
-    '.gitlab-ci.yml': 'tooling',
     '.husky/**': 'tooling',
     '.lintstagedrc.json': 'tooling',
     '.lintstagedrc.mjs': 'tooling',

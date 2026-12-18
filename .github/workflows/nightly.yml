@@ -1,6 +1,5 @@
 # Every night on main: generate and the whole test suite, every UI story
-# included (the GitLab schedule "Nightly full test suite"). Can also be run
-# by hand from the Actions tab.
+# included. Can also be run by hand from the Actions tab.
 name: Nightly
 
 on:
