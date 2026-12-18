@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Chore
+
+#### tooling
+- drop the GitLab leftovers (#5) ([2af7c8e](https://github.com/busypeopleapp/web/commit/2af7c8ebc95077c4369343dc95c248bb9a5758ba))
+
 ### Ci
 
 #### tooling
