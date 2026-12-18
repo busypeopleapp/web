@@ -4,11 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-<a name="v1.0.0"></a>
+<a name="unreleased"></a>
 
-## v1.0.0 - 2026-12-18
+## [Unreleased]
+
 ### Feat
 - first version ([a8743f2](https://github.com/busypeopleapp/web/commit/a8743f262b652a87b70c8be4c5833f0f0e9f8c0f))
+
+### Fix
+
+#### tooling
+- restore the generated files into packages/ in CI (#1) ([31b4be9](https://github.com/busypeopleapp/web/commit/31b4be9f302809a621280a6c2c95fe447b160999))
 
 
 
