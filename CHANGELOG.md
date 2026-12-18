@@ -7,3 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 <a name="unreleased"></a>
 
 ## [Unreleased]
+
+### Feat
+- first version ([a8743f2](https://github.com/busypeopleapp/web/commit/a8743f262b652a87b70c8be4c5833f0f0e9f8c0f))
+
+
+
