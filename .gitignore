@@ -14,6 +14,8 @@ dist
 storybook-static
 coverage
 junit.xml
+# Vitest's browser mode: screenshots of failed tests.
+.vitest/
 *.tsbuildinfo
 *.mo
 .openapi-generator-cli/

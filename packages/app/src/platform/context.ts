@@ -2,6 +2,14 @@ import React from 'react';
 import type { createBrowserRouter, RouteObject } from 'react-router';
 
 import type { AppHost } from '@busypeople/lib/domains/hosts';
+import type { ICallElsewhere } from '@busypeople/ui/hooks/calls/context';
+
+/**
+ * A call to run elsewhere (see `IPlatform.openCall`): a chat's (`chat`,
+ * joined or started), an event's (`event`, the same), or the one ringing
+ * (`answer`, its id, with its `chat`) to answer.
+ */
+export type IPlatformCall = ICallElsewhere;
 
 /** A notification of the system, outside the app's window. */
 export interface IPlatformNotification {
@@ -78,6 +86,14 @@ export interface IPlatform {
      * nothing otherwise.
      */
     notify: (notification: IPlatformNotification) => void;
+    /**
+     * Runs a call somewhere else than this page (the desktop's call
+     * window): joining, starting or answering one opens nothing here. The
+     * window renders `WorkspaceRoot` with `CallLayer`, and runs the call
+     * itself (its platform gives no `openCall`). Absent: the call runs
+     * here, as in a browser.
+     */
+    openCall?: (call: IPlatformCall) => void;
     /**
      * Sends the user to another site (the setup of an integration…), which
      * sends them back here: in a browser, this tab goes there.

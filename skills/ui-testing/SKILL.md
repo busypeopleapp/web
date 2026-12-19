@@ -9,6 +9,7 @@ description: How React components and hooks are tested in this monorepo, with St
 
 - **UI components and hooks:** test with `play` functions in stories. Do not add a `*.test.tsx` file for a component.
 - **Non-UI logic** (`packages/lib`, `packages/locales`): plain Vitest, `name.test.ts` next to `name.ts`.
+- **What only `packages/app` can render** (its roots, such as `WorkspaceRoot` in `app-root.tsx`: `packages/ui` doesn't import `packages/app`, so no story can show them): `name.browser.test.tsx` next to it, rendered with `react-dom/client` and checked with Vitest's `expect`. The `browser` project of `packages/app/vitest.config.ts` runs them in headless Chromium; its `unit` project runs the plain `*.test.ts` files. Everything else in `packages/app` (pages, layouts) stays without component tests: put what can be tested in `packages/ui`, with a story.
 
 ## Story files
 
@@ -48,6 +49,7 @@ export const OpensMenu: Story = {
 | One file or folder         | `pnpm --filter @busypeople/ui exec vitest run <path>` |
 | Storybook UI (port 5175)   | `pnpm storybook`                                      |
 | `packages/lib` tests       | `pnpm --filter @busypeople/lib test`                  |
+| `packages/app` tests       | `pnpm --filter @busypeople/app test` (`--project browser` for the roots) |
 
 If a run fails with `browserType.launch: Executable doesn't exist`, Playwright was upgraded: run `pnpm --filter @busypeople/ui exec playwright install chromium`.
 
