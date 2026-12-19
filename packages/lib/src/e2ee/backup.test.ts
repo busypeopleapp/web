@@ -11,11 +11,13 @@ import {
     passwordKey,
     readRecoveryKey,
     sealChunks,
+    setArgon2id,
     unwrapBackupKey,
     wrapBackupKey,
 } from '@busypeople/lib/e2ee/backup';
+import { fromBase64, toBase64 } from '@busypeople/lib/e2ee/bytes';
 
-import { describe, it } from 'vitest';
+import { afterEach, describe, it, vi } from 'vitest';
 
 describe('key backups', () => {
     it('reads a recovery key back, however typed', ({ expect }) => {
@@ -128,5 +130,52 @@ describe('key backups', () => {
         // Base64, as the server's `format: byte` takes it.
         expect(encoded).toMatch(/^[A-Za-z0-9+/]+=*$/);
         expect(decodePasswordParams(encoded)).toEqual(params);
+    });
+});
+
+describe("the master password's argon2id", () => {
+    // Light settings and a fixed salt: a key checked against Node's own
+    // argon2id (crypto.argon2Sync), version 0x13.
+    const params = {
+        m: 1024,
+        p: 1,
+        salt: toBase64(Uint8Array.from({ length: 16 }, (_, i) => i)),
+        t: 2,
+    };
+    const KEY =
+        '77237b8a217dfd77699617e3893817f9fa215bff881849f3c007154da0b4788d';
+    const hex = (bytes: Uint8Array) =>
+        [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+    afterEach(() => setArgon2id());
+
+    it('derives the same key as before by default (hash-wasm)', async ({
+        expect,
+    }) => {
+        expect(hex(await passwordKey('correct horse', params))).toBe(KEY);
+    });
+
+    it('uses the argon2id given instead, with the settings', async ({
+        expect,
+    }) => {
+        const native = vi.fn(() => Promise.resolve(new Uint8Array(32).fill(7)));
+        setArgon2id(native);
+        const key = await passwordKey('correct horse', params);
+        expect(native).toHaveBeenCalledExactlyOnceWith({
+            length: 32,
+            m: 1024,
+            p: 1,
+            password: 'correct horse',
+            salt: fromBase64(params.salt),
+            t: 2,
+        });
+        expect(key).toEqual(new Uint8Array(32).fill(7));
+        expect(key).toBeInstanceOf(Uint8Array);
+    });
+
+    it('goes back to hash-wasm once unset', async ({ expect }) => {
+        setArgon2id(() => Promise.resolve(new Uint8Array(32)));
+        setArgon2id();
+        expect(hex(await passwordKey('correct horse', params))).toBe(KEY);
     });
 });
