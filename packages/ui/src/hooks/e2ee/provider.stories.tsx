@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { toBase64 } from '@busypeople/lib/e2ee/bytes';
+import type { ISecretsBackend } from '@busypeople/lib/e2ee/secrets';
 import type {
     E2eeApi,
     E2eeIdentityOutput,
@@ -15,6 +16,8 @@ import type {
 } from '@busypeople/ui/hooks/e2ee/context';
 import E2EEProvider from '@busypeople/ui/hooks/e2ee/provider';
 import useE2EE from '@busypeople/ui/hooks/e2ee/use';
+import TransportContext from '@busypeople/ui/hooks/transport/context';
+import WorkspaceContext from '@busypeople/ui/hooks/workspace/context';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -134,28 +137,40 @@ function createServer() {
             user: ME,
         });
 
-    // One browser: its own server URL keeps its secrets apart.
+    // One browser: its own server URL keeps its secrets apart. In a
+    // workspace of `appDomain`, its secrets go to the key vault there,
+    // unless the platform gives its own store (`secrets`).
     const Device = ({
+        appDomain,
         children,
         name,
-    }: React.PropsWithChildren<{ name: string }>) => (
-        <APIContext.Provider
-            value={{
-                ...apiDefault,
-                e2ee: api,
-                serverURL: `https://e2ee-story-${id}-${name}`,
-            }}
-        >
-            <AuthContext.Provider
-                value={{
-                    ...authDefault,
-                    ready: true,
-                    user: { id: ME } as User,
-                }}
-            >
-                <E2EEProvider>{children}</E2EEProvider>
-            </AuthContext.Provider>
-        </APIContext.Provider>
+        secrets,
+    }: React.PropsWithChildren<{
+        appDomain?: string;
+        name: string;
+        secrets?: ISecretsBackend;
+    }>) => (
+        <TransportContext.Provider value={{ secrets }}>
+            <WorkspaceContext.Provider value={{ appDomain, ready: true }}>
+                <APIContext.Provider
+                    value={{
+                        ...apiDefault,
+                        e2ee: api,
+                        serverURL: `https://e2ee-story-${id}-${name}`,
+                    }}
+                >
+                    <AuthContext.Provider
+                        value={{
+                            ...authDefault,
+                            ready: true,
+                            user: { id: ME } as User,
+                        }}
+                    >
+                        <E2EEProvider>{children}</E2EEProvider>
+                    </AuthContext.Provider>
+                </APIContext.Provider>
+            </WorkspaceContext.Provider>
+        </TransportContext.Provider>
     );
 
     return { Device, slipIn };
@@ -327,5 +342,77 @@ export const LinkAndTrust: Story = {
                 <Panel label="Phone" />
             </linked.Device>
         </>
+    ),
+};
+
+/** A platform's own store of secrets, in memory: what it was given. */
+function memoryBackend(): ISecretsBackend & { keys: () => string[] } {
+    const values = new Map<string, Uint8Array>();
+    return {
+        get: (key) => Promise.resolve(values.get(key)),
+        keys: () => [...values.keys()],
+        put: (key, value) => {
+            values.set(key, value);
+            return Promise.resolve();
+        },
+        remove: (key) => {
+            values.delete(key);
+            return Promise.resolve();
+        },
+    };
+}
+
+/** The key vault's frame on an app domain, if the page opened it. */
+const vaultFrame = (doc: Document, appDomain: string) =>
+    doc.querySelector(`iframe[src*="//${appDomain}"][src$="/e2ee-vault.html"]`);
+
+const platform = createServer();
+const platformSecrets = memoryBackend();
+
+/**
+ * The platform gives its own store (the desktop app's): the secrets go
+ * there, even in a workspace, and the key vault is never opened.
+ */
+export const PlatformSecrets: Story = {
+    play: async ({ canvas, canvasElement }) => {
+        const status = canvas.getByTestId('status');
+        await waitFor(() => expect(status).toHaveTextContent('none'), TIMEOUT);
+        await userEvent.click(canvas.getByRole('button', { name: 'set up' }));
+        await waitFor(() => expect(status).toHaveTextContent('ready'), TIMEOUT);
+        await expect(platformSecrets.keys().length).toBeGreaterThan(0);
+        await expect(
+            vaultFrame(canvasElement.ownerDocument, 'platform.invalid'),
+        ).toBeNull();
+    },
+    render: () => (
+        <platform.Device
+            appDomain="platform.invalid"
+            name="desktop"
+            secrets={platformSecrets}
+        >
+            <Panel label="Desktop" />
+        </platform.Device>
+    ),
+};
+
+const browser = createServer();
+
+/** No store of the platform's: in a workspace, the key vault keeps them. */
+export const VaultByDefault: Story = {
+    play: async ({ canvas, canvasElement }) => {
+        await waitFor(
+            () =>
+                expect(
+                    vaultFrame(canvasElement.ownerDocument, 'vault.invalid'),
+                ).not.toBeNull(),
+            TIMEOUT,
+        );
+        // Waiting for the vault, which never answers here.
+        await expect(canvas.getByTestId('status')).toHaveTextContent('loading');
+    },
+    render: () => (
+        <browser.Device appDomain="vault.invalid" name="browser">
+            <Panel label="Browser" />
+        </browser.Device>
     ),
 };

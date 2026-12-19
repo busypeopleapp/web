@@ -39,6 +39,7 @@ import E2EEContext, {
 } from '@busypeople/ui/hooks/e2ee/context';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useTransport from '@busypeople/ui/hooks/transport/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { openSecretsStore } from '@busypeople/ui/lib/e2ee-store';
 
@@ -76,6 +77,8 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
     const { e2ee: api, serverURL } = useAPI();
     const { user } = useAuth();
     const { appDomain } = useWorkspace();
+    // The platform's own store of secrets, if it gives one.
+    const { secrets } = useTransport();
     const { getLogger } = useLogger();
     const { onConnected, subscribe } = useRealtime();
     const logger = React.useMemo(
@@ -96,9 +99,10 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
         storeRef.current ??= openSecretsStore(
             serverURL ?? location.origin,
             appDomain,
+            secrets,
         );
         return storeRef.current;
-    }, [appDomain, serverURL]);
+    }, [appDomain, secrets, serverURL]);
 
     // Uploads key packages until the device has the target count.
     const topUp = React.useCallback(
@@ -180,7 +184,9 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
     // Where this browser stands.
     const load = React.useCallback(async () => {
         if (!me) return;
-        if (!globalThis.crypto?.subtle || !globalThis.indexedDB) {
+        // IndexedDB keeps the secrets, unless the platform gives its own
+        // store.
+        if (!globalThis.crypto?.subtle || (!secrets && !globalThis.indexedDB)) {
             setStatus('unsupported');
             return;
         }
@@ -228,7 +234,7 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
             );
             setStatus('error');
         }
-    }, [api, logger, me, store, topUp]);
+    }, [api, logger, me, secrets, store, topUp]);
 
     React.useEffect(() => {
         setStatus('loading');

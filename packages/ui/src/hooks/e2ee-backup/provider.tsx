@@ -33,6 +33,7 @@ import useE2EE from '@busypeople/ui/hooks/e2ee/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useTransport from '@busypeople/ui/hooks/transport/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { openSecretsStore } from '@busypeople/ui/lib/e2ee-store';
 
@@ -68,6 +69,8 @@ export default function BackupProvider({ children }: React.PropsWithChildren) {
     const { adopt, deviceId, getSecrets, status: e2ee } = useE2EE();
     const { chats } = useChats();
     const { appDomain, workspace } = useWorkspace();
+    // The platform's own store of secrets, if it gives one.
+    const { secrets } = useTransport();
     const { __ } = useI18N();
     const { getLogger } = useLogger();
     const logger = React.useMemo(
@@ -86,9 +89,10 @@ export default function BackupProvider({ children }: React.PropsWithChildren) {
         storeRef.current ??= openSecretsStore(
             serverURL ?? location.origin,
             appDomain,
+            secrets,
         );
         return storeRef.current;
-    }, [appDomain, serverURL]);
+    }, [appDomain, secrets, serverURL]);
 
     const record = React.useCallback(async () => {
         if (!me) return undefined;
