@@ -48,6 +48,7 @@ const readCurrent = fn((): Promise<{ data: unknown; status: number }> =>
     Promise.reject(Object.assign(new Error('none'), { response: {} })),
 );
 const api = {
+    chatsIdCallsCallIdDeclinePost: () => Promise.resolve({ data: {} }),
     chatsIdCallsCallIdJoinPost: joinChat,
     chatsIdCallsCallIdLeavePost: () => Promise.resolve({ data: {} }),
     chatsIdCallsCurrentGet: readCurrent,
@@ -651,4 +652,229 @@ export const DoesNotRing: Story = {
         }
     },
     render: () => <Ringing />,
+};
+
+/** The platform told of the calls ringing. */
+const ringingTold = fn();
+
+/** A call ringing for the user in `general`, as frames tell it. */
+const RINGING = {
+    ...call,
+    id: 'call-2',
+    participants: [],
+    ring: true,
+    started_by: 'someone',
+} as unknown as Call;
+
+/** Tells the page of a call event in `general`. */
+function tell(type: string, data: Call) {
+    frames.forEach((listener) =>
+        listener({
+            chat: 'general',
+            data: { data, type },
+            type: 'chat.event',
+            workspace: 'w1',
+        } as IRealtimeFrame),
+    );
+}
+
+/** Someone in the call (`left`: gone since). */
+const inCall = (user: string) => ({
+    device: `${user}-device`,
+    joined_at: new Date().toISOString(),
+    user,
+});
+
+/** What the incoming-call dialog offers, and whether one rings. */
+const RingingButtons = () => {
+    const { active, answer, decline, dismiss, incoming, leave } = useCalls();
+    return (
+        <>
+            {incoming && (
+                <>
+                    <button type="button" onClick={() => void answer('audio')}>
+                        Answer
+                    </button>
+                    <button type="button" onClick={() => void decline()}>
+                        Decline
+                    </button>
+                    <button type="button" onClick={dismiss}>
+                        Dismiss
+                    </button>
+                </>
+            )}
+            {active && (
+                <button type="button" onClick={() => void leave()}>
+                    Hang up
+                </button>
+            )}
+            <output>{incoming ? `Ringing ${incoming.id}` : 'Quiet'}</output>
+        </>
+    );
+};
+
+/** A page telling its platform of the calls ringing, until closed. */
+function RingingPage({ ring = true }: { ring?: boolean }) {
+    const [open, setOpen] = React.useState(true);
+    return (
+        <>
+            <button type="button" onClick={() => setOpen(false)}>
+                Close
+            </button>
+            {open && (
+                <CallsProvider ring={ring} ringing={ringingTold}>
+                    <RingingButtons />
+                </CallsProvider>
+            )}
+        </>
+    );
+}
+
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Each story starts with nobody told. */
+const clearRinging = () => {
+    ringingTold.mockClear();
+    return mockDevices({ camera: null, microphone: null });
+};
+
+/**
+ * A call starting to ring: the platform told once, with its chat and id;
+ * the same call updated (someone joins) tells it nothing more.
+ */
+export const RingingToldOnce: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        await expect(ringingTold).not.toHaveBeenCalled();
+        tell('call.started', RINGING);
+        await canvas.findByText('Ringing call-2');
+        await waitFor(() => expect(ringingTold).toHaveBeenCalledOnce());
+        await expect(ringingTold).toHaveBeenCalledWith({
+            chat: 'general',
+            id: 'call-2',
+        });
+        tell('call.updated', {
+            ...RINGING,
+            participants: [inCall('someone-else')],
+        } as unknown as Call);
+        await pause(100);
+        await expect(canvas.getByText('Ringing call-2')).toBeInTheDocument();
+        await expect(ringingTold).toHaveBeenCalledOnce();
+    },
+    render: () => <RingingPage />,
+};
+
+/** Rings, then stops some way: told `null`, once. */
+async function stopsOnce(
+    canvas: { findByText: (text: string) => Promise<HTMLElement> },
+    stop: () => Promise<void> | void,
+) {
+    tell('call.started', RINGING);
+    await canvas.findByText('Ringing call-2');
+    await waitFor(() => expect(ringingTold).toHaveBeenCalledOnce());
+    await stop();
+    await canvas.findByText('Quiet');
+    await waitFor(() => expect(ringingTold).toHaveBeenLastCalledWith(null));
+    await pause(100);
+    await expect(ringingTold).toHaveBeenCalledTimes(2);
+}
+
+/** Declined: told `null`, once. */
+export const RingingStopsWhenDeclined: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) =>
+        stopsOnce(canvas, () =>
+            userEvent.click(canvas.getByRole('button', { name: 'Decline' })),
+        ),
+    render: () => <RingingPage />,
+};
+
+/** Answered here: told `null`, once. */
+export const RingingStopsWhenAnswered: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        await stopsOnce(canvas, () =>
+            userEvent.click(canvas.getByRole('button', { name: 'Answer' })),
+        );
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Hang up' }),
+        );
+    },
+    render: () => <RingingPage />,
+};
+
+/** The call ended: told `null`, once. */
+export const RingingStopsWhenEnded: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) =>
+        stopsOnce(canvas, () =>
+            tell('call.ended', {
+                ...RINGING,
+                ended_at: new Date().toISOString(),
+            } as unknown as Call),
+        ),
+    render: () => <RingingPage />,
+};
+
+/** Answered on another of the user's devices: told `null`, once. */
+export const RingingStopsWhenAnsweredElsewhere: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) =>
+        stopsOnce(canvas, () =>
+            tell('call.updated', {
+                ...RINGING,
+                participants: [inCall(ME)],
+            } as unknown as Call),
+        ),
+    render: () => <RingingPage />,
+};
+
+/** Another call ringing after the first stopped: told of it. */
+export const SecondCallTold: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        await stopsOnce(canvas, () =>
+            userEvent.click(canvas.getByRole('button', { name: 'Dismiss' })),
+        );
+        tell('call.started', { ...RINGING, id: 'call-3' } as unknown as Call);
+        await canvas.findByText('Ringing call-3');
+        await waitFor(() =>
+            expect(ringingTold).toHaveBeenLastCalledWith({
+                chat: 'general',
+                id: 'call-3',
+            }),
+        );
+        await expect(ringingTold.mock.calls).toEqual([
+            [{ chat: 'general', id: 'call-2' }],
+            [null],
+            [{ chat: 'general', id: 'call-3' }],
+        ]);
+    },
+    render: () => <RingingPage />,
+};
+
+/** Not ringing here (`ring={false}`): the platform never told. */
+export const RingingNeverToldWithoutRinging: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        tell('call.started', RINGING);
+        await pause(300);
+        await expect(canvas.getByText('Quiet')).toBeInTheDocument();
+        await expect(ringingTold).not.toHaveBeenCalled();
+    },
+    render: () => <RingingPage ring={false} />,
+};
+
+/** The page gone while a call rings: told `null`. */
+export const RingingStopsWhenGone: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        tell('call.started', RINGING);
+        await canvas.findByText('Ringing call-2');
+        await waitFor(() => expect(ringingTold).toHaveBeenCalledOnce());
+        await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
+        await waitFor(() => expect(ringingTold).toHaveBeenLastCalledWith(null));
+        await expect(ringingTold).toHaveBeenCalledTimes(2);
+    },
+    render: () => <RingingPage />,
 };
