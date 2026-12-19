@@ -24,7 +24,7 @@ import {
 } from '@busypeople/ui/lib/call-setup-storage';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { expect, fn, spyOn, userEvent, waitFor } from 'storybook/test';
 
 const ME = 'me';
 
@@ -39,11 +39,19 @@ const call: Call = {
 
 // A server that lets the user in a call without a media server: the call
 // says so, and the camera and microphone are this tab's own.
+// The calls' routes, watched: none answers the current call by default.
+const startChat = fn(() => Promise.resolve({ data: { call } }));
+const joinChat = fn((_ws: string, _chat: string, id: string) =>
+    Promise.resolve({ data: { call: { ...call, id } } }),
+);
+const readCurrent = fn((): Promise<{ data: unknown; status: number }> =>
+    Promise.reject(Object.assign(new Error('none'), { response: {} })),
+);
 const api = {
+    chatsIdCallsCallIdJoinPost: joinChat,
     chatsIdCallsCallIdLeavePost: () => Promise.resolve({ data: {} }),
-    chatsIdCallsCurrentGet: () =>
-        Promise.reject(Object.assign(new Error('none'), { response: {} })),
-    chatsIdCallsPost: () => Promise.resolve({ data: { call } }),
+    chatsIdCallsCurrentGet: readCurrent,
+    chatsIdCallsPost: startChat,
 } as unknown as ChatsApi;
 
 // An event's call, the same way; `frames` tells its live changes.
@@ -60,6 +68,9 @@ const subscribe = (listener: (frame: IRealtimeFrame) => void) => {
     frames.add(listener);
     return () => frames.delete(listener);
 };
+
+/** Each time the camera or microphone is asked for. */
+const mediaAsked = fn();
 
 /** What `getUserMedia` does for each device, the next time it's asked. */
 interface IDevices {
@@ -85,6 +96,7 @@ function mockDevices(devices: IDevices) {
         context.fillRect(0, 0, 320, 180);
     }, 50);
     media.getUserMedia = (constraints?: MediaStreamConstraints) => {
+        mediaAsked();
         const kind = constraints?.video ? 'camera' : 'microphone';
         const error = devices[kind];
         if (error) {
@@ -143,7 +155,7 @@ const Harness = () => {
 const meta: Meta<typeof Harness> = {
     component: Harness,
     decorators: [
-        (Story) => (
+        (Story, { parameters }) => (
             <APIContext.Provider
                 value={{
                     ...apiDefault,
@@ -172,7 +184,9 @@ const meta: Meta<typeof Harness> = {
                                 subscribe,
                             }}
                         >
-                            <CallsProvider>
+                            <CallsProvider
+                                ring={(parameters as { ring?: boolean }).ring}
+                            >
                                 <Story />
                             </CallsProvider>
                         </RealtimeContext.Provider>
@@ -409,4 +423,232 @@ export const EventCallRefused: Story = {
         await expect(await canvas.findByText('refused')).toBeInTheDocument();
     },
     render: () => <EventHarness />,
+};
+
+/** Clears what the calls' routes and the devices were asked. */
+function clearCalls() {
+    for (const spy of [
+        joinChat,
+        mediaAsked,
+        readCurrent,
+        startChat,
+        startEvent,
+    ]) {
+        spy.mockClear();
+    }
+}
+
+/** The page opened fresh: the chat's call going on, unknown here. */
+export const JoinsTheCallGoingOn: Story = {
+    beforeEach: () => {
+        clearCalls();
+        readCurrent.mockImplementationOnce(() =>
+            Promise.resolve({
+                data: { ...call, id: 'call-9', started_by: 'someone' },
+                status: 200,
+            }),
+        );
+        return mockDevices({ camera: null, microphone: null });
+    },
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Join' }));
+        await canvas.findByRole('button', { name: 'Leave' });
+        await expect(readCurrent).toHaveBeenCalledWith('w1', 'general');
+        await expect(joinChat).toHaveBeenCalledWith(
+            'w1',
+            'general',
+            'call-9',
+            expect.anything(),
+        );
+        await expect(startChat).not.toHaveBeenCalled();
+        await userEvent.click(canvas.getByRole('button', { name: 'Leave' }));
+    },
+};
+
+/** The page opened fresh, no call going on in the chat: one started. */
+export const StartsOneWhenNone: Story = {
+    beforeEach: () => {
+        clearCalls();
+        readCurrent.mockImplementationOnce(() =>
+            Promise.resolve({ data: '', status: 204 }),
+        );
+        return mockDevices({ camera: null, microphone: null });
+    },
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Join' }));
+        await canvas.findByRole('button', { name: 'Leave' });
+        await expect(readCurrent).toHaveBeenCalledWith('w1', 'general');
+        await expect(startChat).toHaveBeenCalledWith(
+            'w1',
+            'general',
+            expect.objectContaining({ kind: 'video' }),
+        );
+        await expect(joinChat).not.toHaveBeenCalled();
+        await userEvent.click(canvas.getByRole('button', { name: 'Leave' }));
+    },
+};
+
+/** Where the platform runs the calls (the desktop's call window). */
+const openCall = fn();
+
+const EVENT = {
+    event: 'e1',
+    occurrence: '2026-12-17T09:00:00Z',
+    organizer: true,
+    title: 'Review',
+};
+
+/** What a page with the calls elsewhere offers. */
+const ElsewhereButtons = () => {
+    const { active, answer, incoming, join, joinEvent } = useCalls();
+    return (
+        <>
+            <button type="button" onClick={() => void join('general', 'video')}>
+                Join
+            </button>
+            <button
+                type="button"
+                onClick={() => void joinEvent(EVENT, 'audio')}
+            >
+                Start
+            </button>
+            {incoming && (
+                <button type="button" onClick={() => void answer('audio')}>
+                    Answer
+                </button>
+            )}
+            <output>{active ? 'In a call' : 'No call'}</output>
+        </>
+    );
+};
+
+/** Tells the page of a call ringing for the user in `general`. */
+function ring() {
+    const ringing = {
+        ...call,
+        id: 'call-2',
+        participants: [],
+        ring: true,
+        started_by: 'someone',
+    };
+    frames.forEach((tell) =>
+        tell({
+            chat: 'general',
+            data: { data: ringing, type: 'call.started' },
+            type: 'chat.event',
+            workspace: 'w1',
+        } as IRealtimeFrame),
+    );
+}
+
+/**
+ * The calls run elsewhere: joining, starting an event's and answering go
+ * there; nothing opened nor asked of the server here, and the call ringing
+ * rings no more here.
+ */
+export const CallsRunElsewhere: Story = {
+    beforeEach: () => {
+        clearCalls();
+        openCall.mockClear();
+        return mockDevices({ camera: null, microphone: null });
+    },
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Join' }));
+        await expect(openCall).toHaveBeenLastCalledWith({
+            chat: 'general',
+            kind: 'video',
+        });
+
+        await userEvent.click(canvas.getByRole('button', { name: 'Start' }));
+        await expect(openCall).toHaveBeenLastCalledWith({
+            event: EVENT,
+            kind: 'audio',
+        });
+
+        ring();
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Answer' }),
+        );
+        await expect(openCall).toHaveBeenLastCalledWith({
+            answer: 'call-2',
+            chat: 'general',
+            kind: 'audio',
+        });
+        // Rings no more here, even told again.
+        await waitFor(() =>
+            expect(
+                canvas.queryByRole('button', { name: 'Answer' }),
+            ).not.toBeInTheDocument(),
+        );
+        ring();
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        await expect(
+            canvas.queryByRole('button', { name: 'Answer' }),
+        ).not.toBeInTheDocument();
+
+        await expect(openCall).toHaveBeenCalledTimes(3);
+        await expect(canvas.getByText('No call')).toBeInTheDocument();
+        await expect(mediaAsked).not.toHaveBeenCalled();
+        for (const route of [joinChat, readCurrent, startChat, startEvent]) {
+            await expect(route).not.toHaveBeenCalled();
+        }
+    },
+    render: () => (
+        <CallsProvider openCall={openCall}>
+            <ElsewhereButtons />
+        </CallsProvider>
+    ),
+};
+
+/** What rings here: the call ringing, if any. */
+const Ringing = () => {
+    const { dismiss, incoming } = useCalls();
+    return incoming ? (
+        <button type="button" onClick={dismiss}>
+            Ringing {incoming.id}
+        </button>
+    ) : (
+        <output>Not ringing</output>
+    );
+};
+
+/** By default, a call ringing for the user rings here: heard, and shown. */
+export const Rings: Story = {
+    play: async ({ canvas }) => {
+        const tones = spyOn(AudioContext.prototype, 'createOscillator');
+        try {
+            ring();
+            const ringing = await canvas.findByRole('button', {
+                name: 'Ringing call-2',
+            });
+            await waitFor(() => expect(tones).toHaveBeenCalled());
+            await userEvent.click(ringing);
+        } finally {
+            tones.mockRestore();
+        }
+    },
+    render: () => <Ringing />,
+};
+
+/**
+ * Not ringing here (the desktop's call window): a call ringing for the
+ * user plays no ringtone, blinks no title, and isn't `incoming`.
+ */
+export const DoesNotRing: Story = {
+    parameters: { ring: false },
+    play: async ({ canvas }) => {
+        const tones = spyOn(AudioContext.prototype, 'createOscillator');
+        const title = document.title;
+        try {
+            ring();
+            // Past a blink of the title.
+            await new Promise((resolve) => setTimeout(resolve, 1_500));
+            await expect(canvas.getByText('Not ringing')).toBeInTheDocument();
+            await expect(tones).not.toHaveBeenCalled();
+            await expect(document.title).toBe(title);
+        } finally {
+            tones.mockRestore();
+        }
+    },
+    render: () => <Ringing />,
 };

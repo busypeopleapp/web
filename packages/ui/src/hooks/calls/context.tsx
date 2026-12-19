@@ -115,6 +115,16 @@ export interface IEventCall extends IEventCallTarget {
     title: string;
 }
 
+/**
+ * A call to run somewhere else than this page (the desktop's call window):
+ * a chat's (joined, or started), an event's (the same), or the one ringing
+ * (`answer`, its id) to answer.
+ */
+export type ICallElsewhere =
+    | { answer: string; chat: string; kind: CallKind }
+    | { chat: string; kind: CallKind }
+    | { event: IEventCall; kind: CallKind };
+
 /** The call this tab is in: the chat `chatId`'s, or a calendar event's. */
 export interface IActiveCall extends ICallInSession {
     chatId?: string;

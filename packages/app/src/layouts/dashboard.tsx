@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 
 import { LogOutDialog } from '@busypeople/app/layouts/log-out-dialog';
 import {
@@ -14,20 +14,15 @@ import { useOverdueReminders } from '@busypeople/app/layouts/use-overdue-reminde
 import { useStatusSection } from '@busypeople/app/layouts/use-status-section';
 import { useUpdateNotice } from '@busypeople/app/layouts/use-update-notice';
 import { useIsWorkspaceAdmin } from '@busypeople/app/layouts/use-workspace-admin';
-import { eventPath } from '@busypeople/app/pages/workspace/calendar/paths';
+import { WorkspaceProviders } from '@busypeople/app/layouts/workspace-providers';
 import { useCalendarModule } from '@busypeople/app/pages/workspace/calendar/use-calendar-module';
 import { CallLayer } from '@busypeople/app/pages/workspace/chats/call-layer';
 import { useChatNames } from '@busypeople/app/pages/workspace/chats/use-chat-names';
 import { useChatsModule } from '@busypeople/app/pages/workspace/chats/use-chats-module';
-import {
-    documentPath,
-    folderPath,
-} from '@busypeople/app/pages/workspace/docs/use-docs';
 import { groupPath } from '@busypeople/app/pages/workspace/project-groups/group-context';
 import { useCreatableGroups } from '@busypeople/app/pages/workspace/project-groups/use-creatable-groups';
 import {
     projectPath,
-    taskShortPath,
     useProjectHref,
 } from '@busypeople/app/pages/workspace/projects/project-tab';
 import usePlatform from '@busypeople/app/platform/use';
@@ -49,25 +44,12 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useLocaleSync from '@busypeople/ui/hooks/auth/use-locale-sync';
 import useTimeZone from '@busypeople/ui/hooks/auth/use-time-zone';
 import useUserUpdates from '@busypeople/ui/hooks/auth/use-user-updates';
-import CalendarsProvider from '@busypeople/ui/hooks/calendars/provider';
-import CallsProvider from '@busypeople/ui/hooks/calls/provider';
-import ChatsProvider from '@busypeople/ui/hooks/chats/provider';
 import useChats from '@busypeople/ui/hooks/chats/use';
-import BackupProvider from '@busypeople/ui/hooks/e2ee-backup/provider';
-import E2EEProvider from '@busypeople/ui/hooks/e2ee/provider';
-import CustomEmojiProvider from '@busypeople/ui/hooks/emoji/provider';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspaceMemberUpdates from '@busypeople/ui/hooks/members/use-workspace-member-updates';
-import NotificationsProvider from '@busypeople/ui/hooks/notifications/provider';
 import useNotifications from '@busypeople/ui/hooks/notifications/use';
-import PrivateChatsProvider from '@busypeople/ui/hooks/private-chats/provider';
-import RealtimeProvider from '@busypeople/ui/hooks/realtime/provider';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
-import type { ReferenceHref } from '@busypeople/ui/hooks/references/context';
-import ReferencesProvider from '@busypeople/ui/hooks/references/provider';
-import WorkHoursProvider from '@busypeople/ui/hooks/work-hours/provider';
-import WorkspaceSettingsProvider from '@busypeople/ui/hooks/workspace-settings/provider';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import useWorkspaceStateSync from '@busypeople/ui/hooks/workspace/use-state-sync';
@@ -115,49 +97,6 @@ import {
 
 const PROJECTS_REFRESH_INTERVAL_MS = 30_000;
 
-/** Where the chip of an item a document refers to leads. */
-const referenceHref: ReferenceHref = (kind, id, value) => {
-    switch (kind) {
-        case 'document': {
-            // Descriptions are shown in their task or milestone; comments
-            // can't be opened on their own.
-            const profile = (value as { profile?: string }).profile;
-            if (profile === 'comment') return null;
-            return profile && profile !== 'page'
-                ? `${documentPath(id)}/open`
-                : documentPath(id);
-        }
-        case 'folder':
-            return folderPath(id);
-        case 'project': {
-            const slug = (value as { slug?: string }).slug;
-            return slug ? projectPath(slug) : null;
-        }
-        case 'task': {
-            const number = (value as { number?: number }).number;
-            return number ? taskShortPath(number) : null;
-        }
-        case 'message': {
-            // A thread's reply opens in its thread.
-            const { chat, thread_root: root } = value as {
-                chat?: { id: string };
-                thread_root?: null | string;
-            };
-            if (!chat) return null;
-            // No message (a chat's reminder): the chat itself.
-            if (!id) return `/chats/${chat.id}`;
-            return root
-                ? `/chats/${chat.id}?message=${root}&thread=${root}`
-                : `/chats/${chat.id}?message=${id}`;
-        }
-        case 'event': {
-            const calendar = (value as { calendar?: null | string }).calendar;
-            return calendar ? eventPath(calendar, id) : null;
-        }
-        default:
-            return null;
-    }
-};
 const PROJECTS_VISIBLE_LIMIT = 3;
 
 /** The dashboard itself, inside the providers its menus read. */
@@ -796,46 +735,10 @@ const DashboardContent = ({
 
 const DashboardLayoutRoute = () => {
     const isWorkspaceAdmin = useIsWorkspaceAdmin();
-    // Chats follow the server: a workspace admin by membership only.
-    const isChatsAdmin = useIsWorkspaceAdmin({ instanceAdmins: false });
-    const navigate = useNavigate();
-    const manageEmoji = React.useCallback(
-        () => void navigate('/workspace/emoji'),
-        [navigate],
-    );
     return (
-        <RealtimeProvider>
-            <CustomEmojiProvider manage={manageEmoji}>
-                <E2EEProvider>
-                    <WorkspaceSettingsProvider>
-                        <WorkHoursProvider>
-                            <CalendarsProvider>
-                                <ChatsProvider workspaceAdmin={isChatsAdmin}>
-                                    <BackupProvider>
-                                        <PrivateChatsProvider>
-                                            <CallsProvider>
-                                                <ReferencesProvider
-                                                    href={referenceHref}
-                                                    linkComponent={RouterLink}
-                                                >
-                                                    <NotificationsProvider>
-                                                        <DashboardContent
-                                                            isWorkspaceAdmin={
-                                                                isWorkspaceAdmin
-                                                            }
-                                                        />
-                                                    </NotificationsProvider>
-                                                </ReferencesProvider>
-                                            </CallsProvider>
-                                        </PrivateChatsProvider>
-                                    </BackupProvider>
-                                </ChatsProvider>
-                            </CalendarsProvider>
-                        </WorkHoursProvider>
-                    </WorkspaceSettingsProvider>
-                </E2EEProvider>
-            </CustomEmojiProvider>
-        </RealtimeProvider>
+        <WorkspaceProviders>
+            <DashboardContent isWorkspaceAdmin={isWorkspaceAdmin} />
+        </WorkspaceProviders>
     );
 };
 

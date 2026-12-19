@@ -26,7 +26,7 @@ Guidance for AI coding agents working in this repository. The rules below always
 - **Forms:** React Hook Form, a Zod schema derived from the generated one (`@busypeople/server/zod/zod.gen`) and the `Form*` components of `@busypeople/ui/components/form`. Never `useState` for field values, validation or field errors (see the `forms` skill).
 - **User-facing text:** always through the `useI18N` functions, with string literals only.
 - **Product name:** write it `BusyPeople` in every text, translation, title, label and doc. Never "Busy People" or a lowercase "busypeople" (the `@busypeople/*` packages, domains and file names are identifiers, not text).
-- **Tests:** UI components and hooks are tested with `play` functions in colocated stories, never `*.test.tsx`. Plain Vitest `*.test.ts` is for non-UI logic only.
+- **Tests:** UI components and hooks are tested with `play` functions in colocated stories, never `*.test.tsx`. Plain Vitest `*.test.ts` is for non-UI logic only. One exception: what only `packages/app` can render (its roots, such as `WorkspaceRoot`, which no story in `packages/ui` can import) is tested in `*.browser.test.tsx` next to it, run by Vitest in headless Chromium (`browser` project of `packages/app/vitest.config.ts`).
 - **TypeScript:** `typescript` is TS 6 (`npm:@typescript/typescript6`, needed by typescript-eslint and Storybook) and `tsc` is TS 7 (`@typescript/native`). Never update `typescript` to 7.
 - **Before finishing:** run ESLint with `--fix` (it also applies Prettier: 4 spaces, single quotes) and `type-check` on every package you touched.
 

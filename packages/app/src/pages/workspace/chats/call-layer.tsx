@@ -99,9 +99,15 @@ function useThreadReplies(chatId?: string, messageId?: null | string) {
 
 /**
  * Calls over the whole dashboard: the call ringing for the user, and the
- * call they are in, kept while they move around the app.
+ * call they are in, kept while they move around the app. `layout="page"`:
+ * the call is the only content (the desktop's call window), full size.
  */
-export function CallLayer() {
+export function CallLayer({
+    layout = 'floating',
+}: {
+    /** Over the app (the corner panel), or the whole page. */
+    layout?: 'floating' | 'page';
+}) {
     const calls = useCalls();
     const { __ } = useI18N();
     const memberName = useMemberName();
@@ -324,6 +330,7 @@ export function CallLayer() {
                     ) : undefined
                 }
                 encryptedChat={activeChat?.visibility === 'private'}
+                layout={layout}
                 me={user?.id}
                 nameOf={nameOf}
                 side={callThread}

@@ -17,27 +17,9 @@ import {
     workspaceErrorRoutes,
 } from '@busypeople/app/router';
 import { PageLocation } from '@busypeople/app/router/page-location';
-import { isNullOrUndefined } from '@busypeople/lib/assertions/empty';
+import { type RouteSet, useRouteSet } from '@busypeople/app/router/route-set';
 import { Toaster } from '@busypeople/ui/components/sonner';
-import useAuth from '@busypeople/ui/hooks/auth/use';
-import useBPIsReady from '@busypeople/ui/hooks/bp/use-is-ready';
 import useLogger from '@busypeople/ui/hooks/logger/use';
-import type {
-    Workspace,
-    WorkspaceError,
-} from '@busypeople/ui/hooks/workspace/context';
-import useWorkspace from '@busypeople/ui/hooks/workspace/use';
-import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
-
-type RouteSet =
-    | 'account'
-    | 'admin'
-    | 'anonymous'
-    | 'authenticated'
-    | 'loading'
-    | 'locked'
-    | 'restricted'
-    | 'workspaceError';
 
 const routeSets: Record<RouteSet, RouteObject[]> = {
     account: accountRoutes,
@@ -49,32 +31,6 @@ const routeSets: Record<RouteSet, RouteObject[]> = {
     restricted: restrictedRoutes,
     workspaceError: workspaceErrorRoutes,
 };
-
-function getRouteSet(
-    ready: boolean,
-    session?: unknown,
-    instanceAdmin?: boolean,
-    workspace?: Workspace,
-    workspaceError?: WorkspaceError,
-    locked?: boolean,
-    restricted?: boolean,
-): RouteSet {
-    // Checked first: an unresolved workspace never becomes ready.
-    if (workspaceError) return 'workspaceError';
-    if (!ready) return 'loading';
-    if (!session) return 'anonymous';
-    // A second factor to add before anything else.
-    if (restricted) return 'restricted';
-    if (isNullOrUndefined(workspace)) {
-        // The instance's address (`admin.<app domain>`): the instance pages
-        // for its admins, the account page (workspaces, exports) for
-        // everyone else.
-        return instanceAdmin ? 'admin' : 'account';
-    }
-    // Signed in to a locked workspace: one page, nothing else loaded.
-    if (locked) return 'locked';
-    return 'authenticated';
-}
 
 // The route sets of a signed-in user.
 const SIGNED_IN: ReadonlySet<RouteSet> = new Set<RouteSet>([
@@ -97,22 +53,9 @@ function isSignedOutPage(pathname: string): boolean {
 }
 
 export function App() {
-    const { restricted, session, user } = useAuth();
-    const ready = useBPIsReady();
-    const { error: workspaceError, workspace } = useWorkspace();
-    const { locked } = useWorkspaceState();
     const { getLogger } = useLogger();
     const { routing } = usePlatform();
-
-    const routeSet = getRouteSet(
-        ready,
-        session,
-        user?.instance_admin,
-        workspace,
-        workspaceError,
-        locked,
-        restricted,
-    );
+    const routeSet = useRouteSet();
 
     const previousSet = useRef(routeSet);
     const router = useMemo(() => {

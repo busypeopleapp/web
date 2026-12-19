@@ -17,6 +17,7 @@ import useAuth from '@busypeople/ui/hooks/auth/use';
 import CallsContext, {
     type CallKind,
     type IActiveCall,
+    type ICallElsewhere,
     type ICallsValue,
     type IEventCall,
 } from '@busypeople/ui/hooks/calls/context';
@@ -45,13 +46,37 @@ const ENDED_GRACE_MS = 3_000;
 /** Where a call belongs: its chat, or its calendar event. */
 type CallPlace = { chatId: string; event?: undefined } | { event: IEventCall };
 
+interface ICallsProviderProps extends React.PropsWithChildren {
+    /**
+     * Runs the calls somewhere else than this page (the desktop's call
+     * window): joining, starting and answering go there, no device opened
+     * here. Absent: they run here.
+     */
+    openCall?: (call: ICallElsewhere) => void;
+    /**
+     * Whether calls ring here: `false`, no ringtone, no blinking title, and
+     * `incoming` stays null (the desktop's call window: they ring in its
+     * main window).
+     *
+     * @defaultValue true
+     */
+    ring?: boolean;
+}
+
+/** A chat's current call, as the server says: none, or unknown (failed). */
+type CurrentCall = Call | null | undefined;
+
 /**
  * Calls of the workspace's chats (§8 of the chats contract): the ones
  * going on, the one ringing for the user (with a ringtone and a blinking
  * tab title), and the one this tab is in (see `useCallSession`), a chat's
  * or a calendar event's.
  */
-export default function CallsProvider({ children }: React.PropsWithChildren) {
+export default function CallsProvider({
+    children,
+    openCall,
+    ring = true,
+}: ICallsProviderProps) {
     const { calendars: calendarsAPI, chats: api } = useAPI();
     const { user } = useAuth();
     const { workspace } = useWorkspace();
@@ -201,6 +226,7 @@ export default function CallsProvider({ children }: React.PropsWithChildren) {
             if (event.type === 'call.declined' || !call?.id) return;
             // Rings while it should, here; stops otherwise.
             const rings =
+                ring &&
                 shouldRing(call, me) &&
                 !dismissed.current.has(call.id) &&
                 current()?.call.id !== call.id;
@@ -209,7 +235,7 @@ export default function CallsProvider({ children }: React.PropsWithChildren) {
             );
             update(call, !!call.ended_at || event.type === 'call.ended');
         });
-    }, [current, me, subscribe, update, workspaceId]);
+    }, [current, me, ring, subscribe, update, workspaceId]);
 
     // Follows the event's call this tab is in: identifiers only, so who is
     // in it is read again.
@@ -277,51 +303,74 @@ export default function CallsProvider({ children }: React.PropsWithChildren) {
         };
     }, [__, incoming, notificationsVolume]);
 
-    const refresh = React.useCallback(
-        (chatId: string) => {
-            if (!workspaceId) return;
-            const none = () =>
+    /** Reads a chat's current call, and keeps it in `ongoing`. */
+    const readCurrent = React.useCallback(
+        async (chatId: string): Promise<CurrentCall> => {
+            if (!workspaceId) return undefined;
+            const none = () => {
                 setOngoing((calls) =>
                     applyCallEvent(calls, chatId, { type: 'call.ended' }),
                 );
-            api.chatsIdCallsCurrentGet(workspaceId, chatId)
-                .then((res) => {
-                    // `204`: no call going on.
-                    if (res.status === 204 || !res.data?.id) {
-                        none();
-                        return;
-                    }
-                    setOngoing((calls) =>
-                        applyCallEvent(calls, chatId, {
-                            data: res.data,
-                            type: 'call.updated',
-                        }),
-                    );
-                })
-                .catch((err: unknown) => {
-                    // Not found (an older server's "none"); other failures
-                    // leave what is known.
-                    if (
-                        (err as { response?: { status?: number } } | null)
-                            ?.response?.status === 404
-                    ) {
-                        none();
-                    } else {
-                        logger.debug(
-                            'could not read the current call',
-                            describeError(err),
-                        );
-                    }
-                });
+                return null;
+            };
+            try {
+                const res = await api.chatsIdCallsCurrentGet(
+                    workspaceId,
+                    chatId,
+                );
+                // `204`: no call going on.
+                if (res.status === 204 || !res.data?.id) return none();
+                setOngoing((calls) =>
+                    applyCallEvent(calls, chatId, {
+                        data: res.data,
+                        type: 'call.updated',
+                    }),
+                );
+                return res.data;
+            } catch (err) {
+                // Not found (an older server's "none"); other failures
+                // leave what is known.
+                if (
+                    (err as { response?: { status?: number } } | null)?.response
+                        ?.status === 404
+                ) {
+                    return none();
+                }
+                logger.debug(
+                    'could not read the current call',
+                    describeError(err),
+                );
+                return undefined;
+            }
         },
         [api, logger, workspaceId],
+    );
+
+    const refresh = React.useCallback(
+        (chatId: string) => void readCurrent(chatId),
+        [readCurrent],
     );
 
     const join = React.useCallback(
         async (chatId: string, kind: CallKind) => {
             if (!workspaceId) return;
+            // Run elsewhere: nothing opened here.
+            if (openCall) {
+                openCall({ chat: chatId, kind });
+                return;
+            }
             if (current()) await leave();
-            const going = ongoing.get(chatId);
+            // Unknown here (a fresh page: the desktop's call window): read,
+            // so the one going on is joined rather than another started.
+            // Can't tell: started, as the server decides.
+            const going =
+                ongoing.get(chatId) ?? (await readCurrent(chatId)) ?? null;
+            if (going) {
+                // Joined: it rings no more here (the others' devices stop
+                // once the server has the user in it).
+                dismissed.current.add(going.id);
+                setIncoming((known) => (known?.id === going.id ? null : known));
+            }
             const callKind = going?.kind ?? kind;
             // The choices first: nobody rings while the user picks.
             const prepared = await prepare(callKind, true);
@@ -363,7 +412,9 @@ export default function CallsProvider({ children }: React.PropsWithChildren) {
             enter,
             leave,
             ongoing,
+            openCall,
             prepare,
+            readCurrent,
             say,
             workspaceId,
         ],
@@ -372,6 +423,11 @@ export default function CallsProvider({ children }: React.PropsWithChildren) {
     const joinEvent = React.useCallback(
         async (event: IEventCall, kind: CallKind) => {
             if (!workspaceId) return;
+            // Run elsewhere: nothing opened here.
+            if (openCall) {
+                openCall({ event, kind });
+                return;
+            }
             const known = current()?.target.event;
             // In it already.
             if (known && isSameEventCall(known, event)) return;
@@ -402,6 +458,7 @@ export default function CallsProvider({ children }: React.PropsWithChildren) {
             discard,
             enter,
             leave,
+            openCall,
             prepare,
             say,
             workspaceId,
@@ -415,6 +472,12 @@ export default function CallsProvider({ children }: React.PropsWithChildren) {
             const chatId = call?.chat;
             if (!chatId || !workspaceId) return;
             setIncoming(null);
+            // Answered elsewhere: it rings no more here.
+            if (openCall) {
+                dismissed.current.add(call.id);
+                openCall({ answer: call.id, chat: chatId, kind });
+                return;
+            }
             if (current()) await leave();
             const prepared = await prepare(kind, true);
             // Given up while choosing: it rings no more here.
@@ -448,6 +511,7 @@ export default function CallsProvider({ children }: React.PropsWithChildren) {
             enter,
             incoming,
             leave,
+            openCall,
             prepare,
             say,
             workspaceId,
