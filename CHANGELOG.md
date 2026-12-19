@@ -10,8 +10,21 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Feat
 
+#### app
+- run several workspaces in one page (#20) ([9719202](https://github.com/busypeopleapp/web/commit/97192027b9ca7ed5ee4a2d08b7600feb388d69f6))
+
+#### documentation
+- run several workspaces in one page (#20) ([9719202](https://github.com/busypeopleapp/web/commit/97192027b9ca7ed5ee4a2d08b7600feb388d69f6))
+
 #### lib
+- run several workspaces in one page (#20) ([9719202](https://github.com/busypeopleapp/web/commit/97192027b9ca7ed5ee4a2d08b7600feb388d69f6))
 - run the time zones and the key backup in React Native (#19) ([2039ff3](https://github.com/busypeopleapp/web/commit/2039ff3b719958bfa95b0f5a2c3cb909cdcc6909))
+
+#### tooling
+- run several workspaces in one page (#20) ([9719202](https://github.com/busypeopleapp/web/commit/97192027b9ca7ed5ee4a2d08b7600feb388d69f6))
+
+#### ui
+- run several workspaces in one page (#20) ([9719202](https://github.com/busypeopleapp/web/commit/97192027b9ca7ed5ee4a2d08b7600feb388d69f6))
 
 
 <a name="v1.5.0"></a>
