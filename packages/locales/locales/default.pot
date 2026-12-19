@@ -8,19 +8,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: packages/app/src/layouts/admin-dashboard.tsx:47
-#: packages/app/src/layouts/dashboard.tsx:578
+#: packages/app/src/layouts/dashboard.tsx:582
 msgctxt "navigation"
 msgid "Settings"
 msgstr ""
 
 #: packages/app/src/layouts/admin-dashboard.tsx:54
-#: packages/app/src/layouts/dashboard.tsx:585
+#: packages/app/src/layouts/dashboard.tsx:589
 msgctxt "navigation-utilities"
 msgid "Preferences"
 msgstr ""
 
 #: packages/app/src/layouts/admin-dashboard.tsx:67
-#: packages/app/src/layouts/dashboard.tsx:619
+#: packages/app/src/layouts/dashboard.tsx:623
 msgctxt "navigation-settings"
 msgid "Account"
 msgstr ""
@@ -90,150 +90,150 @@ msgctxt "navigation-instance"
 msgid "Users"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:416
+#: packages/app/src/layouts/dashboard.tsx:420
 msgctxt "navigation-workspace"
 msgid "More in this group"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:435
+#: packages/app/src/layouts/dashboard.tsx:439
 msgctxt "navigation-workspace"
 msgid "All projects"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:441
+#: packages/app/src/layouts/dashboard.tsx:445
 msgctxt "navigation-workspace"
 msgid "Project groups"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:447
+#: packages/app/src/layouts/dashboard.tsx:451
 msgctxt "navigation-workspace"
 msgid "Create project"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:459
+#: packages/app/src/layouts/dashboard.tsx:463
 #: packages/app/src/layouts/palette/use-palette-host.tsx:787
 msgctxt "navigation-workspace"
 msgid "Projects"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:467
+#: packages/app/src/layouts/dashboard.tsx:471
 msgctxt "navigation-workspace"
 msgid "Other projects"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:471
+#: packages/app/src/layouts/dashboard.tsx:475
 msgctxt "navigation-workspace"
 msgid "My Projects"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:491
+#: packages/app/src/layouts/dashboard.tsx:495
 msgctxt "navigation-workspace"
 msgid "Archived (%s)"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:506
-#: packages/app/src/layouts/dashboard.tsx:535
+#: packages/app/src/layouts/dashboard.tsx:510
+#: packages/app/src/layouts/dashboard.tsx:539
 msgctxt "navigation"
 msgid "Overview"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:513
+#: packages/app/src/layouts/dashboard.tsx:517
 msgctxt "navigation"
 msgid "Home"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:525
+#: packages/app/src/layouts/dashboard.tsx:529
 msgctxt "navigation"
 msgid "Inbox"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:532
+#: packages/app/src/layouts/dashboard.tsx:536
 msgctxt "navigation"
 msgid "My reminders"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:545
+#: packages/app/src/layouts/dashboard.tsx:549
 #: packages/app/src/layouts/palette/use-palette-host.tsx:410
 msgctxt "navigation-workspace"
 msgid "Documents"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:595
+#: packages/app/src/layouts/dashboard.tsx:599
 msgctxt "navigation-settings"
 msgid "Encryption"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:600
+#: packages/app/src/layouts/dashboard.tsx:604
 msgctxt "navigation-settings"
 msgid "Calls"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:610
+#: packages/app/src/layouts/dashboard.tsx:614
 msgctxt "navigation-settings"
 msgid "Connected apps"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:626
+#: packages/app/src/layouts/dashboard.tsx:630
 msgctxt "navigation-settings"
 msgid "Custom emoji"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:629
+#: packages/app/src/layouts/dashboard.tsx:633
 msgctxt "navigation-settings"
 msgid "Workspace"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:651
+#: packages/app/src/layouts/dashboard.tsx:655
 msgctxt "navigation"
 msgid "Workspace"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:659
+#: packages/app/src/layouts/dashboard.tsx:663
 msgctxt "navigation-workspace-admin"
 msgid "Settings"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:668
+#: packages/app/src/layouts/dashboard.tsx:672
 msgctxt "navigation-workspace-admin"
 msgid "Members"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:677
+#: packages/app/src/layouts/dashboard.tsx:681
 msgctxt "navigation-workspace-admin"
 msgid "External people"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:686
+#: packages/app/src/layouts/dashboard.tsx:690
 msgctxt "navigation-workspace-admin"
 msgid "Groups"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:695
+#: packages/app/src/layouts/dashboard.tsx:699
 msgctxt "navigation-workspace-admin"
 msgid "Integrations"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:704
+#: packages/app/src/layouts/dashboard.tsx:708
 msgctxt "navigation-workspace-admin"
 msgid "Pages to read first"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:710
+#: packages/app/src/layouts/dashboard.tsx:714
 msgctxt "navigation-workspace-admin"
 msgid "Workspace"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:718
+#: packages/app/src/layouts/dashboard.tsx:722
 msgctxt "navigation-workspace-admin"
 msgid "Domains"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:727
+#: packages/app/src/layouts/dashboard.tsx:731
 msgctxt "navigation-workspace-admin"
 msgid "Identity providers"
 msgstr ""
 
-#: packages/app/src/layouts/dashboard.tsx:733
+#: packages/app/src/layouts/dashboard.tsx:737
 msgctxt "navigation-workspace-admin"
 msgid "Sign-in"
 msgstr ""
@@ -402,7 +402,7 @@ msgstr ""
 
 #: packages/app/src/pages/account/index.tsx:176
 #: packages/app/src/layouts/admin-dashboard.tsx:59
-#: packages/app/src/layouts/dashboard.tsx:590
+#: packages/app/src/layouts/dashboard.tsx:594
 msgctxt "navigation-settings"
 msgid "Security"
 msgstr ""
@@ -3014,7 +3014,7 @@ msgid "How BusyPeople looks on this device."
 msgstr ""
 
 #: packages/app/src/pages/common/preferences/appearance.tsx:131
-#: packages/app/src/pages/common/preferences/index.tsx:44
+#: packages/app/src/pages/common/preferences/index.tsx:51
 msgid "Appearance"
 msgstr ""
 
@@ -3042,6 +3042,10 @@ msgstr ""
 msgid "The button at the end of a page’s header changes it too."
 msgstr ""
 
+#: packages/app/src/pages/common/preferences/device-notifications.tsx:16
+msgid "New notifications, shown by your system while BusyPeople is in the background."
+msgstr ""
+
 #: packages/app/src/pages/common/preferences/emails.tsx:61
 msgid "Enter a time like 08:00."
 msgstr ""
@@ -3059,7 +3063,7 @@ msgid "What you missed in this workspace, sent to you by email. Never while you�
 msgstr ""
 
 #: packages/app/src/pages/common/preferences/emails.tsx:131
-#: packages/app/src/pages/common/preferences/index.tsx:46
+#: packages/app/src/pages/common/preferences/index.tsx:56
 msgid "Notification emails"
 msgstr ""
 
@@ -3138,42 +3142,42 @@ msgstr ""
 msgid "To change them, ask a workspace admin."
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/index.tsx:30
+#: packages/app/src/pages/common/preferences/index.tsx:37
 msgid "How BusyPeople looks, speaks and reaches you."
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/index.tsx:31
+#: packages/app/src/pages/common/preferences/index.tsx:38
 #: packages/app/src/pages/common/preferences/more.tsx:32
 msgid "Preferences"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/index.tsx:35
+#: packages/app/src/pages/common/preferences/index.tsx:42
 #: packages/app/src/pages/common/preferences/summary.tsx:72
 msgctxt "preferences-section"
 msgid "Summary"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/index.tsx:39
+#: packages/app/src/pages/common/preferences/index.tsx:46
 #: packages/app/src/pages/common/preferences/picture.tsx:49
 #: packages/app/src/pages/common/preferences/picture.tsx:87
 msgid "Your picture"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/index.tsx:41
+#: packages/app/src/pages/common/preferences/index.tsx:48
 msgid "Your position"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/index.tsx:45
+#: packages/app/src/pages/common/preferences/index.tsx:52
 #: packages/app/src/pages/common/preferences/region.tsx:84
 msgid "Language and region"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/index.tsx:47
+#: packages/app/src/pages/common/preferences/index.tsx:57
 #: packages/app/src/pages/common/preferences/more.tsx:62
 msgid "More settings"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/index.tsx:54
+#: packages/app/src/pages/common/preferences/index.tsx:64
 #: packages/app/src/pages/common/erase-my-data/section.tsx:25
 msgctxt "preferences-section"
 msgid "Danger zone"
@@ -7727,7 +7731,7 @@ msgid "Finish setting up"
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/today.tsx:74
-#: packages/app/src/layouts/dashboard.tsx:616
+#: packages/app/src/layouts/dashboard.tsx:620
 msgid "Restart setup"
 msgstr ""
 
@@ -8729,7 +8733,7 @@ msgid "You can still export your data, or leave it for good and delete your data
 msgstr ""
 
 #: packages/app/src/pages/workspace/locked/locked.tsx:94
-#: packages/app/src/pages/common/preferences/index.tsx:51
+#: packages/app/src/pages/common/preferences/index.tsx:61
 #: packages/app/src/pages/common/exports/section.tsx:40
 #: packages/app/src/pages/common/exports/section.tsx:60
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:209
@@ -8750,7 +8754,7 @@ msgstr ""
 #: packages/app/src/pages/admin/users/inspector.tsx:774
 #: packages/app/src/pages/account/index.tsx:163
 #: packages/app/src/layouts/admin-dashboard.tsx:64
-#: packages/app/src/layouts/dashboard.tsx:605
+#: packages/app/src/layouts/dashboard.tsx:609
 msgctxt "navigation-settings"
 msgid "My exports"
 msgstr ""
@@ -8763,7 +8767,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/locked/locked.tsx:127
 #: packages/app/src/pages/account/index.tsx:185
 #: packages/app/src/layouts/admin-dashboard.tsx:73
-#: packages/app/src/layouts/dashboard.tsx:636
+#: packages/app/src/layouts/dashboard.tsx:640
 #: packages/app/src/layouts/log-out-dialog.tsx:46
 msgid "Log out"
 msgstr ""
@@ -12284,7 +12288,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/pulse/pulse.tsx:70
 #: packages/app/src/pages/workspace/pulse/welcome-dialog.tsx:81
-#: packages/app/src/layouts/dashboard.tsx:518
+#: packages/app/src/layouts/dashboard.tsx:522
 msgctxt "navigation"
 msgid "Pulse"
 msgstr ""
@@ -13784,7 +13788,7 @@ msgid "Microphone level"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-panel.tsx:132
-#: packages/ui/src/components/ui/notification-item.tsx:445
+#: packages/ui/src/components/ui/notification-item.tsx:535
 #: packages/ui/src/components/ui/page-decision.tsx:128
 msgid "%s (external)"
 msgstr ""
@@ -15390,6 +15394,18 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
+#: packages/ui/src/components/ui/device-notifications-switch.tsx:70
+msgid "Show notifications on this device"
+msgstr ""
+
+#: packages/ui/src/components/ui/device-notifications-switch.tsx:74
+msgid "Your browser blocks notifications from BusyPeople: allow them in its site settings, then reload the page."
+msgstr ""
+
+#: packages/ui/src/components/ui/device-notifications-switch.tsx:77
+msgid "New notifications show outside the page while you are in another tab or app."
+msgstr ""
+
 #: packages/ui/src/components/ui/document.tsx:118
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:673
 msgid "Saving…"
@@ -15687,7 +15703,7 @@ msgid "Request changes"
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-call.tsx:57
-#: packages/ui/src/components/ui/notification-item.tsx:43
+#: packages/ui/src/components/ui/notification-item.tsx:49
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:690
 msgid "Someone"
 msgstr ""
@@ -15838,7 +15854,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/guest-entry.tsx:367
 #: packages/app/src/pages/common/preferences/identity.tsx:126
-#: packages/app/src/pages/common/preferences/index.tsx:40
+#: packages/app/src/pages/common/preferences/index.tsx:47
 msgid "Your name"
 msgstr ""
 
@@ -15941,12 +15957,12 @@ msgid "Confirm my answer"
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-page.tsx:97
-#: packages/ui/src/components/ui/notification-item.tsx:369
-#: packages/ui/src/components/ui/notification-item.tsx:410
-#: packages/ui/src/components/ui/notification-item.tsx:442
-#: packages/ui/src/components/ui/notification-item.tsx:481
-#: packages/ui/src/components/ui/notification-item.tsx:564
-#: packages/ui/src/components/ui/notification-item.tsx:600
+#: packages/ui/src/components/ui/notification-item.tsx:452
+#: packages/ui/src/components/ui/notification-item.tsx:496
+#: packages/ui/src/components/ui/notification-item.tsx:532
+#: packages/ui/src/components/ui/notification-item.tsx:575
+#: packages/ui/src/components/ui/notification-item.tsx:666
+#: packages/ui/src/components/ui/notification-item.tsx:703
 #: packages/ui/src/components/ui/reference-chip.tsx:221
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:331
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:961
@@ -17311,8 +17327,10 @@ msgstr[1] ""
 #: packages/ui/src/components/ui/notification-bell.tsx:69
 #: packages/ui/src/components/ui/notification-bell.tsx:134
 #: packages/app/src/pages/workspace/chats/details/index.tsx:101
+#: packages/app/src/pages/common/preferences/device-notifications.tsx:20
 #: packages/app/src/pages/common/preferences/emails.tsx:154
 #: packages/app/src/pages/common/preferences/emails.tsx:159
+#: packages/app/src/pages/common/preferences/index.tsx:54
 msgid "Notifications"
 msgstr ""
 
@@ -17329,207 +17347,207 @@ msgstr ""
 msgid "See all notifications"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:154
+#: packages/ui/src/components/ui/notification-item.tsx:225
 msgid "%s asks for more access: approve its update"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:155
+#: packages/ui/src/components/ui/notification-item.tsx:226
 msgid "An integration asks for more access: approve its update"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:159
+#: packages/ui/src/components/ui/notification-item.tsx:230
 msgid "The manifest of %s can’t be read"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:160
+#: packages/ui/src/components/ui/notification-item.tsx:231
 msgid "An integration’s manifest can’t be read"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:164
+#: packages/ui/src/components/ui/notification-item.tsx:235
 msgid "%s changed its terms, privacy policy, license or publisher"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:168
+#: packages/ui/src/components/ui/notification-item.tsx:239
 msgid "An integration changed its terms, privacy policy, license or publisher"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:174
+#: packages/ui/src/components/ui/notification-item.tsx:245
 msgid "The webhook of %s failed for a day and was paused"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:175
+#: packages/ui/src/components/ui/notification-item.tsx:246
 msgid "An integration’s webhook failed for a day and was paused"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:203
+#: packages/ui/src/components/ui/notification-item.tsx:275
 msgid "Your data export failed"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:204
+#: packages/ui/src/components/ui/notification-item.tsx:276
 msgid "Your data export is ready"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:227
+#: packages/ui/src/components/ui/notification-item.tsx:300
 msgid "%s removed your profile picture"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:228
+#: packages/ui/src/components/ui/notification-item.tsx:301
 msgid "Your profile picture was removed"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:230
+#: packages/ui/src/components/ui/notification-item.tsx:303
 msgid "%s changed your profile picture"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:231
+#: packages/ui/src/components/ui/notification-item.tsx:304
 msgid "Your profile picture was changed"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:249
+#: packages/ui/src/components/ui/notification-item.tsx:323
 msgid "%s deleted your emoji :%s:"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:366
+#: packages/ui/src/components/ui/notification-item.tsx:449
 msgid "a deleted document"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:368
+#: packages/ui/src/components/ui/notification-item.tsx:451
 msgid "a document you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:375
+#: packages/ui/src/components/ui/notification-item.tsx:458
 msgid "%s mentioned you in a task"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:377
+#: packages/ui/src/components/ui/notification-item.tsx:460
 msgid "%s mentioned you in a milestone"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:379
+#: packages/ui/src/components/ui/notification-item.tsx:462
 msgid "%s mentioned you in a comment"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:380
+#: packages/ui/src/components/ui/notification-item.tsx:463
 msgid "%s mentioned you in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:407
-#: packages/ui/src/components/ui/notification-item.tsx:439
-#: packages/ui/src/components/ui/notification-item.tsx:478
-#: packages/ui/src/components/ui/notification-item.tsx:597
+#: packages/ui/src/components/ui/notification-item.tsx:493
+#: packages/ui/src/components/ui/notification-item.tsx:529
+#: packages/ui/src/components/ui/notification-item.tsx:572
+#: packages/ui/src/components/ui/notification-item.tsx:700
 msgid "a deleted page"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:409
-#: packages/ui/src/components/ui/notification-item.tsx:441
-#: packages/ui/src/components/ui/notification-item.tsx:480
-#: packages/ui/src/components/ui/notification-item.tsx:599
+#: packages/ui/src/components/ui/notification-item.tsx:495
+#: packages/ui/src/components/ui/notification-item.tsx:531
+#: packages/ui/src/components/ui/notification-item.tsx:574
+#: packages/ui/src/components/ui/notification-item.tsx:702
 msgid "a page you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:420
+#: packages/ui/src/components/ui/notification-item.tsx:510
 msgid "%s updated %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:458
+#: packages/ui/src/components/ui/notification-item.tsx:552
 msgid "%s asked for changes to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:459
+#: packages/ui/src/components/ui/notification-item.tsx:553
 #: packages/app/src/pages/workspace/pulse/activity.tsx:107
 msgid "%s approved %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:495
+#: packages/ui/src/components/ui/notification-item.tsx:593
 msgid "%s commented in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:519
+#: packages/ui/src/components/ui/notification-item.tsx:617
 msgid "a deleted task"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:521
+#: packages/ui/src/components/ui/notification-item.tsx:619
 msgid "a task you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:522
+#: packages/ui/src/components/ui/notification-item.tsx:620
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:276
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:500
 msgid "#%1$d %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:534
+#: packages/ui/src/components/ui/notification-item.tsx:636
 msgid "%1$s mentioned you in a comment on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:536
+#: packages/ui/src/components/ui/notification-item.tsx:638
 msgid "%1$s commented on %2$s, assigned to you"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:538
+#: packages/ui/src/components/ui/notification-item.tsx:640
 msgid "%1$s commented on %2$s, which you created"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:540
+#: packages/ui/src/components/ui/notification-item.tsx:642
 msgid "%1$s replied in a thread you follow on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:545
+#: packages/ui/src/components/ui/notification-item.tsx:647
 msgid "%1$s commented on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:561
+#: packages/ui/src/components/ui/notification-item.tsx:663
 msgid "A deleted page was due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:563
+#: packages/ui/src/components/ui/notification-item.tsx:665
 msgid "A page you can't see is due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:564
+#: packages/ui/src/components/ui/notification-item.tsx:666
 msgid "%s is due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:611
+#: packages/ui/src/components/ui/notification-item.tsx:715
 msgid "Reminder: %s in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:634
+#: packages/ui/src/components/ui/notification-item.tsx:739
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:548
 msgid "a chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:637
-#: packages/ui/src/components/ui/notification-item.tsx:814
+#: packages/ui/src/components/ui/notification-item.tsx:742
+#: packages/ui/src/components/ui/notification-item.tsx:936
 msgid "%s reminds you: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:639
+#: packages/ui/src/components/ui/notification-item.tsx:744
 msgid "%s reminds you about a message"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:640
+#: packages/ui/src/components/ui/notification-item.tsx:745
 msgid "%s reminds you, from %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:642
-#: packages/ui/src/components/ui/notification-item.tsx:815
+#: packages/ui/src/components/ui/notification-item.tsx:747
+#: packages/ui/src/components/ui/notification-item.tsx:937
 msgid "Reminder: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:644
+#: packages/ui/src/components/ui/notification-item.tsx:749
 msgid "Reminder about a message"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:645
+#: packages/ui/src/components/ui/notification-item.tsx:750
 msgid "Reminder from %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:676
+#: packages/ui/src/components/ui/notification-item.tsx:786
 msgid "a deleted event"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:678
+#: packages/ui/src/components/ui/notification-item.tsx:788
 #: packages/app/src/pages/workspace/home/blocks.tsx:385
 #: packages/app/src/pages/workspace/home/today-card.tsx:242
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:48
@@ -17537,31 +17555,31 @@ msgstr ""
 msgid "(No title)"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:709
+#: packages/ui/src/components/ui/notification-item.tsx:820
 msgid "%s invited you to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:734
+#: packages/ui/src/components/ui/notification-item.tsx:845
 msgid "%s on %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:744
+#: packages/ui/src/components/ui/notification-item.tsx:855
 msgid "%s accepted %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:746
+#: packages/ui/src/components/ui/notification-item.tsx:857
 msgid "%s declined %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:747
+#: packages/ui/src/components/ui/notification-item.tsx:858
 msgid "%s answered maybe to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:774
+#: packages/ui/src/components/ui/notification-item.tsx:890
 msgid "A guest"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:795
+#: packages/ui/src/components/ui/notification-item.tsx:912
 msgid "%s is waiting in the call of %s"
 msgstr ""
 
@@ -20471,7 +20489,7 @@ msgid "Deleted user"
 msgstr ""
 
 #: packages/ui/src/hooks/members/use-member.tsx:375
-#: packages/ui/src/components/ui/notification-item.tsx:42
+#: packages/ui/src/components/ui/notification-item.tsx:48
 #: packages/ui/src/components/ui/reference-chip.tsx:94
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:689
 #: packages/ui/src/components/ui/user.tsx:541

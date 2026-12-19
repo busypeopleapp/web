@@ -1,4 +1,10 @@
-import type { ReactNode } from 'react';
+import {
+    createContext,
+    useCallback,
+    useContext,
+    useEffect,
+    useRef,
+} from 'react';
 
 import { eventPeekHref } from '@busypeople/lib/calendars/event-peek';
 import { blockHash } from '@busypeople/lib/documents/blocks';
@@ -42,6 +48,71 @@ function actorLabel(
     if (!id || actor?.deleted) return __('Former member');
     return (actor && nameOf(actor)) || __('Someone');
 }
+
+/**
+ * Whether an item named by id is still being read: a reference is
+ * undefined until the server said what it is.
+ */
+function unresolved(id: null | string | undefined, item: unknown): boolean {
+    return !!id && item === undefined;
+}
+
+/**
+ * Set by `NotificationText`: rows give it their text (and whether it still
+ * waits for what it names) instead of rendering.
+ */
+const TextSinkContext = createContext<
+    ((text: string, pending: boolean) => void) | null
+>(null);
+
+/** How long a text waits for what it names before it is given as it is. */
+const TEXT_WAIT = 3000;
+
+/**
+ * A notification's text, as its row in the bell shows it, given once to
+ * `onText` and rendering nothing: once what it names (who, which page…)
+ * is read, or after a few seconds with what is known by then. Kinds the
+ * client doesn't know give nothing.
+ */
+export function NotificationText({
+    notification,
+    onText,
+}: {
+    notification: Notification;
+    onText: (text: string) => void;
+}) {
+    const latest = useRef<null | string>(null);
+    const given = useRef(false);
+    const callback = useRef(onText);
+    useEffect(() => {
+        callback.current = onText;
+    }, [onText]);
+    const give = useCallback((text: string) => {
+        if (given.current) return;
+        given.current = true;
+        callback.current(text);
+    }, []);
+    const sink = useCallback(
+        (text: string, pending: boolean) => {
+            latest.current = text;
+            if (!pending) give(text);
+        },
+        [give],
+    );
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            if (latest.current !== null) give(latest.current);
+        }, TEXT_WAIT);
+        return () => window.clearTimeout(timer);
+    }, [give]);
+    return (
+        <TextSinkContext.Provider value={sink}>
+            <NotificationItem notification={notification} onOpen={noop} />
+        </TextSinkContext.Provider>
+    );
+}
+
+function noop() {}
 
 interface INotificationItemProps {
     notification: Notification;
@@ -138,7 +209,7 @@ function IntegrationNotice({ notification, onOpen }: INotificationItemProps) {
     const id = notificationTarget(notification.data, 'integration');
     const workspaceId = workspace?.id;
     // Its name, while it's still there.
-    const { data } = useAPIQuery(
+    const { data, loading } = useAPIQuery(
         () =>
             id && workspaceId
                 ? api.integrationsIdGet(workspaceId, id)
@@ -184,6 +255,7 @@ function IntegrationNotice({ notification, onOpen }: INotificationItemProps) {
                     : '/workspace/integrations'
             }
             notification={notification}
+            pending={!!id && loading}
             onOpen={onOpen}
         >
             {text}
@@ -220,6 +292,7 @@ function PictureChanged({ notification, onOpen }: INotificationItemProps) {
         <Row
             href="/preferences#picture"
             notification={notification}
+            pending={unresolved(notification.actor, actor)}
             onOpen={onOpen}
         >
             {removed
@@ -244,6 +317,7 @@ function EmojiDeleted({ notification, onOpen }: INotificationItemProps) {
         <Row
             href="/workspace/emoji"
             notification={notification}
+            pending={unresolved(notification.actor, actor)}
             onOpen={onOpen}
         >
             {__('%s deleted your emoji :%s:', who, shortcode)}
@@ -261,17 +335,26 @@ function Row({
     notification,
     onClick,
     onOpen,
+    pending = false,
 }: {
-    children: ReactNode;
+    children: string;
     href: null | string;
     notification: Notification;
     onClick?: () => void;
     onOpen: INotificationItemProps['onOpen'];
+    /** What the text names is still being read (for `NotificationText`). */
+    pending?: boolean;
 }) {
     const { linkComponent: Link } = useReferences();
+    const sink = useContext(TextSinkContext);
     const unread = !notification.read_at;
     const ago = useRelativeTime();
     const when = ago(notification.created_at);
+    useEffect(() => {
+        sink?.(children, pending);
+    }, [children, pending, sink]);
+    // Its text only, for a notification outside the app.
+    if (sink) return null;
     const className = cn(
         'flex',
         'gap-2',
@@ -384,6 +467,9 @@ function DocumentMention({ notification, onOpen }: INotificationItemProps) {
         <Row
             href={target ? `${target}${blockHash(block)}` : null}
             notification={notification}
+            pending={
+                unresolved(documentId, document) || unresolved(actorId, actor)
+            }
             onOpen={onOpen}
         >
             {text}
@@ -415,6 +501,10 @@ function DocumentUpdated({ notification, onOpen }: INotificationItemProps) {
         <Row
             href={target ? `${target}?history=1` : null}
             notification={notification}
+            pending={
+                unresolved(documentId, document) ||
+                unresolved(notification.actor, actor)
+            }
             onOpen={onOpen}
         >
             {__('%s updated %s', who, name)}
@@ -452,6 +542,10 @@ function DocumentApproval({ notification, onOpen }: INotificationItemProps) {
                     : null
             }
             notification={notification}
+            pending={
+                unresolved(documentId, document) ||
+                (!guest && unresolved(notification.actor, actor))
+            }
             onOpen={onOpen}
         >
             {decision === 'changes_requested'
@@ -490,6 +584,10 @@ function DocumentComment({ notification, onOpen }: INotificationItemProps) {
                     : target
             }
             notification={notification}
+            pending={
+                unresolved(documentId, document) ||
+                unresolved(notification.actor, actor)
+            }
             onOpen={onOpen}
         >
             {__('%s commented in %s', who, name)}
@@ -528,6 +626,10 @@ function TaskComment({ notification, onOpen }: INotificationItemProps) {
                     : target
             }
             notification={notification}
+            pending={
+                unresolved(taskId, task) ||
+                unresolved(notification.actor, actor)
+            }
             onOpen={onOpen}
         >
             {reason === 'mention'
@@ -570,6 +672,7 @@ function ReviewDue({ notification, onOpen }: INotificationItemProps) {
                     : null
             }
             notification={notification}
+            pending={unresolved(documentId, document)}
             onOpen={onOpen}
         >
             {text}
@@ -606,6 +709,7 @@ function Reminder({ notification, onOpen }: INotificationItemProps) {
                     : null
             }
             notification={notification}
+            pending={unresolved(documentId, document)}
             onOpen={onOpen}
         >
             {__('Reminder: %s in %s', when, name)}
@@ -627,7 +731,8 @@ function ChatReminder({ notification, onOpen }: INotificationItemProps) {
     const note = notificationTarget(notification.data, 'note');
     const createdBy = notificationTarget(notification.data, 'created_by');
     const chat = chats.get(chatId);
-    const peer = useReference('member', chat?.name ? '' : (chat?.peer ?? ''));
+    const peerId = chat?.name ? '' : (chat?.peer ?? '');
+    const peer = useReference('member', peerId);
     // Set by another member (/remind @someone): said so.
     const setter = useReference('member', createdBy ?? '');
     const setterName = setter ? nameOf(setter) : null;
@@ -650,7 +755,12 @@ function ChatReminder({ notification, onOpen }: INotificationItemProps) {
           })
         : null;
     return (
-        <Row href={target} notification={notification} onOpen={onOpen}>
+        <Row
+            href={target}
+            notification={notification}
+            pending={unresolved(createdBy, setter) || unresolved(peerId, peer)}
+            onOpen={onOpen}
+        >
             {text}
         </Row>
     );
@@ -658,9 +768,9 @@ function ChatReminder({ notification, onOpen }: INotificationItemProps) {
 
 /**
  * An event's title, read through the event route (which guests can read
- * too): "…" while loading, "a deleted event" once it's gone.
+ * too): "…" while loading (`loading`), "a deleted event" once it's gone.
  */
-function useEventTitle(eventId: string): string {
+function useEventTitle(eventId: string): { loading: boolean; title: string } {
     const { __ } = useI18N();
     const { calendars: api } = useAPI();
     const { workspace } = useWorkspace();
@@ -673,9 +783,9 @@ function useEventTitle(eventId: string): string {
         [api, eventId, workspaceId],
         '@busypeople/ui/components/ui/notification-item:event',
     );
-    if (error) return __('a deleted event');
-    if (!data) return '…';
-    return data.title || __('(No title)');
+    if (error) return { loading: false, title: __('a deleted event') };
+    if (!data) return { loading: !!eventId, title: '…' };
+    return { loading: false, title: data.title || __('(No title)') };
 }
 
 /**
@@ -697,13 +807,14 @@ function CalendarInvitation({ notification, onOpen }: INotificationItemProps) {
     const peekHref = usePeekHref();
     const nameOf = useResolvedMemberName();
     const eventId = notificationTarget(notification.data, 'event') ?? '';
-    const title = useEventTitle(eventId);
+    const { loading, title } = useEventTitle(eventId);
     const actor = useReference('member', notification.actor ?? '');
     const who = actorLabel(__, nameOf, notification.actor, actor);
     return (
         <Row
             href={eventId ? peekHref(eventId) : null}
             notification={notification}
+            pending={loading || unresolved(notification.actor, actor)}
             onOpen={onOpen}
         >
             {__('%s invited you to %s', who, title)}
@@ -724,7 +835,7 @@ function CalendarAnswer({ notification, onOpen }: INotificationItemProps) {
     const calendar = notificationTarget(notification.data, 'calendar');
     const answer = notificationTarget(notification.data, 'answer');
     const occurrence = notificationTarget(notification.data, 'occurrence');
-    const title = useEventTitle(eventId);
+    const { loading, title } = useEventTitle(eventId);
     const actor = useReference('member', notification.actor ?? '');
     const who =
         notificationExternal(notification.data) ??
@@ -749,6 +860,11 @@ function CalendarAnswer({ notification, onOpen }: INotificationItemProps) {
         <Row
             href={calendar && eventId ? peekHref(eventId, calendar) : null}
             notification={notification}
+            pending={
+                loading ||
+                (!notificationExternal(notification.data) &&
+                    unresolved(notification.actor, actor))
+            }
             onOpen={onOpen}
         >
             {text}
@@ -770,12 +886,13 @@ function CalendarGuestWaiting({
     const { joinEvent } = useCalls();
     const eventId = notificationTarget(notification.data, 'event') ?? '';
     const occurrence = notificationTarget(notification.data, 'occurrence');
-    const title = useEventTitle(eventId);
+    const { loading, title } = useEventTitle(eventId);
     const who = notificationExternal(notification.data) ?? __('A guest');
     return (
         <Row
             href={null}
             notification={notification}
+            pending={loading}
             onClick={
                 eventId
                     ? () =>
@@ -809,7 +926,12 @@ function NoteReminder({ notification, onOpen }: INotificationItemProps) {
     const setter = useReference('member', notification.actor ?? '');
     const setterName = setter && !setter.deleted ? nameOf(setter) : null;
     return (
-        <Row href="/reminders" notification={notification} onOpen={onOpen}>
+        <Row
+            href="/reminders"
+            notification={notification}
+            pending={unresolved(notification.actor, setter)}
+            onOpen={onOpen}
+        >
             {setterName
                 ? __('%s reminds you: %s', setterName, note)
                 : __('Reminder: %s', note)}

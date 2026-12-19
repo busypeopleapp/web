@@ -6,6 +6,7 @@ import {
     parseAppHost,
     workspaceOrigin,
 } from '@busypeople/lib/domains/hosts';
+import { deviceNotificationsOn } from '@busypeople/lib/notifications/device';
 import { APP_VERSION } from '@busypeople/web/version';
 
 const { APP_DOMAIN } = window.__BUSYPEOPLE_CONFIG__;
@@ -18,9 +19,13 @@ export const webPlatform: IPlatform = {
         `${adminOrigin(APP_DOMAIN, window.location)}${path}`,
     kind: 'web',
     leave: (url) => window.location.replace(url),
+    // Only once the user turned them on in their preferences (which asks
+    // the browser), and not off since.
     notify: ({ body, title }) => {
         if (!('Notification' in window)) return;
-        if (Notification.permission !== 'granted') return;
+        if (!deviceNotificationsOn(Notification.permission, localStorage)) {
+            return;
+        }
         new Notification(title, { body });
     },
     openExternal: (url) => window.location.assign(url),

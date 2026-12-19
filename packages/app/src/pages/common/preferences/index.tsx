@@ -2,6 +2,7 @@ import { useCompactPage } from '@busypeople/app/layouts/use-compact-page';
 import { EraseMyDataSection } from '@busypeople/app/pages/common/erase-my-data/section';
 import { ExportMyDataSection } from '@busypeople/app/pages/common/exports/section';
 import { AppearanceSection } from '@busypeople/app/pages/common/preferences/appearance';
+import { DeviceNotificationsSection } from '@busypeople/app/pages/common/preferences/device-notifications';
 import { NotificationEmailsSection } from '@busypeople/app/pages/common/preferences/emails';
 import { IdentitySection } from '@busypeople/app/pages/common/preferences/identity';
 import { MoreSettingsSection } from '@busypeople/app/pages/common/preferences/more';
@@ -9,6 +10,7 @@ import { PictureSection } from '@busypeople/app/pages/common/preferences/picture
 import { PositionSection } from '@busypeople/app/pages/common/preferences/position';
 import { RegionSection } from '@busypeople/app/pages/common/preferences/region';
 import { PreferencesSummary } from '@busypeople/app/pages/common/preferences/summary';
+import usePlatform from '@busypeople/app/platform/use';
 import { OnThisPage } from '@busypeople/ui/components/on-this-page';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import usePublicSettings from '@busypeople/ui/hooks/public-settings/use';
@@ -25,6 +27,11 @@ const Preferences = () => {
     const { mailingEnabled } = usePublicSettings();
     // In a workspace only (not the instance admin), where emails are sent.
     const emails = !!workspace && mailingEnabled;
+    // The browser asks its permission here; the desktop app has its own
+    // (the system's settings). Where notifications come: a workspace.
+    const { kind } = usePlatform();
+    const device =
+        !!workspace && kind === 'web' && typeof Notification !== 'undefined';
 
     useCompactPage({
         description: __('How BusyPeople looks, speaks and reaches you.'),
@@ -43,6 +50,9 @@ const Preferences = () => {
             : []),
         { id: 'appearance', label: __('Appearance') },
         { id: 'region', label: __('Language and region') },
+        ...(device
+            ? [{ id: 'device-notifications', label: __('Notifications') }]
+            : []),
         ...(emails ? [{ id: 'emails', label: __('Notification emails') }] : []),
         { id: 'more', label: __('More settings') },
         // Their data in the workspace: last, apart.
@@ -77,6 +87,7 @@ const Preferences = () => {
                 {workspace && <PositionSection />}
                 <AppearanceSection />
                 <RegionSection />
+                {device && <DeviceNotificationsSection />}
                 {emails && <NotificationEmailsSection />}
                 <MoreSettingsSection />
                 {workspace && <ExportMyDataSection id="export" />}

@@ -29,6 +29,7 @@ import {
     taskShortPath,
     useProjectHref,
 } from '@busypeople/app/pages/workspace/projects/project-tab';
+import usePlatform from '@busypeople/app/platform/use';
 import { describeError } from '@busypeople/lib/error/describe';
 import {
     groupProjects,
@@ -42,6 +43,7 @@ import type {
     ProjectsProjectOutput,
 } from '@busypeople/server/client/api';
 import { NotificationBell } from '@busypeople/ui/components/notification-bell';
+import { SystemNotifications } from '@busypeople/ui/components/system-notifications';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useLocaleSync from '@busypeople/ui/hooks/auth/use-locale-sync';
 import useTimeZone from '@busypeople/ui/hooks/auth/use-time-zone';
@@ -172,6 +174,8 @@ const DashboardContent = ({
     useWorkspaceMemberUpdates();
     // The language follows the user's, saved on the server.
     useLocaleSync();
+    // The unread count on the app's icon, new notifications outside it.
+    const { notify, setBadge } = usePlatform();
     const timeZone = useTimeZone();
     const { workspace } = useWorkspace();
     // Project links open the tab last opened for each project.
@@ -774,6 +778,7 @@ const DashboardContent = ({
             {chats.dialogs}
             {calendar.dialogs}
             <CallLayer />
+            <SystemNotifications notify={notify} setBadge={setBadge} />
             <LogOutDialog open={loggingOut} onOpenChange={setLoggingOut} />
             {palette.element}
         </PaletteContext.Provider>
