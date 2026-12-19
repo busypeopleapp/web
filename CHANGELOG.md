@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+<a name="unreleased"></a>
+
+## [Unreleased]
+
+### Feat
+
+#### app
+- tell the platform when a call rings (#21) ([03056ab](https://github.com/busypeopleapp/web/commit/03056abcf35a993018b38a742a50451dfebf6a4a))
+
+#### tooling
+- tell the platform when a call rings (#21) ([03056ab](https://github.com/busypeopleapp/web/commit/03056abcf35a993018b38a742a50451dfebf6a4a))
+
+#### ui
+- tell the platform when a call rings (#21) ([03056ab](https://github.com/busypeopleapp/web/commit/03056abcf35a993018b38a742a50451dfebf6a4a))
+
+
 <a name="v1.6.0"></a>
 
 ## [v1.6.0] - 2026-12-19
@@ -199,6 +215,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - restore the generated files into packages/ in CI (#1) ([31b4be9](https://github.com/busypeopleapp/web/commit/31b4be9f302809a621280a6c2c95fe447b160999))
 
 
+[Unreleased]: https://github.com/busypeopleapp/web/compare/v1.6.0...HEAD
 [v1.6.0]: https://github.com/busypeopleapp/web/compare/v1.5.0...v1.6.0
 [v1.5.0]: https://github.com/busypeopleapp/web/compare/v1.4.0...v1.5.0
 [v1.4.0]: https://github.com/busypeopleapp/web/compare/v1.3.1...v1.4.0
