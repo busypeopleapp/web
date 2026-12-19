@@ -31,6 +31,9 @@ When amending, the staged paths are compared with the parent of `HEAD`, so
 `git commit --amend` keeps the scopes of the commit it replaces. Git doesn't
 tell the commit-msg hook about amends: `.husky/prepare-commit-msg`
 (`src/prepare-commit-msg.ts`) leaves a marker in the git directory for it.
+With `--amend -m` (or `-F`), git doesn't tell prepare-commit-msg either: it
+then reads the command line of the `git commit` running it, with `ps` (macOS,
+Linux), and takes it for a plain commit where `ps` isn't there.
 
 ### Scopes
 
