@@ -27,6 +27,23 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### tooling
 - AI-assisted contributions policy, pull request template and agent skill (#7) ([91c2efd](https://github.com/busypeopleapp/web/commit/91c2efd2b6cc8a943b86a347ecfdefdbb5794ba7))
 
+### Feat
+
+#### api
+- sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
+
+#### app
+- sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
+
+#### lib
+- sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
+
+#### translations
+- sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
+
+#### ui
+- sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
+
 ### Fix
 
 #### translations
