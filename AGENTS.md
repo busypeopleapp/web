@@ -4,21 +4,23 @@ Guidance for AI coding agents working in this repository. The rules below always
 
 ## Commands
 
-| Task            | Command                                                                                         |
-|-----------------|-------------------------------------------------------------------------------------------------|
-| Install         | `pnpm bootstrap` (install + generate), then `pnpm --filter @busypeople/ui exec playwright install chromium` |
-| Generate        | `pnpm generate`: API client, compiled translations and the bundled models (needs internet)      |
-| Dev server      | `pnpm dev`, behind the local HTTPS proxy (see "Local HTTPS" in `README.md`): instance pages at https://admin.local.busypeople.app/, workspaces at https://<slug>.local.busypeople.app/ (not localhost) |
-| Type-check      | `pnpm type-check`, or `pnpm --filter <pkg> type-check`                                          |
-| Lint and format | `pnpm lint:fix`, or `pnpm --filter <pkg> exec eslint --fix <files>`. `pnpm lint` also checks generated files, dependency licenses and unused code (`pnpm knip`) |
-| Test            | `pnpm test`, or `pnpm --filter <pkg> test`                                                      |
-| Storybook       | `pnpm storybook` (port 5175)                                                                    |
-| Translations    | `pnpm run update-locales`, then `pnpm --filter @busypeople/locales compile`                     |
-| API client      | `SPECS_API_URL=https://localapi.busypeople.app/specs pnpm --filter @busypeople/server update-specs`, then `pnpm generate` |
+| Task                                                   | Command                                                                                         |
+|--------------------------------------------------------|-------------------------------------------------------------------------------------------------|
+| Install                                                | `pnpm bootstrap` (install + generate), then `pnpm --filter @busypeople/ui exec playwright install chromium` |
+| Generate                                               | `pnpm generate`: API client, compiled translations and the bundled models (needs internet)      |
+| Dev server                                             | `pnpm dev`, behind the local HTTPS proxy (see "Local HTTPS" in `README.md`): instance pages at https://admin.local.busypeople.app/, workspaces at https://<slug>.local.busypeople.app/ (not localhost) |
+| Type-check                                             | `pnpm type-check`, or `pnpm --filter <pkg> type-check`                                          |
+| Lint and format                                        | `pnpm lint:fix`, or `pnpm --filter <pkg> exec eslint --fix <files>`. `pnpm lint` also checks generated files, dependency licenses and unused code (`pnpm knip`) |
+| Test                                                   | `pnpm test`, or `pnpm --filter <pkg> test`                                                      |
+| Storybook                                              | `pnpm storybook` (port 5175)                                                                    |
+| Translations                                           | `pnpm run update-locales`, then `pnpm --filter @busypeople/locales compile`                     |
+| API client                                             | `SPECS_API_URL=https://localapi.busypeople.app/specs pnpm --filter @busypeople/server update-specs`, then `pnpm generate` |
+| [`ai-contributions`](skills/ai-contributions/SKILL.md) | Committing, or opening or describing a pull request                                             |
 
 ## Always-on rules
 
 - **Workflow:** never commit or push on `main`; the hooks and GitHub refuse it. Work on a branch, push it (to your fork, unless you are a maintainer), open a pull request to `main` of `busypeopleapp/web`. Its checks (generate, lint, type-check, test) must pass and a maintainer must approve it before merging. Commit messages are one line, `type(scope1, scope2): subject` (scopes in `packages/githooks`). Never edit `CHANGELOG.md`: a workflow regenerates it after each merge. Never create a tag: releases are made by the BusyPeople staff, with a workflow (see `CONTRIBUTING.md`).
+- **AI disclosure:** every commit you write ends with your `Co-Authored-By:` trailer, and every pull request you open or describe fills in the "AI assistance" section of `.github/pull_request_template.md`. Never remove a trailer or present your work as purely human (see the `ai-contributions` skill).
 - **Generated files:** never edit or commit `packages/server/src/client/`, `packages/server/src/zod/`, `packages/locales/src/generated/` or the models in `packages/ui/src/assets/call-effects/` (downloaded and checked by `packages/ui/scripts/fetch-models.ts`). They are gitignored; `pnpm generate` rebuilds them all. Run it after cloning and after pulling changes to `packages/server/openapi.yaml` or the `.po` files. The pre-commit hook and `pnpm lint` reject them. Never add a `msgid` to a `.po` file by hand (see the `i18n` and `api-client` skills).
 - **`cn()`:** every `className` goes through `cn()` from `@busypeople/ui/lib/utils`, one class per argument, even for a single class.
 - **Imports:** no relative imports. Use the `@busypeople/<pkg>/…` aliases (`@busypeople/app/*` inside `packages/app`, `@busypeople/web/*` inside `apps/web`).
@@ -31,10 +33,10 @@ Guidance for AI coding agents working in this repository. The rules below always
 
 ## Skills
 
-| Skill                                              | Read it when                                                     |
-|----------------------------------------------------|------------------------------------------------------------------|
-| [`i18n`](skills/i18n/SKILL.md)                     | Adding user-facing text or updating translations                 |
-| [`ui-testing`](skills/ui-testing/SKILL.md)         | Writing or fixing stories, play functions or tests               |
-| [`api-client`](skills/api-client/SKILL.md)         | Calling the backend or regenerating `@busypeople/server`         |
-| [`project-layout`](skills/project-layout/SKILL.md) | Finding where code lives, adding a page, route or package export |
-| [`forms`](skills/forms/SKILL.md)                   | Creating, changing or migrating a form, its validation or errors |
+| Skill                                                                                     | Read it when                                                     |
+|----------------------------------------------------                                       |------------------------------------------------------------------|
+| [`i18n`](skills/i18n/SKILL.md)                                                            | Adding user-facing text or updating translations                 |
+| [`ui-testing`](skills/ui-testing/SKILL.md)                                                | Writing or fixing stories, play functions or tests               |
+| [`api-client`](skills/api-client/SKILL.md)                                                | Calling the backend or regenerating `@busypeople/server`         |
+| [`project-layout`](skills/project-layout/SKILL.md)                                        | Finding where code lives, adding a page, route or package export |
+| [`forms`](skills/forms/SKILL.md)                                                          | Creating, changing or migrating a form, its validation or errors |
