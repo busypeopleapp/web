@@ -8,8 +8,11 @@ import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 /** Custom emoji images kept, those not shown dropped beyond it. */
 const KEPT = 500;
 
-/** The files API last seen, for the downloads. */
-let filesApi: FilesApi | null = null;
+/**
+ * The files API of each workspace, for the downloads: several workspaces'
+ * trees may share the page (the desktop app), each with its own session.
+ */
+const filesApis = new Map<string, FilesApi>();
 
 /**
  * Custom emoji images' object URLs, by workspace and file, shared by every
@@ -19,6 +22,7 @@ let filesApi: FilesApi | null = null;
 const cache = createObjectUrlCache({
     load: async (key) => {
         const [workspace, file] = key.split('|');
+        const filesApi = filesApis.get(workspace);
         if (!filesApi) throw new Error('no files API yet');
         const res = await filesApi.filesIdContentGet(workspace, file, {
             responseType: 'blob',
@@ -38,10 +42,11 @@ export default function useEmojiImageURL(file: null | string | undefined): {
 } {
     const { files } = useAPI();
     const { workspace } = useWorkspace();
+    const workspaceId = workspace?.id;
     // Before the download's effect, which reads it.
     React.useEffect(() => {
-        filesApi = files;
-    }, [files]);
+        if (workspaceId) filesApis.set(workspaceId, files);
+    }, [files, workspaceId]);
     const key = workspace && file ? `${workspace.id}|${file}` : null;
     const [loaded, setLoaded] = React.useState<{
         failed?: boolean;

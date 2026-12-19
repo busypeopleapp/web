@@ -40,8 +40,13 @@ function setToken(): never {
  */
 export default function SourceProvider({
     children,
+    setsTimeZone = true,
     source,
-}: React.PropsWithChildren<{ source: ISessionSource }>) {
+}: React.PropsWithChildren<{
+    /** Whether this tree sets the page's time zone (see `AuthProvider`). */
+    setsTimeZone?: boolean;
+    source: ISessionSource;
+}>) {
     const { getLogger } = useLogger();
     const [ready, setReady] = React.useState(false);
     const [held, setHeld] = React.useState<IHeld | null>(null);
@@ -157,8 +162,9 @@ export default function SourceProvider({
     const user = held?.user;
 
     // Dates follow the user's time zone (or the device's): set before the
-    // children render, so they read it already.
-    applyTimeZone(user?.time_zone ?? null);
+    // children render, so they read it already. Luxon's zone is the page's:
+    // only the tree that shows dates sets it.
+    if (setsTimeZone) applyTimeZone(user?.time_zone ?? null);
 
     return (
         <AuthContext.Provider

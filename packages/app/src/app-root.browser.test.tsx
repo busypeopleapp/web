@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { useLocation } from 'react-router';
@@ -7,6 +8,8 @@ import type { IPlatform } from '@busypeople/app/platform/context';
 import type { HTTPAdapter } from '@busypeople/lib/http/logged-axios';
 import type { IWebSocketLike } from '@busypeople/lib/realtime/client';
 import { DEFAULT_WORK_HOURS } from '@busypeople/lib/work-hours/schedule';
+import useAuth from '@busypeople/ui/hooks/auth/use';
+import useBPIsReady from '@busypeople/ui/hooks/bp/use-is-ready';
 import callsDefault from '@busypeople/ui/hooks/calls/default';
 import useCalls from '@busypeople/ui/hooks/calls/use';
 import chatsDefault from '@busypeople/ui/hooks/chats/default';
@@ -18,13 +21,42 @@ import type {
     ISourceSession,
     ITransport,
 } from '@busypeople/ui/hooks/transport/context';
+import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const API = 'https://api.example.test';
 
+/** A workspace of the made-up server, and its signed-in user. */
+interface IWorkspace {
+    email: string;
+    id: string;
+    name: string;
+    slug: string;
+    user: string;
+}
+
+const ACME: IWorkspace = {
+    email: 'ada@example.test',
+    id: 'w1',
+    name: 'Acme',
+    slug: 'acme',
+    user: 'u1',
+};
+const GLOBEX: IWorkspace = {
+    email: 'bob@example.test',
+    id: 'w2',
+    name: 'Globex',
+    slug: 'globex',
+    user: 'u2',
+};
+
 /** A made-up server: the workspace (in the state given), and little else. */
-function transport(state: string, signedIn = true): ITransport {
+function transport(
+    state: string,
+    signedIn = true,
+    workspace: IWorkspace = ACME,
+): ITransport {
     const answers: Record<string, unknown> = {
         '/realtime/tickets': { ticket: 't1' },
         '/settings/public': {
@@ -33,13 +65,13 @@ function transport(state: string, signedIn = true): ITransport {
             pdf_enabled: false,
             realtime_enabled: true,
         },
-        '/workspaces/by_slug/acme': {
-            id: 'w1',
-            name: 'Acme',
-            slug: 'acme',
+        '/workspaces/work-hours': DEFAULT_WORK_HOURS,
+        [`/workspaces/by_slug/${workspace.slug}`]: {
+            id: workspace.id,
+            name: workspace.name,
+            slug: workspace.slug,
             state,
         },
-        '/workspaces/work-hours': DEFAULT_WORK_HOURS,
     };
     const adapter: HTTPAdapter = (config) => {
         const { pathname } = new URL(config.url ?? '/', API);
@@ -67,10 +99,10 @@ function transport(state: string, signedIn = true): ITransport {
                     ? ({
                           session: {
                               expire: '2999-01-01T00:00:00Z',
-                              id: 's1',
-                              workspace: 'w1',
+                              id: `s-${workspace.id}`,
+                              workspace: workspace.id,
                           },
-                          user: { email: 'ada@example.test', id: 'u1' },
+                          user: { email: workspace.email, id: workspace.user },
                       } as unknown as ISourceSession)
                     : null,
             ),
@@ -82,6 +114,14 @@ function transport(state: string, signedIn = true): ITransport {
     };
     return { adapter, createSocket, session };
 }
+
+/** The desktop's platform, with a workspace open. */
+const platformOf = (slug: string) =>
+    ({
+        ...platform,
+        host: { kind: 'workspace', slug },
+        pageURL: (path: string) => `https://${slug}.example.test${path}`,
+    }) as IPlatform;
 
 const platform = {
     appDomain: 'example.test',
@@ -130,6 +170,9 @@ function Content() {
     );
 }
 
+const ACME_PLATFORM = platformOf(ACME.slug);
+const GLOBEX_PLATFORM = platformOf(GLOBEX.slug);
+
 let root: null | Root = null;
 let host: HTMLElement | null = null;
 
@@ -152,6 +195,53 @@ async function render(state: string, signedIn = true) {
         await Promise.resolve();
     });
     return host;
+}
+
+/** A tree's workspace and user, once ready. */
+function Who() {
+    const ready = useBPIsReady();
+    const { workspace } = useWorkspace();
+    const { user } = useAuth();
+    return (
+        <p>{ready ? `${workspace?.name} as ${user?.email}` : 'not ready'}</p>
+    );
+}
+
+/** Two workspaces' trees in one page, as the desktop app renders them. */
+function TwoWorkspaces({ globex }: { globex: boolean }) {
+    // Made once: a transport is the same object on every render.
+    const [transports] = React.useState(() => ({
+        acme: transport('active', true, ACME),
+        globex: transport('active', true, GLOBEX),
+    }));
+    return (
+        <>
+            <section aria-label="acme">
+                <WorkspaceRoot
+                    platform={ACME_PLATFORM}
+                    serverURL={API}
+                    storageScope={ACME.id}
+                    transport={transports.acme}
+                >
+                    <Who />
+                    <Content />
+                </WorkspaceRoot>
+            </section>
+            {globex && (
+                <section aria-label="globex">
+                    <WorkspaceRoot
+                        platform={GLOBEX_PLATFORM}
+                        serverURL={API}
+                        setsTimeZone={false}
+                        storageScope={GLOBEX.id}
+                        transport={transports.globex}
+                    >
+                        <Who />
+                    </WorkspaceRoot>
+                </section>
+            )}
+        </>
+    );
 }
 
 /** Lets the providers load, for what must not show. */
@@ -203,5 +293,34 @@ describe('WorkspaceRoot', () => {
         const shown = await render('active', false);
         await settle();
         expect(shown.querySelector('dl')).toBeNull();
+    });
+
+    it('runs several workspaces side by side, each its own', async () => {
+        host = document.createElement('div');
+        document.body.append(host);
+        root = createRoot(host);
+        await act(async () => {
+            root!.render(<TwoWorkspaces globex />);
+            await Promise.resolve();
+        });
+        const shown = host;
+        const text = (name: string) =>
+            shown.querySelector(`[aria-label="${name}"]`)?.textContent ?? '';
+        // Both ready, each with its own workspace and user.
+        await vi.waitFor(() => {
+            expect(text('acme')).toContain('Acme as ada@example.test');
+            expect(text('globex')).toContain('Globex as bob@example.test');
+        });
+        expect(text('acme')).toContain('callsreal');
+
+        // One gone: the other still works.
+        await act(async () => {
+            root!.render(<TwoWorkspaces globex={false} />);
+            await Promise.resolve();
+        });
+        await settle();
+        expect(shown.querySelector('[aria-label="globex"]')).toBeNull();
+        expect(text('acme')).toContain('Acme as ada@example.test');
+        expect(text('acme')).toContain('chatsreal');
     });
 });

@@ -5,7 +5,7 @@ import {
     isNullOrUndefined,
     isNullOrUndefinedOrEmptyString,
 } from '@busypeople/lib/assertions/empty';
-import debounce from '@busypeople/lib/async/debounce';
+import { createDebounce } from '@busypeople/lib/async/debounce';
 import { openedSession } from '@busypeople/lib/auth/session';
 import {
     isTransientFailure,
@@ -115,6 +115,14 @@ interface IAPIProviderProps extends React.PropsWithChildren {
      * @defaultValue 'https://api.busypeople.app'
      */
     serverURL?: string;
+    /**
+     * Whether this tree sets the page's time zone (Luxon's) to the user's:
+     * not a workspace's tree that shows no dates, beside the one shown
+     * (the desktop app's).
+     *
+     * @defaultValue true
+     */
+    setsTimeZone?: boolean;
 }
 
 /** Where the session's own requests go, and who makes them. */
@@ -138,7 +146,9 @@ export default function Provider(
 ) {
     const { session: source } = useTransport();
     return source ? (
-        <SourceProvider source={source}>{props.children}</SourceProvider>
+        <SourceProvider setsTimeZone={props.setsTimeZone} source={source}>
+            {props.children}
+        </SourceProvider>
     ) : (
         <TokenProvider {...props} />
     );
@@ -150,8 +160,11 @@ function TokenProvider({
     client,
     createSessionsApi: create,
     serverURL = 'https://api.busypeople.app',
+    setsTimeZone = true,
 }: React.PropsWithChildren<IAPIProviderProps>) {
     const { adapter } = useTransport();
+    // Its own timers: another workspace's tree in the page has the same.
+    const [debounce] = React.useState(createDebounce);
     const server = React.useMemo<IServer>(
         () => ({ adapter, client, create, url: serverURL }),
         [adapter, client, create, serverURL],
@@ -425,7 +438,7 @@ function TokenProvider({
             stopListening();
             abort.abort();
         };
-    }, [getLogger, token, validateToken]);
+    }, [debounce, getLogger, token, validateToken]);
 
     // While a session is active, checks it every minute (refreshing it near
     // its end). A check that could not tell (no answer, a server error) is
@@ -493,7 +506,7 @@ function TokenProvider({
             stopListening();
             abort.abort();
         };
-    }, [doCheckOrRefresh, getLogger, session]);
+    }, [debounce, doCheckOrRefresh, getLogger, session]);
 
     // tries to delete session on API, then clear auth
     const logout = React.useCallback(() => {
@@ -529,7 +542,7 @@ function TokenProvider({
         return () => {
             abort.abort();
         };
-    }, [getLogger, server, token, clearAuth]);
+    }, [getLogger, debounce, server, token, clearAuth]);
 
     // The session read again: a lifted restriction, a recent sign-in.
     const reload = React.useCallback(async () => {
@@ -599,8 +612,9 @@ function TokenProvider({
     }, []);
 
     // Dates follow the user's time zone (or the device's): set before the
-    // children render, so they read it already.
-    applyTimeZone(user?.time_zone ?? null);
+    // children render, so they read it already. Luxon's zone is the page's:
+    // only the tree that shows dates sets it.
+    if (setsTimeZone) applyTimeZone(user?.time_zone ?? null);
 
     return (
         <AuthContext.Provider

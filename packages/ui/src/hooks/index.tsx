@@ -61,6 +61,24 @@ interface IBusypeopleProviderProps {
      * @defaultValue 'https://api.busypeople.app'
      */
     serverURL?: string;
+    /**
+     * Whether this tree sets the page's time zone (Luxon's, one for the
+     * page) to the user's. Several workspaces' trees in one page (the
+     * desktop app): only the one shown does.
+     *
+     * @defaultValue true
+     */
+    setsTimeZone?: boolean;
+    /**
+     * Keeps this tree's stored keys apart from those of the other trees
+     * sharing the page's origin (several workspaces in the desktop app):
+     * the workspace's id there. The device's preferences (theme,
+     * language…) stay shared.
+     *
+     * @defaultValue None: the keys as they are (a browser tab, alone on
+     * its workspace's origin).
+     */
+    storageScope?: string;
 }
 
 /**
@@ -89,7 +107,7 @@ function BusypeopleProvider(
 ) {
     return (
         <LoggerProvider logger={props.logger}>
-            <StorageProvider>
+            <StorageProvider scope={props.storageScope}>
                 <AsyncStorageProvider>
                     <I18NProvider>
                         <WSProvider
@@ -100,6 +118,7 @@ function BusypeopleProvider(
                             <AuthProvider
                                 client={props.client}
                                 serverURL={props.serverURL}
+                                setsTimeZone={props.setsTimeZone}
                             >
                                 <APIProvider
                                     client={props.client}

@@ -1,4 +1,4 @@
-import debounce from '@busypeople/lib/async/debounce';
+import debounce, { createDebounce } from '@busypeople/lib/async/debounce';
 
 import { describe, it } from 'vitest';
 
@@ -89,5 +89,28 @@ describe.concurrent('@busypeople/lib/async/debounce', () => {
                 expect(result).to.equal('second');
             },
         );
+    });
+
+    describe.concurrent('createDebounce()', () => {
+        it.concurrent(
+            "keeps its names apart from another instance's",
+            async ({ expect }) => {
+                const first = createDebounce();
+                const second = createDebounce();
+                const calls: string[] = [];
+                first('checkWorkspace', () => calls.push('first'), 50);
+                second('checkWorkspace', () => calls.push('second'), 50);
+                await new Promise((resolve) => setTimeout(resolve, 100));
+                expect(calls.sort()).toEqual(['first', 'second']);
+            },
+        );
+
+        it.concurrent('debounces within one instance', async ({ expect }) => {
+            const own = createDebounce();
+            let i = 0;
+            for (let n = 0; n < 10; n++) own('name', () => i++, 50);
+            await new Promise((resolve) => setTimeout(resolve, 100));
+            expect(i).toBe(1);
+        });
     });
 });

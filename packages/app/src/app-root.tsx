@@ -92,6 +92,12 @@ function WhenUsable({
  * window. `ring={false}`: calls don't ring in it (no ringtone, no
  * incoming-call dialog), as in the desktop's call window, whose main
  * window rings and shows the system notification.
+ *
+ * Several may run in one page beside an `AppRoot` (the desktop's
+ * workspaces not shown, alive for their notifications, unread counts and
+ * calls). On one origin, give each a `storageScope` (its workspace's id)
+ * so their stored keys stay apart, and `setsTimeZone={false}` to those
+ * not shown: the page has one time zone, the shown workspace's.
  */
 export function WorkspaceRoot({
     children,
