@@ -1,4 +1,5 @@
 import { DateTime, IANAZone } from 'luxon';
+import { zones as tzdataZones } from 'tzdata';
 
 /** A time zone to pick: its IANA name and its offset now. */
 export interface ITimeZoneOption {
@@ -11,13 +12,28 @@ export interface ITimeZoneOption {
 }
 
 /**
- * The time zones the browser knows, with UTC, sorted by their offset at
- * `now` then by name.
+ * The zones' IANA names: the engine's own, else tzdata's (React Native's
+ * Hermes has no `Intl.supportedValuesOf`).
+ */
+function zoneNames(): string[] {
+    // Absent from some engines, whatever the types say.
+    const supported = Intl.supportedValuesOf as
+        typeof Intl.supportedValuesOf | undefined;
+    if (typeof supported === 'function') return supported('timeZone');
+    // Zones are arrays of rules there; links (old names) are strings.
+    return Object.entries(tzdataZones)
+        .filter(([, rules]) => Array.isArray(rules))
+        .map(([name]) => name);
+}
+
+/**
+ * The time zones the engine knows (tzdata's where it can't list them),
+ * with UTC, sorted by their offset at `now` then by name.
  */
 export function timeZoneOptions(
     now: DateTime = DateTime.now(),
 ): ITimeZoneOption[] {
-    const zones = new Set(Intl.supportedValuesOf('timeZone'));
+    const zones = new Set(zoneNames());
     zones.add('UTC');
     return [...zones]
         .filter((zone) => IANAZone.isValidZone(zone))

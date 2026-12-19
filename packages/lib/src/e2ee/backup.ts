@@ -2,7 +2,6 @@ import { concatBytes, fromBase64, toBase64 } from '@busypeople/lib/e2ee/bytes';
 import type { IEpoch } from '@busypeople/lib/e2ee/group';
 
 import { gcm } from '@noble/ciphers/aes.js';
-import { argon2id } from 'hash-wasm';
 
 const NONCE_LENGTH = 12;
 /** Crockford's base32: no I, L, O or U, so nothing reads as another. */
@@ -145,19 +144,73 @@ export function decodePasswordParams(encoded: string): IPasswordParams {
     ) as IPasswordParams;
 }
 
-/** The key the master password gives with these settings (argon2id). */
+/** What an argon2id hash is made from. */
+export interface IArgon2idInput {
+    /** The hash's length, in bytes. */
+    length: number;
+    /** Memory, in KiB. */
+    m: number;
+    /** Lanes. */
+    p: number;
+    /** The password, hashed as its UTF-8 bytes. */
+    password: string;
+    salt: Uint8Array;
+    /** Passes. */
+    t: number;
+}
+
+/**
+ * An argon2id implementation, version 0x13 (RFC 9106), with neither secret
+ * nor associated data: the hash's bytes. Any correct one gives the same
+ * keys, so a backup made with one opens with another.
+ */
+export type Argon2id = (input: IArgon2idInput) => Promise<Uint8Array>;
+
+/**
+ * The default argon2id: hash-wasm's, in WebAssembly, loaded only when it
+ * is used.
+ */
+const wasmArgon2id: Argon2id = async (input) => {
+    const { argon2id } = await import('hash-wasm');
+    return argon2id({
+        hashLength: input.length,
+        iterations: input.t,
+        memorySize: input.m,
+        outputType: 'binary',
+        parallelism: input.p,
+        password: input.password,
+        salt: input.salt,
+    });
+};
+
+let argon2id: Argon2id = wasmArgon2id;
+
+/**
+ * Replaces the argon2id the master password's key is derived with, once at
+ * the app's start: where WebAssembly isn't available (React Native's
+ * Hermes), a native one. hash-wasm's is then never loaded.
+ *
+ * @param implementation - The argon2id to use; none: hash-wasm's again.
+ */
+export function setArgon2id(implementation?: Argon2id): void {
+    argon2id = implementation ?? wasmArgon2id;
+}
+
+/**
+ * The key the master password gives with these settings (argon2id, see
+ * {@link setArgon2id}).
+ */
 export async function passwordKey(
     password: string,
     params: IPasswordParams,
 ): Promise<Uint8Array<ArrayBuffer>> {
     const hash = await argon2id({
-        hashLength: 32,
-        iterations: params.t,
-        memorySize: params.m,
-        outputType: 'binary',
-        parallelism: params.p,
+        length: 32,
+        m: params.m,
+        p: params.p,
         password,
         salt: fromBase64(params.salt),
+        t: params.t,
     });
     return new Uint8Array(hash);
 }
