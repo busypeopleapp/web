@@ -1,28 +1,55 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { mentionedIds, messagePreview } from '@busypeople/lib/chats/messages';
+import type { IChatEvent } from '@busypeople/lib/chats/sync';
+import { chatBadgeCount, messageNotice } from '@busypeople/lib/chats/unread';
 import { describeError } from '@busypeople/lib/error/describe';
 import { isKnownNotification } from '@busypeople/lib/notifications/kinds';
+import type {
+    ChatsChatOutput as Chat,
+    ChatsMessageOutput as ChatMessage,
+} from '@busypeople/server/client/api';
 import {
     type Notification,
     NotificationText,
 } from '@busypeople/ui/components/notification-item';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
+import useChats from '@busypeople/ui/hooks/chats/use';
+import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import {
+    useMemberName,
+    useMembers,
+} from '@busypeople/ui/hooks/members/use-member';
 import useNotifications from '@busypeople/ui/hooks/notifications/use';
+import usePrivateChats from '@busypeople/ui/hooks/private-chats/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /** The newest unread notifications read on a frame: a burst fits. */
 const NEWEST = 'items=0-4';
 
+/** Messages of one chat this close together make one notification. */
+const BURST_MS = 3000;
+
+/** How long a message's text waits for the names it holds. */
+const NAMES_WAIT = 3000;
+
 /** A notification outside the app's window, as the platform shows it. */
 export interface ISystemNotification {
     body: string;
+    /** The page a click on it opens, from `/`; none: just the app. */
+    path?: string;
     title: string;
 }
 
 interface ISystemNotificationsProps {
+    /**
+     * A chat's name, as the chat list shows it (a direct chat: the other
+     * member's name). Its own name by default.
+     */
+    chatName?: (chat: Chat) => string;
     /** Whether the page has the focus: nothing is shown outside it then. */
     hasFocus?: () => boolean;
     /** Shows a notification outside the app's window. */
@@ -31,20 +58,39 @@ interface ISystemNotificationsProps {
     setBadge: (count: number) => void;
 }
 
+/** New messages of a chat, shown as one notification. */
+interface IChatBurst {
+    chat: Chat;
+    id: string;
+    messages: ChatMessage[];
+}
+
+const ownName = (chat: Chat) => chat.name ?? '';
+
 /**
- * The member's notifications outside the app's window: the unread count on
- * the app's icon, and a system notification for each new one while the
- * page doesn't have the focus, worded as the bell's list words it. Never
+ * The member's notifications outside the app's window, for the bell and
+ * the chats:
+ * - on the app's icon, the bell's unread count plus what each chat counts
+ *   in the sidebar (`chatBadgeCount`);
+ * - a system notification for each new notification of the bell, worded
+ *   as its list words it, and for new chat messages the member is told of
+ *   (`messageNotice`; a thread reply only in a thread they follow),
+ *   several in a chat within a few seconds making one.
+ *
+ * Nothing is shown while the page has the focus, whichever page it is:
+ * the bell, the chat list's badges and the chat itself say it then. Never
  * for the member's own actions. Renders nothing visible; mounted once in
  * the workspace's layout, inside its providers.
  */
 export function SystemNotifications({
+    chatName = ownName,
     hasFocus = () => document.hasFocus(),
     notify,
     setBadge,
 }: ISystemNotificationsProps) {
-    const { notifications: api } = useAPI();
+    const { chats: chatsAPI, notifications: api } = useAPI();
     const { signedIn, user } = useAuth();
+    const { chats, reactionSeqs, unread: chatUnread } = useChats();
     const { getLogger } = useLogger();
     const { unread } = useNotifications();
     const { subscribe } = useRealtime();
@@ -53,6 +99,7 @@ export function SystemNotifications({
     const userId = user?.id;
     // Notifications to word, then show.
     const [queue, setQueue] = useState<Notification[]>([]);
+    const [bursts, setBursts] = useState<IChatBurst[]>([]);
     // Those queued already, or unread before this started (the bell has
     // them): never shown.
     const seen = useRef(new Set<string>());
@@ -60,10 +107,28 @@ export function SystemNotifications({
     useEffect(() => {
         focus.current = hasFocus;
     }, [hasFocus]);
+    // The chats as they are when a message comes.
+    const chatsRef = useRef(chats);
+    useEffect(() => {
+        chatsRef.current = chats;
+    }, [chats]);
+
+    const chatCount = useMemo(() => {
+        let count = 0;
+        for (const [id, counts] of chatUnread) {
+            const chat = chats.get(id);
+            if (!chat) continue;
+            count += chatBadgeCount(counts, chat.membership, {
+                archived: chat.state === 'archived',
+                reactions: reactionSeqs.get(id),
+            });
+        }
+        return count;
+    }, [chatUnread, chats, reactionSeqs]);
 
     useEffect(() => {
-        setBadge(signedIn ? unread : 0);
-    }, [setBadge, signedIn, unread]);
+        setBadge(signedIn ? unread + chatCount : 0);
+    }, [chatCount, setBadge, signedIn, unread]);
     useEffect(() => () => setBadge(0), [setBadge]);
 
     useEffect(() => {
@@ -109,23 +174,221 @@ export function SystemNotifications({
         };
     }, [api, getLogger, signedIn, subscribe, userId, workspaceId]);
 
+    // New chat messages: gathered by chat for a few seconds, then worded.
+    useEffect(() => {
+        if (!workspaceId || !signedIn || !userId) return;
+        let active = true;
+        const log = getLogger(
+            '@busypeople/ui/components/ui/system-notifications',
+        );
+        const gathering = new Map<string, ChatMessage[]>();
+        const timers = new Set<number>();
+        const shown = new Set<string>();
+        const gather = (chatId: string, message: ChatMessage) => {
+            if (!active || shown.has(message.id)) return;
+            shown.add(message.id);
+            const messages = gathering.get(chatId);
+            if (messages) {
+                messages.push(message);
+                return;
+            }
+            gathering.set(chatId, [message]);
+            const timer = window.setTimeout(() => {
+                timers.delete(timer);
+                const gathered = gathering.get(chatId) ?? [];
+                gathering.delete(chatId);
+                const chat = chatsRef.current.get(chatId);
+                if (!active || !chat || focus.current()) return;
+                setBursts((b) => [
+                    ...b,
+                    { chat, id: gathered[0].id, messages: gathered },
+                ]);
+            }, BURST_MS);
+            timers.add(timer);
+        };
+        const stop = subscribe((frame) => {
+            if (
+                frame.type !== 'chat.event' ||
+                frame.workspace !== workspaceId ||
+                !frame.chat
+            ) {
+                return;
+            }
+            const event = frame.data as IChatEvent;
+            if (event.type !== 'message.created' || focus.current()) return;
+            const chatId = frame.chat;
+            const message = event.data as ChatMessage;
+            const chat = chatsRef.current.get(chatId);
+            if (!chat || !message?.id) return;
+            const notice = messageNotice(message, userId, chat.membership);
+            if (notice === 'no') return;
+            if (notice === 'yes' || !message.thread_root) {
+                gather(chatId, message);
+                return;
+            }
+            // A thread reply: the server says whether the member follows
+            // the thread (the root counts their unread replies then).
+            chatsAPI
+                .chatsIdMessagesMessageIdThreadGet(
+                    workspaceId,
+                    chatId,
+                    message.thread_root,
+                    message.seq,
+                    1,
+                )
+                .then(({ data }) => {
+                    if (data.root.unread_replies) gather(chatId, message);
+                })
+                .catch((err: unknown) =>
+                    log.debug('thread not read', describeError(err)),
+                );
+        });
+        return () => {
+            active = false;
+            stop();
+            for (const timer of timers) window.clearTimeout(timer);
+        };
+    }, [chatsAPI, getLogger, signedIn, subscribe, userId, workspaceId]);
+
     // The product's name, as the page's title says it, without a workspace.
     const title = workspace?.name || 'BusyPeople';
     const show = useCallback(
-        (id: string, body: string) => {
+        (id: string, body: string, path: null | string) => {
             setQueue((q) => q.filter((n) => n.id !== id));
             // Back in the page meanwhile: the bell says it.
             if (!body || focus.current()) return;
-            notify({ body, title });
+            notify({ body, path: path ?? undefined, title });
         },
         [notify, title],
     );
+    const showChat = useCallback(
+        (id: string, notification: ISystemNotification | null) => {
+            setBursts((b) => b.filter((burst) => burst.id !== id));
+            // Back in the page meanwhile: the chat says it.
+            if (!notification || focus.current()) return;
+            notify(notification);
+        },
+        [notify],
+    );
 
-    return queue.map((n) => (
-        <NotificationText
-            key={n.id}
-            notification={n}
-            onText={(text) => show(n.id, text)}
-        />
-    ));
+    return (
+        <>
+            {queue.map((n) => (
+                <NotificationText
+                    key={n.id}
+                    notification={n}
+                    onText={(text, path) => show(n.id, text, path)}
+                />
+            ))}
+            {bursts.map((burst) => (
+                <ChatBurstText
+                    burst={burst}
+                    chatName={chatName}
+                    key={burst.id}
+                    onText={(notification) => showChat(burst.id, notification)}
+                />
+            ))}
+        </>
+    );
+}
+
+/**
+ * A chat's new messages, worded for one notification, given once to
+ * `onText` and rendering nothing:
+ * - the chat's name as its title, and the page of the last message (its
+ *   thread, for a reply);
+ * - one message: "<author>: <text>", its text plain and cut; in a private
+ *   chat, decrypted with the keys at hand, else "New message" (never what
+ *   the server holds);
+ * - several: "3 new messages".
+ *
+ * Only reactions (private chats) give nothing. Given once the names it
+ * holds are read, or after a few seconds.
+ */
+function ChatBurstText({
+    burst,
+    chatName,
+    onText,
+}: {
+    burst: IChatBurst;
+    chatName: (chat: Chat) => string;
+    onText: (notification: ISystemNotification | null) => void;
+}) {
+    const { __, __n } = useI18N();
+    const { workspaces: api } = useAPI();
+    const { workspace } = useWorkspace();
+    const memberName = useMemberName();
+    const { open } = usePrivateChats();
+    const { chat } = burst;
+
+    // Each message's text: null when it can't be read here.
+    const texts = burst.messages.flatMap((message): (null | string)[] => {
+        if (chat.visibility !== 'private') return [message.body ?? ''];
+        const opened = open(chat.id, {
+            ciphertext: message.ciphertext,
+            epoch: message.epoch,
+            generation: message.generation,
+            id: message.id,
+            user: message.author,
+        });
+        if (!('content' in opened)) return [null];
+        // Only a reaction to another message: not a new message.
+        if (opened.content.reaction) return [];
+        return [opened.content.body];
+    });
+    const single = texts.length === 1;
+    const text = single ? texts[0] : null;
+    const last = burst.messages[burst.messages.length - 1];
+    // useMembers looks them up by value: a new array each render is fine.
+    const ids =
+        single && text !== null && last.author
+            ? [last.author, ...mentionedIds(text)]
+            : [];
+    const members = useMembers(api, workspace?.id, ids);
+    const pending = ids.some((id) => members[id] === undefined);
+
+    let notification: ISystemNotification | null = null;
+    if (texts.length > 0) {
+        const nameOf = (id: string) => memberName(members[id]);
+        const preview = text === null ? '' : messagePreview(text, nameOf);
+        const root = last.thread_root;
+        notification = {
+            body: !single
+                ? __n(
+                      '%d new message',
+                      '%d new messages',
+                      texts.length,
+                      texts.length,
+                  )
+                : preview && last.author
+                  ? __('%1$s: %2$s', nameOf(last.author), preview)
+                  : __('New message'),
+            path: root
+                ? `/chats/${chat.id}?message=${root}&thread=${root}`
+                : `/chats/${chat.id}?message=${last.id}`,
+            title: chatName(chat),
+        };
+    }
+
+    const given = useRef(false);
+    const latest = useRef(notification);
+    const callback = useRef(onText);
+    useEffect(() => {
+        latest.current = notification;
+        callback.current = onText;
+    });
+    useEffect(() => {
+        if (given.current || pending) return;
+        given.current = true;
+        callback.current(latest.current);
+    });
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            if (given.current) return;
+            given.current = true;
+            callback.current(latest.current);
+        }, NAMES_WAIT);
+        return () => window.clearTimeout(timer);
+    }, []);
+    return null;
 }

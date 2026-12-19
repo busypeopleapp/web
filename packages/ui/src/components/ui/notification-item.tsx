@@ -62,46 +62,47 @@ function unresolved(id: null | string | undefined, item: unknown): boolean {
  * waits for what it names) instead of rendering.
  */
 const TextSinkContext = createContext<
-    ((text: string, pending: boolean) => void) | null
+    ((text: string, pending: boolean, href: null | string) => void) | null
 >(null);
 
 /** How long a text waits for what it names before it is given as it is. */
 const TEXT_WAIT = 3000;
 
 /**
- * A notification's text, as its row in the bell shows it, given once to
- * `onText` and rendering nothing: once what it names (who, which page…)
- * is read, or after a few seconds with what is known by then. Kinds the
- * client doesn't know give nothing.
+ * A notification's text, as its row in the bell shows it, and the page its
+ * row opens (null when it opens none), given once to `onText` and
+ * rendering nothing: once what it names (who, which page…) is read, or
+ * after a few seconds with what is known by then. Kinds the client doesn't
+ * know give nothing.
  */
 export function NotificationText({
     notification,
     onText,
 }: {
     notification: Notification;
-    onText: (text: string) => void;
+    onText: (text: string, href: null | string) => void;
 }) {
-    const latest = useRef<null | string>(null);
+    const latest = useRef<null | { href: null | string; text: string }>(null);
     const given = useRef(false);
     const callback = useRef(onText);
     useEffect(() => {
         callback.current = onText;
     }, [onText]);
-    const give = useCallback((text: string) => {
+    const give = useCallback((text: string, href: null | string) => {
         if (given.current) return;
         given.current = true;
-        callback.current(text);
+        callback.current(text, href);
     }, []);
     const sink = useCallback(
-        (text: string, pending: boolean) => {
-            latest.current = text;
-            if (!pending) give(text);
+        (text: string, pending: boolean, href: null | string) => {
+            latest.current = { href, text };
+            if (!pending) give(text, href);
         },
         [give],
     );
     useEffect(() => {
         const timer = window.setTimeout(() => {
-            if (latest.current !== null) give(latest.current);
+            if (latest.current) give(latest.current.text, latest.current.href);
         }, TEXT_WAIT);
         return () => window.clearTimeout(timer);
     }, [give]);
@@ -351,8 +352,8 @@ function Row({
     const ago = useRelativeTime();
     const when = ago(notification.created_at);
     useEffect(() => {
-        sink?.(children, pending);
-    }, [children, pending, sink]);
+        sink?.(children, pending, href);
+    }, [children, href, pending, sink]);
     // Its text only, for a notification outside the app.
     if (sink) return null;
     const className = cn(

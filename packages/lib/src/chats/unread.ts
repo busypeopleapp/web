@@ -170,3 +170,64 @@ export function visibleUnread(
     }
     return Math.max(0, state.unread - hidden);
 }
+
+/** A member's notification settings in a chat, as their membership has them. */
+export interface IChatNotifySettings {
+    muted?: boolean;
+    muted_until?: null | string;
+    notify: string;
+}
+
+/**
+ * What a chat counts on the app's icon, by the rules of its badge in the
+ * sidebar: nothing when muted or archived; its unread mentions only when
+ * the member is notified of mentions only; else its unread messages (in a
+ * private chat, without those only carrying a reaction); plus its followed
+ * threads with unread replies.
+ */
+export function chatBadgeCount(
+    state: IChatUnread,
+    membership: IChatNotifySettings | null | undefined,
+    {
+        archived = false,
+        now,
+        reactions,
+    }: {
+        archived?: boolean;
+        now?: Date;
+        reactions?: ReadonlySet<number>;
+    } = {},
+): number {
+    if (archived || isMuted(membership, now)) return 0;
+    const messages =
+        membership?.notify === 'mentions'
+            ? state.mentions
+            : visibleUnread(state, reactions);
+    return messages + state.threads;
+}
+
+/**
+ * Whether a new message tells the member outside the app: never their own,
+ * a deleted or system message, or in a muted chat; with notify `mentions`,
+ * only when it mentions them, `@channel` or `@here`. A thread reply that
+ * doesn't mention them only if they follow the thread (`if-following`:
+ * the server knows).
+ */
+export function messageNotice(
+    message: IUnreadMessage,
+    me: string,
+    membership: IChatNotifySettings | null | undefined,
+    now?: Date,
+): 'if-following' | 'no' | 'yes' {
+    if (!message.author || message.author === me) return 'no';
+    if (message.deleted_at || message.kind === 'system') return 'no';
+    if (isMuted(membership, now)) return 'no';
+    const mentioned = !!(
+        message.mention_channel ||
+        message.mention_here ||
+        message.mentions?.includes(me)
+    );
+    if (membership?.notify === 'mentions' && !mentioned) return 'no';
+    if (message.thread_root && !mentioned) return 'if-following';
+    return 'yes';
+}
