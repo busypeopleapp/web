@@ -30,11 +30,14 @@ function backendFor(appDomain?: string): Promise<ISecretsBackend> {
  * (`scope`). Within the app, kept by the key vault on the app domain, so
  * every workspace (a subdomain) of the browser is one device; elsewhere
  * (stories), in this origin's IndexedDB. Encrypted either way, with a key
- * the page can use but not read.
+ * the page can use but not read. With a `backend` of the platform's (the
+ * desktop app's), kept there instead: neither the vault nor IndexedDB is
+ * touched.
  */
 export async function openSecretsStore(
     scope: string,
     appDomain?: string,
+    backend?: ISecretsBackend,
 ): Promise<SecretsStore> {
-    return new SecretsStore(await backendFor(appDomain), scope);
+    return new SecretsStore(backend ?? (await backendFor(appDomain)), scope);
 }

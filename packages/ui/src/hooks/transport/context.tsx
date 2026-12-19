@@ -1,5 +1,6 @@
 import React from 'react';
 
+import type { ISecretsBackend } from '@busypeople/lib/e2ee/secrets';
 import type { HTTPAdapter } from '@busypeople/lib/http/logged-axios';
 import type { IWebSocketLike } from '@busypeople/lib/realtime/client';
 import type {
@@ -65,6 +66,13 @@ export interface ITransport {
     adapter?: HTTPAdapter;
     /** Opens the realtime socket; `new WebSocket(url)` by default. */
     createSocket?: (url: string) => IWebSocketLike;
+    /**
+     * Where the end-to-end encryption secrets are kept; the key vault on
+     * the app domain by default. The desktop app gives its own. Given once,
+     * for the app's life. It gets the records as they are: it must encrypt
+     * what it stores, as the vault does.
+     */
+    secrets?: ISecretsBackend;
     /**
      * The platform owns the session (see `ISessionSource`); the page keeps
      * its own token in storage by default. Given once, for the app's life.

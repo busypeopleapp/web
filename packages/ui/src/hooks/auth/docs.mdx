@@ -114,3 +114,17 @@ With a source, the `Provider`:
 The API provider then sets no `Authorization` header, and the realtime socket opens on `signedIn` (its ticket, `POST /realtime/tickets`, goes through the adapter).
 
 `refresh()` is for the platform's own needs: the page never calls it.
+
+## When the platform keeps the encryption secrets
+
+The end-to-end encryption secrets (the device's keys) live in the key vault on the app domain by default: an iframe at `<page protocol>//<app domain>/e2ee-vault.html`, which serves only workspace subdomains. A page the vault doesn't serve, such as the desktop app's (`wails://`), gives its own store as `secrets` of its `ITransport`: an `ISecretsBackend` (`@busypeople/lib/e2ee/secrets`), given once, for the app's life. The desktop app keeps them in Go, sealed with a key in the OS keychain.
+
+<Source code={`interface ISecretsBackend {
+    get(key: string): Promise<Uint8Array | undefined>;
+    put(key: string, value: Uint8Array): Promise<void>;
+    remove(key: string): Promise<void>;
+}`} language="ts" />
+
+With `secrets`, the E2EE, private chats and backup providers open their store on it (`new SecretsStore(secrets, serverURL)`), and never touch the vault or IndexedDB. A browser without IndexedDB then still supports end-to-end encryption.
+
+The backend gets the records as they are, not encrypted: like the vault (or `sealedBackend` over IndexedDB), it must encrypt what it stores. The desktop app seals them with a key from the OS keychain.

@@ -50,6 +50,7 @@ import PrivateChatsContext, {
     type PrivateChatState,
 } from '@busypeople/ui/hooks/private-chats/context';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useTransport from '@busypeople/ui/hooks/transport/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { openSecretsStore } from '@busypeople/ui/lib/e2ee-store';
 
@@ -132,6 +133,8 @@ export default function PrivateChatsProvider({
         unreadRef.current = unread;
     }, [unread]);
     const { appDomain, workspace } = useWorkspace();
+    // The platform's own store of secrets, if it gives one.
+    const { secrets } = useTransport();
     const { subscribe } = useRealtime();
     const { getLogger } = useLogger();
     const { queue: queueBackup } = useBackup();
@@ -180,9 +183,10 @@ export default function PrivateChatsProvider({
         storeRef.current ??= openSecretsStore(
             serverURL ?? location.origin,
             appDomain,
+            secrets,
         );
         return storeRef.current;
-    }, [appDomain, serverURL]);
+    }, [appDomain, secrets, serverURL]);
 
     // One task at a time per chat: commits must apply in order.
     const serial = React.useCallback(
