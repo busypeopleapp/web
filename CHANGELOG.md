@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+<a name="unreleased"></a>
+
+## [Unreleased]
+
+### Feat
+
+#### app
+- run calls in the desktop's call window, with WorkspaceRoot (#18) ([42712ee](https://github.com/busypeopleapp/web/commit/42712ee18c7f3e31043522e287e6fc0f832bed94))
+
+#### tooling
+- run calls in the desktop's call window, with WorkspaceRoot (#18) ([42712ee](https://github.com/busypeopleapp/web/commit/42712ee18c7f3e31043522e287e6fc0f832bed94))
+
+#### ui
+- run calls in the desktop's call window, with WorkspaceRoot (#18) ([42712ee](https://github.com/busypeopleapp/web/commit/42712ee18c7f3e31043522e287e6fc0f832bed94))
+
+
 <a name="v1.4.0"></a>
 
 ## [v1.4.0] - 2026-12-19
@@ -162,6 +178,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - restore the generated files into packages/ in CI (#1) ([31b4be9](https://github.com/busypeopleapp/web/commit/31b4be9f302809a621280a6c2c95fe447b160999))
 
 
+[Unreleased]: https://github.com/busypeopleapp/web/compare/v1.4.0...HEAD
 [v1.4.0]: https://github.com/busypeopleapp/web/compare/v1.3.1...v1.4.0
 [v1.3.1]: https://github.com/busypeopleapp/web/compare/v1.3.0...v1.3.1
 [v1.3.0]: https://github.com/busypeopleapp/web/compare/v1.2.0...v1.3.0
