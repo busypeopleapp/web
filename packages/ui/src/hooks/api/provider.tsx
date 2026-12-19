@@ -92,7 +92,9 @@ interface IAPIProviderProps extends React.PropsWithChildren {
  * Provides configured BusyPeople API instances via {@link APIContext}.
  *
  * Reads the current locale and auth token from their respective providers
- * and reconfigures the API clients whenever they change.
+ * and reconfigures the API clients whenever they change. When the platform
+ * owns the session (`ITransport.session`), no token: its `adapter` signs
+ * the requests.
  */
 export default function Provider({
     children,
@@ -106,11 +108,15 @@ export default function Provider({
         ready: authReady,
         requireEnrollment,
         session,
+        signedIn,
         user,
     } = useAuth();
     const { recheck, setState, workspace } = useWorkspace();
     const { getLogger } = useLogger();
-    const { adapter } = useTransport();
+    const { adapter, session: source } = useTransport();
+    // The bearer token the requests carry: none when the platform owns the
+    // session.
+    const token = source ? undefined : session?.token;
     // The latest recheck and membership probe, for the interceptor made
     // once.
     const recheckRef = React.useRef(recheck);
@@ -127,8 +133,8 @@ export default function Provider({
         setStateRef.current = setState;
         expireRef.current = expire;
         requireEnrollmentRef.current = requireEnrollment;
-        signedInRef.current = !!session;
-    }, [expire, recheck, requireEnrollment, session, setState]);
+        signedInRef.current = signedIn;
+    }, [expire, recheck, requireEnrollment, setState, signedIn]);
 
     // One axios instance for every API client, so every request is logged
     // and every refusal outside working hours explained.
@@ -205,7 +211,7 @@ export default function Provider({
 
     const [ready, setReady] = React.useState(false);
     const [cfg, setCFG] = React.useState(
-        buildConfig(serverURL, locale, client, session?.token),
+        buildConfig(serverURL, locale, client, token),
     );
 
     // On serverURL, locale or auth change, reconfigure APIs.
@@ -217,13 +223,13 @@ export default function Provider({
             serverURL,
             locale,
             client,
-            session?.token,
+            token,
             workspace,
         );
         getLogger('@busypeople/ui/hooks/api:useEffect').debug(
             'updating API configuration',
             {
-                authenticated: !isNullOrUndefinedOrEmptyString(session?.token),
+                authenticated: signedIn,
                 locale: locale.code,
                 serverURL,
                 workspace: workspace?.id,
@@ -232,7 +238,18 @@ export default function Provider({
 
         setCFG(configuration);
         window.setTimeout(() => setReady(true), 300);
-    }, [locale, session, serverURL, client, getLogger, authReady, workspace]);
+    }, [
+        locale,
+        // A new session (signed in again) builds the clients again.
+        /* effect dep */ session,
+        serverURL,
+        client,
+        getLogger,
+        authReady,
+        signedIn,
+        token,
+        workspace,
+    ]);
 
     const value = React.useMemo(() => {
         // Every generated client takes the same arguments.

@@ -23,6 +23,13 @@ export type SignOutReason =
     | 'sign_in_method_revoked'
     | ShownEndReason;
 
+/**
+ * The session as the app holds it: its token only when the page keeps it
+ * (the web); a platform that owns the session (`ITransport.session`) never
+ * gives it.
+ */
+export type AuthSession = Omit<Session, 'token'> & { token?: string };
+
 /** A browser trusted to skip the second factor: its token, and until when. */
 export interface IDeviceToken {
     expires: string;
@@ -33,6 +40,7 @@ export interface IAuthValue {
     /**
      * The device token of this browser, trusted to skip the second factor
      * at sign-in on this address (each workspace's address keeps its own).
+     * Always undefined when the platform owns the session.
      */
     deviceToken: () => string | undefined;
     /**
@@ -70,15 +78,29 @@ export interface IAuthValue {
     /**
      * Current session.
      */
-    session?: Session;
+    session?: AuthSession;
     /**
      * Set token of session.
      * Do not use null or empty token, it'll throw an error, use logout().
+     * Throws when the platform owns the session: sign in with `signIn`.
      *
      * @param token - Token to use.
      * @returns void
      */
     setToken: (token: string) => void;
+
+    /**
+     * Whether there is a session: the user is signed in, with or without a
+     * token in the page.
+     */
+    signedIn: boolean;
+
+    /**
+     * Starts the sign-in in the system browser, when the platform owns the
+     * session (`ITransport.session`); undefined on the web, which signs in
+     * on its own pages.
+     */
+    signIn?: () => Promise<void>;
 
     /**
      * The sign-in method the workspace no longer allows
@@ -94,6 +116,7 @@ export interface IAuthValue {
     /**
      * Keeps the browser's new device token, the server rotating it at each
      * use (`device` of a sign-in's answer); `null` keeps the current one.
+     * Does nothing when the platform owns the session.
      */
     storeDevice: (device: IDeviceToken | null | undefined) => void;
 

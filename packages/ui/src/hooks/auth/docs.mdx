@@ -6,7 +6,7 @@ import { Meta, Source } from '@storybook/addon-docs/blocks';
 
 Hook providing authentication state and methods (login token, session, user, logout).
 
-The `Provider` validates the stored token on mount, checks workspace permissions, and schedules automatic session refreshes every 60 seconds.
+The `Provider` validates the stored token on mount, checks workspace permissions, and schedules automatic session refreshes every 60 seconds. When the platform owns the session (the desktop app, see [When the platform owns the session](#when-the-platform-owns-the-session)), it does none of that and keeps no token.
 
 ## Import
 
@@ -74,17 +74,43 @@ return (
 
 ### Return value: `IAuthValue`
 
-| Property   | Type                     | Description                                                              |
-| ---------- | ------------------------ | ------------------------------------------------------------------------ |
-| `ready`    | `boolean`                | Whether authentication has been resolved.                                |
-| `session`  | `Session \| undefined`   | Current session, or `undefined` if not authenticated.                    |
-| `token`    | `string \| undefined`    | Current session token.                                                   |
-| `user`     | `User \| undefined`      | Current user, or `undefined` if not authenticated.                       |
-| `setToken` | `(token: string) => void`| Set a session token (must be non-empty; use `logout()` to clear).        |
-| `logout`   | `() => void`             | Delete the session on the server and clear local auth state.             |
+| Property   | Type                          | Description                                                                                          |
+| ---------- | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ready`    | `boolean`                     | Whether authentication has been resolved.                                                            |
+| `signedIn` | `boolean`                     | Whether there is a session, with or without a token in the page. Use it, not `session?.token`.      |
+| `session`  | `AuthSession \| undefined`    | Current session, or `undefined` if not authenticated. Its `token` only when the page keeps it.      |
+| `user`     | `User \| undefined`           | Current user, or `undefined` if not authenticated.                                                   |
+| `setToken` | `(token: string) => void`     | Set a session token (must be non-empty; use `logout()` to clear). Throws when the platform owns it. |
+| `signIn`   | `(() => Promise<void>) \| undefined` | Starts the sign-in in the system browser, when the platform owns the session; `undefined` on the web. |
+| `logout`   | `() => void`                  | Delete the session on the server and clear local auth state.                                         |
 
 ### Provider props: `IAPIProviderProps`
 
 | Prop        | Type     | Required | Default                      | Description                 |
 | ----------- | -------- | -------- | ---------------------------- | --------------------------- |
 | `serverURL` | `string` | No       | `https://api.busypeople.app` | Base URL of the API server. |
+
+## When the platform owns the session
+
+The desktop app keeps the session in the OS keychain: the page never holds its token. It gives an `ISessionSource` as `session` of its `ITransport` (`@busypeople/ui/hooks/transport/context`), next to the `adapter` that adds `Authorization: Bearer <token>` to every request and removes `session.token` from the answers. The source signs in (in the system browser, `/app/authorize`), refreshes the session (at launch, on wake, daily) and revokes it.
+
+<Source code={`interface ISessionSource {
+    current(): Promise<{ session: Omit<Session, 'token'>; user: User } | null>;
+    expire(reason?: SignOutReason, method?: string): void;
+    refresh(): Promise<void>;
+    signIn(): Promise<void>;
+    signOut(): Promise<void>;
+    subscribe(listener: () => void): () => void;
+}`} language="ts" />
+
+With a source, the `Provider`:
+
+- keeps no token and doesn't touch the storage (`authToken`, `mfaDeviceToken`), and runs no check or refresh of its own;
+- takes the session and the user from `current()`, on start and on each change `subscribe` reports, and drops a `token` the platform would leave in;
+- `logout` calls `signOut()`, then signs out here even when it fails; `expire` signs out here at once, keeps the reason for the sign-in page and calls `expire()`; `reload` reads `current()` again;
+- exposes `signIn`, which the sign-in page shows as its only button (`BrowserSignIn`: no form, no provider buttons, no passkey);
+- `setToken` throws (a page signing in with a token by mistake); `deviceToken` gives `undefined` and `storeDevice` does nothing: the second factor and trusted browsers are the system browser's.
+
+The API provider then sets no `Authorization` header, and the realtime socket opens on `signedIn` (its ticket, `POST /realtime/tickets`, goes through the adapter).
+
+`refresh()` is for the platform's own needs: the page never calls it.

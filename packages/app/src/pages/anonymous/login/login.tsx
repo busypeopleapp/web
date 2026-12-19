@@ -7,7 +7,6 @@ import { isNullOrUndefined } from '@busypeople/lib/assertions/empty';
 import { openedSession } from '@busypeople/lib/auth/session';
 import {
     connectionIdOf,
-    providerName,
     signInButtons,
     signInMethodName,
 } from '@busypeople/lib/auth/sign-in';
@@ -32,6 +31,7 @@ import {
     AlertDescription,
     AlertTitle,
 } from '@busypeople/ui/components/alert';
+import { BrowserSignIn } from '@busypeople/ui/components/browser-sign-in';
 import { Button } from '@busypeople/ui/components/button';
 import {
     Card,
@@ -55,6 +55,7 @@ import {
     type MfaChallengeEnd,
 } from '@busypeople/ui/components/mfa-challenge';
 import { SignInMethods } from '@busypeople/ui/components/sign-in-methods';
+import { SignOutNotice } from '@busypeople/ui/components/sign-out-notice';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
@@ -89,7 +90,17 @@ const AUTOMATIC = 'automatic';
 
 type Values = z.infer<typeof schema>;
 
+/**
+ * The sign-in page: in the system browser when the platform owns the
+ * session (the desktop app), else the workspace's own methods here.
+ */
 const Login = () => {
+    const { signIn } = useAuth();
+    return signIn ? <BrowserSignIn /> : <CredentialsLogin />;
+};
+
+/** Signing in here: email and password, providers, second factor. */
+const CredentialsLogin = () => {
     const { __, locale } = useI18N();
     const rateLimitMessage = useRateLimitMessage();
     const { deviceToken, setToken, signOutMethod, signOutReason, storeDevice } =
@@ -111,12 +122,6 @@ const Login = () => {
     // Where to check the password, when there is a choice: the account's
     // (or, with passwords off, any directory), or one directory.
     const choices = directories.length > (password ? 0 : 1);
-    // Ended by the workspace's identity provider: its name, when still
-    // listed.
-    const revokedConnection = connectionIdOf(signOutMethod);
-    const revokedConnectionName = revokedConnection
-        ? signInMethodName(signOutMethod ?? '', connections)
-        : null;
     // Signing in on a page that needs it (an AI app's consent, a mail's
     // link): a provider's sign-in comes back to it.
     const returnTo = pathname === '/login' ? undefined : `${pathname}${search}`;
@@ -297,94 +302,12 @@ const Login = () => {
                         </Alert>
                     )}
                     {/* The server ended the last session: why. */}
-                    {signOutReason === 'email_domain_not_allowed' && (
-                        <Alert className={cn('mb-4')} variant="destructive">
-                            <AlertDescription>
-                                {__(
-                                    'Your email address is not in a domain this workspace allows.',
-                                )}
-                            </AlertDescription>
-                        </Alert>
-                    )}
-                    {signOutReason === 'mfa_required' && (
-                        <Alert className={cn('mb-4')} variant="destructive">
-                            <AlertDescription>
-                                {__(
-                                    'Sign in again with your second factor to continue.',
-                                )}
-                            </AlertDescription>
-                        </Alert>
-                    )}
-                    {signOutReason === 'sign_in_method_revoked' && (
-                        <Alert className={cn('mb-4')} variant="destructive">
-                            <AlertDescription>
-                                {signOutMethod === 'password'
-                                    ? __(
-                                          'This workspace no longer allows signing in with a password: sign in another way.',
-                                      )
-                                    : revokedConnection
-                                      ? revokedConnectionName
-                                          ? __(
-                                                '%s no longer lets you in. Sign in again.',
-                                                revokedConnectionName,
-                                            )
-                                          : __(
-                                                'The workspace’s identity provider no longer lets you in. Sign in again.',
-                                            )
-                                      : signOutMethod
-                                        ? __(
-                                              'This workspace no longer allows signing in with %s: sign in another way.',
-                                              providerName(signOutMethod),
-                                          )
-                                        : __(
-                                              'This workspace no longer allows the way you signed in: sign in another way.',
-                                          )}
-                            </AlertDescription>
-                        </Alert>
-                    )}
-                    {/* The session ended: signed out from elsewhere, by
-                        an admin, with a password change, or the account
-                        was deactivated. */}
-                    {signOutReason === 'ended_elsewhere' && (
-                        <Alert className={cn('mb-4')} variant="destructive">
-                            <AlertDescription>
-                                {__('You were signed out from another device.')}
-                            </AlertDescription>
-                        </Alert>
-                    )}
-                    {(signOutReason === 'password_changed' ||
-                        signOutReason === 'password_reset') && (
-                        <Alert className={cn('mb-4')} variant="destructive">
-                            <AlertDescription>
-                                {__(
-                                    'Your password was changed. Sign in with the new one.',
-                                )}
-                            </AlertDescription>
-                        </Alert>
-                    )}
-                    {signOutReason === 'ended_by_admin' && (
-                        <Alert className={cn('mb-4')} variant="destructive">
-                            <AlertDescription>
-                                {__('An administrator signed you out.')}
-                            </AlertDescription>
-                        </Alert>
-                    )}
-                    {signOutReason === 'account_deactivated' && (
-                        <Alert className={cn('mb-4')} variant="destructive">
-                            <AlertDescription>
-                                {__(
-                                    'Your account was deactivated. Contact your administrator.',
-                                )}
-                            </AlertDescription>
-                        </Alert>
-                    )}
-                    {signOutReason === 'expired' && (
-                        <Alert className={cn('mb-4')} variant="destructive">
-                            <AlertDescription>
-                                {__('Your session expired.')}
-                            </AlertDescription>
-                        </Alert>
-                    )}
+                    <SignOutNotice
+                        className={cn('mb-4')}
+                        connections={connections}
+                        method={signOutMethod}
+                        reason={signOutReason}
+                    />
                     {noMethod && (
                         <Alert variant="warning">
                             <AlertDescription>
