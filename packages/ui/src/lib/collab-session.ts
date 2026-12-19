@@ -56,10 +56,14 @@ export interface ICollabTransport {
     }): Promise<number>;
     /** Saves the content outside co-editing (a step too big to send). */
     save(content: Record<string, unknown>): Promise<void>;
-    /** Saves a snapshot; resolves with its document version. */
+    /**
+     * Saves a snapshot; resolves with its document version. `keepalive`:
+     * the page is going away, the request must outlive it.
+     */
     snapshot(
         content: Record<string, unknown>,
         stepsVersion: number,
+        options?: { keepalive?: boolean },
     ): Promise<number>;
     /** The steps after a step version, 1000 at most. */
     steps(since: number): Promise<ICollabStep[]>;
@@ -76,8 +80,15 @@ const MAX_STEP_BYTES = 32 * 1024;
 const MAX_READ = 1000;
 /** A snapshot every this many steps… */
 const SNAPSHOT_STEPS = 100;
-/** …or after this long of the user's changes. */
+/** …or after this long of the user's changes… */
 const SNAPSHOT_MS = 30_000;
+/** …or once they stop for this long. */
+const SNAPSHOT_QUIET_MS = 5_000;
+/**
+ * A snapshot sent as the page goes away, at most: a request that outlives
+ * the page (`keepalive`) has 64 KiB for its body, shared with the others.
+ */
+const MAX_LEAVE_BYTES = 60 * 1024;
 /** Keys typed within this long are sent together. */
 const BATCH_MS = 50;
 /** Offline: tried again after this long. */
@@ -141,6 +152,8 @@ export class CollabSession {
     /** A version was saved: check co-editing still starts from it. */
     private checkBase = false;
     private documentVersion: number;
+    /** Steps were never saved in a snapshot on opening: one is due. */
+    private dueOnOpen = false;
     /** Read the steps whatever the known version (polling). */
     private forcePull = false;
     /** The highest step version the server was said to have. */
@@ -149,6 +162,8 @@ export class CollabSession {
     private maps: StepMap[] = [];
     /** The step version it caught up to on opening. */
     private openedSteps = 0;
+    /** Saves a snapshot once the user's changes stop. */
+    private quiet: null | ReturnType<typeof setTimeout> = null;
     /** When the others' steps last came in. */
     private remoteAt = 0;
     private retry: null | ReturnType<typeof setTimeout> = null;
@@ -159,6 +174,8 @@ export class CollabSession {
     private snapshotAt = Date.now();
     private snapshotFailedAt = 0;
     private snapshotSteps: number;
+    /** The step version of the snapshot on the way (0 for none). */
+    private snapshotting = 0;
     /**
      * Said last. None yet: the first is always said, as a session before
      * this one may have left another.
@@ -185,6 +202,12 @@ export class CollabSession {
     /** The user changed the document: sent soon, with what follows. */
     changed(): void {
         this.changedAt = Date.now();
+        // A snapshot once they stop (checked then: sent by then).
+        if (this.quiet) clearTimeout(this.quiet);
+        this.quiet = setTimeout(() => {
+            this.quiet = null;
+            this.sync();
+        }, SNAPSHOT_QUIET_MS);
         if (this.batch) return;
         this.batch = setTimeout(() => {
             this.batch = null;
@@ -198,15 +221,18 @@ export class CollabSession {
         this.view = null;
         if (this.retry) clearTimeout(this.retry);
         if (this.batch) clearTimeout(this.batch);
+        if (this.quiet) clearTimeout(this.quiet);
     }
 
     /**
      * Stops, the editor going: what's left to send, sent once more (when
-     * no exchange is going on), whatever comes of it.
+     * no exchange is going on), whatever comes of it; nothing left, the
+     * steps not in a snapshot yet saved in one.
      */
     finish(): void {
         const view = this.view;
         const busy = this.busy;
+        if (view && !busy && !sendableSteps(view.state)) this.leave();
         this.detach();
         if (!view || busy) return;
         const sendable = sendableSteps(view.state);
@@ -225,6 +251,44 @@ export class CollabSession {
                 version: sendable.version,
             })
             .catch(() => undefined);
+    }
+
+    /**
+     * The page goes away (closed, hidden): the confirmed steps not in a
+     * snapshot yet saved in one, in a request that outlives the page, so
+     * the server never drops them as abandoned. Not when some of the
+     * user's steps aren't confirmed (the document holds them: it can't be
+     * saved as the server has it), nor when it's too big for such a
+     * request (saved on the next opening).
+     */
+    leave(): void {
+        const view = this.view;
+        if (!view || this.stopped || !this.options.editable) return;
+        if (sendableSteps(view.state)) return;
+        const version = getVersion(view.state);
+        if (version <= this.snapshotSteps || version <= this.snapshotting) {
+            return;
+        }
+        const content = view.state.doc.toJSON() as Record<string, unknown>;
+        const json = JSON.stringify(content);
+        if (json === this.savedJSON) return;
+        const body = JSON.stringify({ content, steps_version: version });
+        if (new TextEncoder().encode(body).length > MAX_LEAVE_BYTES) return;
+        this.snapshotAt = Date.now();
+        this.snapshotting = version;
+        void this.options.transport
+            .snapshot(content, version, { keepalive: true })
+            .then((documentVersion) => {
+                if (version <= this.snapshotSteps) return;
+                this.documentVersion = documentVersion;
+                this.snapshotSteps = version;
+                this.savedJSON = json;
+            })
+            // Refused or lost: the page may be gone; else tried as usual.
+            .catch(() => undefined)
+            .finally(() => {
+                if (this.snapshotting === version) this.snapshotting = 0;
+            });
     }
 
     /**
@@ -508,6 +572,9 @@ export class CollabSession {
             if (!this.settled) {
                 this.settled = true;
                 this.openedSteps = getVersion(view.state);
+                // Steps no snapshot holds (left by a session gone): saved
+                // in one now, before the server drops them.
+                this.dueOnOpen = this.openedSteps > this.snapshotSteps;
                 this.fillEmpty();
             }
             if (!sent) await this.snapshot();
@@ -551,34 +618,44 @@ export class CollabSession {
             return;
         }
         const version = getVersion(view.state);
-        if (version <= this.snapshotSteps) return;
+        if (version <= this.snapshotSteps || version <= this.snapshotting) {
+            return;
+        }
         const now = Date.now();
         // A failed one: not again before a while.
         if (now - this.snapshotFailedAt < SNAPSHOT_MS) return;
-        // Every 100 steps made since it was opened (those before, caught
-        // up on, aren't a reason to save on opening); or 30 s after the
-        // last snapshot, the user writing, or nobody having changed it for
-        // 30 s (steps left by a session gone are kept too).
+        // On opening, steps no snapshot holds; every 100 steps made since
+        // it was opened; the user's changes stopped for 5 s; 30 s after
+        // the last snapshot, the user writing; or nobody having changed it
+        // for 30 s (steps left by a session gone are kept too).
         const quiet = now - Math.max(this.changedAt, this.remoteAt);
         const since = Math.max(this.snapshotSteps, this.openedSteps);
+        const written = this.changedAt > this.snapshotAt;
         const due =
+            this.dueOnOpen ||
             version - since >= SNAPSHOT_STEPS ||
+            (written && now - this.changedAt >= SNAPSHOT_QUIET_MS) ||
             (now - this.snapshotAt >= SNAPSHOT_MS &&
-                (this.changedAt > this.snapshotAt || quiet >= SNAPSHOT_MS));
+                (written || quiet >= SNAPSHOT_MS));
         if (!due) return;
+        this.dueOnOpen = false;
         this.snapshotAt = now;
         const content = view.state.doc.toJSON() as Record<string, unknown>;
         const json = JSON.stringify(content);
         // The same content as the version last saved: no new one (the
         // steps net to nothing, or another session saved it).
         if (json === this.savedJSON) return;
+        this.snapshotting = version;
         try {
-            this.documentVersion = await this.options.transport.snapshot(
+            const documentVersion = await this.options.transport.snapshot(
                 content,
                 version,
             );
-            this.snapshotSteps = version;
-            this.savedJSON = json;
+            if (version > this.snapshotSteps) {
+                this.documentVersion = documentVersion;
+                this.snapshotSteps = version;
+                this.savedJSON = json;
+            }
         } catch (err) {
             if (err instanceof CollabRefusal) {
                 // Someone else's came first: theirs stands.
@@ -587,6 +664,8 @@ export class CollabSession {
             }
             this.snapshotFailedAt = Date.now();
             this.options.onSnapshotError?.(err);
+        } finally {
+            if (this.snapshotting === version) this.snapshotting = 0;
         }
     }
 }
