@@ -66,13 +66,20 @@ function repositoryRoot(): string {
     return git('rev-parse', '--show-toplevel').trim();
 }
 
-/** The production dependencies of the web app and its workspace packages. */
+/**
+ * The production dependencies of the web app and its workspace packages.
+ * Not the ESLint config's: a tool the web app depends on only to lint, whose
+ * plugins are its dependencies so that it installs from npm, and that the
+ * app never ships.
+ */
 export function listPackages(): IPackageLicense[] {
     const out = execFileSync(
         'pnpm',
         [
             '--filter',
             '@busypeople/web...',
+            '--filter',
+            '!@busypeople/eslint-config',
             'licenses',
             'list',
             '--prod',
