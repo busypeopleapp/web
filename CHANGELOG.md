@@ -47,6 +47,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fix
 
+#### documentation
+- keep the scopes when amending with a message (#10) ([57f4f43](https://github.com/busypeopleapp/web/commit/57f4f438adde442f7c0b33dc4d5320f34d2c6def))
+
+#### tooling
+- keep the scopes when amending with a message (#10) ([57f4f43](https://github.com/busypeopleapp/web/commit/57f4f438adde442f7c0b33dc4d5320f34d2c6def))
+
 #### translations
 - open links while editing a document (#6) ([697d269](https://github.com/busypeopleapp/web/commit/697d26945d69a44b570dfb83cdb912d467079585))
 
