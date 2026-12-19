@@ -12,6 +12,7 @@ import {
     SESSION_CHECK_INTERVAL,
     SESSION_CHECK_STALE,
     SESSION_RESUME_DELAY,
+    sessionRefreshDue,
     sessionRetryDelay,
 } from '@busypeople/lib/auth/session-check';
 import {
@@ -223,8 +224,10 @@ export default function Provider({
         [store],
     );
 
-    // If the session expires in less than 10 minutes, refreshes the token
-    // and applies the new session. Otherwise, validates the current token.
+    // If the session expires in less than 10 minutes, or its token is more
+    // than a day old, refreshes the token and applies the new session: a
+    // refresh restarts the session's full duration, so a long session lasts
+    // while it is used. Otherwise, validates the current token.
     // A failure that says nothing about the session (no answer, a server
     // error) keeps it: the ticker asks again.
     const doCheckOrRefresh = React.useCallback(
@@ -239,7 +242,12 @@ export default function Provider({
                 return 'stop';
             }
 
-            if (sessionExpiration.diffNow('minutes').minutes < 10) {
+            if (
+                sessionRefreshDue(
+                    token,
+                    sessionExpiration.diffNow('milliseconds').milliseconds,
+                )
+            ) {
                 const res = await refreshToken(server, token, logger, signal);
                 if (signal.aborted) {
                     return 'stop';

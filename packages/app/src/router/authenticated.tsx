@@ -4,6 +4,7 @@ import { Navigate } from 'react-router';
 import DashboardLayoutRoute from '@busypeople/app/layouts/dashboard';
 import SingleLayoutRoute from '@busypeople/app/layouts/single';
 import { lazy } from '@busypeople/app/router/lazy';
+import { cn } from '@busypeople/ui/lib/utils';
 
 export const authenticatedRoutes: RouteObject[] = [
     {
@@ -496,6 +497,22 @@ export const authenticatedRoutes: RouteObject[] = [
                 path: '/consent',
             },
             {
+                // The desktop and mobile apps' sign-in, in the browser: the user
+                // chooses to open the app, which gets its own session.
+                ...lazy(
+                    () => import('@busypeople/app/pages/common/app-authorize'),
+                ),
+                path: '/app/authorize',
+            },
+            {
+                // Where the desktop app's loopback server sends the browser
+                // once it has its code.
+                ...lazy(
+                    () => import('@busypeople/app/pages/common/app-authorized'),
+                ),
+                path: '/app/authorized',
+            },
+            {
                 // A provider's answer: a link, or a confirmation it was the
                 // user (re-authentication).
                 ...lazy(
@@ -504,7 +521,8 @@ export const authenticatedRoutes: RouteObject[] = [
                 path: '/auth/callback',
             },
         ],
-        element: <SingleLayoutRoute />,
+        // Cards only: no box behind them, the animation shows around.
+        element: <SingleLayoutRoute contentClassName={cn('bg-transparent')} />,
     },
     {
         element: <Navigate replace to="/" />,

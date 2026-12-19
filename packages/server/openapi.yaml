@@ -8151,6 +8151,58 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/resterrorsError'
             x-integration-scope: files:write
+    /files/uploads/{token}:
+        put:
+            tags:
+                - files
+            summary: Upload a file's content through an upload link
+            description: 'Streams the raw bytes of a registered file to the upload link an app was given for it (MCP tool create_upload). The link''s token is the only credential: it names the file and the size it declared, works once and expires (setting files.upload_url_duration). The body is sent verbatim, not as JSON, and may not pass the declared size.'
+            operationId: files-uploads-token-put
+            parameters:
+                - name: token
+                  in: path
+                  description: Token of the upload link
+                  required: true
+                  schema:
+                    type: string
+                    maxLength: 512
+            responses:
+                "200":
+                    description: Uploaded file
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/filesFileOutput'
+                "400":
+                    $ref: '#/components/responses/error400'
+                "404":
+                    description: The upload link is invalid or expired, or its file is gone
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/resterrorsError'
+                "408":
+                    $ref: '#/components/responses/error408'
+                "409":
+                    $ref: '#/components/responses/error409FileAlreadyHasItsContent'
+                "413":
+                    description: Content exceeds the declared size or the maximum upload size
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/resterrorsError'
+                "415":
+                    $ref: '#/components/responses/error415'
+                "422":
+                    $ref: '#/components/responses/error422'
+                "429":
+                    $ref: '#/components/responses/error429'
+                "500":
+                    $ref: '#/components/responses/error500'
+                "503":
+                    $ref: '#/components/responses/error503'
+            security: []
+            x-timeout: 30m0s
     /files/{id}:
         get:
             tags:
@@ -8295,11 +8347,7 @@ paths:
                 "408":
                     $ref: '#/components/responses/error408'
                 "409":
-                    description: File already has its content
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/resterrorsError'
+                    $ref: '#/components/responses/error409FileAlreadyHasItsContent'
                 "413":
                     description: Content exceeds the maximum upload size
                     content:
@@ -8307,11 +8355,7 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/resterrorsError'
                 "415":
-                    description: Content does not match an accepted media type
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/resterrorsError'
+                    $ref: '#/components/responses/error415'
                 "422":
                     $ref: '#/components/responses/error422'
                 "429":
@@ -15112,7 +15156,7 @@ paths:
             tags:
                 - sessions
             summary: Creates a session
-            description: Creates a new session and returns the JWT token to use it, from email and password (checked at the workspace's LDAP directory when one of its LDAP identity providers signs the email in, or at the one named by connection; with the account's password otherwise), or from code, the one-time code a sign-in at a provider handed the web app's /auth/callback (its identity is linked on its first sign-in, and an invited account is activated with intent activate). In a workspace (X-Busypeople-Workspace header), the session works only there, and an email outside the workspace's allowed email domains is refused once the credentials are checked. A user with a second factor gets mfa instead (200), to answer at POST /sessions/mfa, unless device_token is a browser still trusted in the workspace. In a workspace that requires a second factor, a user who has none gets a session restricted to adding one
+            description: Creates a new session and returns the JWT token to use it, from email and password (checked at the workspace's LDAP directory when one of its LDAP identity providers signs the email in, or at the one named by connection; with the account's password otherwise), or from code, the one-time code a sign-in at a provider handed the web app's /auth/callback (its identity is linked on its first sign-in, and an invited account is activated with intent activate), or the one of POST /sessions/app with its code_verifier, for a desktop or mobile app (a long session, which keeps the browser's sign-in method and second factor). In a workspace (X-Busypeople-Workspace header), the session works only there, and an email outside the workspace's allowed email domains is refused once the credentials are checked. A user with a second factor gets mfa instead (200), to answer at POST /sessions/mfa, unless device_token is a browser still trusted in the workspace. In a workspace that requires a second factor, a user who has none gets a session restricted to adding one
             operationId: sessions--post
             parameters:
                 - $ref: '#/components/parameters/WorkspaceHeaderOptional'
@@ -15414,6 +15458,48 @@ paths:
                     $ref: '#/components/responses/error408'
                 "422":
                     $ref: '#/components/responses/error422'
+                "429":
+                    $ref: '#/components/responses/error429'
+                "500":
+                    $ref: '#/components/responses/error500'
+                "503":
+                    $ref: '#/components/responses/error503'
+            security:
+                - authentifiedUser: []
+            x-ratelimit-authenticated: "20"
+    /sessions/app:
+        post:
+            tags:
+                - sessions
+            summary: Hands the sign-in to a desktop or mobile app
+            description: 'Gives a one-time code, valid two minutes, that a desktop or mobile app trades at POST /sessions with code and code_verifier for its own long session in the workspace of the caller''s session, with the same sign-in method and second factor. The code is bound to the app''s PKCE challenge (S256): only the app that made it can trade it. redirect_uri is the app''s scheme (busypeople://auth/callback) or its loopback server (http://127.0.0.1:<port>/callback, or [::1]); the browser goes to redirect, which carries the code and the app''s state. The web app calls it when the user chooses to open the app, never on its own'
+            operationId: sessions-app-post
+            parameters: []
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/sessionsPostAppInput'
+                required: true
+            responses:
+                "201":
+                    description: The one-time code, and where the browser goes to hand it to the app
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/sessionsAppOutput'
+                "400":
+                    $ref: '#/components/responses/error400'
+                "403":
+                    $ref: '#/components/responses/error403'
+                "408":
+                    $ref: '#/components/responses/error408'
+                "422":
+                    description: A redirect_uri that is not the app's, a challenge that is not S256, or a session outside a workspace (InvalidRequest)
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/resterrorsError'
                 "429":
                     $ref: '#/components/responses/error429'
                 "500":
@@ -33434,6 +33520,10 @@ components:
                     type: string
                     maxLength: 128
                     description: 'Instead of email and password: the one-time code a sign-in at a provider handed the web app''s /auth/callback'
+                code_verifier:
+                    type: string
+                    maxLength: 128
+                    description: 'With code, for a desktop or mobile app: the PKCE verifier of the challenge given to POST /sessions/app. The session opened is always a long one'
                 connection:
                     type: string
                     format: uuid
@@ -33617,6 +33707,47 @@ components:
                     type: object
                     additionalProperties: true
                     description: The PublicKeyCredential navigator.credentials.get gave for the options of POST /sessions/reauth/options, in its W3C JSON form (toJSON)
+        sessionsPostAppInput:
+            type: object
+            properties:
+                code_challenge:
+                    type: string
+                    maxLength: 43
+                    minLength: 43
+                    description: 'The app''s PKCE challenge: the unpadded base64url of the SHA-256 of its verifier'
+                code_challenge_method:
+                    type: string
+                    description: 'How the challenge was made: S256 only'
+                redirect_uri:
+                    type: string
+                    maxLength: 128
+                    description: 'Where the app takes the code: busypeople://auth/callback, or its loopback server http://127.0.0.1:<port>/callback (or [::1])'
+                state:
+                    type: string
+                    maxLength: 256
+                    description: The app's state, given back with the code
+            required:
+                - code_challenge
+                - code_challenge_method
+                - redirect_uri
+                - state
+        sessionsAppOutput:
+            type: object
+            properties:
+                code:
+                    type: string
+                    description: 'One-time code: the app trades it with its PKCE verifier at POST /sessions (code and code_verifier)'
+                redirect:
+                    type: string
+                    description: 'Where the browser goes to hand the code to the app: redirect_uri with code and state'
+                expires:
+                    type: string
+                    format: date-time
+                    description: When the code expires
+            required:
+                - code
+                - redirect
+                - expires
         settingsPublicSettingOutput:
             type: object
             properties:
@@ -36904,6 +37035,12 @@ components:
                 application/json:
                     schema:
                         $ref: '#/components/schemas/resterrorsError'
+        error409FileAlreadyHasItsContent:
+            description: File already has its content
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/resterrorsError'
         error409ProjectArchivedTheProjectIsArchived:
             description: 'ProjectArchived: the project is archived'
             content:
@@ -36948,6 +37085,12 @@ components:
                         $ref: '#/components/schemas/resterrorsError'
         error410TheInvitationIsOverGuestInvitationExpiredGuestInvitationRevokedOrItsCallEndedGuestCallEnded:
             description: The invitation is over (GuestInvitationExpired, GuestInvitationRevoked), or its call ended (GuestCallEnded)
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/resterrorsError'
+        error415:
+            description: Content does not match an accepted media type
             content:
                 application/json:
                     schema:

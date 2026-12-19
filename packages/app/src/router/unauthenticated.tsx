@@ -3,6 +3,7 @@ import type { RouteObject } from 'react-router';
 import SingleLayoutRoute from '@busypeople/app/layouts/single';
 import { lazy } from '@busypeople/app/router/lazy';
 import { ToLogin } from '@busypeople/app/router/to-login';
+import { cn } from '@busypeople/ui/lib/utils';
 
 export const unauthenticatedRoutes: RouteObject[] = [
     {
@@ -24,6 +25,22 @@ export const unauthenticatedRoutes: RouteObject[] = [
                     () => import('@busypeople/app/pages/anonymous/login/login'),
                 ),
                 path: '/consent',
+            },
+            {
+                // The desktop and mobile apps' sign-in: signing in here keeps the URL,
+                // and the page that opens the app follows.
+                ...lazy(
+                    () => import('@busypeople/app/pages/anonymous/login/login'),
+                ),
+                path: '/app/authorize',
+            },
+            {
+                // Where the desktop app's loopback server sends the browser
+                // once it has its code.
+                ...lazy(
+                    () => import('@busypeople/app/pages/common/app-authorized'),
+                ),
+                path: '/app/authorized',
             },
             {
                 // A mail's link to the user's exports: signing in here
@@ -82,6 +99,7 @@ export const unauthenticatedRoutes: RouteObject[] = [
                 path: '*',
             },
         ],
-        element: <SingleLayoutRoute />,
+        // Cards only: no box behind them, the animation shows around.
+        element: <SingleLayoutRoute contentClassName={cn('bg-transparent')} />,
     },
 ];
