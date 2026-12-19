@@ -20,7 +20,9 @@
         "./*": "./src/*.ts"
     },
     "scripts": {
+        "check-exports": "node src/check-exports.ts",
         "check-generated": "node src/check-generated.ts",
+        "check-packages": "node src/check-packages.ts",
         "commit-msg": "node src/commit-msg.ts",
         "license-check": "node src/licenses.ts check",
         "licenses-save": "node src/licenses.ts save apps/web/dist/THIRD_PARTY_LICENSES.md",

@@ -2,8 +2,10 @@
 # locales, call effects), then lint, type-check and test. The ruleset of
 # main requires the `checks` job only, which sums up the others: a pull
 # request that changes no code (documentation, skills, CI files only) skips
-# them and `checks` still succeeds. The UI stories run only for what the
-# pull request affects (VITEST_CHANGED); the nightly workflow runs them all.
+# them and `checks` still succeeds. The packed packages must also build in
+# an app of their own (`pnpm check-packages`). The UI stories run only for
+# what the pull request affects (VITEST_CHANGED); the nightly workflow runs
+# them all.
 # A pull request changing the image's files also builds the app and the
 # image, without publishing it.
 #
@@ -90,6 +92,23 @@ jobs:
           restore-keys: turbo-type-check-
       - run: pnpm type-check
 
+  # Packs the published packages and builds an app using them as from npm,
+  # without the tsconfig paths and aliases of the workspace: catches exports
+  # that miss a file and dependencies declared for development only.
+  packages:
+    needs: [changes, generate]
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/pnpm
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated
+          # Its files are stored relative to packages/, their common folder.
+          path: packages/
+      - run: pnpm check-packages
+
   test:
     needs: [changes, generate]
     if: needs.changes.outputs.code == 'true'
@@ -122,7 +141,7 @@ jobs:
   # The only check the ruleset of main requires: succeeds when every job
   # above succeeded or was skipped.
   checks:
-    needs: [changes, generate, lint, type-check, test, image]
+    needs: [changes, generate, lint, type-check, packages, test, image]
     if: always()
     runs-on: ubuntu-24.04
     steps:

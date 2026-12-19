@@ -81,6 +81,23 @@ earlier.
 `pnpm check-generated` (run by `pnpm lint` and CI) fails when a file matching
 `GENERATED_GLOBS` is tracked, which catches commits made with `--no-verify`.
 
+## Package exports
+
+Installed from npm, a `@busypeople/*` import resolves through the `exports`
+of its package only: no tsconfig `paths` or Vite alias helps there.
+
+- **`pnpm check-exports`** (run by `pnpm lint`) fails when an import of the
+  repository (tests and stories aside) matches no entry of its package's
+  `exports`, or one pointing at a missing file. It also fails when the
+  exports of `@busypeople/app` (`GENERATED_EXPORTS`) differ from those
+  generated from its sources: `./*` for the `.tsx` files, an entry per `.ts`
+  or `index` file. **`pnpm check-exports write`** regenerates them.
+- **`pnpm check-packages`** (run by CI) packs the published packages,
+  installs them in an app of their own, as from npm, and type-checks and
+  builds it. It catches what the exports check can't: a type or stylesheet
+  package a shipped file needs but only declared as a devDependency. It
+  needs `pnpm generate` and the network.
+
 ## Licenses
 
 `src/licenses.ts` reads the production dependencies of the web app with

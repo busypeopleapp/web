@@ -28,7 +28,7 @@ description: Map of this pnpm and Turborepo React monorepo. Covers @busypeople/a
 - `layouts/`: route wrappers around `@busypeople/ui` layouts (`single`, `dashboard`, `admin-dashboard`).
 - `pages/`: one folder per area: `anonymous/` (login, loading), `workspace/`, `admin/`, `common/`.
 - `platform/`: what differs between the browser and the desktop app, given by the entry point and read with `usePlatform()` from `@busypeople/app/platform/use`: which workspace is open (`host`), the addresses to share or go to (`pageURL`, `workspaceURL`, `instanceURL`), `openExternal`, `leave`, `reload`, `notify`, `setBadge`, `version`, and where the user's location is kept (`routing`: the browser's address, or a memory router). Pages never use `window.location`: go to a page with the router, read where the user is with `useLocation()` (`usePageLocation()` in `@busypeople/ui`, which knows no router). `AppRoot` also takes a `transport` (`@busypeople/ui/hooks/transport/context`), which sends the API requests and opens the realtime socket instead of the browser.
-- Import alias: `@busypeople/app/*` → `packages/app/src/*`. An app using it from its sources needs the same alias in its Vite config and `paths` (see `apps/web`): the package's `exports` only list what entry points import.
+- Import alias: `@busypeople/app/*` → `packages/app/src/*`. Its `exports` cover every one of its source files (`./*` for the `.tsx` files, an entry per `.ts` or `index` file): they are generated, run `pnpm check-exports write` after adding, moving or removing a file, and `pnpm lint` checks them.
 
 ## `apps/web/src`
 
@@ -56,4 +56,4 @@ Other packages export `@busypeople/lib/<path>` → `src/<path>.ts` and `@busypeo
 - A reusable component: `packages/ui/src/components/ui/`, with a story. A component file exports only components (and types), so Vite can hot-reload it: `cva` variants and helper functions go in `packages/ui/src/lib/`, contexts and hooks in `packages/ui/src/hooks/<name>/` (`context.tsx`, `use.tsx`). ESLint's `react-refresh/only-export-components` enforces it.
 - A component used by one page only: next to that page in `packages/app/src/pages/`.
 - Logic with no React: `packages/lib/src/`, with a `*.test.ts`.
-- A new export path: add it to the package's `exports` in `package.json`.
+- A new export path: add it to the package's `exports` in `package.json` (`@busypeople/app`'s are generated, see above). `pnpm lint` checks that every `@busypeople/*` import resolves through the `exports` of its package (`pnpm check-exports`), and the CI packs the packages and builds an app with them, as from npm (`pnpm check-packages`).
