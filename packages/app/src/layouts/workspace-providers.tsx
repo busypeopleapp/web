@@ -88,7 +88,7 @@ export function WorkspaceProviders({
 }>) {
     // Chats follow the server: a workspace admin by membership only.
     const isChatsAdmin = useIsWorkspaceAdmin({ instanceAdmins: false });
-    const { openCall } = usePlatform();
+    const { openCall, ringing } = usePlatform();
     const navigate = useNavigate();
     const manageEmoji = React.useCallback(
         () => void navigate('/workspace/emoji'),
@@ -107,6 +107,7 @@ export function WorkspaceProviders({
                                             <CallsProvider
                                                 openCall={openCall}
                                                 ring={ring}
+                                                ringing={ringing}
                                             >
                                                 <ReferencesProvider
                                                     href={referenceHref}

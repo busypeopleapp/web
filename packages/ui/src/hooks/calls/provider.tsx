@@ -18,6 +18,7 @@ import CallsContext, {
     type CallKind,
     type IActiveCall,
     type ICallElsewhere,
+    type ICallRinging,
     type ICallsValue,
     type IEventCall,
 } from '@busypeople/ui/hooks/calls/context';
@@ -62,6 +63,16 @@ interface ICallsProviderProps extends React.PropsWithChildren {
      * @defaultValue true
      */
     ring?: boolean;
+    /**
+     * Told when a call starts ringing for the user here (another call
+     * replacing it too), and with `null` once none rings any more
+     * (answered, declined, dismissed, ended, answered on another device,
+     * or this provider gone): the desktop brings its window forward so the
+     * incoming-call dialog is seen. Once per call, never at mount while
+     * nothing rings. Never told with `ring={false}`, where nothing rings.
+     * Absent: nobody is told.
+     */
+    ringing?: (call: ICallRinging | null) => void;
 }
 
 /** A chat's current call, as the server says: none, or unknown (failed). */
@@ -77,6 +88,7 @@ export default function CallsProvider({
     children,
     openCall,
     ring = true,
+    ringing,
 }: ICallsProviderProps) {
     const { calendars: calendarsAPI, chats: api } = useAPI();
     const { user } = useAuth();
@@ -288,6 +300,32 @@ export default function CallsProvider({
             timers.forEach(clearTimeout);
         };
     }, [calendarsAPI, current, logger, subscribe, update, workspaceId]);
+
+    // The platform told of the call ringing, once per call, and once when
+    // none rings any more.
+    const ringingRef = React.useRef(ringing);
+    React.useEffect(() => {
+        ringingRef.current = ringing;
+    });
+    const toldRinging = React.useRef<null | string>(null);
+    const ringingId = incoming?.chat ? incoming.id : null;
+    const ringingChat = incoming?.chat ?? null;
+    React.useEffect(() => {
+        if (ringingId === toldRinging.current) return;
+        toldRinging.current = ringingId;
+        ringingRef.current?.(
+            ringingId && ringingChat
+                ? { chat: ringingChat, id: ringingId }
+                : null,
+        );
+    }, [ringingChat, ringingId]);
+    // Gone while one rings: it rings no more here.
+    React.useEffect(
+        () => () => {
+            if (toldRinging.current) ringingRef.current?.(null);
+        },
+        [],
+    );
 
     // Ringing: the ringtone and a blinking tab title.
     React.useEffect(() => {
