@@ -16,6 +16,14 @@ export const SESSION_RESUME_DELAY = 1_000;
  */
 export const SESSION_CHECK_STALE = 10_000;
 
+/**
+ * A session's token older than this is refreshed at its next check, in ms:
+ * each refresh restarts the session's full duration, so a long session
+ * (“stay signed in”, the desktop and mobile apps') lasts while it is used, not only
+ * from its last sign-in.
+ */
+export const SESSION_REFRESH_AGE = 24 * 60 * 60_000;
+
 /** Waits before checking again after a transient failure, in ms. */
 const RETRY_DELAYS = [5_000, 15_000, 30_000, 60_000];
 
@@ -49,4 +57,36 @@ export function isTransientFailure(error: unknown): boolean {
         status === 429 ||
         status >= 500
     );
+}
+
+/**
+ * Whether a session should be refreshed now: it ends within 10 minutes, or
+ * its token was issued more than {@link SESSION_REFRESH_AGE} ago (the JWT's
+ * `iat`; a token without one is never refreshed for its age).
+ *
+ * @param token - The session's JWT.
+ * @param expiresInMs - How long until the session ends, in ms.
+ * @param now - The time, in ms since the epoch.
+ */
+export function sessionRefreshDue(
+    token: string,
+    expiresInMs: number,
+    now = Date.now(),
+): boolean {
+    if (expiresInMs < 10 * 60_000) return true;
+    const issued = tokenIssuedAt(token);
+    return issued !== null && now - issued > SESSION_REFRESH_AGE;
+}
+
+/** When a JWT was issued (`iat`), in ms since the epoch; null without one. */
+function tokenIssuedAt(token: string): null | number {
+    const payload = token.split('.')[1];
+    if (!payload) return null;
+    try {
+        const json = atob(payload.replaceAll('-', '+').replaceAll('_', '/'));
+        const iat = (JSON.parse(json) as { iat?: unknown }).iat;
+        return typeof iat === 'number' ? iat * 1000 : null;
+    } catch {
+        return null;
+    }
 }

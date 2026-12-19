@@ -2540,10 +2540,6 @@ msgstr ""
 msgid "Please check your inbox and spam folder."
 msgstr "Veuillez vérifier votre boîte de réception et votre dossier spam."
 
-#: packages/app/src/pages/anonymous/login/recover-2.tsx:35
-msgid "You can now close this window."
-msgstr "Vous pouvez maintenant fermer cette fenêtre."
-
 #: packages/app/src/pages/anonymous/login/recover-3.tsx:75
 msgid "One-time token is missing."
 msgstr "Le jeton à usage unique est manquant."
@@ -4067,10 +4063,6 @@ msgid ""
 msgstr ""
 "Vérifiez que vous avez ouvert le lien complet de l’e-mail, ou demandez-en un "
 "nouveau à la personne qui vous a invité."
-
-#: packages/app/src/pages/guest/invalid-link.tsx:12
-msgid "This link isn’t valid"
-msgstr "Ce lien n’est pas valide"
 
 #: packages/app/src/pages/guest/page.tsx:54
 msgid "The page could not be loaded"
@@ -14665,6 +14657,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:238
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:454
+#: packages/ui/src/components/ui/app-authorize.tsx:170
 #: packages/ui/src/components/ui/call-guests.tsx:180
 #: packages/ui/src/components/ui/guest-entry.tsx:105
 #: packages/ui/src/components/ui/identity-providers.tsx:1260
@@ -14867,6 +14860,66 @@ msgstr "Fermer"
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:463
 msgid "Start again"
 msgstr "Recommencer"
+
+#: packages/ui/src/components/ui/app-authorize.tsx:82
+#: packages/app/src/pages/guest/invalid-link.tsx:12
+msgid "This link isn’t valid"
+msgstr "Ce lien n’est pas valide"
+
+#: packages/ui/src/components/ui/app-authorize.tsx:83
+msgid "Start signing in again from the BusyPeople app."
+msgstr "Recommencez la connexion depuis l’application BusyPeople."
+
+#: packages/ui/src/components/ui/app-authorize.tsx:121
+msgid "Opening BusyPeople…"
+msgstr "Ouverture de BusyPeople…"
+
+#: packages/ui/src/components/ui/app-authorize.tsx:126
+msgid ""
+"You can close this tab once the app is open. Nothing happened? Open it again."
+msgstr ""
+"Vous pourrez fermer cet onglet une fois l’application ouverte. Rien ne s’est "
+"passé ? Ouvrez-la à nouveau."
+
+#: packages/ui/src/components/ui/app-authorize.tsx:134
+msgid "Open BusyPeople again"
+msgstr "Ouvrir BusyPeople à nouveau"
+
+#: packages/ui/src/components/ui/app-authorize.tsx:152
+msgid "Open the BusyPeople app"
+msgstr "Ouvrir l’application BusyPeople"
+
+#: packages/ui/src/components/ui/app-authorize.tsx:155
+msgid "The app will be signed in to %s, as you."
+msgstr "L’application sera connectée à %s, avec votre compte."
+
+#: packages/ui/src/components/ui/app-authorize.tsx:159
+msgid "The app will be signed in to this workspace, as you."
+msgstr ""
+"L’application sera connectée à cet espace de travail, avec votre compte."
+
+#: packages/ui/src/components/ui/app-authorize.tsx:165
+msgid "Didn’t start this from the BusyPeople app? Close this page."
+msgstr ""
+"Vous n’avez pas lancé cette connexion depuis l’application BusyPeople ? "
+"Fermez cette page."
+
+#: packages/ui/src/components/ui/app-authorize.tsx:176
+msgid "Open BusyPeople"
+msgstr "Ouvrir BusyPeople"
+
+#: packages/ui/src/components/ui/app-authorized.tsx:32
+msgid "You’re signed in to the app"
+msgstr "Vous êtes connecté à l’application"
+
+#: packages/ui/src/components/ui/app-authorized.tsx:34
+msgid "BusyPeople is open on your computer."
+msgstr "BusyPeople est ouvert sur votre ordinateur."
+
+#: packages/ui/src/components/ui/app-authorized.tsx:40
+#: packages/app/src/pages/anonymous/login/recover-2.tsx:35
+msgid "You can now close this window."
+msgstr "Vous pouvez maintenant fermer cette fenêtre."
 
 #: packages/ui/src/components/ui/bot-badge.tsx:36
 msgctxt "member-kind"

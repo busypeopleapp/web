@@ -1,5 +1,7 @@
 import {
     isTransientFailure,
+    SESSION_REFRESH_AGE,
+    sessionRefreshDue,
     sessionRetryDelay,
 } from '@busypeople/lib/auth/session-check';
 import { ResterrorsErrorTypeEnum } from '@busypeople/server/client/api';
@@ -64,5 +66,45 @@ describe.concurrent('@busypeople/lib/auth/session-check', () => {
         it.concurrent('reads a negative count as the first', ({ expect }) => {
             expect(sessionRetryDelay(-1)).toBe(5_000);
         });
+    });
+});
+
+/** A JWT issued at `iat` (seconds), signature not checked. */
+function jwt(payload: object): string {
+    const part = btoa(JSON.stringify(payload))
+        .replaceAll('+', '-')
+        .replaceAll('/', '_')
+        .replace(/=+$/, '');
+    return `eyJhbGciOiJIUzI1NiJ9.${part}.sig`;
+}
+
+describe.concurrent('sessionRefreshDue()', () => {
+    const now = 1_800_000_000_000;
+    const day = 31 * 24 * 60 * 60_000;
+
+    it.concurrent('refreshes a session about to end', ({ expect }) => {
+        expect(
+            sessionRefreshDue(jwt({ iat: now / 1000 }), 5 * 60_000, now),
+        ).toBe(true);
+    });
+
+    it.concurrent('keeps a token issued less than a day ago', ({ expect }) => {
+        expect(
+            sessionRefreshDue(jwt({ iat: now / 1000 - 3600 }), day, now),
+        ).toBe(false);
+    });
+
+    it.concurrent(
+        'refreshes a long session once its token is a day old',
+        ({ expect }) => {
+            const iat = (now - SESSION_REFRESH_AGE - 1000) / 1000;
+            expect(sessionRefreshDue(jwt({ iat }), day, now)).toBe(true);
+        },
+    );
+
+    it.concurrent('ignores the age of a token it cannot read', ({ expect }) => {
+        expect(sessionRefreshDue('not-a-jwt', day, now)).toBe(false);
+        expect(sessionRefreshDue('a.%%%.c', day, now)).toBe(false);
+        expect(sessionRefreshDue(jwt({ sub: 'x' }), day, now)).toBe(false);
     });
 });
