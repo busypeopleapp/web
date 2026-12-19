@@ -17,6 +17,7 @@ import {
 } from '@busypeople/ui/hooks/members/use-member';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import { useReferences } from '@busypeople/ui/hooks/references/use';
+import useTransport from '@busypeople/ui/hooks/transport/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import {
@@ -99,6 +100,18 @@ function refusal(err: unknown): unknown {
 }
 
 /**
+ * Maps a snapshot's refusals to the session's: any other conflict too
+ * (someone else's came first), dropped quietly.
+ */
+function snapshotRefusal(err: unknown): unknown {
+    const mapped = refusal(err);
+    if (mapped !== err) return mapped;
+    const status = (err as { response?: { status?: number } } | null)?.response
+        ?.status;
+    return status === 409 ? new CollabRefusal('stale') : err;
+}
+
+/**
  * A document co-edited with the others who have it open: loaded from its
  * latest snapshot and the steps since, kept in step with theirs (realtime
  * frames, else polling), the user's changes sent as they type (when they
@@ -130,6 +143,8 @@ export default function useCollabDocument(
     const { user } = useAuth();
     const { getLogger } = useLogger();
     const { request } = useReferences();
+    // The platform's own way to send requests, when it has one.
+    const { adapter } = useTransport();
     const realtime = useRealtime();
     const workspaceId = workspace?.id ?? '';
     const clientId = documentClientId(documentId);
@@ -205,17 +220,27 @@ export default function useCollabDocument(
                     { content },
                 );
             },
-            snapshot: async (content, stepsVersion) => {
+            snapshot: async (content, stepsVersion, options) => {
+                // Going away: sent with fetch's keepalive (sendBeacon can't
+                // carry the Authorization header), or as the platform's
+                // own adapter sends it.
+                const keepalive = options?.keepalive
+                    ? {
+                          ...(adapter ? {} : { adapter: 'fetch' as const }),
+                          fetchOptions: { keepalive: true },
+                      }
+                    : undefined;
                 try {
                     return (
                         await api.documentsDocumentIdVersionsPost(
                             workspaceId,
                             documentId,
                             { content, steps_version: stepsVersion },
+                            keepalive,
                         )
                     ).data.version;
                 } catch (err) {
-                    throw refusal(err);
+                    throw snapshotRefusal(err);
                 }
             },
             steps: async (since) => {
@@ -232,7 +257,7 @@ export default function useCollabDocument(
                 }
             },
         }),
-        [api, documentId, workspaceId],
+        [adapter, api, documentId, workspaceId],
     );
 
     // Where to start: the latest snapshot (or version), then its steps.
@@ -611,8 +636,8 @@ export default function useCollabDocument(
         workspaceId,
     ]);
 
-    // A snapshot comes due after a pause too (30 s after the user's
-    // changes): checked now and then, not only when something is sent.
+    // A snapshot comes due after a pause too (nobody changing it for 30 s):
+    // checked now and then, not only when something is sent.
     useEffect(() => {
         const timer = window.setInterval(
             () => session.current?.sync(),
@@ -629,6 +654,22 @@ export default function useCollabDocument(
         }, POLL_MS);
         return () => window.clearInterval(timer);
     }, [socket]);
+
+    // The page going away (closed, or hidden: it may never come back): the
+    // steps not in a snapshot yet saved in one, before the server drops
+    // them as abandoned.
+    useEffect(() => {
+        const leave = () => session.current?.leave();
+        const hidden = () => {
+            if (document.visibilityState === 'hidden') leave();
+        };
+        window.addEventListener('pagehide', leave);
+        document.addEventListener('visibilitychange', hidden);
+        return () => {
+            window.removeEventListener('pagehide', leave);
+            document.removeEventListener('visibilitychange', hidden);
+        };
+    }, []);
 
     // Leaving with changes not sent: asked first.
     useEffect(() => {

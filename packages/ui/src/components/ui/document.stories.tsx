@@ -14,7 +14,7 @@ import WorkspaceContext, {
 } from '@busypeople/ui/hooks/workspace/context';
 import { cn } from '@busypeople/ui/lib/utils';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 const paragraph = (text: string) => ({
@@ -45,6 +45,11 @@ class FakeServer {
     /** Sends and saves answered once it resolves (see `hold`). */
     held: Promise<void> = Promise.resolve();
     listeners = new Set<(frame: IRealtimeFrame) => void>();
+    /** The versions sent (snapshots and saves), with their request's options. */
+    posts: {
+        input: { content: object; steps_version?: number };
+        options?: { fetchOptions?: { keepalive?: boolean } };
+    }[] = [];
     /** How many times steps were sent. */
     pushes = 0;
     snapshot = { steps: 0, version: 1 };
@@ -118,7 +123,9 @@ class FakeServer {
                 _ws: string,
                 _doc: string,
                 input: { content: object; steps_version?: number },
+                options?: { fetchOptions?: { keepalive?: boolean } },
             ) => {
+                this.posts.push({ input, options });
                 await this.held;
                 if (this.snapshotError) throw this.snapshotError;
                 const version = this.versions.length + 1;
@@ -187,8 +194,15 @@ class FakeServer {
 
 let server = new FakeServer(paragraph('First version'));
 
-const withServer = (Story: React.ComponentType) => {
+/** The steps the server has, no snapshot holding them, on opening. */
+interface IServerParameters {
+    unsaved?: object[];
+}
+
+const withServer: Decorator = (Story, { parameters }) => {
     server = new FakeServer(paragraph('First version'));
+    const { unsaved = [] } = parameters as IServerParameters;
+    for (const step of unsaved) server.add(step, false);
     return (
         <APIContext.Provider
             value={{ ...apiDefault, documents: server.api(), ready: true }}
@@ -512,5 +526,156 @@ export const ReadOnlyWorkspaceSendsNothing: Story = {
         );
         await expect(server.steps).toHaveLength(1);
         await expect(server.versions).toHaveLength(1);
+    },
+};
+
+/** Lets some time go by, for what must not happen. */
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** The snapshots sent, and whether they outlive the page. */
+const snapshots = () =>
+    server.posts.filter((p) => p.input.steps_version !== undefined);
+
+/** Waits for the document loaded and its status said. */
+async function loaded(root: HTMLElement) {
+    await within(root).findByText(/First version/);
+    await waitFor(() =>
+        expect(shownStatus(root)).toHaveAttribute('data-status', 'saved'),
+    );
+}
+
+/**
+ * Steps no snapshot holds (left by a session gone): saved in one as soon
+ * as they're applied, the user changing nothing.
+ */
+export const SnapshotOnOpen: Story = {
+    parameters: { unsaved: [insert(1, 'Kept ')] },
+    play: async ({ canvas }) => {
+        await canvas.findByText('Kept First version');
+        await waitFor(() => expect(snapshots()).toHaveLength(1));
+        const [sent] = snapshots();
+        await expect(sent.input.steps_version).toBe(1);
+        await expect(JSON.stringify(sent.input.content)).toContain(
+            'Kept First version',
+        );
+        await expect(server.snapshot.steps).toBe(1);
+    },
+};
+
+/** Every step in a snapshot already: none saved on opening. */
+export const NoSnapshotOnOpenWhenSaved: Story = {
+    play: async ({ canvasElement }) => {
+        await loaded(canvasElement);
+        await wait(500);
+        await expect(server.posts).toHaveLength(0);
+    },
+};
+
+/** A reader may not save a snapshot: none on opening, steps unsaved or not. */
+export const NoSnapshotOnOpenForAReader: Story = {
+    args: { canEdit: false },
+    parameters: { unsaved: [insert(1, 'Kept ')] },
+    play: async ({ canvas }) => {
+        await canvas.findByText('Kept First version');
+        await wait(500);
+        await expect(server.posts).toHaveLength(0);
+    },
+};
+
+/**
+ * The page going away (closed) with the user's confirmed steps in no
+ * snapshot: one sent, in a request that outlives the page.
+ */
+export const SnapshotOnPageHide: Story = {
+    play: async ({ canvasElement }) => {
+        await loaded(canvasElement);
+        await typeIn(canvasElement, ' edited');
+        await waitFor(() => expect(server.steps.length).toBeGreaterThan(0));
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saved',
+            ),
+        );
+        window.dispatchEvent(new PageTransitionEvent('pagehide'));
+        await waitFor(() => expect(snapshots()).toHaveLength(1));
+        const [sent] = snapshots();
+        await expect(sent.options?.fetchOptions?.keepalive).toBe(true);
+        await expect(sent.input.steps_version).toBe(server.steps.length);
+        await expect(JSON.stringify(sent.input.content)).toContain(
+            'First version edited',
+        );
+    },
+};
+
+/** The page hidden (another tab, the app minimized): the same. */
+export const SnapshotWhenHidden: Story = {
+    play: async ({ canvasElement }) => {
+        await loaded(canvasElement);
+        await typeIn(canvasElement, ' edited');
+        await waitFor(() => expect(server.steps.length).toBeGreaterThan(0));
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saved',
+            ),
+        );
+        Object.defineProperty(document, 'visibilityState', {
+            configurable: true,
+            get: () => 'hidden',
+        });
+        try {
+            document.dispatchEvent(new Event('visibilitychange'));
+        } finally {
+            // Back to the document's own.
+            delete (document as { visibilityState?: unknown }).visibilityState;
+        }
+        await waitFor(() => expect(snapshots()).toHaveLength(1));
+        await expect(snapshots()[0].options?.fetchOptions?.keepalive).toBe(
+            true,
+        );
+    },
+};
+
+/** Nothing newer than the last snapshot: none sent as the page goes away. */
+export const NoSnapshotOnPageHideWhenSaved: Story = {
+    play: async ({ canvasElement }) => {
+        await loaded(canvasElement);
+        window.dispatchEvent(new PageTransitionEvent('pagehide'));
+        await wait(500);
+        await expect(server.posts).toHaveLength(0);
+    },
+};
+
+/**
+ * The user's steps not confirmed yet as the page goes away: the document
+ * holds them, it can't be saved as the server has it; no snapshot.
+ */
+export const NoSnapshotOnPageHideWhileSending: Story = {
+    play: async ({ canvasElement }) => {
+        await loaded(canvasElement);
+        const release = server.hold();
+        await typeIn(canvasElement, ' edited');
+        await waitFor(() => expect(server.pushes).toBe(1));
+        window.dispatchEvent(new PageTransitionEvent('pagehide'));
+        await wait(200);
+        release();
+        await expect(server.posts).toHaveLength(0);
+    },
+};
+
+/** A snapshot a few seconds after the user stops typing. */
+export const SnapshotAfterTyping: Story = {
+    play: async ({ canvasElement }) => {
+        await loaded(canvasElement);
+        await typeIn(canvasElement, ' edited');
+        await waitFor(() => expect(snapshots()).toHaveLength(1), {
+            timeout: 8_000,
+        });
+        const [sent] = snapshots();
+        await expect(sent.options).toBeUndefined();
+        await expect(JSON.stringify(sent.input.content)).toContain(
+            'First version edited',
+        );
     },
 };
