@@ -233,3 +233,36 @@ export function mentionedOutside(
 ): string[] {
     return mentionedIds(body).filter((id) => id !== author && !members.has(id));
 }
+
+/** The longest message preview, in characters. */
+const PREVIEW_LENGTH = 140;
+
+/**
+ * A message body as plain text, for a notification: mentions as
+ * `@name` (the name `nameOf` gives), links as their text, Markdown marks
+ * left out, on one line, cut with "…" past `max` characters. Emoji are
+ * already characters in a body (custom ones stay `:name:`).
+ */
+export function messagePreview(
+    body: string,
+    nameOf: (id: string) => string,
+    max = PREVIEW_LENGTH,
+): string {
+    const text = body
+        .replace(MENTION_TOKEN, (_, id: string) => `@${nameOf(id)}`)
+        .replace(/```[^\n]*\n?/g, '')
+        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/<((?:https?|mailto):[^>\s]+)>/g, '$1')
+        .replace(/^[ \t]{0,3}(?:#{1,6}[ \t]+|>[ \t]?|[-*+][ \t]+)/gm, '')
+        .replace(/\*\*|__|~~|`/g, '')
+        .replace(/(^|[^\w*])\*(\S(?:[^*]*\S)?)\*(?![\w*])/g, '$1$2')
+        .replace(/(^|[^\w])_(\S(?:[^_]*\S)?)_(?!\w)/g, '$1$2')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const chars = Array.from(text);
+    if (chars.length <= max) return text;
+    return `${chars
+        .slice(0, max - 1)
+        .join('')
+        .trimEnd()}…`;
+}

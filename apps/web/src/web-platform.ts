@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 
-import type { IPlatform } from '@busypeople/app/platform/context';
+import type { AppRouter, IPlatform } from '@busypeople/app/platform/context';
 import {
     adminOrigin,
     parseAppHost,
@@ -10,6 +10,9 @@ import { deviceNotificationsOn } from '@busypeople/lib/notifications/device';
 import { APP_VERSION } from '@busypeople/web/version';
 
 const { APP_DOMAIN } = window.__BUSYPEOPLE_CONFIG__;
+
+/** The router running: a notification's click navigates with it. */
+let router: AppRouter | null = null;
 
 /** The browser: the page's subdomain names the workspace. */
 export const webPlatform: IPlatform = {
@@ -21,18 +24,24 @@ export const webPlatform: IPlatform = {
     leave: (url) => window.location.replace(url),
     // Only once the user turned them on in their preferences (which asks
     // the browser), and not off since.
-    notify: ({ body, title }) => {
+    notify: ({ body, path, title }) => {
         if (!('Notification' in window)) return;
         if (!deviceNotificationsOn(Notification.permission, localStorage)) {
             return;
         }
-        new Notification(title, { body });
+        const notification = new Notification(title, { body });
+        // A click brings the tab to the front, on its page.
+        notification.onclick = () => {
+            window.focus();
+            notification.close();
+            if (path) void router?.navigate(path);
+        };
     },
     openExternal: (url) => window.location.assign(url),
     pageURL: (path) => `${window.location.origin}${path}`,
     reload: () => window.location.reload(),
     routing: {
-        createRouter: (routes) => createBrowserRouter(routes),
+        createRouter: (routes) => (router = createBrowserRouter(routes)),
         pathname: () => window.location.pathname,
         replacePath: (path) => window.history.replaceState(null, '', path),
     },

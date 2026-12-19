@@ -17,6 +17,7 @@ import { useIsWorkspaceAdmin } from '@busypeople/app/layouts/use-workspace-admin
 import { eventPath } from '@busypeople/app/pages/workspace/calendar/paths';
 import { useCalendarModule } from '@busypeople/app/pages/workspace/calendar/use-calendar-module';
 import { CallLayer } from '@busypeople/app/pages/workspace/chats/call-layer';
+import { useChatNames } from '@busypeople/app/pages/workspace/chats/use-chat-names';
 import { useChatsModule } from '@busypeople/app/pages/workspace/chats/use-chats-module';
 import {
     documentPath,
@@ -51,6 +52,7 @@ import useUserUpdates from '@busypeople/ui/hooks/auth/use-user-updates';
 import CalendarsProvider from '@busypeople/ui/hooks/calendars/provider';
 import CallsProvider from '@busypeople/ui/hooks/calls/provider';
 import ChatsProvider from '@busypeople/ui/hooks/chats/provider';
+import useChats from '@busypeople/ui/hooks/chats/use';
 import BackupProvider from '@busypeople/ui/hooks/e2ee-backup/provider';
 import E2EEProvider from '@busypeople/ui/hooks/e2ee/provider';
 import CustomEmojiProvider from '@busypeople/ui/hooks/emoji/provider';
@@ -176,6 +178,9 @@ const DashboardContent = ({
     useLocaleSync();
     // The unread count on the app's icon, new notifications outside it.
     const { notify, setBadge } = usePlatform();
+    // Chats named as their list names them, for their notifications.
+    const { chats: chatList } = useChats();
+    const chatName = useChatNames([...chatList.values()]);
     const timeZone = useTimeZone();
     const { workspace } = useWorkspace();
     // Project links open the tab last opened for each project.
@@ -778,7 +783,11 @@ const DashboardContent = ({
             {chats.dialogs}
             {calendar.dialogs}
             <CallLayer />
-            <SystemNotifications notify={notify} setBadge={setBadge} />
+            <SystemNotifications
+                chatName={chatName}
+                notify={notify}
+                setBadge={setBadge}
+            />
             <LogOutDialog open={loggingOut} onOpenChange={setLoggingOut} />
             {palette.element}
         </PaletteContext.Provider>

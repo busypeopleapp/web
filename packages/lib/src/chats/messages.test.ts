@@ -7,6 +7,7 @@ import {
     mentionedIds,
     mentionedOutside,
     messagePermissions,
+    messagePreview,
     startsGroup,
 } from '@busypeople/lib/chats/messages';
 import type {
@@ -289,5 +290,34 @@ describe('mentionedOutside', () => {
     it('finds nobody without mentions or when all are in', () => {
         expect(mentionedOutside('Hello', me, new Set())).toEqual([]);
         expect(mentionedOutside(`<@${ann}>`, me, new Set([ann]))).toEqual([]);
+    });
+});
+
+describe('messagePreview', () => {
+    const ADA = '01900000-0000-7000-8000-0000000000a1';
+    const nameOf = (id: string) => (id === ADA ? 'Ada' : 'Someone');
+
+    it.for<[string, string]>([
+        [`Hi <@${ADA}>, see **this**`, 'Hi @Ada, see this'],
+        [
+            '[the specs](https://example.com/specs) are _ready_',
+            'the specs are ready',
+        ],
+        ['<https://example.com>', 'https://example.com'],
+        ['> quoted\n- item one\n- item two', 'quoted item one item two'],
+        ['```ts\nconst a = 1;\n```', 'const a = 1;'],
+        [
+            '`code` and ~~old~~ 🎉 :party-parrot:',
+            'code and old 🎉 :party-parrot:',
+        ],
+        ['snake_case_name stays', 'snake_case_name stays'],
+    ])('%s → %s', ([body, expected]) => {
+        expect(messagePreview(body, nameOf)).toBe(expected);
+    });
+
+    it('cuts a long text', () => {
+        const preview = messagePreview('word '.repeat(100), nameOf, 20);
+        expect(Array.from(preview)).toHaveLength(20);
+        expect(preview.endsWith('…')).toBe(true);
     });
 });

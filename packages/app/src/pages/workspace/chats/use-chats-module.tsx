@@ -14,6 +14,7 @@ import {
 import { useChatNames } from '@busypeople/app/pages/workspace/chats/use-chat-names';
 import { chatSections } from '@busypeople/lib/chats/list';
 import {
+    chatBadgeCount,
     formatUnread,
     isMuted,
     visibleUnread,
@@ -85,7 +86,9 @@ export function useChatsModule(): {
                     counts.mentions,
                     counts.mentions,
                 );
-            } else if (shown > 0) {
+            } else if (shown > 0 && chat.membership?.notify !== 'mentions') {
+                // Notified of mentions only: its other messages count
+                // nowhere, as on the app's icon (`chatBadgeCount`).
                 badge = formatUnread(shown);
                 badgeLabel = __n(
                     '%d unread message',
@@ -177,17 +180,15 @@ export function useChatsModule(): {
         );
     }
 
-    // A dot on the rail icon: something unread in a chat that isn't muted.
+    // A dot on the rail icon: something the app's icon counts.
     const dot = all.some((chat) => {
         const counts = unread.get(chat.id);
         return (
             !!counts &&
-            chat.state !== 'archived' &&
-            !isMuted(chat.membership) &&
-            visibleUnread(counts, reactionSeqs.get(chat.id)) +
-                counts.mentions +
-                counts.threads >
-                0
+            chatBadgeCount(counts, chat.membership, {
+                archived: chat.state === 'archived',
+                reactions: reactionSeqs.get(chat.id),
+            }) > 0
         );
     });
 

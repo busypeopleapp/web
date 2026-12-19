@@ -2,10 +2,12 @@ import {
     applyMessageCreated,
     applyMessageDeleted,
     applyRead,
+    chatBadgeCount,
     formatUnread,
     isMuted,
     type IChatUnread,
     type IUnreadMessage,
+    messageNotice,
     visibleUnread,
 } from '@busypeople/lib/chats/unread';
 
@@ -189,5 +191,105 @@ describe.concurrent('@busypeople/lib/chats/unread', () => {
                 now,
             ),
         ).toBe(false);
+    });
+});
+
+describe.concurrent('chatBadgeCount', () => {
+    const counts: IChatUnread = {
+        ...state,
+        mentions: 1,
+        threads: 2,
+        unread: 4,
+    };
+    const all = { muted: false, notify: 'all' };
+
+    it('counts unread messages and followed threads', ({ expect }) => {
+        expect(chatBadgeCount(counts, all)).toBe(6);
+        expect(chatBadgeCount(counts, undefined)).toBe(6);
+    });
+
+    it('counts mentions only when notified of mentions', ({ expect }) => {
+        expect(chatBadgeCount(counts, { ...all, notify: 'mentions' })).toBe(3);
+    });
+
+    it('counts nothing muted, off or archived', ({ expect }) => {
+        expect(chatBadgeCount(counts, { ...all, muted: true })).toBe(0);
+        expect(chatBadgeCount(counts, { ...all, notify: 'none' })).toBe(0);
+        expect(chatBadgeCount(counts, all, { archived: true })).toBe(0);
+    });
+
+    it('counts again once a timed mute is over', ({ expect }) => {
+        const until = {
+            ...all,
+            muted: true,
+            muted_until: '2026-01-02T00:00:00Z',
+        };
+        expect(
+            chatBadgeCount(counts, until, { now: new Date('2026-01-01') }),
+        ).toBe(0);
+        expect(
+            chatBadgeCount(counts, until, { now: new Date('2026-01-03') }),
+        ).toBe(6);
+    });
+
+    it('leaves out the reactions of a private chat', ({ expect }) => {
+        // Seq 11 is a reaction, unread; seq 9 was read already.
+        expect(
+            chatBadgeCount(counts, all, { reactions: new Set([9, 11]) }),
+        ).toBe(5);
+    });
+});
+
+describe.concurrent('messageNotice', () => {
+    const all = { muted: false, notify: 'all' };
+    const mentions = { muted: false, notify: 'mentions' };
+
+    it('tells of a message by someone else', ({ expect }) => {
+        expect(messageNotice(msg(), ME, all)).toBe('yes');
+    });
+
+    it('never tells of the member’s own messages', ({ expect }) => {
+        expect(messageNotice(msg({ author: ME }), ME, all)).toBe('no');
+        expect(messageNotice(msg({ author: null }), ME, all)).toBe('no');
+    });
+
+    it('never tells of deleted or system messages', ({ expect }) => {
+        expect(messageNotice(msg({ deleted_at: '2026-01-01' }), ME, all)).toBe(
+            'no',
+        );
+        expect(messageNotice(msg({ kind: 'system' }), ME, all)).toBe('no');
+    });
+
+    it('never tells in a muted chat', ({ expect }) => {
+        expect(messageNotice(msg(), ME, { ...all, muted: true })).toBe('no');
+        expect(messageNotice(msg(), ME, { ...all, notify: 'none' })).toBe('no');
+        expect(
+            messageNotice(msg({ mentions: [ME] }), ME, { ...all, muted: true }),
+        ).toBe('no');
+    });
+
+    it('tells of mentions only when notified of mentions', ({ expect }) => {
+        expect(messageNotice(msg(), ME, mentions)).toBe('no');
+        expect(messageNotice(msg({ mentions: [ME] }), ME, mentions)).toBe(
+            'yes',
+        );
+        expect(
+            messageNotice(msg({ mention_channel: true }), ME, mentions),
+        ).toBe('yes');
+        expect(messageNotice(msg({ mention_here: true }), ME, mentions)).toBe(
+            'yes',
+        );
+        expect(messageNotice(msg({ mentions: ['other'] }), ME, mentions)).toBe(
+            'no',
+        );
+    });
+
+    it('tells of a thread reply if followed or mentioned', ({ expect }) => {
+        const reply = msg({ thread_root: 'root' });
+        expect(messageNotice(reply, ME, all)).toBe('if-following');
+        expect(messageNotice({ ...reply, mentions: [ME] }, ME, all)).toBe(
+            'yes',
+        );
+        expect(messageNotice(reply, ME, mentions)).toBe('no');
     });
 });

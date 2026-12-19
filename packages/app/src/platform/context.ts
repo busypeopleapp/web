@@ -6,6 +6,12 @@ import type { AppHost } from '@busypeople/lib/domains/hosts';
 /** A notification of the system, outside the app's window. */
 export interface IPlatformNotification {
     body?: string;
+    /**
+     * The page a click on it opens (a chat, a thread…), from `/`, with its
+     * query: the app's window comes to the front there. None: just the
+     * window.
+     */
+    path?: string;
     title: string;
 }
 
