@@ -43,6 +43,7 @@ import AuthContext, {
     SignOutReason,
     User,
 } from '@busypeople/ui/hooks/auth/context';
+import SourceProvider from '@busypeople/ui/hooks/auth/source-provider';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useStorage from '@busypeople/ui/hooks/storage/use';
 import useTransport from '@busypeople/ui/hooks/transport/use';
@@ -127,9 +128,24 @@ interface IServer {
 }
 
 /**
- * Provides authentification information and methods.
+ * Provides authentification information and methods. The page keeps the
+ * session's token in storage, checks and refreshes it (the web), unless the
+ * platform owns the session (`ITransport.session`, the desktop app): then
+ * it reads the session from there, and the props are not used.
  */
-export default function Provider({
+export default function Provider(
+    props: React.PropsWithChildren<IAPIProviderProps>,
+) {
+    const { session: source } = useTransport();
+    return source ? (
+        <SourceProvider source={source}>{props.children}</SourceProvider>
+    ) : (
+        <TokenProvider {...props} />
+    );
+}
+
+/** The session's token kept in storage, checked and refreshed here. */
+function TokenProvider({
     children,
     client,
     createSessionsApi: create,
@@ -601,6 +617,7 @@ export default function Provider({
                         session.restricted === 'mfa_enrollment'),
                 session,
                 setToken,
+                signedIn: !!session,
                 signOutMethod,
                 signOutReason,
                 storeDevice,

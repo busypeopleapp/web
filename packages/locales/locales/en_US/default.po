@@ -2161,112 +2161,64 @@ msgstr ""
 msgid "Set my password"
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:207
+#: packages/app/src/pages/anonymous/login/login.tsx:212
 msgid "This workspace signs you in with its identity provider."
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:211
+#: packages/app/src/pages/anonymous/login/login.tsx:216
 msgid "%s is no longer available: sign in another way."
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:215
+#: packages/app/src/pages/anonymous/login/login.tsx:220
 msgid "This sign-in method is no longer available: sign in another way."
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:228
+#: packages/app/src/pages/anonymous/login/login.tsx:233
 msgid ""
 "Your account isn’t activated yet. Check your email: open the link in your "
 "invitation to activate it first."
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:281
+#: packages/app/src/pages/anonymous/login/login.tsx:286
 msgid "Welcome back"
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:283
+#: packages/app/src/pages/anonymous/login/login.tsx:288
 msgid "You need to sign in to use this application."
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:290
+#: packages/app/src/pages/anonymous/login/login.tsx:295
 #: packages/app/src/pages/anonymous/login/recover-1.tsx:94
 msgid "Instance administration"
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:293
+#: packages/app/src/pages/anonymous/login/login.tsx:298
 msgid ""
 "You are signing in as instance administrator, please make sure that is what "
 "you intended to do."
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:312
-msgid "Sign in again with your second factor to continue."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:322
-msgid ""
-"This workspace no longer allows signing in with a password: sign in another "
-"way."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:327
-msgid "%s no longer lets you in. Sign in again."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:331
-msgid "The workspace’s identity provider no longer lets you in. Sign in again."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:335
-msgid ""
-"This workspace no longer allows signing in with %s: sign in another way."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:339
-msgid ""
-"This workspace no longer allows the way you signed in: sign in another way."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:351
-msgid "You were signed out from another device."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:359
-msgid "Your password was changed. Sign in with the new one."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:368
-msgid "An administrator signed you out."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:375
-msgid "Your account was deactivated. Contact your administrator."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:384
-msgid "Your session expired."
-msgstr ""
-
-#: packages/app/src/pages/anonymous/login/login.tsx:391
+#: packages/app/src/pages/anonymous/login/login.tsx:314
 msgid "This workspace offers no way to sign in yet. Ask its administrators."
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:419
+#: packages/app/src/pages/anonymous/login/login.tsx:342
 msgid "Sign in with"
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:424
+#: packages/app/src/pages/anonymous/login/login.tsx:347
 msgid "Account password"
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:437
+#: packages/app/src/pages/anonymous/login/login.tsx:360
 msgid "Keep me signed in"
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:469
+#: packages/app/src/pages/anonymous/login/login.tsx:392
 msgid "Sign in"
 msgstr ""
 
-#: packages/app/src/pages/anonymous/login/login.tsx:481
+#: packages/app/src/pages/anonymous/login/login.tsx:404
 #: packages/app/src/pages/anonymous/login/recover-1.tsx:83
 #: packages/app/src/pages/anonymous/login/recover-2.tsx:17
 msgid "I lost my credentials"
@@ -2463,13 +2415,6 @@ msgid ""
 "your profile."
 msgstr ""
 
-#: packages/app/src/pages/common/auth-callback.tsx:140
-#: packages/app/src/pages/common/auth-callback.tsx:295
-#: packages/app/src/pages/anonymous/login/login.tsx:191
-#: packages/app/src/pages/anonymous/login/login.tsx:303
-msgid "Your email address is not in a domain this workspace allows."
-msgstr ""
-
 #: packages/app/src/pages/common/auth-callback.tsx:144
 msgid ""
 "Your email is not on a domain this workspace verified for its identity "
@@ -2523,23 +2468,23 @@ msgid "This sign-in expired or was already used. Sign in again."
 msgstr ""
 
 #: packages/app/src/pages/common/auth-callback.tsx:320
-#: packages/app/src/pages/anonymous/login/login.tsx:157
+#: packages/app/src/pages/anonymous/login/login.tsx:162
 msgid "The verification took too long. Sign in again."
 msgstr ""
 
 #: packages/app/src/pages/common/auth-callback.tsx:321
-#: packages/app/src/pages/anonymous/login/login.tsx:158
+#: packages/app/src/pages/anonymous/login/login.tsx:163
 msgid "Too many wrong codes. Sign in again."
 msgstr ""
 
 #: packages/app/src/pages/common/auth-callback.tsx:339
 #: packages/app/src/pages/common/security.tsx:88
-#: packages/app/src/pages/anonymous/login/login.tsx:254
+#: packages/app/src/pages/anonymous/login/login.tsx:259
 msgid "Two-step verification"
 msgstr ""
 
 #: packages/app/src/pages/common/auth-callback.tsx:341
-#: packages/app/src/pages/anonymous/login/login.tsx:256
+#: packages/app/src/pages/anonymous/login/login.tsx:261
 msgid "Confirm it is you to finish signing in."
 msgstr ""
 
@@ -9335,7 +9280,7 @@ msgid "Groups: %s."
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:251
-#: packages/app/src/pages/anonymous/login/login.tsx:403
+#: packages/app/src/pages/anonymous/login/login.tsx:326
 #: packages/app/src/pages/anonymous/login/recover-1.tsx:108
 #: packages/app/src/pages/admin/users/inspector.tsx:300
 msgid "Email"
@@ -13743,7 +13688,7 @@ msgstr ""
 #: packages/app/src/pages/common/auth-callback.tsx:253
 #: packages/app/src/pages/common/auth-callback.tsx:298
 #: packages/app/src/pages/anonymous/login/activate.tsx:109
-#: packages/app/src/pages/anonymous/login/login.tsx:244
+#: packages/app/src/pages/anonymous/login/login.tsx:249
 #: packages/app/src/pages/anonymous/login/recover-1.tsx:69
 #: packages/app/src/pages/anonymous/login/recover-3.tsx:109
 msgid "An error occurred, please try again."
@@ -13850,7 +13795,7 @@ msgstr ""
 #: packages/app/src/pages/common/encryption/add-device-dialog.tsx:210
 #: packages/app/src/pages/common/encryption/link-panel.tsx:132
 #: packages/app/src/pages/common/encryption/revoke-dialog.tsx:109
-#: packages/app/src/pages/anonymous/login/login.tsx:467
+#: packages/app/src/pages/anonymous/login/login.tsx:390
 #: packages/app/src/pages/anonymous/login/recover-1.tsx:131
 #: packages/app/src/pages/admin/workspaces/delete-dialog.tsx:169
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:392
@@ -13976,7 +13921,7 @@ msgstr ""
 msgid "BusyPeople is open on your computer."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorized.tsx:40
+#: packages/ui/src/components/ui/app-authorized.tsx:44
 #: packages/app/src/pages/anonymous/login/recover-2.tsx:35
 msgid "You can now close this window."
 msgstr ""
@@ -13990,6 +13935,36 @@ msgstr ""
 #: packages/app/src/pages/admin/users/index.tsx:471
 msgctxt "member-kind"
 msgid "Bot"
+msgstr ""
+
+#: packages/ui/src/components/ui/browser-sign-in.tsx:68
+msgid "Sign in to %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/browser-sign-in.tsx:69
+msgid "Sign in to BusyPeople"
+msgstr ""
+
+#: packages/ui/src/components/ui/browser-sign-in.tsx:73
+msgid ""
+"Finish signing in in your browser: BusyPeople continues here once you’re "
+"signed in."
+msgstr ""
+
+#: packages/ui/src/components/ui/browser-sign-in.tsx:76
+msgid "You sign in in your browser, the way your workspace signs you in."
+msgstr ""
+
+#: packages/ui/src/components/ui/browser-sign-in.tsx:90
+msgid "Your browser couldn’t be opened. Try again."
+msgstr ""
+
+#: packages/ui/src/components/ui/browser-sign-in.tsx:102
+msgid "Open the browser again"
+msgstr ""
+
+#: packages/ui/src/components/ui/browser-sign-in.tsx:103
+msgid "Sign in in your browser"
 msgstr ""
 
 #: packages/ui/src/components/ui/button.tsx:113
@@ -16899,7 +16874,7 @@ msgid "Pasted XML"
 msgstr ""
 
 #: packages/ui/src/components/ui/identity-providers.tsx:749
-#: packages/app/src/pages/anonymous/login/login.tsx:425
+#: packages/app/src/pages/anonymous/login/login.tsx:348
 msgid "Automatic"
 msgstr ""
 
@@ -19085,7 +19060,7 @@ msgid "This password is wrong."
 msgstr ""
 
 #: packages/ui/src/components/ui/reauth-dialog.tsx:477
-#: packages/app/src/pages/anonymous/login/login.tsx:236
+#: packages/app/src/pages/anonymous/login/login.tsx:241
 msgid "Your organization’s directory cannot be reached, try again later."
 msgstr ""
 
@@ -19100,7 +19075,7 @@ msgstr ""
 #: packages/app/src/pages/common/password.tsx:138
 #: packages/app/src/pages/common/password.tsx:171
 #: packages/app/src/pages/anonymous/login/activate.tsx:142
-#: packages/app/src/pages/anonymous/login/login.tsx:411
+#: packages/app/src/pages/anonymous/login/login.tsx:334
 #: packages/app/src/pages/admin/users/inspector.tsx:1141
 #: packages/app/src/pages/admin/users/inspector.tsx:1535
 msgid "Password"
@@ -20690,6 +20665,61 @@ msgstr ""
 
 #: packages/ui/src/components/ui/sign-in-methods.tsx:61
 msgid "Continue with %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:57
+#: packages/app/src/pages/common/auth-callback.tsx:140
+#: packages/app/src/pages/common/auth-callback.tsx:295
+#: packages/app/src/pages/anonymous/login/login.tsx:196
+msgid "Your email address is not in a domain this workspace allows."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:61
+msgid "Sign in again with your second factor to continue."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:64
+msgid ""
+"This workspace no longer allows signing in with a password: sign in another "
+"way."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:73
+msgid "%s no longer lets you in. Sign in again."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:74
+msgid "The workspace’s identity provider no longer lets you in. Sign in again."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:79
+msgid ""
+"This workspace no longer allows signing in with %s: sign in another way."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:83
+msgid ""
+"This workspace no longer allows the way you signed in: sign in another way."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:90
+msgid "You were signed out from another device."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:93
+msgid "Your password was changed. Sign in with the new one."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:97
+msgid "An administrator signed you out."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:99
+msgid "Your account was deactivated. Contact your administrator."
+msgstr ""
+
+#: packages/ui/src/components/ui/sign-out-notice.tsx:103
+msgid "Your session expired."
 msgstr ""
 
 #: packages/ui/src/components/ui/sprint-popover.tsx:75

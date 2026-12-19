@@ -7,7 +7,10 @@ import Storage from '@busypeople/lib/storage/Storage';
 import { BusypeopleProvider } from '@busypeople/ui/hooks';
 import useBPIsReady from '@busypeople/ui/hooks/bp/use-is-ready';
 import RealtimeProvider from '@busypeople/ui/hooks/realtime/provider';
-import TransportContext from '@busypeople/ui/hooks/transport/context';
+import TransportContext, {
+    type ISessionSource,
+    type ISourceSession,
+} from '@busypeople/ui/hooks/transport/context';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -36,9 +39,18 @@ const ANSWERS: Record<string, unknown> = {
 };
 
 const asked = fn();
+/** The Authorization header of each request, empty when none. */
+const authorizations = fn();
 const adapter: HTTPAdapter = (config) => {
     const { pathname } = new URL(config.url ?? '/', API);
     asked(pathname);
+    authorizations(
+        String(
+            (config.headers as Record<string, unknown> | undefined)?.[
+                'authorization'
+            ] ?? '',
+        ),
+    );
     return Promise.resolve({
         config,
         data: ANSWERS[pathname] ?? {},
@@ -66,6 +78,7 @@ function Ready() {
 const meta: Meta = {
     beforeEach: () => {
         asked.mockClear();
+        authorizations.mockClear();
         createSocket.mockClear();
         const store = new Storage(new LocalStorage());
         store.set('authToken', 'token', 3_600);
@@ -105,5 +118,55 @@ export const EverythingGoesThroughIt: Story = {
         }
         await waitFor(() => expect(createSocket).toHaveBeenCalledOnce());
         await expect(asked).toHaveBeenCalledWith('/realtime/tickets');
+        // The page's own token signs the requests.
+        await expect(authorizations).toHaveBeenCalledWith('Bearer token');
     },
+};
+
+/** A platform holding the session (the desktop app): no token here. */
+const SOURCE: ISessionSource = {
+    current: () =>
+        Promise.resolve({
+            session: {
+                expire: '2999-01-01T00:00:00Z',
+                id: 's1',
+                workspace: 'w1',
+            },
+            user: { email: 'ada@example.test', id: 'u1' },
+        } as unknown as ISourceSession),
+    expire: () => undefined,
+    refresh: () => Promise.resolve(),
+    signIn: () => Promise.resolve(),
+    signOut: () => Promise.resolve(),
+    subscribe: () => () => undefined,
+};
+
+/**
+ * The platform owns the session: the page sends no token (its transport
+ * adds it), even with one left in storage, never asks for the session
+ * itself, and still opens the realtime socket.
+ */
+export const ThePlatformOwnsTheSession: Story = {
+    play: async ({ canvas }) => {
+        await canvas.findByText('Ready: Acme');
+        await waitFor(() => expect(createSocket).toHaveBeenCalledOnce());
+        await expect(asked).toHaveBeenCalledWith('/realtime/tickets');
+        await expect(asked).not.toHaveBeenCalledWith('/sessions');
+        await expect(authorizations).toHaveBeenCalled();
+        for (const [header] of authorizations.mock.calls) {
+            await expect(header).toBe('');
+        }
+    },
+    render: () => (
+        <TransportContext.Provider value={{ ...TRANSPORT, session: SOURCE }}>
+            <BusypeopleProvider
+                host={{ kind: 'workspace', slug: 'acme' }}
+                serverURL={API}
+            >
+                <RealtimeProvider>
+                    <Ready />
+                </RealtimeProvider>
+            </BusypeopleProvider>
+        </TransportContext.Provider>
+    ),
 };

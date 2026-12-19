@@ -57,7 +57,7 @@ export default function RealtimeProvider({
     } = useAPI();
     const { createSocket: openSocket } = useTransport();
     const { realtimeEnabled } = usePublicSettings();
-    const { expire, session, user } = useAuth();
+    const { expire, session, signedIn, user } = useAuth();
     const { recheck, workspace } = useWorkspace();
     const { getLogger } = useLogger();
     const logger = React.useMemo(
@@ -110,9 +110,13 @@ export default function RealtimeProvider({
         recheckRef.current = recheck;
     }, [api, expire, recheck]);
 
-    const token = session?.token;
+    // What the socket is opened for: signed in, and with which session. A
+    // new token (a refresh on the web) or session opens it again; the
+    // platform's session (`ITransport.session`) has no token in the page,
+    // its id stands for it.
+    const connection = signedIn ? (session?.token ?? session?.id) : undefined;
     React.useEffect(() => {
-        if (!ready || !token) return;
+        if (!ready || !connection) return;
         // The instance runs no live updates: no socket, poll instead.
         if (!realtimeEnabled) {
             setStatus('unavailable');
@@ -201,7 +205,7 @@ export default function RealtimeProvider({
         ready,
         realtimeEnabled,
         serverURL,
-        token,
+        connection,
         watched,
     ]);
 

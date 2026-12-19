@@ -77,6 +77,7 @@ function createEnv(
                     expire,
                     ready: true,
                     session: { token: 'token' } as Session,
+                    signedIn: true,
                 }}
             >
                 <WorkspaceContext.Provider

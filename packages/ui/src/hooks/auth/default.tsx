@@ -9,6 +9,7 @@ export default {
     requireEnrollment: () => undefined,
     restricted: false,
     setToken: (_: string) => undefined,
+    signedIn: false,
     storeDevice: () => undefined,
     updateUser: (_: object) => undefined,
 } as IAuthValue;
