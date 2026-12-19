@@ -1,3 +1,7 @@
+// Jed has no types of its own: its declaration comes with this file, for the
+// packages that install @busypeople/lib from npm.
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference -- an ambient declaration can't be imported.
+/// <reference path="../types/jed.d.ts" />
 import { isNullOrUndefined } from '@busypeople/lib/assertions/empty';
 import type { ILocale, IMessage } from '@busypeople/locales/types/locale';
 

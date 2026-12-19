@@ -13,5 +13,5 @@
             "@busypeople/ui/lib/*": ["./src/lib/*.ts"]
         }
     },
-    "include": ["src", "../lib/src/types"]
+    "include": ["src"]
 }

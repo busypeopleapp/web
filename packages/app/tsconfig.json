@@ -7,5 +7,5 @@
             "@busypeople/app/*": ["./src/*"]
         }
     },
-    "include": ["src", "vitest.config.ts", "../lib/src/types"]
+    "include": ["src", "vitest.config.ts"]
 }
