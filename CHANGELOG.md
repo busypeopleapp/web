@@ -4,13 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-<a name="v1.3.0"></a>
+<a name="unreleased"></a>
 
-## [v1.3.0] - 2026-12-19
+## [Unreleased]
+
 ### Feat
 
 #### app
 - show the unread count on the icon and system notifications (#14) ([d07e1f8](https://github.com/busypeopleapp/web/commit/d07e1f8c7765451a07b8065cad09c56b1bcc7ad5))
+
+#### documentation
+- let the platform keep the end-to-end encryption secrets (#15) ([fdd38ef](https://github.com/busypeopleapp/web/commit/fdd38ef683e89d57758a36d39c153f5d0ecf2e81))
 
 #### lib
 - show the unread count on the icon and system notifications (#14) ([d07e1f8](https://github.com/busypeopleapp/web/commit/d07e1f8c7765451a07b8065cad09c56b1bcc7ad5))
@@ -19,6 +23,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - show the unread count on the icon and system notifications (#14) ([d07e1f8](https://github.com/busypeopleapp/web/commit/d07e1f8c7765451a07b8065cad09c56b1bcc7ad5))
 
 #### ui
+- let the platform keep the end-to-end encryption secrets (#15) ([fdd38ef](https://github.com/busypeopleapp/web/commit/fdd38ef683e89d57758a36d39c153f5d0ecf2e81))
 - show the unread count on the icon and system notifications (#14) ([d07e1f8](https://github.com/busypeopleapp/web/commit/d07e1f8c7765451a07b8065cad09c56b1bcc7ad5))
 
 #### web
@@ -128,6 +133,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - restore the generated files into packages/ in CI (#1) ([31b4be9](https://github.com/busypeopleapp/web/commit/31b4be9f302809a621280a6c2c95fe447b160999))
 
 
-[v1.3.0]: https://github.com/busypeopleapp/web/compare/v1.2.0...v1.3.0
+[Unreleased]: https://github.com/busypeopleapp/web/compare/v1.2.0...HEAD
 [v1.2.0]: https://github.com/busypeopleapp/web/compare/v1.0.1...v1.2.0
 [v1.0.1]: https://github.com/busypeopleapp/web/compare/v1.0.0...v1.0.1
