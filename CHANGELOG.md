@@ -27,6 +27,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### tooling
 - AI-assisted contributions policy, pull request template and agent skill (#7) ([91c2efd](https://github.com/busypeopleapp/web/commit/91c2efd2b6cc8a943b86a347ecfdefdbb5794ba7))
 
+### Fix
+
+#### translations
+- open links while editing a document (#6) ([697d269](https://github.com/busypeopleapp/web/commit/697d26945d69a44b570dfb83cdb912d467079585))
+
+#### ui
+- open links while editing a document (#6) ([697d269](https://github.com/busypeopleapp/web/commit/697d26945d69a44b570dfb83cdb912d467079585))
+
 
 <a name="v1.0.1"></a>
 
