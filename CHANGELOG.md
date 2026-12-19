@@ -34,15 +34,21 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
 
 #### app
+- let a platform own the session and its token (#11) ([57b9a4e](https://github.com/busypeopleapp/web/commit/57b9a4e95c47626c7ce6c7fdd8d30db298dd41fe))
 - sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
+
+#### documentation
+- let a platform own the session and its token (#11) ([57b9a4e](https://github.com/busypeopleapp/web/commit/57b9a4e95c47626c7ce6c7fdd8d30db298dd41fe))
 
 #### lib
 - sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
 
 #### translations
+- let a platform own the session and its token (#11) ([57b9a4e](https://github.com/busypeopleapp/web/commit/57b9a4e95c47626c7ce6c7fdd8d30db298dd41fe))
 - sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
 
 #### ui
+- let a platform own the session and its token (#11) ([57b9a4e](https://github.com/busypeopleapp/web/commit/57b9a4e95c47626c7ce6c7fdd8d30db298dd41fe))
 - sign the desktop and mobile apps in from the browser (#8) ([ac03b37](https://github.com/busypeopleapp/web/commit/ac03b3790789c30b2d97764a6d6a7a8220df47b1))
 
 ### Fix
