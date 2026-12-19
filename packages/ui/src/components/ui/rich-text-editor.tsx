@@ -17,6 +17,7 @@ import {
 import { LinkDialog } from '@busypeople/ui/components/rich-text-editor-link-dialog';
 import {
     BlockSelectionToolbar,
+    LinkToolbar,
     EmojiSuggestionMenu,
     FixedToolbar,
     type ISlashItem,
@@ -1094,6 +1095,8 @@ const RichTextEditor = ({
                     )}
                 </>
             )}
+            {/* The caret in a link: its address and "Open". */}
+            {!markdown && <LinkToolbar editor={editor} />}
             {/* A block selected whole (clicked): "Comment" on it. */}
             {commentBlock && !markdown && (
                 <BlockSelectionToolbar

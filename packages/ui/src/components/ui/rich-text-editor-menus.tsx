@@ -30,6 +30,7 @@ import type { SuggestionProps } from '@tiptap/suggestion';
 import {
     Bold as BoldIcon,
     ChevronDown as ChevronDownIcon,
+    ExternalLink as ExternalLinkIcon,
     Code2 as CodeBlockIcon,
     Italic as ItalicIcon,
     Link as LinkIcon,
@@ -456,6 +457,71 @@ export function BlockSelectionToolbar({
                 <MessageSquarePlusIcon className={cn('size-3.5')} />
                 {__('Comment the block')}
             </Button>
+        </BubbleMenu>
+    );
+}
+
+/** The caret in a link, nothing selected, in an editable editor. */
+const showInLink: BubbleMenuProps['shouldShow'] = ({ editor, from, to }) =>
+    editor.isEditable && from === to && editor.isActive('link');
+
+/**
+ * Under a link the caret is in: its address and "Open", a click on the link
+ * itself placing the caret to edit its text (Cmd or Ctrl + click opens it
+ * too).
+ */
+export function LinkToolbar({ editor }: { editor: Editor }) {
+    const { __, __p } = useI18N();
+    const href = useEditorState({
+        editor,
+        selector: (ctx) =>
+            (ctx.editor.getAttributes('link').href as string | undefined) ??
+            null,
+    });
+    // Stable: a new object would update the menu's plugin, a transaction
+    // that draws this again.
+    const options = useMemo(() => ({ placement: 'bottom' as const }), []);
+    return (
+        <BubbleMenu
+            className={cn(menuClass)}
+            data-slot="rich-text-editor-link-toolbar"
+            editor={editor}
+            options={options}
+            pluginKey="linkToolbar"
+            shouldShow={showInLink}
+        >
+            {href && (
+                <>
+                    <span
+                        className={cn(
+                            'max-w-64',
+                            'px-2',
+                            'text-muted-foreground',
+                            'text-xs',
+                            'truncate',
+                        )}
+                        title={href}
+                    >
+                        {href}
+                    </span>
+                    <Button
+                        asChild
+                        className={cn('gap-1.5', 'h-7', 'px-2', 'text-xs')}
+                        size="sm"
+                        variant="ghost"
+                    >
+                        <a
+                            href={href}
+                            rel="noopener noreferrer nofollow"
+                            target="_blank"
+                            title={__('Open in a new tab')}
+                        >
+                            <ExternalLinkIcon className={cn('size-3.5')} />
+                            {__p('link-action', 'Open')}
+                        </a>
+                    </Button>
+                </>
+            )}
         </BubbleMenu>
     );
 }

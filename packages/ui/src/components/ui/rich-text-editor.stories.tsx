@@ -19,7 +19,7 @@ import { RichTextEditorUploadError } from '@busypeople/ui/lib/rich-text-files';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, spyOn, userEvent, waitFor, within } from 'storybook/test';
 
 const meta: Meta<typeof RichTextEditor> = {
     args: {
@@ -702,6 +702,81 @@ export const SlashInsertsLink: Story = {
         );
     },
     render: (args) => <Harness {...args} files={false} />,
+};
+
+/**
+ * A plain click edits a link's text and shows "Open" under it, Cmd or Ctrl +
+ * click opens it.
+ */
+export const ModClickOpensLink: Story = {
+    args: {
+        value: {
+            content: [
+                {
+                    content: [
+                        {
+                            marks: [
+                                {
+                                    attrs: { href: 'https://example.com' },
+                                    type: 'link',
+                                },
+                            ],
+                            text: 'Example',
+                            type: 'text',
+                        },
+                    ],
+                    type: 'paragraph',
+                },
+            ],
+            type: 'doc',
+        },
+    },
+    play: async function ({ canvasElement }) {
+        const open = spyOn(window, 'open').mockReturnValue(null);
+        try {
+            const link = await waitFor(() => {
+                const found = canvasElement.querySelector(
+                    '.tiptap a[href="https://example.com"]',
+                ) as HTMLElement | null;
+                expect(found).not.toBeNull();
+                return found!;
+            });
+
+            await userEvent.click(link);
+            await expect(open).not.toHaveBeenCalled();
+            // The caret in the link: its address and "Open" under it.
+            const toolbar = await waitFor(() => {
+                const found = canvasElement.ownerDocument.querySelector(
+                    '[data-slot="rich-text-editor-link-toolbar"]',
+                ) as HTMLElement | null;
+                expect(found).not.toBeNull();
+                expect(found).toBeVisible();
+                return within(found!);
+            });
+            await expect(
+                toolbar.getByRole('link', { name: 'Open' }),
+            ).toHaveAttribute('href', 'https://example.com');
+            await expect(toolbar.getByRole('link')).toHaveAttribute(
+                'target',
+                '_blank',
+            );
+
+            // A set-up instance keeps the key held down across calls.
+            const user = userEvent.setup();
+            await user.keyboard('{Control>}');
+            await user.click(link);
+            await user.keyboard('{/Control}');
+            await waitFor(() =>
+                expect(open).toHaveBeenCalledWith(
+                    'https://example.com',
+                    '_blank',
+                    'noopener,noreferrer',
+                ),
+            );
+        } finally {
+            open.mockRestore();
+        }
+    },
 };
 
 /** Every block gets its own id, nested ones too. */

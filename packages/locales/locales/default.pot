@@ -5984,10 +5984,6 @@ msgstr ""
 msgid "More ways to export"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/export.tsx:448
-msgid "Open in a new tab"
-msgstr ""
-
 #: packages/app/src/pages/workspace/docs/folder-picker.tsx:122
 msgid "Folder"
 msgstr ""
@@ -14298,7 +14294,7 @@ msgid "People to mention"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-composer.tsx:783
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:221
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:222
 msgid "Emoji"
 msgstr ""
 
@@ -15121,8 +15117,8 @@ msgstr[1] ""
 
 #: packages/ui/src/components/ui/config-editor.tsx:541
 #: packages/ui/src/components/ui/label-filter.tsx:149
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:762
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:972
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:828
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1038
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:484
 msgid "Apply"
 msgstr ""
@@ -18395,7 +18391,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-block-handle.tsx:163
 #: packages/ui/src/components/ui/rich-text-editor-block-handle.tsx:165
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:457
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:458
 msgid "Comment the block"
 msgstr ""
 
@@ -18486,7 +18482,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:56
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:113
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1159
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1225
 msgid "Title and description"
 msgstr ""
 
@@ -18740,8 +18736,8 @@ msgid "Down to"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:629
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:375
-#: packages/ui/src/components/ui/rich-text-editor.tsx:373
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:376
+#: packages/ui/src/components/ui/rich-text-editor.tsx:374
 msgid "Heading %s"
 msgstr ""
 
@@ -18866,80 +18862,90 @@ msgctxt "link-dialog"
 msgid "Insert"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:129
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:130
 msgid "Blocks"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:159
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:160
 msgid "No matching block"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:368
-#: packages/ui/src/components/ui/rich-text-editor.tsx:365
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:369
+#: packages/ui/src/components/ui/rich-text-editor.tsx:366
 msgctxt "editor-block"
 msgid "Text"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:385
-#: packages/ui/src/components/ui/rich-text-editor.tsx:382
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:386
+#: packages/ui/src/components/ui/rich-text-editor.tsx:383
 msgid "Bullet list"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:396
-#: packages/ui/src/components/ui/rich-text-editor.tsx:390
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:397
+#: packages/ui/src/components/ui/rich-text-editor.tsx:391
 msgid "Numbered list"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:497
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1043
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:517
+#: packages/app/src/pages/workspace/docs/export.tsx:448
+msgid "Open in a new tab"
+msgstr ""
+
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:520
+msgctxt "link-action"
+msgid "Open"
+msgstr ""
+
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:563
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1109
 msgctxt "highlight-color"
 msgid "Blue"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:498
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1044
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:564
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1110
 msgctxt "highlight-color"
 msgid "Gray"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:499
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1045
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:565
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1111
 msgctxt "highlight-color"
 msgid "Green"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:500
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1046
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:566
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1112
 msgctxt "highlight-color"
 msgid "Orange"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:501
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1047
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:567
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1113
 msgctxt "highlight-color"
 msgid "Pink"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:502
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1048
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:568
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1114
 msgctxt "highlight-color"
 msgid "Purple"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:503
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1049
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:569
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1115
 msgctxt "highlight-color"
 msgid "Red"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:504
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1050
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:570
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1116
 msgctxt "highlight-color"
 msgid "Yellow"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:542
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:646
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:608
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:712
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:390
 #: packages/app/src/pages/workspace/docs/comments.tsx:503
 #: packages/app/src/pages/workspace/docs/comments.tsx:528
@@ -18947,126 +18953,126 @@ msgctxt "comment-action"
 msgid "Comment"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:576
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:889
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:642
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:955
 msgid "Bold"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:586
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:897
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:652
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:963
 msgid "Italic"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:596
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:905
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:662
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:971
 msgid "Strikethrough"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:606
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:672
 msgid "Underline"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:616
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:682
 msgid "Inline code"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:626
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:692
 msgid "Highlight"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:638
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:924
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:934
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:704
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:990
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1000
 #: packages/app/src/pages/workspace/docs/page-links.tsx:190
 #: packages/app/src/pages/workspace/docs/page-links.tsx:300
 msgid "Link"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:686
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:752
 msgid "No highlight"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:727
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:946
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:793
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1012
 msgid "Link address"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:816
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:882
 msgid "Formatting"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:835
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:901
 #: packages/app/src/pages/workspace/reminders/index.tsx:281
 msgid "Undo"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:841
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:907
 msgid "Redo"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:981
-#: packages/ui/src/components/ui/rich-text-editor.tsx:398
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1047
+#: packages/ui/src/components/ui/rich-text-editor.tsx:399
 msgid "Code block"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:994
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:997
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1060
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1063
 msgid "Insert an emoji"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1008
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1074
 msgid "Attach files"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1053
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1119
 msgctxt "table-borders"
 msgid "All lines"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1054
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1120
 msgctxt "table-borders"
 msgid "No lines"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1055
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1121
 msgctxt "table-borders"
 msgid "Outline only"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1056
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1122
 msgctxt "table-borders"
 msgid "Between rows"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1133
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1199
 msgid "Table lines"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1166
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1232
 msgid "Cell colour"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1177
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1243
 msgid "Add a row below"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1182
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1248
 msgid "Add a column to the right"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1189
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1255
 msgid "Remove the row"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1194
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1260
 msgid "Remove the column"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1199
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1265
 msgid "Delete the table"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1213
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1279
 msgid "No colour"
 msgstr ""
 
@@ -19474,165 +19480,165 @@ msgstr ""
 msgid "Tasks"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:303
+#: packages/ui/src/components/ui/rich-text-editor.tsx:304
 msgid "Type / for blocks"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:310
+#: packages/ui/src/components/ui/rich-text-editor.tsx:311
 msgid "%s (type / for blocks)"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:411
+#: packages/ui/src/components/ui/rich-text-editor.tsx:412
 msgctxt "editor-block"
 msgid "Quote"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:419
-#: packages/ui/src/components/ui/rich-text-editor.tsx:908
+#: packages/ui/src/components/ui/rich-text-editor.tsx:420
+#: packages/ui/src/components/ui/rich-text-editor.tsx:909
 msgctxt "editor-block"
 msgid "Callout"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:427
+#: packages/ui/src/components/ui/rich-text-editor.tsx:428
 msgctxt "editor-block"
 msgid "Toggle"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:435
+#: packages/ui/src/components/ui/rich-text-editor.tsx:436
 msgctxt "editor-block"
 msgid "To-do list"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:443
-#: packages/ui/src/components/ui/rich-text-editor.tsx:909
+#: packages/ui/src/components/ui/rich-text-editor.tsx:444
+#: packages/ui/src/components/ui/rich-text-editor.tsx:910
 msgctxt "editor-block"
 msgid "2 columns"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:451
+#: packages/ui/src/components/ui/rich-text-editor.tsx:452
 msgctxt "editor-block"
 msgid "3 columns"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:459
-#: packages/ui/src/components/ui/rich-text-editor.tsx:917
+#: packages/ui/src/components/ui/rich-text-editor.tsx:460
+#: packages/ui/src/components/ui/rich-text-editor.tsx:918
 msgctxt "editor-block"
 msgid "Table"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:472
-#: packages/ui/src/components/ui/rich-text-editor.tsx:912
+#: packages/ui/src/components/ui/rich-text-editor.tsx:473
+#: packages/ui/src/components/ui/rich-text-editor.tsx:913
 msgctxt "editor-block"
 msgid "Divider"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:480
-#: packages/ui/src/components/ui/rich-text-editor.tsx:919
+#: packages/ui/src/components/ui/rich-text-editor.tsx:481
+#: packages/ui/src/components/ui/rich-text-editor.tsx:920
 msgctxt "editor-block"
 msgid "Widget"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:488
-#: packages/ui/src/components/ui/rich-text-editor.tsx:910
+#: packages/ui/src/components/ui/rich-text-editor.tsx:489
+#: packages/ui/src/components/ui/rich-text-editor.tsx:911
 msgctxt "editor-block"
 msgid "Diagram (Mermaid)"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:504
-#: packages/ui/src/components/ui/rich-text-editor.tsx:914
+#: packages/ui/src/components/ui/rich-text-editor.tsx:505
+#: packages/ui/src/components/ui/rich-text-editor.tsx:915
 msgctxt "editor-block"
 msgid "Math block"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:520
+#: packages/ui/src/components/ui/rich-text-editor.tsx:521
 msgctxt "editor-block"
 msgid "Date"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:538
+#: packages/ui/src/components/ui/rich-text-editor.tsx:539
 msgctxt "editor-block"
 msgid "Inline math"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:554
-#: packages/ui/src/components/ui/rich-text-editor.tsx:918
+#: packages/ui/src/components/ui/rich-text-editor.tsx:555
+#: packages/ui/src/components/ui/rich-text-editor.tsx:919
 msgctxt "editor-block"
 msgid "Table of contents"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:570
-#: packages/ui/src/components/ui/rich-text-editor.tsx:915
+#: packages/ui/src/components/ui/rich-text-editor.tsx:571
+#: packages/ui/src/components/ui/rich-text-editor.tsx:916
 msgctxt "editor-block"
 msgid "Chat message"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:579
-#: packages/ui/src/components/ui/rich-text-editor.tsx:911
+#: packages/ui/src/components/ui/rich-text-editor.tsx:580
+#: packages/ui/src/components/ui/rich-text-editor.tsx:912
 msgctxt "editor-block"
 msgid "Calendar event"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:588
-#: packages/ui/src/components/ui/rich-text-editor.tsx:916
+#: packages/ui/src/components/ui/rich-text-editor.tsx:589
+#: packages/ui/src/components/ui/rich-text-editor.tsx:917
 msgctxt "editor-block"
 msgid "Link to a page"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:599
+#: packages/ui/src/components/ui/rich-text-editor.tsx:600
 msgctxt "editor-block"
 msgid "Link"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:611
+#: packages/ui/src/components/ui/rich-text-editor.tsx:612
 msgid "File or image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:800
+#: packages/ui/src/components/ui/rich-text-editor.tsx:801
 msgid "Uploading %s…"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:805
+#: packages/ui/src/components/ui/rich-text-editor.tsx:806
 msgid "The upload failed, please try again."
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:810
+#: packages/ui/src/components/ui/rich-text-editor.tsx:811
 msgid "Could not upload %s: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:821
+#: packages/ui/src/components/ui/rich-text-editor.tsx:822
 msgid "only images can be added here"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:913
+#: packages/ui/src/components/ui/rich-text-editor.tsx:914
 msgctxt "editor-block"
 msgid "Image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:927
+#: packages/ui/src/components/ui/rich-text-editor.tsx:928
 msgid "A block"
-msgstr ""
-
-#: packages/ui/src/components/ui/rich-text-editor.tsx:998
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1016
-msgid "Back to the text"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor.tsx:999
 #: packages/ui/src/components/ui/rich-text-editor.tsx:1017
-msgid "Show as Markdown"
+msgid "Back to the text"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1029
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1043
-msgid "Hide the toolbar"
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1000
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1018
+msgid "Show as Markdown"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor.tsx:1030
 #: packages/ui/src/components/ui/rich-text-editor.tsx:1044
+msgid "Hide the toolbar"
+msgstr ""
+
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1031
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1045
 msgid "Show the toolbar"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1285
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1288
 #: packages/app/src/pages/workspace/projects/kanban/board.tsx:451
 #: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:111
 #: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:114
