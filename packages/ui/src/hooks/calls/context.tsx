@@ -125,6 +125,16 @@ export type ICallElsewhere =
     | { chat: string; kind: CallKind }
     | { event: IEventCall; kind: CallKind };
 
+/**
+ * A call ringing for the user, as the platform is told of it (see
+ * `CallsProvider`'s `ringing`): its chat and its id. Only a chat's calls
+ * ring.
+ */
+export interface ICallRinging {
+    chat: string;
+    id: string;
+}
+
 /** The call this tab is in: the chat `chatId`'s, or a calendar event's. */
 export interface IActiveCall extends ICallInSession {
     chatId?: string;

@@ -2,7 +2,10 @@ import React from 'react';
 import type { createBrowserRouter, RouteObject } from 'react-router';
 
 import type { AppHost } from '@busypeople/lib/domains/hosts';
-import type { ICallElsewhere } from '@busypeople/ui/hooks/calls/context';
+import type {
+    ICallElsewhere,
+    ICallRinging,
+} from '@busypeople/ui/hooks/calls/context';
 
 /**
  * A call to run elsewhere (see `IPlatform.openCall`): a chat's (`chat`,
@@ -10,6 +13,12 @@ import type { ICallElsewhere } from '@busypeople/ui/hooks/calls/context';
  * (`answer`, its id, with its `chat`) to answer.
  */
 export type IPlatformCall = ICallElsewhere;
+
+/**
+ * A call ringing for the user (see `IPlatform.ringing`): its chat and its
+ * id. Only a chat's calls ring.
+ */
+export type IPlatformRinging = ICallRinging;
 
 /** A notification of the system, outside the app's window. */
 export interface IPlatformNotification {
@@ -109,6 +118,14 @@ export interface IPlatform {
     pageURL: (path: string) => string;
     /** Loads the app again: a new version, or after a failure. */
     reload: () => void;
+    /**
+     * A call started or stopped ringing for the user in this page (null:
+     * none rings any more), told once per call. The desktop brings its
+     * window forward, on the call's workspace, so the incoming-call dialog
+     * is seen. Never told where calls don't ring (`WorkspaceRoot`'s
+     * `ring={false}`). Absent: nothing.
+     */
+    ringing?: (call: IPlatformRinging | null) => void;
     /** Where the user's location is kept. */
     routing: IPlatformRouting;
     /**
