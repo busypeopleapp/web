@@ -10,7 +10,10 @@ import reactHooksAddons from 'eslint-plugin-react-hooks-addons';
 import reactPlugin from 'eslint-plugin-react';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import canonicalClasses from './rules/canonical-classes.js';
+import { createRequire } from 'node:module';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 import requireCnClassname from './rules/require-cn-classname.js';
 import sortCnClasses from './rules/sort-cn-classes.js';
 import tsDocPlugin from 'eslint-plugin-tsdoc';
@@ -18,10 +21,27 @@ import tseslint from 'typescript-eslint';
 import turbo from 'eslint-plugin-turbo';
 import unusedImportsPlugin from 'eslint-plugin-unused-imports';
 
-// The Tailwind entry stylesheet: its theme says which classes are canonical.
-const tailwindStylesheet = fileURLToPath(
-    new URL('../ui/src/styles/styles.css', import.meta.url),
-);
+/**
+ * The Tailwind entry stylesheet, whose theme says which classes are
+ * canonical: the one next to this package in web's repository, else the
+ * `@busypeople/ui` the linted project installed (this package installed from
+ * npm). Undefined without either: the rule then checks nothing.
+ */
+function findTailwindStylesheet() {
+    const inRepository = fileURLToPath(
+        new URL('../ui/src/styles/styles.css', import.meta.url),
+    );
+    if (existsSync(inRepository)) return inRepository;
+    try {
+        return createRequire(path.join(process.cwd(), 'package.json')).resolve(
+            '@busypeople/ui/styles.css',
+        );
+    } catch {
+        return undefined;
+    }
+}
+
+const tailwindStylesheet = findTailwindStylesheet();
 
 const rules = {
     '@typescript-eslint/naming-convention': [
@@ -136,7 +156,7 @@ const rules = {
     '@busypeople/sort-cn-classes': 'error',
     '@busypeople/canonical-classes': [
         'error',
-        { stylesheet: tailwindStylesheet },
+        tailwindStylesheet ? { stylesheet: tailwindStylesheet } : {},
     ],
 };
 

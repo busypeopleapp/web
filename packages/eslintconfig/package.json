@@ -23,9 +23,8 @@
     "exports": {
         "./base": "./base.js"
     },
-    "devDependencies": {
+    "dependencies": {
         "@eslint/js": "^10.0.1",
-        "eslint": "^10.15.0",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-no-relative-import-paths": "^1.7.3",
         "eslint-plugin-perfectionist": "^5.14.0",
@@ -38,8 +37,15 @@
         "eslint-plugin-turbo": "^2.11.13",
         "eslint-plugin-unused-imports": "^4.4.1",
         "globals": "^17.14.0",
-        "prettier": "^3.10.1",
-        "typescript": "npm:@typescript/typescript6@^6.0.2",
         "typescript-eslint": "^8.73.0"
+    },
+    "peerDependencies": {
+        "eslint": "^10.15.0",
+        "prettier": "^3.10.1"
+    },
+    "devDependencies": {
+        "eslint": "^10.15.0",
+        "prettier": "^3.10.1",
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
     }
 }
