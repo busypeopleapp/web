@@ -57,6 +57,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - keep the scopes when amending with a message (#10) ([57f4f43](https://github.com/busypeopleapp/web/commit/57f4f438adde442f7c0b33dc4d5320f34d2c6def))
 
 #### tooling
+- make the ESLint config work when installed from npm (#12) ([e2df321](https://github.com/busypeopleapp/web/commit/e2df321241d702780cc71beb6258449759e8fdb3))
 - keep the scopes when amending with a message (#10) ([57f4f43](https://github.com/busypeopleapp/web/commit/57f4f438adde442f7c0b33dc4d5320f34d2c6def))
 
 #### translations
