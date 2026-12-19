@@ -33,6 +33,12 @@ return (
 );
 }`} language="tsx" />
 
+## Several trees on one origin
+
+In a browser, each workspace has its own subdomain, so its own `localStorage`. In the desktop app, every workspace's tree shares one origin. Give each tree a `scope` (`BusypeopleProvider`'s `storageScope`: the workspace's id). Every key is then kept under `<scope>:`, so one workspace's keys never meet another's. The device's preferences (theme, language, header, sidebars…, listed in `device-keys.tsx`) stay shared. Without a scope, the keys are as they always were. `useStorageScope()` (`@busypeople/ui/hooks/storage/use-scope`) gives the scope to what keeps keys outside this storage, such as the call a tab is in, kept in `sessionStorage`.
+
+A new key is the workspace's unless it is added to the device keys.
+
 ## Usage
 
 ### Storing and retrieving values

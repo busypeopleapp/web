@@ -12,8 +12,11 @@ import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 /** Pictures kept, those not shown dropped beyond it (oldest first). */
 const KEPT = 300;
 
-/** The files API last seen, for the downloads. */
-let filesApi: FilesApi | null = null;
+/**
+ * The files API of each workspace, for the downloads: several workspaces'
+ * trees may share the page (the desktop app), each with its own session.
+ */
+const filesApis = new Map<string, FilesApi>();
 
 /**
  * Avatars' object URLs, by workspace, picture and rendition, shared by
@@ -23,6 +26,7 @@ let filesApi: FilesApi | null = null;
 const cache = createObjectUrlCache({
     load: async (key) => {
         const [workspace, id, size] = key.split('|');
+        const filesApi = filesApis.get(workspace);
         if (!filesApi) throw new Error('no files API yet');
         // The picture itself (512 px at most), or one of its renditions.
         const res =
@@ -63,10 +67,11 @@ export default function useAvatarURL(
 ): { failed: boolean; url: null | string } {
     const { files } = useAPI();
     const { workspace } = useWorkspace();
+    const workspaceId = workspace?.id;
     // Before the download's effect, which reads it.
     React.useEffect(() => {
-        filesApi = files;
-    }, [files]);
+        if (workspaceId) filesApis.set(workspaceId, files);
+    }, [files, workspaceId]);
     const rendition = renditionOf(size);
     const key =
         workspace && pictureId

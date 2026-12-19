@@ -28,4 +28,23 @@ describe('PrefixedStorage', () => {
         expect(whole.get('session')).toBe('member');
         expect(part.exists('session')).toBe(false);
     });
+
+    it('keeps the shared keys as they are, and never clears them', () => {
+        const whole = new MemoryStorage();
+        const part = new PrefixedStorage(
+            whole,
+            'w1:',
+            () => ['ui-theme', 'w1:session'],
+            (key) => key === 'ui-theme',
+        );
+        part.set('ui-theme', 'dark');
+        part.set('session', 'one');
+        expect(whole.get('ui-theme')).toBe('dark');
+        expect(whole.get('w1:session')).toBe('one');
+        expect(whole.get('session')).toBeUndefined();
+        expect(part.get('ui-theme')).toBe('dark');
+        part.clear();
+        expect(whole.get('ui-theme')).toBe('dark');
+        expect(part.exists('session')).toBe(false);
+    });
 });

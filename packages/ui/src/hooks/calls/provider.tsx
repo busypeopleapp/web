@@ -27,6 +27,7 @@ import useCallSession, {
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useStorageScope from '@busypeople/ui/hooks/storage/use-scope';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { callRefusal } from '@busypeople/ui/lib/call-notices';
 import { playRingtone } from '@busypeople/ui/lib/ringtone';
@@ -89,6 +90,8 @@ export default function CallsProvider({
     );
     const me = user?.id;
     const workspaceId = workspace?.id;
+    // The tab's storage: shared by every workspace's tree on one origin.
+    const scope = useStorageScope();
 
     const [ongoing, setOngoing] = React.useState<ReadonlyMap<string, Call>>(
         new Map(),
@@ -199,7 +202,7 @@ export default function CallsProvider({
         me,
         onEnter,
         ready: !!workspaceId && !!me,
-        storageKey: CALL_KEY,
+        storageKey: scope ? `${scope}:${CALL_KEY}` : CALL_KEY,
         transport,
     });
     const active = React.useMemo<IActiveCall | null>(

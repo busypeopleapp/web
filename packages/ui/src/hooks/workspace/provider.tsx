@@ -1,6 +1,6 @@
 import React from 'react';
 
-import debounce from '@busypeople/lib/async/debounce';
+import { createDebounce } from '@busypeople/lib/async/debounce';
 import type { AppHost } from '@busypeople/lib/domains/hosts';
 import {
     getServiceErrorCode,
@@ -64,6 +64,8 @@ export default function Provider({
     host,
     serverURL = 'https://api.busypeople.app',
 }: React.PropsWithChildren<IAPIProviderProps>) {
+    // Its own timers: another workspace's tree in the page has the same.
+    const [debounce] = React.useState(createDebounce);
     const { getLogger } = useLogger();
     const { adapter } = useTransport();
 
@@ -134,7 +136,7 @@ export default function Provider({
             },
             100,
         );
-    }, [adapter, appDomain, kind, serverURL, slug, getLogger]);
+    }, [adapter, appDomain, kind, serverURL, slug, getLogger, debounce]);
 
     const leave = React.useCallback(
         (reason: 'erased' | 'gone') => {

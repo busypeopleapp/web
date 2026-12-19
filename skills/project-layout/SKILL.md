@@ -23,6 +23,11 @@ description: Map of this pnpm and Turborepo React monorepo. Covers @busypeople/a
 
 - `app-root.tsx`: `AppRoot`, what an entry point renders: the platform, the providers, then `App`.
   It also exports `WorkspaceRoot`: the same providers, then the workspace's (`WorkspaceProviders` in `layouts/workspace-providers.tsx`, which the dashboard uses too), around content the platform renders itself instead of the pages, in a memory router at `/`. The desktop's call window renders `CallLayer layout="page"` in it, with `ring={false}`: calls don't ring there (no ringtone, no blinking title, `useCalls().incoming` stays null), they ring in the main window. Signed out, or in a locked or read-only workspace, it renders nothing. A link followed there only changes that router's location: the platform watches it (`useLocation()`) and opens the page in its main window.
+  Several trees may run in one page: the desktop renders a hidden `WorkspaceRoot` (with `CallLayer` and `SystemNotifications`) for each workspace it keeps alive but doesn't show, next to the shown one's `AppRoot`. A platform whose trees share one origin passes:
+  - `storageScope` (the workspace's id) to each, so their stored keys stay apart (device preferences such as the theme stay shared);
+  - `setsTimeZone={false}` to the hidden ones, since Luxon's time zone is one for the whole page.
+
+  Code that can run in several trees never keeps one workspace's things in module state: the debouncer of a provider is its own (`createDebounce()`), and module caches and clients are keyed by workspace.
 - `App.tsx`: picks the route set (loading, unauthenticated, admin, authenticated) from the session state.
 - `router.tsx` and `router/`: route definitions. Pages are lazy-loaded with `lazy()` from `@busypeople/app/router/lazy`.
 - Creation pages use `new/<what>` under their scope, never `<things>/create`, so they can't collide with a slug or id segment: `/new/project`, `/projects/:projectSlug/new/task`, `/projects/:projectSlug/new/milestone`, `/instance/new/user`.

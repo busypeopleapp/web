@@ -12,6 +12,26 @@ interface IStorageValue {
 }
 
 /**
+ * The key a storage driver keeps a value under in its storer:
+ * `busypeople-<name>-<key>`, slugified.
+ *
+ * @param key - The key, as the app names it.
+ * @param name - The driver's name, if any.
+ */
+export function storageKey(key: string, name?: string): string {
+    if (key.trim() === '') {
+        throw new Error('Storage key cannot be empty');
+    }
+
+    const parts = ['busypeople'];
+    if (name) {
+        parts.push(slugify(name));
+    }
+    parts.push(slugify(key));
+    return parts.join('-');
+}
+
+/**
  * Storage driver.
  */
 export default class Storage {
@@ -137,16 +157,7 @@ export default class Storage {
     }
 
     private key(key: string): string {
-        if (key.trim() === '') {
-            throw new Error('Storage key cannot be empty');
-        }
-
-        const parts = ['busypeople'];
-        if (this.name) {
-            parts.push(slugify(this.name));
-        }
-        parts.push(slugify(key));
-        return parts.join('-');
+        return storageKey(key, this.name);
     }
 
     private readStrValue(key: string, session?: boolean): string | undefined {
