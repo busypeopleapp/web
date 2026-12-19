@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Feat
+
+#### app
+- show the unread count on the icon and system notifications (#14) ([d07e1f8](https://github.com/busypeopleapp/web/commit/d07e1f8c7765451a07b8065cad09c56b1bcc7ad5))
+
+#### lib
+- show the unread count on the icon and system notifications (#14) ([d07e1f8](https://github.com/busypeopleapp/web/commit/d07e1f8c7765451a07b8065cad09c56b1bcc7ad5))
+
+#### translations
+- show the unread count on the icon and system notifications (#14) ([d07e1f8](https://github.com/busypeopleapp/web/commit/d07e1f8c7765451a07b8065cad09c56b1bcc7ad5))
+
+#### ui
+- show the unread count on the icon and system notifications (#14) ([d07e1f8](https://github.com/busypeopleapp/web/commit/d07e1f8c7765451a07b8065cad09c56b1bcc7ad5))
+
+#### web
+- show the unread count on the icon and system notifications (#14) ([d07e1f8](https://github.com/busypeopleapp/web/commit/d07e1f8c7765451a07b8065cad09c56b1bcc7ad5))
+
 ### Fix
 
 #### app
