@@ -14,9 +14,13 @@ interface IOnThisPageProps {
     items: IOnThisPageItem[];
 }
 
+/** How long, in milliseconds, a section named by the address is kept in view while the page loads. */
+const HASH_SETTLE_MS = 1500;
+
 /**
  * The page's sections, to jump to one; the one being read is marked as the
- * page scrolls (whatever element scrolls it).
+ * page scrolls (whatever element scrolls it). A section named by the
+ * address (`#export`) is scrolled to when the page opens.
  */
 export function OnThisPage({ className, items }: IOnThisPageProps) {
     const { __ } = useI18N();
@@ -53,6 +57,42 @@ export function OnThisPage({ className, items }: IOnThisPageProps) {
         );
         for (const e of elements) observer.observe(e);
         return () => observer.disconnect();
+    }, [key]);
+
+    // Opened on a section (`/preferences#export`): it's brought to the top,
+    // again while the sections above it load and push it down, until the
+    // person scrolls themselves.
+    React.useEffect(() => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id || !key.split(',').includes(id)) return;
+        const started = performance.now();
+        let frame = 0;
+        let stopped = false;
+        const stop = () => {
+            stopped = true;
+        };
+        const events = ['keydown', 'pointerdown', 'touchstart', 'wheel'];
+        for (const e of events) {
+            window.addEventListener(e, stop, { capture: true, once: true });
+        }
+        const settle = () => {
+            if (stopped) return;
+            const target = document.getElementById(id);
+            if (target && Math.abs(target.getBoundingClientRect().top) > 1) {
+                target.scrollIntoView({ block: 'start' });
+                setCurrent(id);
+            }
+            if (performance.now() - started < HASH_SETTLE_MS) {
+                frame = requestAnimationFrame(settle);
+            }
+        };
+        frame = requestAnimationFrame(settle);
+        return () => {
+            cancelAnimationFrame(frame);
+            for (const e of events) {
+                window.removeEventListener(e, stop, { capture: true });
+            }
+        };
     }, [key]);
 
     const jump = (event: React.MouseEvent, id: string) => {
