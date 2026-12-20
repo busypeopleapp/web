@@ -29,6 +29,7 @@ const AppAuthorizePage = () => {
             navigate={navigate}
             request={{
                 challenge: params.get('code_challenge'),
+                intent: params.get('intent'),
                 method: params.get('code_challenge_method'),
                 redirect: params.get('redirect_uri'),
                 state: params.get('state'),

@@ -14,6 +14,7 @@ import {
 } from '@busypeople/ui/components/card';
 import { CopyButton } from '@busypeople/ui/components/copy-button';
 import useAPI from '@busypeople/ui/hooks/api/use';
+import useRecentAuth from '@busypeople/ui/hooks/auth/use-recent-auth';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
@@ -28,6 +29,11 @@ export const OUT_OF_BAND_REDIRECT = 'urn:ietf:wg:oauth:2.0:oob';
 /** What the app (desktop, mobile or command line) put in the address it opened. */
 export interface IAppAuthorizeRequest {
     challenge: null | string;
+    /**
+     * What the app asks: `signin` (none: the same), a session of its own;
+     * `reauth`, that the user confirm it is them, for its session.
+     */
+    intent?: null | string;
     method: null | string;
     redirect: null | string;
     state: null | string;
@@ -44,6 +50,8 @@ interface IShownCode {
     code: string;
     /** When it expires, in ms since the epoch; null: not said. */
     expires: null | number;
+    /** It confirms it is the user (`intent=reauth`), not a sign-in. */
+    reauth: boolean;
 }
 
 /** Leaves the page for the app's scheme or loopback server. */
@@ -54,6 +62,7 @@ const challengeShape = /^[\w-]{43}$/;
 
 /** Whether the address carries a request the server can take. */
 const complete = (r: IAppAuthorizeRequest) =>
+    (!r.intent || r.intent === 'signin' || r.intent === 'reauth') &&
     !!r.challenge &&
     challengeShape.test(r.challenge) &&
     r.method === 'S256' &&
@@ -89,7 +98,7 @@ function Notice({ children, title }: { children: ReactNode; title: string }) {
  * The code to type in the app (out of band), with a copy button and how
  * long it still works; once expired, only that it did.
  */
-function ShownCode({ code, expires }: IShownCode) {
+function ShownCode({ code, expires, reauth }: IShownCode) {
     const { __ } = useI18N();
     const [now, setNow] = useState(() => Date.now());
     const left = expires === null ? null : expires - now;
@@ -105,7 +114,9 @@ function ShownCode({ code, expires }: IShownCode) {
     if (expired) {
         return (
             <Notice title={__('This code has expired')}>
-                {__('Start signing in again from the command line.')}
+                {reauth
+                    ? __('Start again from the command line.')
+                    : __('Start signing in again from the command line.')}
             </Notice>
         );
     }
@@ -121,7 +132,11 @@ function ShownCode({ code, expires }: IShownCode) {
                 )}
             >
                 <BPLogo className={cn('size-12')} />
-                <CardTitle>{__('Your sign-in code')}</CardTitle>
+                <CardTitle>
+                    {reauth
+                        ? __('Your confirmation code')
+                        : __('Your sign-in code')}
+                </CardTitle>
                 <CardDescription>
                     {__('Type it in the terminal where you ran the command.')}
                 </CardDescription>
@@ -164,6 +179,13 @@ function ShownCode({ code, expires }: IShownCode) {
  * with the app's secret (PKCE), so a link sent by someone else opens
  * nothing.
  *
+ * With `intent=reauth`, the app asks the user to confirm it is them
+ * instead, for its own session (the desktop app's webview can't use
+ * security keys, passkeys or providers): a browser session that didn't
+ * confirm it recently is asked to first, with the browser's own dialog and
+ * every method it has (a provider comes back here, with the whole query),
+ * then the user clicks again to open the app.
+ *
  * The browser hands the code to the app (its scheme or loopback server);
  * out of band (`redirect_uri` `urn:ietf:wg:oauth:2.0:oob`, an app that
  * can't take it, such as a command line app over SSH), the page shows the
@@ -174,6 +196,8 @@ function AppAuthorize({ navigate = leave, request }: IAppAuthorizeProps) {
     const { sessions } = useAPI();
     const { workspace } = useWorkspace();
     const { getLogger } = useLogger();
+    const { dialog: confirm, run } = useRecentAuth();
+    const reauth = request.intent === 'reauth';
 
     // Once asked, never twice: the code is used once.
     const sent = useRef(false);
@@ -187,7 +211,11 @@ function AppAuthorize({ navigate = leave, request }: IAppAuthorizeProps) {
     if (!complete(request) || failed === 'invalid') {
         return (
             <Notice title={__('This link isn’t valid')}>
-                {__('Start signing in again from the app or the command line.')}
+                {reauth
+                    ? __('Start again from the app or the command line.')
+                    : __(
+                          'Start signing in again from the app or the command line.',
+                      )}
             </Notice>
         );
     }
@@ -209,12 +237,27 @@ function AppAuthorize({ navigate = leave, request }: IAppAuthorizeProps) {
         setBusy(true);
         setFailed(null);
         try {
-            const res = await sessions.sessionsAppPost({
+            const input = {
                 code_challenge: request.challenge ?? '',
                 code_challenge_method: 'S256',
                 redirect_uri: request.redirect ?? '',
                 state: request.state ?? '',
-            });
+            };
+            // To confirm it is them, a recent sign-in in this browser:
+            // asked first when there is none.
+            const res = reauth
+                ? await run(() =>
+                      sessions.sessionsAppPost({
+                          ...input,
+                          intent: 'reauth',
+                      }),
+                  )
+                : await sessions.sessionsAppPost(input);
+            // Not confirmed: the user can click again.
+            if (!res) {
+                sent.current = false;
+                return;
+            }
             const to = res.data.redirect;
             // No redirect (out of band): the user types the code.
             if (!to) {
@@ -222,6 +265,7 @@ function AppAuthorize({ navigate = leave, request }: IAppAuthorizeProps) {
                 setShown({
                     code: res.data.code,
                     expires: Number.isNaN(expires) ? null : expires,
+                    reauth,
                 });
                 return;
             }
@@ -229,7 +273,9 @@ function AppAuthorize({ navigate = leave, request }: IAppAuthorizeProps) {
             navigate(to);
         } catch (err) {
             getLogger('@busypeople/ui/components/app-authorize:open').debug(
-                'failed to hand the sign-in to the app',
+                reauth
+                    ? 'failed to hand the confirmation to the app'
+                    : 'failed to hand the sign-in to the app',
                 describeError(err),
             );
             sent.current = false;
@@ -281,16 +327,29 @@ function AppAuthorize({ navigate = leave, request }: IAppAuthorizeProps) {
                 )}
             >
                 <BPLogo className={cn('size-12')} />
-                <CardTitle>{__('Sign in a BusyPeople app')}</CardTitle>
+                <CardTitle>
+                    {reauth
+                        ? __('Confirm it’s you for the BusyPeople app')
+                        : __('Sign in a BusyPeople app')}
+                </CardTitle>
                 <CardDescription>
-                    {workspace?.name
-                        ? __(
-                              'The app will be signed in to %s, as you.',
-                              workspace.name,
-                          )
-                        : __(
-                              'The app will be signed in to the instance administration, as you.',
-                          )}
+                    {reauth
+                        ? workspace?.name
+                            ? __(
+                                  'Before a change to your account in %s, the app asks you to confirm it’s you in this browser.',
+                                  workspace.name,
+                              )
+                            : __(
+                                  'Before a change to your account, the app asks you to confirm it’s you in this browser.',
+                              )
+                        : workspace?.name
+                          ? __(
+                                'The app will be signed in to %s, as you.',
+                                workspace.name,
+                            )
+                          : __(
+                                'The app will be signed in to the instance administration, as you.',
+                            )}
                 </CardDescription>
             </CardHeader>
             <CardContent className={cn('text-muted-foreground', 'text-sm')}>
@@ -302,6 +361,7 @@ function AppAuthorize({ navigate = leave, request }: IAppAuthorizeProps) {
                         {__('An error occurred, please try again.')}
                     </p>
                 )}
+                {confirm}
             </CardContent>
             <CardFooter className={cn('flex', 'justify-center')}>
                 <Button disabled={busy} onClick={() => void open()}>

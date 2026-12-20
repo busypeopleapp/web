@@ -29,12 +29,21 @@ import useProviderStart from '@busypeople/ui/hooks/auth/use-provider-start';
 import useRecentAuth from '@busypeople/ui/hooks/auth/use-recent-auth';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useTransport from '@busypeople/ui/hooks/transport/use';
+import useWhenBack from '@busypeople/ui/hooks/transport/use-when-back';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
+import { ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface ILinkedAccountsProps {
+    /**
+     * Opens the workspace's Security page in the system browser, where an
+     * account is linked when this page isn't on the workspace's address
+     * (`ITransport.authInBrowser`). None there: no way to link one.
+     */
+    openInBrowser?: () => void;
     /** The page to come back to after linking a provider. */
     returnTo: string;
 }
@@ -48,8 +57,13 @@ const LOGGER = '@busypeople/ui/components/linked-accounts';
  * then a button for each social provider and identity provider of the
  * workspace not linked yet, which goes there and comes back to `returnTo`.
  * Linking needs a recent sign-in: the user confirms it is them when asked.
+ *
+ * Off the workspace's address (`ITransport.authInBrowser`, the desktop
+ * app), where a provider can't come back, accounts are linked in the
+ * system browser, and the list is read again each time the user comes
+ * back.
  */
-function LinkedAccounts({ returnTo }: ILinkedAccountsProps) {
+function LinkedAccounts({ openInBrowser, returnTo }: ILinkedAccountsProps) {
     const { __, locale } = useI18N();
     const { users } = useAPI();
     const { getLogger } = useLogger();
@@ -58,6 +72,9 @@ function LinkedAccounts({ returnTo }: ILinkedAccountsProps) {
     const { dialog: reauth, run } = useRecentAuth();
     const [round, setRound] = React.useState(0);
     const [linking, setLinking] = React.useState<null | string>(null);
+    const { authInBrowser } = useTransport();
+    // Linked in the browser meanwhile.
+    useWhenBack(!!authInBrowser, () => setRound((r) => r + 1));
 
     const { data, error } = useAPIQuery(
         () => users.usersMeIdentitiesGet(),
@@ -251,7 +268,7 @@ function LinkedAccounts({ returnTo }: ILinkedAccountsProps) {
                         )}
                     </p>
                 )}
-                {toLink.length > 0 && (
+                {toLink.length > 0 && !authInBrowser && (
                     <div className={cn('flex', 'flex-wrap', 'gap-2')}>
                         {toLink.map((p) => (
                             <Button
@@ -265,6 +282,34 @@ function LinkedAccounts({ returnTo }: ILinkedAccountsProps) {
                                 {__('Link %s', p.name)}
                             </Button>
                         ))}
+                    </div>
+                )}
+                {toLink.length > 0 && authInBrowser && openInBrowser && (
+                    <div
+                        className={cn(
+                            'flex',
+                            'flex-wrap',
+                            'gap-2',
+                            'items-center',
+                        )}
+                    >
+                        {toLink.map((p) => (
+                            <Button
+                                key={p.id}
+                                type="button"
+                                variant="outline"
+                                onClick={openInBrowser}
+                            >
+                                <ProviderLogo provider={p.id} />
+                                {__('Link %s', p.name)}
+                                <ExternalLink />
+                            </Button>
+                        ))}
+                        <span
+                            className={cn('text-muted-foreground', 'text-xs')}
+                        >
+                            {__('Link it in your browser')}
+                        </span>
                     </div>
                 )}
                 {reauth}

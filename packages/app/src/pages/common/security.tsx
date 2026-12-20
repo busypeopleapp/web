@@ -4,6 +4,7 @@ import { useCompactPage } from '@busypeople/app/layouts/use-compact-page';
 import { PasswordSection } from '@busypeople/app/pages/common/password';
 import { MoreSettingsSection } from '@busypeople/app/pages/common/preferences/more';
 import { PreferencesSection } from '@busypeople/app/pages/common/preferences/section';
+import useSecurityInBrowser from '@busypeople/app/platform/use-security-in-browser';
 import { DateTime } from '@busypeople/lib/time/types';
 import { LinkedAccounts } from '@busypeople/ui/components/linked-accounts';
 import { SecondFactors } from '@busypeople/ui/components/second-factors';
@@ -26,6 +27,9 @@ const SecurityPage = () => {
     const { __, locale } = useI18N();
     const { reload, session, user } = useAuth();
     const { workspace } = useWorkspace();
+    // Off the workspace's address (the desktop app): keys and providers
+    // are added in the system browser.
+    const inBrowser = useSecurityInBrowser();
     // Alone on its page, without the app around it: on the instance's
     // account page, where the recovery mail may lead.
     const standalone = !workspace && !user?.instance_admin;
@@ -88,7 +92,10 @@ const SecurityPage = () => {
                 title={__('Two-step verification')}
             >
                 {/* A first factor marks the session as having passed one. */}
-                <SecondFactors onEnrolled={() => void reload()} />
+                <SecondFactors
+                    openInBrowser={inBrowser}
+                    onEnrolled={() => void reload()}
+                />
             </PreferencesSection>
             <PreferencesSection
                 description={__(
@@ -105,7 +112,10 @@ const SecurityPage = () => {
                     id="linked-accounts"
                     title={__('Linked accounts')}
                 >
-                    <LinkedAccounts returnTo="/preferences/security" />
+                    <LinkedAccounts
+                        openInBrowser={inBrowser}
+                        returnTo="/preferences/security"
+                    />
                 </PreferencesSection>
             )}
             {/* The other settings pages are a workspace's or an admin's. */}

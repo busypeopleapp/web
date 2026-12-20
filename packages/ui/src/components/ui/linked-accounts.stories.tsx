@@ -10,6 +10,7 @@ import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
 import AuthContext, { type Session } from '@busypeople/ui/hooks/auth/context';
 import authDefault from '@busypeople/ui/hooks/auth/default';
+import TransportContext from '@busypeople/ui/hooks/transport/context';
 import WorkspaceContext, {
     type Workspace,
     type WorkspaceSignIn,
@@ -562,5 +563,42 @@ export const DirectoryUnavailable: Story = {
                 'Your organization’s directory cannot be reached, try again later.',
             ),
         ).toBeVisible();
+    },
+};
+
+const openInBrowser = fn();
+
+/**
+ * In the desktop app: linking a provider opens the Security page in the
+ * browser, and says so; nothing starts here. Back in the window, the list
+ * is read again.
+ */
+export const LinkInTheBrowser: Story = {
+    args: { openInBrowser },
+    beforeEach: () => openInBrowser.mockReset(),
+    decorators: [
+        (Story) => (
+            <TransportContext.Provider value={{ authInBrowser: true }}>
+                <Story />
+            </TransportContext.Provider>
+        ),
+    ],
+    play: async ({ canvas }) => {
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Link GitHub' }),
+        );
+        await expect(openInBrowser).toHaveBeenCalledTimes(1);
+        await expect(canvas.getByText('Link it in your browser')).toBeVisible();
+        await expect(auth.authProviderLinkPost).not.toHaveBeenCalled();
+        await expect(auth.authSsoConnectionLinkPost).not.toHaveBeenCalled();
+        await expect(window.location.hash).toBe('');
+
+        const reads = users.usersMeIdentitiesGet.mock.calls.length;
+        window.dispatchEvent(new Event('focus'));
+        await waitFor(() =>
+            expect(
+                users.usersMeIdentitiesGet.mock.calls.length,
+            ).toBeGreaterThan(reads),
+        );
     },
 };

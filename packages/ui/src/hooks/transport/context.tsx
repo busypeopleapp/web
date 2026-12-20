@@ -37,6 +37,16 @@ export interface ISessionSource {
      * ones the login page shows.
      */
     expire(reason?: SignOutReason, method?: string): void;
+    /**
+     * Confirms it is the user in the system browser
+     * (`/app/authorize?intent=reauth…`, where every method of the browser
+     * works: security keys, passkeys, providers), then makes the app's own
+     * session a recent sign-in (`POST /sessions/reauth` with the code and
+     * its verifier). Resolves once it is; rejects when the user gives up or
+     * the server can't do it. Absent: the reauth dialog offers only what
+     * works in the page.
+     */
+    reauth?(): Promise<void>;
     /** Asks the platform to refresh the session now. */
     refresh(): Promise<void>;
     /**
@@ -120,6 +130,14 @@ export interface ITransport {
      * app's life.
      */
     appState?: IAppState;
+    /**
+     * The page isn't on the workspace's address (the desktop app's webview,
+     * at `wails://localhost`): security keys, passkeys and accounts at
+     * providers are added and linked in the system browser, on the
+     * workspace's Security page. Said by the platform, never guessed: a
+     * webview may have `PublicKeyCredential` and still fail its ceremony.
+     */
+    authInBrowser?: true;
     /**
      * Finds the person and the face for the camera's effects (a background,
      * centering), in place of MediaPipe in the page: the desktop app's,

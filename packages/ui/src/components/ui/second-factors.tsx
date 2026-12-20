@@ -36,10 +36,12 @@ import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useRecentAuth from '@busypeople/ui/hooks/auth/use-recent-auth';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useTransport from '@busypeople/ui/hooks/transport/use';
+import useWhenBack from '@busypeople/ui/hooks/transport/use-when-back';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
-import { KeyRound, Monitor, Smartphone } from 'lucide-react';
+import { ExternalLink, KeyRound, Monitor, Smartphone } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface ISecondFactorsProps {
@@ -50,6 +52,12 @@ interface ISecondFactorsProps {
     enrollmentOnly?: boolean;
     /** A factor was added and its recovery codes seen. */
     onEnrolled?: () => void;
+    /**
+     * Opens the workspace's Security page in the system browser, where a
+     * security key is added when this page isn't on the workspace's
+     * address (`ITransport.authInBrowser`). None there: no way to add one.
+     */
+    openInBrowser?: () => void;
 }
 
 const LOGGER = '@busypeople/ui/components/second-factors';
@@ -60,10 +68,15 @@ const LOGGER = '@busypeople/ui/components/second-factors';
  * recovery codes are left, to replace; and the browsers trusted to skip
  * the second factor, to forget. Changes need a recent sign-in: the user
  * confirms it is them when asked.
+ *
+ * Off the workspace's address (`ITransport.authInBrowser`, the desktop
+ * app), a security key is added in the system browser, and the list is
+ * read again each time the user comes back.
  */
 function SecondFactors({
     enrollmentOnly = false,
     onEnrolled,
+    openInBrowser,
 }: ISecondFactorsProps) {
     const { __, __n, locale } = useI18N();
     const { users } = useAPI();
@@ -80,6 +93,9 @@ function SecondFactors({
         LOGGER,
     );
     const refresh = () => setRound((r) => r + 1);
+    const { authInBrowser } = useTransport();
+    // Added in the browser meanwhile.
+    useWhenBack(!!authInBrowser, refresh);
 
     const day = (iso: string) =>
         DateTime.fromISO(iso)
@@ -153,7 +169,7 @@ function SecondFactors({
                     {__('Add an authenticator app')}
                 </Button>
             )}
-            {kinds.includes('webauthn') && (
+            {kinds.includes('webauthn') && !authInBrowser && (
                 <Button
                     type="button"
                     variant={enrollmentOnly ? 'default' : 'outline'}
@@ -162,6 +178,24 @@ function SecondFactors({
                     <KeyRound />
                     {__('Add a security key')}
                 </Button>
+            )}
+            {kinds.includes('webauthn') && authInBrowser && openInBrowser && (
+                <span
+                    className={cn('flex', 'flex-wrap', 'gap-2', 'items-center')}
+                >
+                    <Button
+                        type="button"
+                        variant={enrollmentOnly ? 'default' : 'outline'}
+                        onClick={openInBrowser}
+                    >
+                        <KeyRound />
+                        {__('Add a security key')}
+                        <ExternalLink />
+                    </Button>
+                    <span className={cn('text-muted-foreground', 'text-xs')}>
+                        {__('Add it in your browser')}
+                    </span>
+                </span>
             )}
         </div>
     );
