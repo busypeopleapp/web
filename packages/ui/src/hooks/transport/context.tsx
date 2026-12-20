@@ -54,6 +54,52 @@ export interface ISessionSource {
 }
 
 /**
+ * What happens to the app, as the platform sees it:
+ * - `visible`: shown again (the tab, the window or the app back in front);
+ * - `hidden`: hidden (another tab, minimized, the app in the background);
+ * - `focus`: the user turned to it (the window got the focus);
+ * - `resume`: resumed after the system froze it;
+ * - `restore`: restored from the back/forward cache;
+ * - `online`: the network came back;
+ * - `activity`: the user typed or touched it;
+ * - `leave`: it is going away (closed, navigated off).
+ *
+ * After `visible`, `resume`, `restore` and `online` the app may have been
+ * away: connections and requests made before may be dead.
+ */
+export type AppStateEvent =
+    | 'activity'
+    | 'focus'
+    | 'hidden'
+    | 'leave'
+    | 'online'
+    | 'restore'
+    | 'resume'
+    | 'visible';
+
+/**
+ * Where the app hears what happens to it (`AppStateEvent`): the page's own
+ * events by default. A platform without them (React Native) gives its own,
+ * from what its system says (the app in front or not, the network). An
+ * event it doesn't know it simply never sends.
+ */
+export interface IAppState {
+    /**
+     * Whether the user is on the app now (the window focused).
+     *
+     * @defaultValue `visible()`.
+     */
+    focused?(): boolean;
+    /**
+     * Calls `listener` each time `event` happens. Returns the unsubscribe
+     * function.
+     */
+    on(event: AppStateEvent, listener: () => void): () => void;
+    /** Whether the app is shown now. */
+    visible(): boolean;
+}
+
+/**
  * How the app reaches the server: the browser's own means by default. The
  * desktop app gives its own, to send through its native side.
  */
@@ -64,6 +110,12 @@ export interface ITransport {
      * response on a 4xx or 5xx: what the app shows depends on it.
      */
     adapter?: HTTPAdapter;
+    /**
+     * Where the app hears that it came back, went away or is used (see
+     * `IAppState`); the page's events by default. Given once, for the
+     * app's life.
+     */
+    appState?: IAppState;
     /** Opens the realtime socket; `new WebSocket(url)` by default. */
     createSocket?: (url: string) => IWebSocketLike;
     /**
@@ -78,6 +130,12 @@ export interface ITransport {
      * its own token in storage by default. Given once, for the app's life.
      */
     session?: ISessionSource;
+    /**
+     * Shows an error the API answered that the screen doesn't (a workspace
+     * turned read-only meanwhile…), in the server's words; a toast
+     * (`sonner`) by default.
+     */
+    showError?: (message: string) => void;
 }
 
 const TransportContext = React.createContext<ITransport>({});

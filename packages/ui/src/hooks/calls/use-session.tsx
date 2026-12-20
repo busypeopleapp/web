@@ -25,7 +25,7 @@ import type {
     ICallSessionValue,
     ICallSetupState,
 } from '@busypeople/ui/hooks/calls/context';
-import useCameraProcessing from '@busypeople/ui/hooks/calls/use-camera-processing';
+import useCameraEffects from '@busypeople/ui/hooks/calls/use-camera-effects';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import { LocalMedia } from '@busypeople/ui/lib/call-local-media';
 import {
@@ -267,7 +267,8 @@ export default function useCallSession<T extends object>({
     const layers = React.useRef(new Map<string, string>());
     const screenSharing = React.useMemo(canShareScreen, []);
     // Effects on the camera: on computers, like screen sharing.
-    const processing = useCameraProcessing();
+    // None without a `CameraEffectsProvider` (React Native).
+    const processing = useCameraEffects();
     const backgroundsSupported = processing.supported;
     const applyProcessing = processing.apply;
     // This tab's camera and microphone, from the setup to the call's end.

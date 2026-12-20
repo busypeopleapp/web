@@ -7,6 +7,7 @@ import type {
     IGuestSession,
 } from '@busypeople/lib/guests/client';
 import { GuestCall } from '@busypeople/ui/components/guest-call';
+import CameraEffectsProvider from '@busypeople/ui/hooks/calls/camera-provider';
 import useGuestCall from '@busypeople/ui/hooks/guests/use-call';
 import type { IGuestEntry } from '@busypeople/ui/hooks/guests/use-session';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
@@ -16,7 +17,13 @@ import useI18N from '@busypeople/ui/hooks/i18n/use';
  * (`/guest/call#t=<token>`), once in.
  */
 const GuestCallPage = () => (
-    <GuestGate kind="call">{(visit) => <LinkCall {...visit} />}</GuestGate>
+    <GuestGate kind="call">
+        {(visit) => (
+            <CameraEffectsProvider>
+                <LinkCall {...visit} />
+            </CameraEffectsProvider>
+        )}
+    </GuestGate>
 );
 
 function LinkCall({

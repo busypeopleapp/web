@@ -128,3 +128,14 @@ The end-to-end encryption secrets (the device's keys) live in the key vault on t
 With `secrets`, the E2EE, private chats and backup providers open their store on it (`new SecretsStore(secrets, serverURL)`), and never touch the vault or IndexedDB. A browser without IndexedDB then still supports end-to-end encryption.
 
 The backend gets the records as they are, not encrypted: like the vault (or `sealedBackend` over IndexedDB), it must encrypt what it stores. The desktop app seals them with a key from the OS keychain.
+
+## When the platform has no DOM
+
+React Native (the mobile app) has a `window`, but no DOM events, no `document`, no `localStorage` and no IndexedDB. `BusypeopleProvider` and the workspace's providers run there when the platform gives what the browser would:
+
+- `appState` of its `ITransport`: an `IAppState` (`@busypeople/ui/hooks/transport/context`) that says when the app is `visible` or `hidden`, gets the `focus`, comes back `online`, or is used (`activity`). The session and the realtime socket are checked again when it comes back, and the notifications, references and work hours are read again on focus. `createAppState()` (`@busypeople/ui/lib/app-state`) makes one the platform drives with `emit`: React Native's `active` emits `visible` and `focus`, `background` emits `hidden`. By default, the page's events. Given one, what has no meaning outside a page (`beforeunload`, `pagehide`, the `storage` events of other tabs) is left out.
+- `showError` of its `ITransport`: shows an error the API answered that no screen shows (a workspace turned read-only meanwhile). A toast (`sonner`) by default.
+- `storer` and `asyncStorer` of `BusypeopleProvider`: its stores (MMKV, SQLite). The browser's local storage and IndexedDB by default.
+- `theme` of `BusypeopleProvider`: the theme as the platform has it, for `useTheme`. A `ThemeProvider` by default, which follows the browser's color scheme.
+
+The calls have no camera effects (backgrounds, centering) unless a `CameraEffectsProvider` (`@busypeople/ui/hooks/calls/camera-provider`) is around: their models and images are files of the web app, which React Native can't bundle. The web and desktop apps put one around their calls (`WorkspaceProviders`, the guests' call).

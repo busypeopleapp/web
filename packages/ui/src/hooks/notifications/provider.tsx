@@ -7,6 +7,7 @@ import NotificationsContext, {
     type INotificationsValue,
 } from '@busypeople/ui/hooks/notifications/context';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /**
@@ -19,6 +20,7 @@ const NotificationsProvider = ({ children }: { children: React.ReactNode }) => {
     const { workspace } = useWorkspace();
     const { getLogger } = useLogger();
     const { subscribe } = useRealtime();
+    const { appState } = useAppState();
     const workspaceId = workspace?.id;
     const [unread, setUnread] = React.useState(0);
     const [version, setVersion] = React.useState(0);
@@ -53,9 +55,8 @@ const NotificationsProvider = ({ children }: { children: React.ReactNode }) => {
     );
 
     React.useEffect(() => {
-        window.addEventListener('focus', refresh);
-        return () => window.removeEventListener('focus', refresh);
-    }, [refresh]);
+        return appState.on('focus', refresh);
+    }, [appState, refresh]);
 
     const markRead = React.useCallback(
         async (ids?: string[]) => {

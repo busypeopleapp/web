@@ -2,6 +2,7 @@ import React from 'react';
 
 import { parseWorkspaceState } from '@busypeople/lib/workspaces/state';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /** How often a locked workspace is read again without realtime, in ms. */
@@ -17,6 +18,7 @@ const LOCKED_POLL = 60_000;
 export default function useWorkspaceStateSync() {
     const { onConnected, subscribe } = useRealtime();
     const { refresh, setState, state, workspace } = useWorkspace();
+    const { appState } = useAppState();
     const workspaceId = workspace?.id;
 
     React.useEffect(() => {
@@ -44,14 +46,11 @@ export default function useWorkspaceStateSync() {
 
     React.useEffect(() => {
         if (state !== 'locked') return;
-        const onVisible = () => {
-            if (document.visibilityState === 'visible') refresh?.();
-        };
-        const timer = window.setInterval(() => refresh?.(), LOCKED_POLL);
-        document.addEventListener('visibilitychange', onVisible);
+        const timer = setInterval(() => refresh?.(), LOCKED_POLL);
+        const stopVisible = appState.on('visible', () => refresh?.());
         return () => {
-            window.clearInterval(timer);
-            document.removeEventListener('visibilitychange', onVisible);
+            clearInterval(timer);
+            stopVisible();
         };
-    }, [refresh, state]);
+    }, [appState, refresh, state]);
 }

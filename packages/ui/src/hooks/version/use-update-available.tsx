@@ -5,6 +5,7 @@ import {
     isUpdateAvailable,
     readDeployedVersion,
 } from '@busypeople/lib/version/deployed';
+import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 
 /** How often the deployed version is read, while the page is open. */
 const CHECK_INTERVAL_MS = 5 * 60_000;
@@ -33,6 +34,7 @@ export default function useUpdateAvailable(
     { load = fetchVersionFile }: IUseUpdateAvailableOptions = {},
 ): boolean {
     const [available, setAvailable] = React.useState(false);
+    const { appState, page } = useAppState();
     const latestLoad = React.useRef(load);
     React.useEffect(() => {
         latestLoad.current = load;
@@ -55,21 +57,18 @@ export default function useUpdateAvailable(
                 // Offline, or the file unreadable: asked again later.
                 .catch(() => undefined);
         };
-        const onVisible = () => {
-            if (document.visibilityState === 'visible') check();
-        };
         check();
         const timer = setInterval(check, CHECK_INTERVAL_MS);
-        document.addEventListener('visibilitychange', onVisible);
+        const stopVisible = appState.on('visible', check);
         // Vite's event when a lazy part of the app can't be loaded.
-        window.addEventListener('vite:preloadError', check);
+        if (page) window.addEventListener('vite:preloadError', check);
         return () => {
             cancelled = true;
             clearInterval(timer);
-            document.removeEventListener('visibilitychange', onVisible);
-            window.removeEventListener('vite:preloadError', check);
+            stopVisible();
+            if (page) window.removeEventListener('vite:preloadError', check);
         };
-    }, [available, running]);
+    }, [appState, available, page, running]);
 
     return available;
 }

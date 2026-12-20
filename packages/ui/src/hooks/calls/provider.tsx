@@ -327,10 +327,12 @@ export default function CallsProvider({
         [],
     );
 
-    // Ringing: the ringtone and a blinking tab title.
+    // Ringing: the ringtone and a blinking tab title (in a page: a platform
+    // without one, React Native, has no title to blink).
     React.useEffect(() => {
         if (!incoming) return;
         const stop = playRingtone(notificationsVolume());
+        if (typeof document === 'undefined') return stop;
         const title = document.title;
         let on = false;
         const timer = setInterval(() => {
