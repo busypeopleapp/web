@@ -13115,7 +13115,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:238
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:454
-#: packages/ui/src/components/ui/app-authorize.tsx:170
+#: packages/ui/src/components/ui/app-authorize.tsx:302
 #: packages/ui/src/components/ui/call-guests.tsx:180
 #: packages/ui/src/components/ui/guest-entry.tsx:105
 #: packages/ui/src/components/ui/identity-providers.tsx:1260
@@ -13313,56 +13313,88 @@ msgstr ""
 msgid "Start again"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:82
+#: packages/ui/src/components/ui/app-authorize.tsx:107
+msgid "This code has expired"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:108
+msgid "Start signing in again from the command line."
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:124
+msgid "Your sign-in code"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:126
+msgid "Type it in the terminal where you ran the command."
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:150
+msgid "Expires in %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:189
 #: packages/app/src/pages/guest/invalid-link.tsx:12
 msgid "This link isn’t valid"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:83
-msgid "Start signing in again from the BusyPeople app."
+#: packages/ui/src/components/ui/app-authorize.tsx:190
+msgid "Start signing in again from the app or the command line."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:121
+#: packages/ui/src/components/ui/app-authorize.tsx:196
+msgid "Not available here"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:197
+msgid "Only instance administrators can sign an app in from here. Open it from a workspace instead."
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:253
 msgid "Opening BusyPeople…"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:126
+#: packages/ui/src/components/ui/app-authorize.tsx:258
 msgid "You can close this tab once the app is open. Nothing happened? Open it again."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:134
+#: packages/ui/src/components/ui/app-authorize.tsx:266
 msgid "Open BusyPeople again"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:152
-msgid "Open the BusyPeople app"
+#: packages/ui/src/components/ui/app-authorize.tsx:284
+msgid "Sign in a BusyPeople app"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:155
+#: packages/ui/src/components/ui/app-authorize.tsx:287
 msgid "The app will be signed in to %s, as you."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:159
-msgid "The app will be signed in to this workspace, as you."
+#: packages/ui/src/components/ui/app-authorize.tsx:291
+msgid "The app will be signed in to the instance administration, as you."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:165
-msgid "Didn’t start this from the BusyPeople app? Close this page."
+#: packages/ui/src/components/ui/app-authorize.tsx:297
+msgid "Didn’t start this from a BusyPeople app or the command line? Close this page."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:176
+#: packages/ui/src/components/ui/app-authorize.tsx:308
+msgid "Show the code"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:308
 msgid "Open BusyPeople"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorized.tsx:32
+#: packages/ui/src/components/ui/app-authorized.tsx:33
 msgid "You’re signed in to the app"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorized.tsx:34
-msgid "BusyPeople is open on your computer."
+#: packages/ui/src/components/ui/app-authorized.tsx:35
+msgid "Go back to the app or the terminal to continue."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorized.tsx:44
+#: packages/ui/src/components/ui/app-authorized.tsx:45
 #: packages/app/src/pages/anonymous/login/recover-2.tsx:35
 msgid "You can now close this window."
 msgstr ""

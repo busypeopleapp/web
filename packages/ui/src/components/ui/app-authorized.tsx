@@ -10,10 +10,11 @@ import useI18N from '@busypeople/ui/hooks/i18n/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 /**
- * Where the desktop app sends the browser once it has its sign-in code
- * (`/app/authorized`): its loopback server answers with a redirect here
- * instead of a page of its own, so the user ends on a page of the
- * workspace and knows they can go back to the app.
+ * Where a desktop or command line app sends the browser once it has its
+ * sign-in code (`/app/authorized`): its loopback server answers with a
+ * redirect here instead of a page of its own, so the user ends on a page
+ * of the workspace (or of the admin host) and knows they can go back to
+ * the app.
  */
 function AppAuthorized() {
     const { __ } = useI18N();
@@ -31,7 +32,7 @@ function AppAuthorized() {
                 <BPLogo className={cn('size-12')} />
                 <CardTitle>{__('You’re signed in to the app')}</CardTitle>
                 <CardDescription>
-                    {__('BusyPeople is open on your computer.')}
+                    {__('Go back to the app or the terminal to continue.')}
                 </CardDescription>
             </CardHeader>
             <CardContent

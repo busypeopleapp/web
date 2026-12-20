@@ -497,15 +497,16 @@ export const authenticatedRoutes: RouteObject[] = [
                 path: '/consent',
             },
             {
-                // The desktop and mobile apps' sign-in, in the browser: the user
-                // chooses to open the app, which gets its own session.
+                // An app's sign-in (desktop, mobile, command line), in the
+                // browser: the user chooses to open the app, which gets its own
+                // session.
                 ...lazy(
                     () => import('@busypeople/app/pages/common/app-authorize'),
                 ),
                 path: '/app/authorize',
             },
             {
-                // Where the desktop app's loopback server sends the browser
+                // Where an app's loopback server sends the browser
                 // once it has its code.
                 ...lazy(
                     () => import('@busypeople/app/pages/common/app-authorized'),

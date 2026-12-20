@@ -27,15 +27,15 @@ export const unauthenticatedRoutes: RouteObject[] = [
                 path: '/consent',
             },
             {
-                // The desktop and mobile apps' sign-in: signing in here keeps the URL,
-                // and the page that opens the app follows.
+                // An app's sign-in (desktop, mobile, command line): signing in
+                // here keeps the URL, and the page that opens the app follows.
                 ...lazy(
                     () => import('@busypeople/app/pages/anonymous/login/login'),
                 ),
                 path: '/app/authorize',
             },
             {
-                // Where the desktop app's loopback server sends the browser
+                // Where an app's loopback server sends the browser
                 // once it has its code.
                 ...lazy(
                     () => import('@busypeople/app/pages/common/app-authorized'),
