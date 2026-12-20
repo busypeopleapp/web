@@ -4,6 +4,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import {
     decodeSensitive,
     type Setting,
+    useSettingBounds,
     useSettingDisplay,
 } from '@busypeople/app/pages/admin/settings/display';
 import { settingValueError } from '@busypeople/app/pages/admin/settings/schema';
@@ -60,6 +61,9 @@ export function SettingInspector({
     const { settings: api } = useAPI();
     const { getLogger } = useLogger();
     const display = useSettingDisplay();
+    // Its bounds or values, checked here before the server does.
+    const bounds = useSettingBounds(setting);
+    const { messages } = bounds;
     // A sensitive value is hidden until revealed (fetched) to change it.
     const [revealed, setRevealed] = useState(!setting.sensitive);
     // Bumped when the value is replaced (reset, default): the control
@@ -69,12 +73,16 @@ export function SettingInspector({
     const schema = useMemo(
         () =>
             z.object({ value: z.string() }).superRefine((values, ctx) => {
-                const message = settingValueError(setting.type, values.value);
+                const message = settingValueError(
+                    setting,
+                    values.value,
+                    messages,
+                );
                 if (message) {
                     ctx.addIssue({ code: 'custom', message, path: ['value'] });
                 }
             }),
-        [setting.type],
+        [messages, setting],
     );
     const form = useForm<{ value: string }>({
         defaultValues: { value: setting.sensitive ? '' : setting.value },
@@ -206,13 +214,15 @@ export function SettingInspector({
                 {revealed ? (
                     <FormField
                         control={form.control}
+                        description={bounds.help}
                         label={__('Value')}
                         name="value"
                         // Empty fails but for a boolean (a switch).
                         required={
                             setting.type !==
                                 SettingsSettingOutputTypeEnum.Bool &&
-                            settingValueError(setting.type, '') !== undefined
+                            settingValueError({ type: setting.type }, '') !==
+                                undefined
                         }
                     >
                         {({ field }) => (

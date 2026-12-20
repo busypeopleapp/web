@@ -1,9 +1,3 @@
-/** The setting edited with the time zone picker. */
-export const TIME_ZONE = 'workspace.time_zone';
-
-/** The setting picked among the supported languages. */
-export const DEFAULT_LOCALE = 'workspace.default_locale';
-
 /** The settings that hide members' civilities and nicknames when off. */
 export const NAMING_KEYS: ReadonlySet<string> = new Set([
     'workspace.civility',

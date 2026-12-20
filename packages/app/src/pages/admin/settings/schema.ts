@@ -52,15 +52,84 @@ function settingValueSchema(type: string): z.ZodType<unknown, string> {
     }
 }
 
+/** What a setting allows besides its type: bounds, or a list of values. */
+export interface ISettingRules {
+    /** Highest value, in the form of the value (nanoseconds for a duration). */
+    max?: null | string;
+    /** Lowest value, likewise. */
+    min?: null | string;
+    type: string;
+    /** The only values allowed. */
+    values?: { value: string }[];
+}
+
+/** The messages of a value out of its bounds or list, translated. */
+export interface IRuleMessages {
+    /** Out of `min`…`max` (either may be null: unbounded that side). */
+    range: (min: null | string, max: null | string) => string;
+    /** Not one of the values allowed. */
+    values: () => string;
+}
+
+/** Untranslated messages, for tests. */
+const PLAIN_MESSAGES: IRuleMessages = {
+    range: (min, max) =>
+        min !== null && max !== null
+            ? `from ${min} to ${max}`
+            : min !== null
+              ? `at least ${min}`
+              : `at most ${max}`,
+    values: () => 'one of the values allowed',
+};
+
+/** A value compared with a bound: negative below, 0 equal, positive above. */
+function compare(type: string, value: string, bound: string): number {
+    if (type === T.Duration || INTEGER_BOUNDS[type]) {
+        // Exact, even past the safe integers (nanoseconds).
+        const a = BigInt(value);
+        const b = BigInt(bound);
+        return a < b ? -1 : a > b ? 1 : 0;
+    }
+    return Number(value) - Number(bound);
+}
+
+/** The setting types bounds apply to. */
+function bounded(type: string): boolean {
+    return (
+        type === T.Duration ||
+        type === T.Float32 ||
+        type === T.Float64 ||
+        !!INTEGER_BOUNDS[type]
+    );
+}
+
 /**
- * Validates a setting's edited value.
+ * Validates a setting's edited value: its type first, then its bounds or
+ * its list of values, when the server gives them.
  *
  * @returns The message of the first problem, or undefined when valid.
  */
 export function settingValueError(
-    type: string,
+    rules: ISettingRules,
     value: string,
+    messages: IRuleMessages = PLAIN_MESSAGES,
 ): string | undefined {
-    const result = settingValueSchema(type).safeParse(value);
-    return result.success ? undefined : result.error.issues[0]?.message;
+    const result = settingValueSchema(rules.type).safeParse(value);
+    if (!result.success) return result.error.issues[0]?.message;
+    if (rules.values?.length) {
+        return rules.values.some((v) => v.value === value)
+            ? undefined
+            : messages.values();
+    }
+    if (!bounded(rules.type) || value.trim() === '') return undefined;
+    const v = value.trim();
+    const min = rules.min ?? null;
+    const max = rules.max ?? null;
+    if (
+        (min !== null && compare(rules.type, v, min) < 0) ||
+        (max !== null && compare(rules.type, v, max) > 0)
+    ) {
+        return messages.range(min, max);
+    }
+    return undefined;
 }

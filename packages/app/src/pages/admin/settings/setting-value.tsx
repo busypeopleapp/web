@@ -10,6 +10,7 @@ import { Input } from '@busypeople/ui/components/input';
 import { Label } from '@busypeople/ui/components/label';
 import { Switch } from '@busypeople/ui/components/switch';
 import { Textarea } from '@busypeople/ui/components/textarea';
+import { ValueChoice } from '@busypeople/ui/components/value-choice';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -98,10 +99,24 @@ function SettingValue({ editing, onChange, setting }: ISettingValueProps) {
         );
     }
 
+    // The values the server allows: one of them, by its label.
+    if (setting.values?.length) {
+        return (
+            <ValueChoice
+                disabled={disabled}
+                options={setting.values}
+                value={setting.value}
+                onValueChange={(v) => onChange?.(v)}
+            />
+        );
+    }
+
     if (numericTypes.has(setting.type)) {
         return (
             <Input
                 disabled={disabled}
+                max={setting.max ?? undefined}
+                min={setting.min ?? undefined}
                 type="number"
                 value={setting.value}
                 onChange={(e) => onChange?.(e.target.value)}

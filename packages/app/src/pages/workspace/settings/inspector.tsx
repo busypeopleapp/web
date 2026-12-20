@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
-import { intWithin } from '@busypeople/app/pages/workspace/settings/format';
+import {
+    intWithin,
+    settingControl,
+    valueLabel,
+} from '@busypeople/app/pages/workspace/settings/format';
 import {
     ALLOWED_EMAIL_DOMAINS,
-    DEFAULT_LOCALE,
     NAMING_KEYS,
     PASSWORD_METHOD,
     SIGN_IN_METHOD_PREFIX,
     signInProviderOf,
-    TIME_ZONE,
 } from '@busypeople/app/pages/workspace/settings/setting-keys';
 import { connectionIdOf, providerName } from '@busypeople/lib/auth/sign-in';
 import { parseDomains } from '@busypeople/lib/domains/list';
@@ -57,15 +59,9 @@ import { Label } from '@busypeople/ui/components/label';
 import { MCPAccess } from '@busypeople/ui/components/mcp-access';
 import { ProviderLogo } from '@busypeople/ui/components/provider-logo';
 import { ReadOnlyNote } from '@busypeople/ui/components/read-only-note';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@busypeople/ui/components/select';
 import { Switch } from '@busypeople/ui/components/switch';
 import { TimeZonePicker } from '@busypeople/ui/components/time-zone-picker';
+import { ValueChoice } from '@busypeople/ui/components/value-choice';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
@@ -108,7 +104,7 @@ export function WorkspaceSettingInspector({
     onSaved,
     setting,
 }: IInspectorProps) {
-    const { __, __n, __p, locale, locales } = useI18N();
+    const { __, __n, __p, locale } = useI18N();
     const { workspaces: api } = useAPI();
     const { signIn, workspace } = useWorkspace();
     const { session } = useAuth();
@@ -143,7 +139,8 @@ export function WorkspaceSettingInspector({
     // A sign-in provider turned off: its members are signed out, confirmed
     // first.
     const [turningOff, setTurningOff] = useState(false);
-    const domains = setting.format === 'domains';
+    const kind = settingControl(setting);
+    const domains = kind === 'domains';
 
     const schema = useMemo(
         () =>
@@ -280,12 +277,8 @@ export function WorkspaceSettingInspector({
     const shown = (v: string) => {
         if (setting.kind === 'bool') return v === 'true' ? __('On') : __('Off');
         if (domains) return parseDomains(v).join(', ');
-        // A language by its name, not its code.
-        if (setting.key === DEFAULT_LOCALE) {
-            const l = locales.find((x) => x.code === v);
-            if (l) return `${l.flag} ${l.localizedName}`;
-        }
-        return v;
+        // One of the values allowed, by its label.
+        return valueLabel(setting.values, v);
     };
 
     const control = ({
@@ -312,24 +305,16 @@ export function WorkspaceSettingInspector({
                 </Label>
             );
         }
-        if (setting.key === DEFAULT_LOCALE) {
+        if (kind === 'values') {
             return (
-                <Select
+                <ValueChoice
                     disabled={!canEdit}
+                    id={id}
+                    invalid={invalid}
+                    options={setting.values ?? []}
                     value={field.value}
                     onValueChange={field.onChange}
-                >
-                    <SelectTrigger aria-invalid={invalid} id={id}>
-                        <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {locales.map((l) => (
-                            <SelectItem key={l.code} value={l.code}>
-                                {l.flag} {l.localizedName}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+                />
             );
         }
         if (domains) {
@@ -343,7 +328,7 @@ export function WorkspaceSettingInspector({
                 />
             );
         }
-        if (setting.key === TIME_ZONE) {
+        if (kind === 'timezone') {
             return (
                 <TimeZonePicker
                     disabled={!canEdit}

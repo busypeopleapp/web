@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 
 import { useCompactPage } from '@busypeople/app/layouts/use-compact-page';
 import { useIsWorkspaceAdmin } from '@busypeople/app/layouts/use-workspace-admin';
+import { valueLabel } from '@busypeople/app/pages/workspace/settings/format';
 import { WorkspaceIdentityInspector } from '@busypeople/app/pages/workspace/settings/identity';
 import {
     IDENTITY_KEYS,
@@ -11,7 +12,6 @@ import {
 import { WorkspaceSettingInspector } from '@busypeople/app/pages/workspace/settings/inspector';
 import { PlanCard } from '@busypeople/app/pages/workspace/settings/plan-card';
 import {
-    DEFAULT_LOCALE,
     SIGN_IN_METHOD_PREFIX,
     SIGN_IN_METHODS_GROUP,
     signInProviderOf,
@@ -65,7 +65,7 @@ const IDENTITY_CATEGORY_OF = 'workspace.time_zone';
  * first in its own category.
  */
 const WorkspaceSettings = () => {
-    const { __, __n, locales } = useI18N();
+    const { __, __n } = useI18N();
     const { workspaces: api } = useAPI();
     const { updateWorkspace, workspace } = useWorkspace();
     const { reload } = useWorkspaceSettings();
@@ -211,12 +211,8 @@ const WorkspaceSettings = () => {
         if (s.kind === 'bool') return s.value === 'true' ? __('On') : __('Off');
         if (s.value === '') return null;
         if (s.format === 'domains') return parseDomains(s.value).join(', ');
-        // A language by its name, not its code.
-        if (s.key === DEFAULT_LOCALE) {
-            const l = locales.find((x) => x.code === s.value);
-            if (l) return `${l.flag} ${l.localizedName}`;
-        }
-        return s.value;
+        // One of the values allowed, by its label.
+        return valueLabel(s.values, s.value);
     };
     const featureTitle = (s: Setting) =>
         s.feature

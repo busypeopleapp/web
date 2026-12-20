@@ -26,6 +26,58 @@ describe.concurrent('@busypeople/app/pages/admin/settings/schema', () => {
         [T.Time, '', false],
         [T.String, '', true],
     ])('%s %j valid: %s', ([type, value, valid], { expect }) => {
-        expect(settingValueError(type, value) === undefined).toBe(valid);
+        expect(settingValueError({ type }, value) === undefined).toBe(valid);
+    });
+
+    it.concurrent.for<[string, null | string, null | string, string, boolean]>([
+        [T.Uint16, '1', '65535', '587', true],
+        [T.Uint16, '1', '65535', '0', false],
+        [T.Int32, '1', null, '1', true],
+        [T.Int32, '1', null, '0', false],
+        [T.Int32, null, '10', '11', false],
+        [T.Float64, '0', '1', '0.5', true],
+        [T.Float64, '0', '1', '1.5', false],
+        // A duration in nanoseconds: 1 s to 1 h.
+        [T.Duration, '1000000000', '3600000000000', '60000000000', true],
+        [T.Duration, '1000000000', '3600000000000', '500000000', false],
+        [T.Duration, '1000000000', '3600000000000', '7200000000000', false],
+        // A bound past the safe integers, compared exactly.
+        [T.Uint64, null, '18446744073709551615', '9007199254740991', true],
+    ])(
+        '%s from %s to %s: %j valid: %s',
+        ([type, min, max, value, valid], { expect }) => {
+            expect(
+                settingValueError({ max, min, type }, value) === undefined,
+            ).toBe(valid);
+        },
+    );
+
+    it.concurrent('says the bounds in the message given', ({ expect }) => {
+        const messages = {
+            range: (min: null | string, max: null | string) =>
+                `${min ?? '…'}–${max ?? '…'}`,
+            values: () => 'one of',
+        };
+        expect(
+            settingValueError(
+                { max: '10', min: '1', type: T.Int32 },
+                '11',
+                messages,
+            ),
+        ).toBe('1–10');
+        expect(
+            settingValueError({ min: '1', type: T.Int32 }, '0', messages),
+        ).toBe('1–…');
+    });
+
+    it.concurrent('takes only the values listed', ({ expect }) => {
+        const rules = {
+            type: T.String,
+            values: [{ value: 'smtp' }, { value: 'log' }],
+        };
+        expect(settingValueError(rules, 'log')).toBeUndefined();
+        expect(settingValueError(rules, 'mail')).toBe(
+            'one of the values allowed',
+        );
     });
 });
