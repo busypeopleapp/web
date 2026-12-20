@@ -167,12 +167,28 @@ void main() {
     color = vec4(mix(background, texture(uFrame, uv).rgb, alpha), 1.0);
 }`;
 
+// The frame, smaller, for a platform's own vision (RGBA, as it comes).
+// Four taps: a fairer copy than one when shrinking about three times.
+const SAMPLE = `${HEAD}
+uniform sampler2D uFrame;
+uniform vec2 uTexel;
+void main() {
+    vec4 sum = vec4(0.0);
+    for (int i = 0; i < 4; i++)
+        sum += texture(uFrame, uv + uTexel * (vec2(i & 1, i >> 1) - 0.5));
+    color = sum / 4.0;
+}`;
+
 /**
  * Draws a person over a background, all on the GPU, in the WebGL context
  * of the segmenter that says where they are: its mask is never read back,
  * which would wait for the GPU on every frame. The result is on `canvas`,
  * to copy right after `draw` (the segmenter and other compositors share
  * that canvas).
+ *
+ * A platform that finds the person itself gives its masks as bytes
+ * (`updateBytes`), from a small copy of the frame read back without
+ * waiting for the GPU (`sample`, then `takeSample` on a later frame).
  */
 export class CallCompositor {
     /** The GPU was reset: nothing can be drawn any more. */
@@ -189,13 +205,17 @@ export class CallCompositor {
     private background: null | WebGLTexture = null;
     private backgroundImage: HTMLImageElement | null = null;
     private blurs: [ITarget, ITarget] | null = null;
+    // A mask given as bytes, uploaded here (`updateBytes`).
+    private byteMask: null | WebGLTexture = null;
     private readonly frame: WebGLTexture;
+    // `sample` sent this frame to the GPU already: `draw` uses it.
+    private frameUploaded = false;
     private readonly gl: WebGL2RenderingContext;
     private masked = false;
     // The segmenter's mask may not be filterable: read as it is.
     private readonly nearest: WebGLSampler;
     private readonly programs: Record<
-        'alpha' | 'blur' | 'compose' | 'cut' | 'regions' | 'smooth',
+        'alpha' | 'blur' | 'compose' | 'cut' | 'regions' | 'sample' | 'smooth',
         IProgram
     >;
     private readAt = -Infinity;
@@ -203,6 +223,11 @@ export class CallCompositor {
     // The small mask on its way from the GPU, and since when.
     private reading: null | WebGLSync = null;
     private regions: ITarget | null = null;
+    private readonly sampleBuffer: WebGLBuffer;
+    private sampling: null | WebGLSync = null;
+    // The small copy of the frame: where it is drawn, the buffer it is read
+    // into, and the fence that says it is there (one at a time).
+    private small: ITarget | null = null;
     // The mask so far, and the one before: each drawn from the other.
     private states: [ITarget, ITarget] | null = null;
     private stray: null | WebGLTexture = null;
@@ -222,11 +247,13 @@ export class CallCompositor {
             compose: this.program(COMPOSE),
             cut: this.program(CUT),
             regions: this.program(REGIONS),
+            sample: this.program(SAMPLE),
             smooth: this.program(SMOOTH),
         };
         this.frame = this.texture();
         this.vertices = gl.createVertexArray();
         this.readBuffer = gl.createBuffer();
+        this.sampleBuffer = gl.createBuffer();
         this.nearest = gl.createSampler();
         gl.samplerParameteri(this.nearest, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
         gl.samplerParameteri(this.nearest, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -245,6 +272,12 @@ export class CallCompositor {
         gl.deleteTexture(this.background);
         gl.deleteVertexArray(this.vertices);
         gl.deleteBuffer(this.readBuffer);
+        gl.deleteTexture(this.byteMask);
+        this.free(this.small);
+        gl.deleteBuffer(this.sampleBuffer);
+        gl.deleteSync(this.sampling);
+        this.small = null;
+        this.sampling = null;
         gl.deleteSampler(this.nearest);
     }
 
@@ -262,7 +295,8 @@ export class CallCompositor {
             canvasSide('height').set!.call(canvas, height);
         }
         this.enter(() => {
-            this.upload(this.frame, video);
+            if (!this.frameUploaded) this.upload(this.frame, video);
+            this.frameUploaded = false;
             let behind: WebGLTexture;
             let cover = [1, 1];
             if (background.kind === 'image') {
@@ -319,6 +353,62 @@ export class CallCompositor {
     }
 
     /**
+     * Sends the frame to the GPU (the next `draw` uses it), and asks for a
+     * copy of it `width` by `height`, read back without waiting for the
+     * GPU: `takeSample` gives it on a later frame. Returns whether one was
+     * asked for: not while another is on its way.
+     */
+    sample(video: TexImageSource, width: number, height: number): boolean {
+        const { gl } = this;
+        const asking = !this.sampling;
+        this.enter(() => {
+            this.upload(this.frame, video);
+            this.frameUploaded = true;
+            if (!asking) return;
+            if (this.small?.width !== width || this.small.height !== height) {
+                this.free(this.small);
+                this.small = this.target(width, height);
+            }
+            this.pass(this.programs.sample, this.small, width, height, {
+                textures: { uFrame: this.frame },
+                values: { uTexel: [1 / width / 2, 1 / height / 2] },
+            });
+            // Its first row is the frame's top (see VERTEX): read first.
+            gl.bindBuffer(gl.PIXEL_PACK_BUFFER, this.sampleBuffer);
+            gl.bufferData(
+                gl.PIXEL_PACK_BUFFER,
+                width * height * 4,
+                gl.STREAM_READ,
+            );
+            gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, 0);
+            gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+            this.sampling = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+            gl.flush();
+        });
+        return asking;
+    }
+
+    /**
+     * The copy `sample` asked for, once the GPU made it: RGBA, rows from
+     * the top. Null while it is on its way, or when none was asked for.
+     */
+    takeSample(): null | { data: Uint8Array; height: number; width: number } {
+        const { gl, sampling, small } = this;
+        if (!sampling || !small) return null;
+        if (gl.getSyncParameter(sampling, gl.SYNC_STATUS) !== gl.SIGNALED) {
+            return null;
+        }
+        gl.deleteSync(sampling);
+        this.sampling = null;
+        const { height, width } = small;
+        const data = new Uint8Array(width * height * 4);
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, this.sampleBuffer);
+        gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, data);
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        return { data, height, width };
+    }
+
+    /**
      * A new mask: how sure each pixel is background, as a texture of this
      * context (first row on top), blended with the previous ones.
      */
@@ -354,6 +444,35 @@ export class CallCompositor {
                 textures: { uState: next.texture, uStray: this.stray! },
             });
         });
+    }
+
+    /**
+     * A new mask as bytes, as a platform gives it: one a pixel, how sure it
+     * is background (255: sure), rows from the top. Uploaded, then as
+     * `update`.
+     */
+    updateBytes(mask: Uint8Array, width: number, height: number) {
+        const { gl } = this;
+        this.enter(() => {
+            this.byteMask ??= this.texture();
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, this.byteMask);
+            // Rows of any width: one byte a pixel.
+            gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+            gl.texImage2D(
+                gl.TEXTURE_2D,
+                0,
+                gl.R8,
+                width,
+                height,
+                0,
+                gl.RED,
+                gl.UNSIGNED_BYTE,
+                mask,
+            );
+            gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+        });
+        this.update(this.byteMask!, width, height);
     }
 
     /**

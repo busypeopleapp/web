@@ -5,6 +5,7 @@ import { describeError } from '@busypeople/lib/error/describe';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import type { ICameraEffects } from '@busypeople/ui/hooks/calls/camera-context';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useTransport from '@busypeople/ui/hooks/transport/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { builtinBackground } from '@busypeople/ui/lib/call-backgrounds';
 import {
@@ -15,12 +16,6 @@ import {
 } from '@busypeople/ui/lib/call-effects';
 import type { LocalMedia } from '@busypeople/ui/lib/call-local-media';
 import { isDesktop } from '@busypeople/ui/lib/desktop';
-
-/** Builds the camera's effects, for `LocalMedia`. */
-const createProcessor = (
-    camera: MediaStreamTrack,
-    processing: IVideoProcessing,
-) => VideoEffectsProcessor.create(camera, processing);
 
 /** Custom backgrounds' images, downloaded once, by workspace and file. */
 const customImages = new Map<string, Promise<string>>();
@@ -35,8 +30,24 @@ export default function useCameraProcessing(): ICameraEffects {
     const { files } = useAPI();
     const { workspace } = useWorkspace();
     const { getLogger } = useLogger();
+    const { callVision } = useTransport();
     const workspaceId = workspace?.id;
     const supported = React.useMemo(() => isDesktop() && canRunEffects(), []);
+
+    // Builds the camera's effects, for `LocalMedia`: with the platform's
+    // vision when it gives one.
+    const createProcessor = React.useCallback(
+        (camera: MediaStreamTrack, processing: IVideoProcessing) =>
+            VideoEffectsProcessor.create(camera, processing, {
+                onFallback: (err) =>
+                    getLogger('@busypeople/ui/hooks/calls').warn(
+                        "the platform's vision failed, MediaPipe takes over",
+                        describeError(err),
+                    ),
+                vision: callVision,
+            }),
+        [callVision, getLogger],
+    );
 
     // A background's effect; none when it's gone.
     const effectOf = React.useCallback(
@@ -109,7 +120,7 @@ export default function useCameraProcessing(): ICameraEffects {
                 return false;
             }
         },
-        [effectOf, getLogger, supported],
+        [createProcessor, effectOf, getLogger, supported],
     );
 
     return { apply, supported };

@@ -30,6 +30,33 @@ describe.concurrent('@busypeople/lib/realtime/presence', () => {
     });
 
     it.concurrent(
+        'keeps auto from a frame and from REST, until a presence without it',
+        ({ expect }) => {
+            const store = new PresenceStore();
+            // A `presence` frame's data.
+            store.set([{ auto: true, status: 'away', user: 'a' }]);
+            expect(store.get('a')?.auto).toBe(true);
+            // Back: the next frame has no auto.
+            store.set([{ last_seen: null, status: 'online', user: 'a' }]);
+            expect(store.get('a')?.auto).toBeUndefined();
+            // `GET /realtime/presence`'s list.
+            store.set([
+                { auto: true, status: 'away', user: 'a' },
+                { status: 'away', user: 'b' },
+            ]);
+            expect(store.get('a')).toEqual({
+                auto: true,
+                status: 'away',
+                user: 'a',
+            });
+            expect(store.get('b')?.auto).toBeUndefined();
+            // Chosen away afterwards: no longer automatic.
+            store.set([{ status: 'away', user: 'a' }]);
+            expect(store.get('a')?.auto).toBeUndefined();
+        },
+    );
+
+    it.concurrent(
         'keeps the chosen status under an automatic away',
         ({ expect }) => {
             expect(chosenStatus(undefined)).toBe('online');

@@ -173,3 +173,91 @@ export const KeepsItsSize: Story = {
         await expect([canvas.width, canvas.height]).toEqual([width, height]);
     },
 };
+
+/** A mask as a platform gives it: bytes, 255 for the background. */
+function byteMask(people: Rect[]): Uint8Array {
+    const scale = WIDTH / MASK_WIDTH;
+    const bytes = new Uint8Array(MASK_WIDTH * MASK_HEIGHT).fill(255);
+    for (const { height, width, x, y } of people) {
+        for (let j = y / scale; j < (y + height) / scale; j++) {
+            for (let i = x / scale; i < (x + width) / scale; i++) {
+                bytes[j * MASK_WIDTH + i] = 0;
+            }
+        }
+    }
+    return bytes;
+}
+
+/**
+ * A mask as bytes (rows from the top, any width): the person where they
+ * were, the image the right way up behind them, as with a texture.
+ */
+export const TakesAMaskAsBytes: Story = {
+    play: async ({ canvasElement }) => {
+        const canvas = document.createElement('canvas');
+        const compositor = new CallCompositor(canvas);
+        const gl = canvas.getContext('webgl2')!;
+        const context = canvasElement
+            .querySelector('canvas')!
+            .getContext('2d')!;
+        compositor.updateBytes(byteMask([PERSON]), MASK_WIDTH, MASK_HEIGHT);
+        await expect(compositor.ready).toBe(true);
+        compositor.draw(frame(), WIDTH, HEIGHT, {
+            image: await image(),
+            kind: 'image',
+        });
+        context.drawImage(canvas, 0, 0);
+        const at = (x: number, y: number) => [
+            ...context.getImageData(x, y, 1, 1).data.slice(0, 3),
+        ];
+        await expect(at(80, 60)).toEqual([255, 0, 0]);
+        await expect(at(200, 20)).toEqual([255, 255, 255]);
+        await expect(at(200, 160)).toEqual([0, 0, 0]);
+        // A width that isn't a multiple of 4.
+        const odd = new Uint8Array(7 * 5).fill(255);
+        compositor.updateBytes(odd, 7, 5);
+        await expect(gl.getError()).toBe(gl.NO_ERROR);
+        compositor.dispose();
+    },
+};
+
+/** The next animation frame. */
+const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
+
+/**
+ * The frame read back small, on a later frame, without waiting for the
+ * GPU: RGBA, rows from the top; one copy at a time.
+ */
+export const ReadsTheFrameBackSmall: Story = {
+    play: async () => {
+        const canvas = document.createElement('canvas');
+        const compositor = new CallCompositor(canvas);
+        const gl = canvas.getContext('webgl2')!;
+        const width = WIDTH / 4;
+        const height = HEIGHT / 4;
+        await expect(compositor.takeSample()).toBeNull();
+        await expect(compositor.sample(frame(), width, height)).toBe(true);
+        // On its way: not asked again.
+        await expect(compositor.sample(frame(), width, height)).toBe(false);
+        let sample = compositor.takeSample();
+        for (let i = 0; !sample && i < 60; i++) {
+            await nextFrame();
+            sample = compositor.takeSample();
+        }
+        await expect(sample).not.toBeNull();
+        const { data } = sample!;
+        await expect([sample!.width, sample!.height]).toEqual([width, height]);
+        const at = (x: number, y: number) => [
+            ...data.slice((y * width + x) * 4, (y * width + x) * 4 + 4),
+        ];
+        // Green on top, blue below, the person red near the top left.
+        await expect(at(70, 2)).toEqual([0, 255, 0, 255]);
+        await expect(at(70, height - 3)).toEqual([0, 0, 255, 255]);
+        await expect(at(20, 15)).toEqual([255, 0, 0, 255]);
+        // Taken: another may be asked for.
+        await expect(compositor.takeSample()).toBeNull();
+        await expect(compositor.sample(frame(), width, height)).toBe(true);
+        await expect(gl.getError()).toBe(gl.NO_ERROR);
+        compositor.dispose();
+    },
+};
