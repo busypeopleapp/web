@@ -7,7 +7,7 @@ export const DISCOVERY_PATH = '/.well-known/busypeople.json';
 
 /** What a host of the app says about itself. */
 export interface IDiscovery {
-    /** The API's origin: `https://api.example.com`. */
+    /** The API's origin, without a trailing slash: `https://api.example.com`. */
     apiURL: string;
     /** The domain whose subdomains are the workspaces: `example.com`. */
     appDomain: string;
@@ -15,8 +15,11 @@ export interface IDiscovery {
     version?: string;
 }
 
-/** An origin: a scheme, a host and maybe a port, nothing after. */
-const originShape = /^https?:\/\/[A-Za-z0-9.-]+(:\d+)?$/;
+/**
+ * An origin: a scheme, a host and maybe a port, then at most a slash
+ * (`parseDiscovery` drops it).
+ */
+const originShape = /^https?:\/\/[A-Za-z0-9.-]+(:\d+)?\/?$/;
 /** A domain of two labels or more. */
 const domainShape = /^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 
@@ -39,7 +42,7 @@ export function parseDiscovery(body: unknown): IDiscovery | null {
         return null;
     }
     return {
-        apiURL,
+        apiURL: apiURL.replace(/\/$/, ''),
         appDomain,
         ...(typeof version === 'string' && version ? { version } : {}),
     };

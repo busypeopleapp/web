@@ -8,11 +8,14 @@ import { defineConfig } from 'vite';
  * `/.well-known/busypeople.json`, the app's configuration: where the API
  * is, and the domain whose subdomains are the workspaces. Taken from
  * `BUSYPEOPLE_API_URL` and `BUSYPEOPLE_APP_DOMAIN` when they are set, these
- * defaults otherwise. Other clients (the command line app) read it too.
+ * defaults otherwise, the API without a trailing slash. Other clients (the
+ * command line app) read it too.
  */
 function discovery(version: string): string {
     return `${JSON.stringify({
-        api_url: process.env.BUSYPEOPLE_API_URL || 'https://api.busypeople.app',
+        api_url: (
+            process.env.BUSYPEOPLE_API_URL || 'https://api.busypeople.app'
+        ).replace(/\/$/, ''),
         app_domain: process.env.BUSYPEOPLE_APP_DOMAIN || 'busypeople.app',
         version,
     })}\n`;

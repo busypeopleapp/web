@@ -29,6 +29,18 @@ describe('parseDiscovery', () => {
         });
     });
 
+    it('drops the trailing slash of the API', () => {
+        expect(
+            parseDiscovery({
+                api_url: 'https://api.example.com/',
+                app_domain: 'example.com',
+            }),
+        ).toEqual({
+            apiURL: 'https://api.example.com',
+            appDomain: 'example.com',
+        });
+    });
+
     it.each([
         ['not an object', 'https://api.example.com'],
         ['null', null],
@@ -40,10 +52,6 @@ describe('parseDiscovery', () => {
                 api_url: 'https://api.example.com/v1',
                 app_domain: 'example.com',
             },
-        ],
-        [
-            'an API with a trailing slash',
-            { api_url: 'https://api.example.com/', app_domain: 'example.com' },
         ],
         [
             'an API that is no URL',
