@@ -8,6 +8,7 @@ import {
 } from '@busypeople/lib/guests/client';
 import useGuests from '@busypeople/ui/hooks/guests/use';
 import type { IGuestEntry } from '@busypeople/ui/hooks/guests/use-session';
+import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 import {
     type IRichTextEditorFiles,
     RichTextEditorUploadError,
@@ -45,6 +46,7 @@ export default function useGuestPage({
     token,
 }: IUseGuestPageOptions) {
     const guests = useGuests();
+    const { appState } = useAppState();
     const [page, setPage] = React.useState<IGuestPage | null>(null);
     const [failure, setFailure] = React.useState<GuestFailure | null>(null);
     const [latest, setLatest] = React.useState(0);
@@ -75,7 +77,7 @@ export default function useGuestPage({
     React.useEffect(() => {
         if (!shown) return;
         const check = async () => {
-            if (document.visibilityState === 'hidden') return;
+            if (!appState.visible()) return;
             try {
                 setLatest(await guests.getPageVersion(token, session));
             } catch (err) {
@@ -83,14 +85,13 @@ export default function useGuestPage({
                 fail('could not check the version of the page', err);
             }
         };
-        const onVisible = () => void check();
-        const timer = setInterval(onVisible, checkEvery);
-        document.addEventListener('visibilitychange', onVisible);
+        const timer = setInterval(() => void check(), checkEvery);
+        const stopVisible = appState.on('visible', () => void check());
         return () => {
             clearInterval(timer);
-            document.removeEventListener('visibilitychange', onVisible);
+            stopVisible();
         };
-    }, [checkEvery, fail, guests, session, shown, token]);
+    }, [appState, checkEvery, fail, guests, session, shown, token]);
 
     /**
      * Decides on the version shown: null once done, else why not. A newer

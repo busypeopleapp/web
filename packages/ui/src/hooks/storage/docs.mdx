@@ -106,6 +106,8 @@ The hook returns a `Storage` instance with the following methods:
 | -------- | --------- | -------- | --------------------------------- | ------------------------------------------------------------ |
 | `storer` | `IStorer` | No       | `LocalStorage` or `MemoryStorage` | Custom storage backend implementing the `IStorer` interface. |
 
+`BusypeopleProvider` passes its own `storer` here: a platform without `localStorage` (React Native) gives one.
+
 ### Available storers
 
 | Storer          | Import                                  | Description                                 |

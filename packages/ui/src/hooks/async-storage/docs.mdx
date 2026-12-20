@@ -4,7 +4,7 @@ import { Meta, Source } from '@storybook/addon-docs/blocks';
 
 # useAsyncStorage
 
-Persistent key-value storage in IndexedDB, the asynchronous counterpart of `useStorage`: the same prefixed keys and time to live, for values kept as they are (arrays, objects) instead of JSON strings. It falls back to in-memory storage when IndexedDB is unavailable.
+Persistent key-value storage in IndexedDB, the asynchronous counterpart of `useStorage`: the same prefixed keys and time to live, for values kept as they are (arrays, objects) instead of JSON strings. It falls back to in-memory storage when IndexedDB is unavailable. `BusypeopleProvider`'s `asyncStorer` replaces IndexedDB (a platform without it: React Native).
 
 ## Import
 

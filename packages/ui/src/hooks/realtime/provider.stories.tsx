@@ -14,9 +14,13 @@ import PublicSettingsContext from '@busypeople/ui/hooks/public-settings/context'
 import RealtimeProvider from '@busypeople/ui/hooks/realtime/provider';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import usePresence from '@busypeople/ui/hooks/realtime/use-presence';
+import TransportContext, {
+    type IAppState,
+} from '@busypeople/ui/hooks/transport/context';
 import WorkspaceContext, {
     type Workspace,
 } from '@busypeople/ui/hooks/workspace/context';
+import { createAppState } from '@busypeople/ui/lib/app-state';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
@@ -45,7 +49,14 @@ class FakeSocket implements IWebSocketLike {
 /** A story's world: its sockets, its expire spy and its providers. */
 function createEnv(
     getTicket: () => Promise<string>,
-    { realtimeEnabled = true }: { realtimeEnabled?: boolean } = {},
+    {
+        appState,
+        realtimeEnabled = true,
+    }: {
+        /** The platform's app state; the page's events otherwise. */
+        appState?: IAppState;
+        realtimeEnabled?: boolean;
+    } = {},
 ) {
     const sockets: FakeSocket[] = [];
     const expire = fn();
@@ -63,50 +74,52 @@ function createEnv(
             }),
     } as unknown as RealtimeApi;
     const decorator = (Story: React.ComponentType) => (
-        <APIContext.Provider
-            value={{
-                ...apiDefault,
-                ready: true,
-                realtime,
-                serverURL: 'https://api.example.com',
-            }}
-        >
-            <AuthContext.Provider
+        <TransportContext.Provider value={{ appState }}>
+            <APIContext.Provider
                 value={{
-                    ...authDefault,
-                    expire,
+                    ...apiDefault,
                     ready: true,
-                    session: { token: 'token' } as Session,
-                    signedIn: true,
+                    realtime,
+                    serverURL: 'https://api.example.com',
                 }}
             >
-                <WorkspaceContext.Provider
+                <AuthContext.Provider
                     value={{
+                        ...authDefault,
+                        expire,
                         ready: true,
-                        workspace: { id: 'w1' } as Workspace,
+                        session: { token: 'token' } as Session,
+                        signedIn: true,
                     }}
                 >
-                    <PublicSettingsContext.Provider
+                    <WorkspaceContext.Provider
                         value={{
-                            get: () => undefined,
-                            mailingEnabled: false,
-                            pdfEnabled: false,
                             ready: true,
-                            realtimeEnabled,
-                            refresh: () => undefined,
-                            settings: [],
+                            workspace: { id: 'w1' } as Workspace,
                         }}
                     >
-                        <RealtimeProvider
-                            createSocket={createSocket}
-                            getTicket={getTicket}
+                        <PublicSettingsContext.Provider
+                            value={{
+                                get: () => undefined,
+                                mailingEnabled: false,
+                                pdfEnabled: false,
+                                ready: true,
+                                realtimeEnabled,
+                                refresh: () => undefined,
+                                settings: [],
+                            }}
                         >
-                            <Story />
-                        </RealtimeProvider>
-                    </PublicSettingsContext.Provider>
-                </WorkspaceContext.Provider>
-            </AuthContext.Provider>
-        </APIContext.Provider>
+                            <RealtimeProvider
+                                createSocket={createSocket}
+                                getTicket={getTicket}
+                            >
+                                <Story />
+                            </RealtimeProvider>
+                        </PublicSettingsContext.Provider>
+                    </WorkspaceContext.Provider>
+                </AuthContext.Provider>
+            </APIContext.Provider>
+        </TransportContext.Provider>
     );
     return { decorator, expire, sockets };
 }
@@ -342,5 +355,36 @@ export const TriesAgainWhenThePageComesBack: Story = {
             new PageTransitionEvent('pageshow', { persisted: false }),
         );
         await tries(4);
+    },
+};
+
+const platform = createAppState();
+const platformTicket = fn(() => Promise.reject(new Error('offline')));
+const platformBack = createEnv(platformTicket, { appState: platform });
+
+/**
+ * The platform's app state (React Native's): back in front or online, it
+ * tries again at once; the page's events mean nothing then.
+ */
+export const TriesAgainWhenThePlatformSaysItIsBack: Story = {
+    decorators: [platformBack.decorator],
+    play: async ({ canvas }) => {
+        const tries = async (n: number) => {
+            await waitFor(() =>
+                expect(canvas.getByTestId('status').textContent).toBe(
+                    'reconnecting',
+                ),
+            );
+            await expect(platformTicket).toHaveBeenCalledTimes(n);
+        };
+        await tries(1);
+        window.dispatchEvent(new Event('online'));
+        document.dispatchEvent(new Event('resume'));
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        await tries(1);
+        platform.emit('visible');
+        await tries(2);
+        platform.emit('online');
+        await tries(3);
     },
 };

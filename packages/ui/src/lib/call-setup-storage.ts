@@ -3,6 +3,7 @@ import {
     type ICallSetup,
     readCallSetup,
 } from '@busypeople/lib/chats/call-setup';
+import { hasDOMEvents } from '@busypeople/ui/lib/app-state';
 
 let key = CALL_SETUP_KEY;
 
@@ -42,18 +43,20 @@ export function saveCallSetup(setup: ICallSetup) {
 
 /**
  * Calls the listener when the choices change (in this tab, or another's
- * through `storage` events). Returns the function that stops listening.
+ * through `storage` events, in a page). Returns the function that stops listening.
  */
 export function onCallSetupChange(
     listener: (setup: ICallSetup) => void,
 ): () => void {
     listeners.add(listener);
+    // Other tabs: a page's only (none in React Native).
+    const tabs = hasDOMEvents();
     const fromOtherTab = (e: StorageEvent) => {
         if (e.key === key) listener(loadCallSetup());
     };
-    window.addEventListener('storage', fromOtherTab);
+    if (tabs) window.addEventListener('storage', fromOtherTab);
     return () => {
         listeners.delete(listener);
-        window.removeEventListener('storage', fromOtherTab);
+        if (tabs) window.removeEventListener('storage', fromOtherTab);
     };
 }

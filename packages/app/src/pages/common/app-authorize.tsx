@@ -1,5 +1,7 @@
 import { useSearchParams } from 'react-router';
 
+import { isAppURL } from '@busypeople/app/open-in-app/app-links';
+import { rememberApp } from '@busypeople/app/open-in-app/browser';
 import usePlatform from '@busypeople/app/platform/use';
 import { AppAuthorize } from '@busypeople/ui/components/app-authorize';
 
@@ -11,10 +13,16 @@ import { AppAuthorize } from '@busypeople/ui/components/app-authorize';
  */
 const AppAuthorizePage = () => {
     const [params] = useSearchParams();
-    const { openExternal } = usePlatform();
+    const { appDomain, openExternal } = usePlatform();
+    // Handed to the desktop or mobile app (`busypeople://`): it is
+    // installed on this device, which every workspace's page then knows.
+    const navigate = (url: string) => {
+        if (isAppURL(url)) rememberApp(appDomain);
+        openExternal(url);
+    };
     return (
         <AppAuthorize
-            navigate={openExternal}
+            navigate={navigate}
             request={{
                 challenge: params.get('code_challenge'),
                 method: params.get('code_challenge_method'),

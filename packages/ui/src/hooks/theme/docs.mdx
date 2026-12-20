@@ -15,7 +15,7 @@ Theme hook for toggling between light, dark, and system color schemes. Persists 
 
 ## Requirements
 
-Must be wrapped in a `ThemeProvider`. Throws an error if used outside of one.
+Must be wrapped in a `ThemeProvider`. Throws an error if used outside of one. `BusypeopleProvider` puts one, unless the platform gives its own `theme` (React Native, which follows the system's).
 
 <Source code={`import { ThemeProvider } from '@busypeople/ui/hooks/theme/provider';
 

@@ -12,6 +12,7 @@ import { OutsideWorkHoursDialog } from '@busypeople/ui/components/outside-work-h
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 import WorkHoursContext, {
     type IWorkHoursValue,
 } from '@busypeople/ui/hooks/work-hours/context';
@@ -39,6 +40,7 @@ export default function WorkHoursProvider({
     children,
 }: React.PropsWithChildren) {
     const { ready: apiReady, workspaces: api } = useAPI();
+    const { appState } = useAppState();
     const { workspace } = useWorkspace();
     const { user } = useAuth();
     const { getLogger } = useLogger();
@@ -91,17 +93,13 @@ export default function WorkHoursProvider({
             setNow(DateTime.now());
             if (Date.now() - readAt.current > FOCUS_READ_MS) refresh();
         };
-        const onFocus = () => back();
-        const onVisible = () => {
-            if (document.visibilityState === 'visible') back();
-        };
-        window.addEventListener('focus', onFocus);
-        document.addEventListener('visibilitychange', onVisible);
+        const stopFocus = appState.on('focus', back);
+        const stopVisible = appState.on('visible', back);
         return () => {
-            window.removeEventListener('focus', onFocus);
-            document.removeEventListener('visibilitychange', onVisible);
+            stopFocus();
+            stopVisible();
         };
-    }, [refresh]);
+    }, [appState, refresh]);
 
     React.useEffect(
         () =>

@@ -18,6 +18,7 @@ import {
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import { useReferences } from '@busypeople/ui/hooks/references/use';
 import useTransport from '@busypeople/ui/hooks/transport/use';
+import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import {
@@ -145,6 +146,7 @@ export default function useCollabDocument(
     const { request } = useReferences();
     // The platform's own way to send requests, when it has one.
     const { adapter } = useTransport();
+    const { appState, page } = useAppState();
     const realtime = useRealtime();
     const workspaceId = workspace?.id ?? '';
     const clientId = documentClientId(documentId);
@@ -650,35 +652,36 @@ export default function useCollabDocument(
     useEffect(() => {
         if (socket !== 'unavailable') return;
         const timer = window.setInterval(() => {
-            if (document.hasFocus()) session.current?.refresh();
+            if (appState.focused?.() ?? appState.visible()) {
+                session.current?.refresh();
+            }
         }, POLL_MS);
         return () => window.clearInterval(timer);
-    }, [socket]);
+    }, [appState, socket]);
 
     // The page going away (closed, or hidden: it may never come back): the
     // steps not in a snapshot yet saved in one, before the server drops
     // them as abandoned.
     useEffect(() => {
         const leave = () => session.current?.leave();
-        const hidden = () => {
-            if (document.visibilityState === 'hidden') leave();
-        };
-        window.addEventListener('pagehide', leave);
-        document.addEventListener('visibilitychange', hidden);
+        const stopLeave = appState.on('leave', leave);
+        const stopHidden = appState.on('hidden', leave);
         return () => {
-            window.removeEventListener('pagehide', leave);
-            document.removeEventListener('visibilitychange', hidden);
+            stopLeave();
+            stopHidden();
         };
-    }, []);
+    }, [appState]);
 
-    // Leaving with changes not sent: asked first.
+    // Leaving the page with changes not sent: asked first. Only a page of
+    // its own can be left so.
     useEffect(() => {
+        if (!page) return;
         const warn = (e: BeforeUnloadEvent) => {
             if (session.current?.pending) e.preventDefault();
         };
         window.addEventListener('beforeunload', warn);
         return () => window.removeEventListener('beforeunload', warn);
-    }, []);
+    }, [page]);
 
     useEffect(
         () => () => {

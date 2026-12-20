@@ -1,6 +1,8 @@
 import { useCompactPage } from '@busypeople/app/layouts/use-compact-page';
+import useKnowsApp from '@busypeople/app/open-in-app/use-knows-app';
 import { EraseMyDataSection } from '@busypeople/app/pages/common/erase-my-data/section';
 import { ExportMyDataSection } from '@busypeople/app/pages/common/exports/section';
+import { AppLinksSection } from '@busypeople/app/pages/common/preferences/app-links';
 import { AppearanceSection } from '@busypeople/app/pages/common/preferences/appearance';
 import { DeviceNotificationsSection } from '@busypeople/app/pages/common/preferences/device-notifications';
 import { NotificationEmailsSection } from '@busypeople/app/pages/common/preferences/emails';
@@ -33,6 +35,8 @@ const Preferences = () => {
     const device =
         !!workspace && kind === 'web' && typeof Notification !== 'undefined';
 
+    // The app installed on this device, as this browser knows.
+    const app = useKnowsApp();
     useCompactPage({
         description: __('How BusyPeople looks, speaks and reaches you.'),
         title: __('Preferences'),
@@ -54,6 +58,7 @@ const Preferences = () => {
             ? [{ id: 'device-notifications', label: __('Notifications') }]
             : []),
         ...(emails ? [{ id: 'emails', label: __('Notification emails') }] : []),
+        ...(app ? [{ id: 'app-links', label: __('BusyPeople app') }] : []),
         { id: 'more', label: __('More settings') },
         // Their data in the workspace: last, apart.
         ...(workspace
@@ -89,6 +94,7 @@ const Preferences = () => {
                 <RegionSection />
                 {device && <DeviceNotificationsSection />}
                 {emails && <NotificationEmailsSection />}
+                {app && <AppLinksSection />}
                 <MoreSettingsSection />
                 {workspace && <ExportMyDataSection id="export" />}
                 {workspace && <EraseMyDataSection id="danger" />}

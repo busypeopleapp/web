@@ -2,11 +2,20 @@ import {
     deviceProblemOf,
     type IDeviceProblems,
 } from '@busypeople/lib/chats/media-problem';
-import {
-    type IVideoProcessing,
-    type VideoEffect,
+// Types only: the effects (and their models and images) are given by
+// whoever applies them (`setProcessing`), never loaded from here, for the
+// platforms without them (React Native) to bundle this.
+import type {
+    IVideoProcessing,
+    VideoEffect,
     VideoEffectsProcessor,
 } from '@busypeople/ui/lib/call-effects';
+
+/** Builds the camera's effects (`VideoEffectsProcessor.create`). */
+export type CreateVideoProcessor = (
+    camera: MediaStreamTrack,
+    processing: IVideoProcessing,
+) => Promise<VideoEffectsProcessor>;
 
 /** The devices to use: ids from `enumerateDevices`, none for the default. */
 export interface ILocalDevices {
@@ -77,7 +86,10 @@ export class LocalMedia {
         };
     }
     private camera: MediaStreamTrack | null = null;
+    /** Builds the effects, once given to `setProcessing`. */
+    private createProcessor: CreateVideoProcessor | null = null;
     private microphone: MediaStreamTrack | null = null;
+
     private processing: IVideoProcessing = {
         background: null,
         centered: false,
@@ -202,10 +214,17 @@ export class LocalMedia {
 
     /**
      * Sets what is done to the camera (a background, centering), or nothing.
-     * Rejects when it can't run in this browser: the camera then stays as
-     * it is.
+     * Rejects when it can't run in this browser, or no `create` was ever
+     * given: the camera then stays as it is.
+     *
+     * @param create - Builds the effects; kept for the next times (another
+     * camera).
      */
-    async setProcessing(processing: IVideoProcessing) {
+    async setProcessing(
+        processing: IVideoProcessing,
+        create?: CreateVideoProcessor,
+    ) {
+        if (create) this.createProcessor = create;
         const camera = this.camera;
         const needed = !!processing.background || processing.centered;
         if (!camera) {
@@ -227,10 +246,10 @@ export class LocalMedia {
             this.processing = processing;
             return;
         }
-        const processor = await VideoEffectsProcessor.create(
-            camera,
-            processing,
-        );
+        if (!this.createProcessor) {
+            throw new Error('no camera effects on this platform');
+        }
+        const processor = await this.createProcessor(camera, processing);
         if (this.stopped || this.camera !== camera) {
             processor.stop();
             return;

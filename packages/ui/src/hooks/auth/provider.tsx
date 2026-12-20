@@ -47,8 +47,9 @@ import SourceProvider from '@busypeople/ui/hooks/auth/source-provider';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useStorage from '@busypeople/ui/hooks/storage/use';
 import useTransport from '@busypeople/ui/hooks/transport/use';
+import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
-import { onPageBack } from '@busypeople/ui/lib/page-back';
+import { onAppBack } from '@busypeople/ui/lib/app-state';
 import { applyTimeZone } from '@busypeople/ui/lib/time-zone';
 
 import { DateTime } from 'luxon';
@@ -163,6 +164,7 @@ function TokenProvider({
     setsTimeZone = true,
 }: React.PropsWithChildren<IAPIProviderProps>) {
     const { adapter } = useTransport();
+    const { appState } = useAppState();
     // Its own timers: another workspace's tree in the page has the same.
     const [debounce] = React.useState(createDebounce);
     const server = React.useMemo<IServer>(
@@ -423,7 +425,7 @@ function TokenProvider({
         debounce('checkToken', check, 100, abort.signal);
 
         // Back online or shown again while retrying: retries now.
-        const stopListening = onPageBack(() => {
+        const stopListening = onAppBack(appState, () => {
             if (failures > 0) {
                 debounce(
                     'checkToken',
@@ -438,7 +440,7 @@ function TokenProvider({
             stopListening();
             abort.abort();
         };
-    }, [debounce, getLogger, token, validateToken]);
+    }, [appState, debounce, getLogger, token, validateToken]);
 
     // While a session is active, checks it every minute (refreshing it near
     // its end). A check that could not tell (no answer, a server error) is
@@ -497,7 +499,7 @@ function TokenProvider({
         }
 
         schedule(SESSION_CHECK_INTERVAL);
-        const stopListening = onPageBack((type) => {
+        const stopListening = onAppBack(appState, (type) => {
             logger.debug('page back, checking the session', { type });
             schedule(SESSION_RESUME_DELAY);
         });
@@ -506,7 +508,7 @@ function TokenProvider({
             stopListening();
             abort.abort();
         };
-    }, [debounce, doCheckOrRefresh, getLogger, session]);
+    }, [appState, debounce, doCheckOrRefresh, getLogger, session]);
 
     // tries to delete session on API, then clear auth
     const logout = React.useCallback(() => {

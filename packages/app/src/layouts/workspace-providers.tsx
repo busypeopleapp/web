@@ -14,6 +14,7 @@ import {
 } from '@busypeople/app/pages/workspace/projects/project-tab';
 import usePlatform from '@busypeople/app/platform/use';
 import CalendarsProvider from '@busypeople/ui/hooks/calendars/provider';
+import CameraEffectsProvider from '@busypeople/ui/hooks/calls/camera-provider';
 import CallsProvider from '@busypeople/ui/hooks/calls/provider';
 import ChatsProvider from '@busypeople/ui/hooks/chats/provider';
 import BackupProvider from '@busypeople/ui/hooks/e2ee-backup/provider';
@@ -74,10 +75,10 @@ const referenceHref: ReferenceHref = (kind, id, value) => {
 /**
  * A workspace's providers, around its pages (the dashboard) or what the
  * platform renders itself (`WorkspaceRoot`): realtime, emoji, E2EE,
- * settings, work hours, calendars, chats, backup, private chats, calls,
- * references, notifications. Inside a router: links and the emoji's
- * management page go through it. Calls run where the platform says (its
- * `openCall`), here otherwise.
+ * settings, work hours, calendars, chats, backup, private chats, calls
+ * (with the camera's effects), references, notifications. Inside a
+ * router: links and the emoji's management page go through it. Calls run
+ * where the platform says (its `openCall`), here otherwise.
  */
 export function WorkspaceProviders({
     children,
@@ -104,20 +105,24 @@ export function WorkspaceProviders({
                                 <ChatsProvider workspaceAdmin={isChatsAdmin}>
                                     <BackupProvider>
                                         <PrivateChatsProvider>
-                                            <CallsProvider
-                                                openCall={openCall}
-                                                ring={ring}
-                                                ringing={ringing}
-                                            >
-                                                <ReferencesProvider
-                                                    href={referenceHref}
-                                                    linkComponent={RouterLink}
+                                            <CameraEffectsProvider>
+                                                <CallsProvider
+                                                    openCall={openCall}
+                                                    ring={ring}
+                                                    ringing={ringing}
                                                 >
-                                                    <NotificationsProvider>
-                                                        {children}
-                                                    </NotificationsProvider>
-                                                </ReferencesProvider>
-                                            </CallsProvider>
+                                                    <ReferencesProvider
+                                                        href={referenceHref}
+                                                        linkComponent={
+                                                            RouterLink
+                                                        }
+                                                    >
+                                                        <NotificationsProvider>
+                                                            {children}
+                                                        </NotificationsProvider>
+                                                    </ReferencesProvider>
+                                                </CallsProvider>
+                                            </CameraEffectsProvider>
                                         </PrivateChatsProvider>
                                     </BackupProvider>
                                 </ChatsProvider>

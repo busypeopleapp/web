@@ -19,6 +19,7 @@ import ReferencesContext, {
     type ReferenceHref,
     type ReferenceLinkComponent,
 } from '@busypeople/ui/hooks/references/context';
+import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /** Wait for the other items shown at once before asking. */
@@ -73,6 +74,7 @@ const ReferencesProvider = ({
     const { workspace } = useWorkspace();
     const { getLogger } = useLogger();
     const { subscribe } = useRealtime();
+    const { appState } = useAppState();
     const workspaceId = workspace?.id;
 
     // What's known, by key; asked for, and waiting for the next call.
@@ -181,9 +183,8 @@ const ReferencesProvider = ({
 
     // Back on the page: its references may have changed meanwhile.
     React.useEffect(() => {
-        window.addEventListener('focus', refresh);
-        return () => window.removeEventListener('focus', refresh);
-    }, [refresh]);
+        return appState.on('focus', refresh);
+    }, [appState, refresh]);
 
     // A project changed: its tasks and itself, resolved again. Something
     // referenced changed (`reference.changed`): that item, if shown, by

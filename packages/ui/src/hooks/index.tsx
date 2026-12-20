@@ -2,6 +2,8 @@ import * as React from 'react';
 
 import type { AppHost } from '@busypeople/lib/domains/hosts';
 import type { HTTPClient } from '@busypeople/lib/http/logged-axios';
+import type { IAsyncStorer } from '@busypeople/lib/storage/asyncStorer';
+import type { IStorer } from '@busypeople/lib/storage/storer';
 import APIProvider from '@busypeople/ui/hooks/api/provider';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import AsyncStorageProvider from '@busypeople/ui/hooks/async-storage/provider';
@@ -13,7 +15,11 @@ import I18NProvider from '@busypeople/ui/hooks/i18n/provider';
 import LoggerProvider from '@busypeople/ui/hooks/logger/provider';
 import PublicSettingsProvider from '@busypeople/ui/hooks/public-settings/provider';
 import StorageProvider from '@busypeople/ui/hooks/storage/provider';
-import type { Theme } from '@busypeople/ui/hooks/theme/context';
+import {
+    type IThemeContextValue,
+    type Theme,
+    ThemeContext,
+} from '@busypeople/ui/hooks/theme/context';
 import { ThemeProvider } from '@busypeople/ui/hooks/theme/provider';
 import WSProvider from '@busypeople/ui/hooks/workspace/provider';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
@@ -27,6 +33,13 @@ interface IBusypeopleProviderProps {
      * @defaultValue 'busypeople.app'
      */
     appDomain?: string;
+    /**
+     * Where what's too big or too structured for `storer` is kept (the
+     * platform's database: SQLite in the mobile app).
+     *
+     * @defaultValue IndexedDB, or memory without it.
+     */
+    asyncStorer?: IAsyncStorer;
     /**
      * What the client is, sent on every API request (`web/1.2.3`, see
      * `CLIENT_HEADER`).
@@ -79,6 +92,22 @@ interface IBusypeopleProviderProps {
      * its workspace's origin).
      */
     storageScope?: string;
+    /**
+     * Where the app keeps what it remembers (the platform's store: MMKV in
+     * the mobile app).
+     *
+     * @defaultValue The browser's local storage, or memory without it.
+     */
+    storer?: IStorer;
+    /**
+     * The theme, as the platform has it (the system's, in the mobile app),
+     * for `useTheme`: no `ThemeProvider` then, which follows the browser's
+     * color scheme and sets the page's `dark` class.
+     *
+     * @defaultValue A `ThemeProvider` (`defaultTheme`, the choice kept in
+     * storage).
+     */
+    theme?: IThemeContextValue;
 }
 
 /**
@@ -98,6 +127,27 @@ function BusypeopleReady({ children }: React.PropsWithChildren) {
     return <BPContext.Provider value={value}>{children}</BPContext.Provider>;
 }
 
+/** The platform's theme when it gives one, else a `ThemeProvider`. */
+function ThemeOf({
+    children,
+    defaultTheme,
+    theme,
+}: React.PropsWithChildren<{
+    defaultTheme?: Theme;
+    theme?: IThemeContextValue;
+}>) {
+    if (theme) {
+        return (
+            <ThemeContext.Provider value={theme}>
+                {children}
+            </ThemeContext.Provider>
+        );
+    }
+    return (
+        <ThemeProvider defaultTheme={defaultTheme}>{children}</ThemeProvider>
+    );
+}
+
 /**
  * Global provider that composes all hook providers in the required order
  * and exposes an aggregated `ready` state via {@link BPContext}.
@@ -107,8 +157,8 @@ function BusypeopleProvider(
 ) {
     return (
         <LoggerProvider logger={props.logger}>
-            <StorageProvider scope={props.storageScope}>
-                <AsyncStorageProvider>
+            <StorageProvider scope={props.storageScope} storer={props.storer}>
+                <AsyncStorageProvider storer={props.asyncStorer}>
                     <I18NProvider>
                         <WSProvider
                             appDomain={props.appDomain}
@@ -126,15 +176,16 @@ function BusypeopleProvider(
                                     serverURL={props.serverURL}
                                 >
                                     <PublicSettingsProvider>
-                                        <ThemeProvider
+                                        <ThemeOf
                                             defaultTheme={props.defaultTheme}
+                                            theme={props.theme}
                                         >
                                             <HeaderProvider>
                                                 <BusypeopleReady>
                                                     {props.children}
                                                 </BusypeopleReady>
                                             </HeaderProvider>
-                                        </ThemeProvider>
+                                        </ThemeOf>
                                     </PublicSettingsProvider>
                                 </APIProvider>
                             </AuthProvider>

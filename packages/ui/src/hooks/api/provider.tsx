@@ -66,6 +66,15 @@ import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 import { toast } from 'sonner';
 
+/** Shows `message` as the platform does (`ITransport.showError`), or in a toast. */
+function showAPIError(
+    show: ((message: string) => void) | undefined,
+    message: string,
+) {
+    if (show) show(message);
+    else toast.error(message);
+}
+
 interface IAPIProviderProps extends React.PropsWithChildren {
     /**
      * What the client is, sent on every request in {@link CLIENT_HEADER}
@@ -113,7 +122,7 @@ export default function Provider({
     } = useAuth();
     const { recheck, setState, workspace } = useWorkspace();
     const { getLogger } = useLogger();
-    const { adapter, session: source } = useTransport();
+    const { adapter, session: source, showError } = useTransport();
     // The bearer token the requests carry: none when the platform owns the
     // session.
     const token = source ? undefined : session?.token;
@@ -127,14 +136,17 @@ export default function Provider({
     // The latest way to end the session, and whether there is one.
     const expireRef = React.useRef(expire);
     const requireEnrollmentRef = React.useRef(requireEnrollment);
+    // The platform's way to show an error, or a toast.
+    const showErrorRef = React.useRef(showError);
     const signedInRef = React.useRef(false);
     React.useEffect(() => {
         recheckRef.current = recheck;
         setStateRef.current = setState;
         expireRef.current = expire;
         requireEnrollmentRef.current = requireEnrollment;
+        showErrorRef.current = showError;
         signedInRef.current = signedIn;
-    }, [expire, recheck, requireEnrollment, setState, signedIn]);
+    }, [expire, recheck, requireEnrollment, setState, showError, signedIn]);
 
     // One axios instance for every API client, so every request is logged
     // and every refusal outside working hours explained.
@@ -159,7 +171,10 @@ export default function Provider({
         // shows the locked page.
         instance.interceptors.response.use(undefined, (error: unknown) => {
             if (isWorkspaceReadOnlyError(error)) {
-                toast.error(getServiceErrorMessage(error));
+                showAPIError(
+                    showErrorRef.current,
+                    getServiceErrorMessage(error),
+                );
                 setStateRef.current?.('read_only');
             } else if (isWorkspaceLockedError(error)) {
                 setStateRef.current?.('locked');
@@ -201,7 +216,10 @@ export default function Provider({
         // refreshes the object.
         instance.interceptors.response.use(undefined, (error: unknown) => {
             if (isSaaSManagedError(error)) {
-                toast.error(getServiceErrorMessage(error));
+                showAPIError(
+                    showErrorRef.current,
+                    getServiceErrorMessage(error),
+                );
             }
             return Promise.reject(error);
         });

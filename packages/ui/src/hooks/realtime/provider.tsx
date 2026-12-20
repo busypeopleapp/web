@@ -22,8 +22,9 @@ import RealtimeContext, {
     type IRealtimeValue,
 } from '@busypeople/ui/hooks/realtime/context';
 import useTransport from '@busypeople/ui/hooks/transport/use';
+import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
-import { onPageBack } from '@busypeople/ui/lib/page-back';
+import { onAppBack } from '@busypeople/ui/lib/app-state';
 
 interface IRealtimeProviderProps {
     /** Opens a socket; the transport's by default (for stories). */
@@ -34,9 +35,6 @@ interface IRealtimeProviderProps {
      */
     getTicket?: () => Promise<string>;
 }
-
-// Activity that keeps the user online.
-const ACTIVITY_EVENTS = ['keydown', 'pointerdown'] as const;
 
 /**
  * Keeps the realtime socket open while logged in, and provides it through
@@ -56,6 +54,7 @@ export default function RealtimeProvider({
         workspaces: workspacesAPI,
     } = useAPI();
     const { createSocket: openSocket } = useTransport();
+    const { appState } = useAppState();
     const { realtimeEnabled } = usePublicSettings();
     const { expire, session, signedIn, user } = useAuth();
     const { recheck, workspace } = useWorkspace();
@@ -175,26 +174,23 @@ export default function RealtimeProvider({
         setClient(next);
         next.start();
 
-        const onActivity = () => next.heartbeat();
-        for (const type of ACTIVITY_EVENTS) {
-            window.addEventListener(type, onActivity, { passive: true });
-        }
+        // Activity (a key, a touch) keeps the user online.
+        const stopActivity = appState.on('activity', () => next.heartbeat());
         // Back (shown, resumed, restored, online): the socket may have died
         // silently, or an attempt hang, while the page was away.
-        const stopListening = onPageBack((type) => {
+        const stopListening = onAppBack(appState, (type) => {
             next.resume();
             if (type !== 'online') next.heartbeat();
         });
 
         return () => {
-            for (const type of ACTIVITY_EVENTS) {
-                window.removeEventListener(type, onActivity);
-            }
+            stopActivity();
             stopListening();
             next.stop();
             setClient(null);
         };
     }, [
+        appState,
         connectListeners,
         createSocket,
         frameListeners,

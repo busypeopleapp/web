@@ -3,15 +3,24 @@ import React from 'react';
 import type { CallBackground } from '@busypeople/lib/chats/call-setup';
 import { describeError } from '@busypeople/lib/error/describe';
 import useAPI from '@busypeople/ui/hooks/api/use';
+import type { ICameraEffects } from '@busypeople/ui/hooks/calls/camera-context';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { builtinBackground } from '@busypeople/ui/lib/call-backgrounds';
 import {
     canRunEffects,
+    type IVideoProcessing,
     type VideoEffect,
+    VideoEffectsProcessor,
 } from '@busypeople/ui/lib/call-effects';
 import type { LocalMedia } from '@busypeople/ui/lib/call-local-media';
 import { isDesktop } from '@busypeople/ui/lib/desktop';
+
+/** Builds the camera's effects, for `LocalMedia`. */
+const createProcessor = (
+    camera: MediaStreamTrack,
+    processing: IVideoProcessing,
+) => VideoEffectsProcessor.create(camera, processing);
 
 /** Custom backgrounds' images, downloaded once, by workspace and file. */
 const customImages = new Map<string, Promise<string>>();
@@ -22,14 +31,7 @@ const customImages = new Map<string, Promise<string>>();
  * (a computer that can stream a canvas). `apply` resolves `false` when it
  * couldn't run here: the camera is then shown as it is.
  */
-export default function useCameraProcessing(): {
-    apply: (
-        media: LocalMedia | null,
-        background: CallBackground,
-        centered: boolean,
-    ) => Promise<boolean>;
-    supported: boolean;
-} {
+export default function useCameraProcessing(): ICameraEffects {
     const { files } = useAPI();
     const { workspace } = useWorkspace();
     const { getLogger } = useLogger();
@@ -90,10 +92,10 @@ export default function useCameraProcessing(): {
                 return background.kind === 'none' && !centered;
             }
             try {
-                await media.setProcessing({
-                    background: await effectOf(background),
-                    centered,
-                });
+                await media.setProcessing(
+                    { background: await effectOf(background), centered },
+                    createProcessor,
+                );
                 return true;
             } catch (err) {
                 getLogger('@busypeople/ui/hooks/calls').info(
