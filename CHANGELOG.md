@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+<a name="unreleased"></a>
+
+## [Unreleased]
+
+### Feat
+
+#### app
+- name the workspace in the incoming-call dialog (#22) ([2f03740](https://github.com/busypeopleapp/web/commit/2f03740b6c22c02176af8b3f39cd815f802f7cfc))
+
+#### tooling
+- name the workspace in the incoming-call dialog (#22) ([2f03740](https://github.com/busypeopleapp/web/commit/2f03740b6c22c02176af8b3f39cd815f802f7cfc))
+
+#### translations
+- name the workspace in the incoming-call dialog (#22) ([2f03740](https://github.com/busypeopleapp/web/commit/2f03740b6c22c02176af8b3f39cd815f802f7cfc))
+
+#### ui
+- name the workspace in the incoming-call dialog (#22) ([2f03740](https://github.com/busypeopleapp/web/commit/2f03740b6c22c02176af8b3f39cd815f802f7cfc))
+
+
 <a name="v1.7.0"></a>
 
 ## [v1.7.0] - 2026-12-19
@@ -214,6 +233,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - restore the generated files into packages/ in CI (#1) ([31b4be9](https://github.com/busypeopleapp/web/commit/31b4be9f302809a621280a6c2c95fe447b160999))
 
 
+[Unreleased]: https://github.com/busypeopleapp/web/compare/v1.7.0...HEAD
 [v1.7.0]: https://github.com/busypeopleapp/web/compare/v1.6.0...v1.7.0
 [v1.6.0]: https://github.com/busypeopleapp/web/compare/v1.5.0...v1.6.0
 [v1.5.0]: https://github.com/busypeopleapp/web/compare/v1.4.0...v1.5.0
