@@ -21,6 +21,7 @@
         "./*": "./src/*.ts"
     },
     "scripts": {
+        "e2ee-vectors": "tsx src/e2ee/vectors/cli.ts",
         "extract": "tsx src/i18n/extract/cli.ts",
         "type-check": "tsc --noEmit",
         "lint": "eslint .",
