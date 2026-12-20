@@ -10,20 +10,34 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Feat
 
+#### api
+- prepare the command line client (#24) ([554915c](https://github.com/busypeopleapp/web/commit/554915c0aa9fe149581dbedeb87630e5000a18ab))
+
 #### app
+- prepare the command line client (#24) ([554915c](https://github.com/busypeopleapp/web/commit/554915c0aa9fe149581dbedeb87630e5000a18ab))
 - hooks on React Native, open pages in the app (#23) ([78286c6](https://github.com/busypeopleapp/web/commit/78286c6042dc3fa2a9787349af37d647d9d99e60))
 
 #### documentation
+- prepare the command line client (#24) ([554915c](https://github.com/busypeopleapp/web/commit/554915c0aa9fe149581dbedeb87630e5000a18ab))
 - hooks on React Native, open pages in the app (#23) ([78286c6](https://github.com/busypeopleapp/web/commit/78286c6042dc3fa2a9787349af37d647d9d99e60))
 
+#### lib
+- prepare the command line client (#24) ([554915c](https://github.com/busypeopleapp/web/commit/554915c0aa9fe149581dbedeb87630e5000a18ab))
+
 #### tooling
+- prepare the command line client (#24) ([554915c](https://github.com/busypeopleapp/web/commit/554915c0aa9fe149581dbedeb87630e5000a18ab))
 - hooks on React Native, open pages in the app (#23) ([78286c6](https://github.com/busypeopleapp/web/commit/78286c6042dc3fa2a9787349af37d647d9d99e60))
 
 #### translations
+- prepare the command line client (#24) ([554915c](https://github.com/busypeopleapp/web/commit/554915c0aa9fe149581dbedeb87630e5000a18ab))
 - hooks on React Native, open pages in the app (#23) ([78286c6](https://github.com/busypeopleapp/web/commit/78286c6042dc3fa2a9787349af37d647d9d99e60))
 
 #### ui
+- prepare the command line client (#24) ([554915c](https://github.com/busypeopleapp/web/commit/554915c0aa9fe149581dbedeb87630e5000a18ab))
 - hooks on React Native, open pages in the app (#23) ([78286c6](https://github.com/busypeopleapp/web/commit/78286c6042dc3fa2a9787349af37d647d9d99e60))
+
+#### web
+- prepare the command line client (#24) ([554915c](https://github.com/busypeopleapp/web/commit/554915c0aa9fe149581dbedeb87630e5000a18ab))
 
 
 <a name="v1.8.0"></a>
