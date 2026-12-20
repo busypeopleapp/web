@@ -8,6 +8,7 @@ import {
 } from '@busypeople/lib/media/framing';
 import {
     CallCompositor,
+    type CompositorBackground,
     createSharedCanvas,
 } from '@busypeople/ui/lib/call-compositor';
 import {
@@ -148,9 +149,8 @@ export function canRunEffects(): boolean {
  * compositor's WebGL context, and the face detector a few times a second.
  */
 class MediaPipeFinder implements ICallFinder {
-    get compositor(): CallCompositor | null {
-        return this.own;
-    }
+    // Its masks are on the frame they're drawn over already.
+    readonly synced = false;
 
     private faceDetector: FaceDetector | null = null;
     // When the face was last looked for.
@@ -167,6 +167,18 @@ class MediaPipeFinder implements ICallFinder {
         this.segmentCtx = this.segment.getContext('2d', {
             willReadFrequently: false,
         })!;
+    }
+
+    compose(
+        video: HTMLVideoElement,
+        width: number,
+        height: number,
+        background: CompositorBackground,
+    ): HTMLCanvasElement | null {
+        const { own } = this;
+        if (!own?.ready) return null;
+        own.draw(video, width, height, background);
+        return own.canvas;
     }
 
     dispose() {
@@ -424,13 +436,12 @@ export class VideoEffectsProcessor {
     }
 
     // The frame with its background, on the finder's canvas; null until a
-    // mask came.
+    // mask came (synced: until a frame and its mask came).
     private compose(background: VideoEffect): HTMLCanvasElement | null {
-        const compositor = this.finder?.compositor;
-        if (!compositor?.ready) return null;
-        const { video } = this;
+        const { finder, video } = this;
+        if (!finder) return null;
         const { videoHeight: height, videoWidth: width } = video;
-        compositor.draw(
+        return finder.compose(
             video,
             width,
             height,
@@ -444,7 +455,6 @@ export class VideoEffectsProcessor {
                       ),
                   },
         );
-        return compositor.canvas;
     }
 
     // MediaPipe's finder.
@@ -475,30 +485,16 @@ export class VideoEffectsProcessor {
             });
         }
 
-        let source: HTMLCanvasElement | HTMLVideoElement = video;
-        if (background) {
-            const composed = this.compose(background);
-            // Nothing to show yet, or the GPU was reset: the last frame
-            // stays, never the raw one (it would show the background).
-            if (!composed) return;
-            source = composed;
+        if (!background) {
+            this.show(video);
+            return;
         }
-        this.framing = easeFraming(this.framing, this.framingTarget);
-
-        // What is shown of the frame, filling the output.
-        const { height, width } = this.canvas;
-        const rect = framingRect(this.framing, width, height);
-        this.ctx.drawImage(
-            source,
-            rect.x,
-            rect.y,
-            rect.width,
-            rect.height,
-            0,
-            0,
-            width,
-            height,
-        );
+        // Synced, a frame is shown when its mask comes (`onMask`).
+        if (this.finder?.synced) return;
+        const composed = this.compose(background);
+        // Nothing to show yet, or the GPU was reset: the last frame stays,
+        // never the raw one (it would show the background).
+        if (composed) this.show(composed);
     }
 
     // The platform's vision failed: told once, and MediaPipe takes over
@@ -531,11 +527,11 @@ export class VideoEffectsProcessor {
         if (!this.finder && vision && !this.fellBack) {
             let platform: null | PlatformFinder = null;
             try {
-                platform = new PlatformFinder(
-                    await vision(),
-                    this.onFace,
-                    (error) => this.fallBack(error),
-                );
+                platform = new PlatformFinder(await vision(), {
+                    onFace: this.onFace,
+                    onFail: (error) => this.fallBack(error),
+                    onMask: this.onMask,
+                });
                 await platform.load();
                 if (this.fellBack) {
                     platform.dispose();
@@ -584,8 +580,37 @@ export class VideoEffectsProcessor {
         }
     };
 
+    // Synced: a frame and its mask came, shown now (not on the next camera
+    // frame).
+    private readonly onMask = () => {
+        const { background } = this.processing;
+        if (!this.running || !background) return;
+        const composed = this.compose(background);
+        if (composed) this.show(composed);
+    };
+
     private resize(width: number, height: number) {
         this.canvas.width = width;
         this.canvas.height = height;
+    }
+
+    // Shows a frame, as the framing says.
+    private show(source: HTMLCanvasElement | HTMLVideoElement) {
+        this.framing = easeFraming(this.framing, this.framingTarget);
+
+        // What is shown of the frame, filling the output.
+        const { height, width } = this.canvas;
+        const rect = framingRect(this.framing, width, height);
+        this.ctx.drawImage(
+            source,
+            rect.x,
+            rect.y,
+            rect.width,
+            rect.height,
+            0,
+            0,
+            width,
+            height,
+        );
     }
 }

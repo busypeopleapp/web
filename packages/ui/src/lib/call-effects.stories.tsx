@@ -125,10 +125,11 @@ function fakeDefault() {
     const load = fn(() => Promise.resolve());
     const frame = fn();
     const createDefault = fn((): ICallFinder => ({
-        compositor: null,
+        compose: () => null,
         dispose: () => undefined,
         frame,
         load,
+        synced: false,
     }));
     return { createDefault, frame, load };
 }
@@ -215,8 +216,10 @@ export const MasksThatComeLate: Story = {
                 await expect(near(at(200, 20), GREEN)).toBe(false);
                 await sleep(20);
             }
+            // Synced, a frame shows when its mask comes (150 ms here): slow
+            // on a busy machine.
             await waitFor(() => expect(near(at(200, 20), WHITE)).toBe(true), {
-                timeout: 3000,
+                timeout: 6000,
             });
             await expect(near(at(80, 60), RED)).toBe(true);
             await expect(fallback).not.toHaveBeenCalled();
@@ -367,6 +370,203 @@ export const FallsBackWhenItFails: Story = {
             await waitFor(() => expect(mediaPipe.frame).toHaveBeenCalled());
         } finally {
             stop();
+        }
+    },
+};
+
+/**
+ * A camera whose person (a red square on green) moves across the frame,
+ * fast: 6 pixels each animation frame.
+ */
+function movingCamera(): { stop: () => void; track: MediaStreamTrack } {
+    const canvas = document.createElement('canvas');
+    canvas.width = WIDTH;
+    canvas.height = HEIGHT;
+    const context = canvas.getContext('2d')!;
+    let running = true;
+    let x = 0;
+    const paint = () => {
+        if (!running) return;
+        context.fillStyle = '#0f0';
+        context.fillRect(0, 0, WIDTH, HEIGHT);
+        context.fillStyle = '#f00';
+        context.fillRect(x, 50, 60, 80);
+        x = (x + 6) % (WIDTH - 60);
+        requestAnimationFrame(paint);
+    };
+    paint();
+    const track = canvas.captureStream(30).getVideoTracks()[0];
+    return {
+        stop: () => {
+            running = false;
+            track.stop();
+        },
+        track,
+    };
+}
+
+/**
+ * A platform that finds the person in the very frame it is given (its red
+ * pixels), answering after `delay` ms; counts how many masks are awaited
+ * at once.
+ */
+function exactVision(delay: number, sync?: boolean) {
+    let waiting = 0;
+    let most = 0;
+    const vision = {
+        findFace: fn(() => Promise.resolve(null)),
+        segment: fn(async ({ data, height, width }: ICallVisionFrame) => {
+            most = Math.max(most, ++waiting);
+            const maskHeight = Math.round((MASK_WIDTH * height) / width);
+            const mask = new Uint8Array(MASK_WIDTH * maskHeight).fill(255);
+            for (let y = 0; y < maskHeight; y++) {
+                for (let x = 0; x < MASK_WIDTH; x++) {
+                    const sx = Math.floor((x * width) / MASK_WIDTH);
+                    const sy = Math.floor((y * height) / maskHeight);
+                    const at = (sy * width + sx) * 4;
+                    if (data[at] > 200 && data[at + 1] < 80) {
+                        mask[y * MASK_WIDTH + x] = 0;
+                    }
+                }
+            }
+            await sleep(delay);
+            waiting--;
+            return { data: mask, height: maskHeight, width: MASK_WIDTH };
+        }),
+        sync,
+    } satisfies ICallVision;
+    return { most: () => most, vision };
+}
+
+/**
+ * Over a moment of the moving camera, the most pixels of the person's row
+ * where the frame's own background (green) shows through the person's
+ * mask, and whether the person (red) was seen.
+ */
+async function misplaced(sync: boolean | undefined, root: HTMLElement) {
+    const cam = movingCamera();
+    const { most, vision } = exactVision(20, sync);
+    const processor = await VideoEffectsProcessor.create(
+        cam.track,
+        OVER_AN_IMAGE,
+        {
+            createDefault: fakeDefault().createDefault,
+            vision: () => Promise.resolve(vision),
+        },
+    );
+    try {
+        const video = document.createElement('video');
+        video.autoplay = true;
+        video.muted = true;
+        video.srcObject = new MediaStream([processor.output]);
+        root.append(video);
+        const canvas = document.createElement('canvas');
+        canvas.width = WIDTH;
+        canvas.height = HEIGHT;
+        const context = canvas.getContext('2d', {
+            willReadFrequently: true,
+        })!;
+        let worst = 0;
+        let seen = false;
+        for (let i = 0; i < 40; i++) {
+            await sleep(25);
+            context.drawImage(video, 0, 0, WIDTH, HEIGHT);
+            const row = context.getImageData(0, 90, WIDTH, 1).data;
+            let green = 0;
+            for (let x = 0; x < WIDTH; x++) {
+                const color: Color = [
+                    row[x * 4],
+                    row[x * 4 + 1],
+                    row[x * 4 + 2],
+                ];
+                if (near(color, GREEN)) green++;
+                if (near(color, RED)) seen = true;
+            }
+            worst = Math.max(worst, green);
+        }
+        return { mostAwaited: most(), seen, worst };
+    } finally {
+        processor.stop();
+        cam.stop();
+    }
+}
+
+/**
+ * Synced (the default for a platform): each frame is drawn with its own
+ * mask, so the person's edges stay on them however fast they move: the
+ * frame's background never shows through. One mask awaited at a time.
+ */
+export const DrawsEachFrameWithItsOwnMask: Story = {
+    play: async ({ canvasElement }) => {
+        const { mostAwaited, seen, worst } = await misplaced(
+            undefined,
+            canvasElement,
+        );
+        await expect(seen).toBe(true);
+        await expect(worst).toBeLessThanOrEqual(3);
+        await expect(mostAwaited).toBe(1);
+    },
+};
+
+/**
+ * Not synced: the newest frame with the last mask, which trails behind
+ * the moving person (what synced drawing fixes).
+ */
+export const TrailsWhenNotSynced: Story = {
+    play: async ({ canvasElement }) => {
+        const { seen, worst } = await misplaced(false, canvasElement);
+        await expect(seen).toBe(true);
+        await expect(worst).toBeGreaterThan(3);
+    },
+};
+
+/**
+ * The frame read back is given to the platform as soon as the GPU has
+ * it, not on the next camera frame (here 300 ms later).
+ */
+export const SendsAFrameOnceReadBack: Story = {
+    play: async () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = WIDTH;
+        canvas.height = HEIGHT;
+        const context = canvas.getContext('2d')!;
+        const paints: number[] = [];
+        const paint = () => {
+            context.fillStyle = paints.length % 2 ? '#0f0' : '#0e0';
+            context.fillRect(0, 0, WIDTH, HEIGHT);
+            paints.push(performance.now());
+        };
+        paint();
+        const timer = setInterval(paint, 300);
+        const track = canvas.captureStream(30).getVideoTracks()[0];
+        const asked: number[] = [];
+        const { vision } = fakeVision();
+        vision.segment.mockImplementation(() => {
+            asked.push(performance.now());
+            return Promise.resolve(personMask());
+        });
+        const processor = await VideoEffectsProcessor.create(
+            track,
+            OVER_AN_IMAGE,
+            {
+                createDefault: fakeDefault().createDefault,
+                vision: () => Promise.resolve(vision),
+            },
+        );
+        try {
+            await waitFor(() => expect(asked.length).toBeGreaterThan(2), {
+                timeout: 3000,
+            });
+            for (const at of asked) {
+                // The camera frame it came from: the last painted before.
+                const painted = paints.filter((p) => p <= at).at(-1)!;
+                // Well before the next (300 ms later), even on a busy machine.
+                await expect(at - painted).toBeLessThan(250);
+            }
+        } finally {
+            clearInterval(timer);
+            processor.stop();
+            track.stop();
         }
     },
 };

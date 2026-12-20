@@ -1,6 +1,13 @@
-import { keepLargeRegions } from '@busypeople/lib/media/mask';
+import {
+    keepLargeRegions,
+    MASK_FRAME_MS,
+    StickyStray,
+} from '@busypeople/lib/media/mask';
 
-/** How much of the previous frames' mask stays in each new one. */
+/**
+ * How much of the previous mask stays in a new one 33 ms later (less when
+ * later: raised to the power of how many 33 ms passed).
+ */
 const MASK_MEMORY = 0.6;
 /** Stray patches are looked for at most this often, in milliseconds. */
 const REGIONS_EVERY_MS = 100;
@@ -70,21 +77,46 @@ out vec4 color;
 // mask is how sure each pixel is background: the person is the rest.
 // Changing side takes a clear change, in above 0.75, out below 0.25:
 // unsure pixels (a chair's headrest) stay where they were.
+// How much of the previous mask stays: uStill per 33 ms where the picture
+// didn't change since the previous mask's frame (uLast), uMoving where it
+// did, raised to uExponent (the time since, in 33 ms); none for the first.
+// Never 0 after it: the hysteresis would go (flicker).
 const SMOOTH = `${HEAD}
 uniform sampler2D uMask;
 uniform sampler2D uPrevious;
-uniform float uMemory;
+uniform sampler2D uFrame;
+uniform sampler2D uLast;
+uniform float uFirst;
+uniform float uMotion;
+uniform float uStill;
+uniform float uMoving;
+uniform float uExponent;
 void main() {
     ivec2 at = ivec2(gl_FragCoord.xy);
     float person = 1.0 - texelFetch(uMask, at, 0).r;
     vec2 previous = texelFetch(uPrevious, at, 0).rg;
-    float value = mix(person, previous.r, uMemory);
-    float side = uMemory == 0.0 ? step(0.5, value)
+    float moved = 1.0;
+    if (uMotion > 0.5) {
+        vec3 change = abs(texture(uFrame, uv).rgb - texelFetch(uLast, at, 0).rgb);
+        moved = smoothstep(0.04, 0.12, max(change.r, max(change.g, change.b)));
+    }
+    float memory = uFirst > 0.5 ? 0.0
+        : max(pow(mix(uStill, uMoving, moved), uExponent), 0.0001);
+    float value = mix(person, previous.r, memory);
+    float side = memory == 0.0 ? step(0.5, value)
         : value > 0.75 ? 1.0
         : value < 0.25 ? 0.0
         : previous.g;
     color = vec4(value, side, 0.0, 1.0);
 }`;
+
+/**
+ * How much of the previous mask a new one keeps 33 ms later: one value, or
+ * by motion, more where the picture is still (steady accessories, no
+ * flicker), less where it moves (edges that follow). By motion needs the
+ * mask's own frame held (`sample`'s `hold`).
+ */
+export type MaskMemory = number | { moving: number; still: number };
 
 // The person's side, smaller: set where any of its pixels is.
 const REGIONS = `${HEAD}
@@ -188,7 +220,10 @@ void main() {
  *
  * A platform that finds the person itself gives its masks as bytes
  * (`updateBytes`), from a small copy of the frame read back without
- * waiting for the GPU (`sample`, then `takeSample` on a later frame).
+ * waiting for the GPU (`sample`, then `takeSample` once it's there). The
+ * frame read back may be held (`sample`'s `hold`), to be drawn with its own
+ * mask once it came (`drawHeld`) rather than the newest frame with an older
+ * mask.
  */
 export class CallCompositor {
     /** The GPU was reset: nothing can be drawn any more. */
@@ -207,10 +242,21 @@ export class CallCompositor {
     private blurs: [ITarget, ITarget] | null = null;
     // A mask given as bytes, uploaded here (`updateBytes`).
     private byteMask: null | WebGLTexture = null;
-    private readonly frame: WebGLTexture;
+    // The newest frame. Not readonly: swapped with `held` when one is held.
+    private frame: WebGLTexture;
     // `sample` sent this frame to the GPU already: `draw` uses it.
     private frameUploaded = false;
     private readonly gl: WebGL2RenderingContext;
+    // The frame read back and held for its mask, and its size; or, when
+    // none is held, a spare texture for the next.
+    private held: WebGLTexture;
+    private heldSize: null | { height: number; width: number } = null;
+    // The previous mask's frame at the mask's size, for the motion; whether
+    // it holds one yet.
+    private last: ITarget | null = null;
+    private lastFilled = false;
+    // When the last mask came, for the smoothing.
+    private lastMaskAt = 0;
     private masked = false;
     // The segmenter's mask may not be filterable: read as it is.
     private readonly nearest: WebGLSampler;
@@ -230,6 +276,8 @@ export class CallCompositor {
     private small: ITarget | null = null;
     // The mask so far, and the one before: each drawn from the other.
     private states: [ITarget, ITarget] | null = null;
+    // Which cells of the small copy are removed as stray, over the checks.
+    private sticky: null | StickyStray = null;
     private stray: null | WebGLTexture = null;
     private readonly vertices: WebGLVertexArrayObject;
 
@@ -251,6 +299,7 @@ export class CallCompositor {
             smooth: this.program(SMOOTH),
         };
         this.frame = this.texture();
+        this.held = this.texture();
         this.vertices = gl.createVertexArray();
         this.readBuffer = gl.createBuffer();
         this.sampleBuffer = gl.createBuffer();
@@ -269,6 +318,7 @@ export class CallCompositor {
         for (const target of this.blurs ?? []) this.free(target);
         this.blurs = null;
         gl.deleteTexture(this.frame);
+        gl.deleteTexture(this.held);
         gl.deleteTexture(this.background);
         gl.deleteVertexArray(this.vertices);
         gl.deleteBuffer(this.readBuffer);
@@ -288,41 +338,31 @@ export class CallCompositor {
         height: number,
         background: CompositorBackground,
     ) {
-        const { alpha, canvas } = this;
-        if (!alpha) return;
-        if (canvas.width !== width || canvas.height !== height) {
-            canvasSide('width').set!.call(canvas, width);
-            canvasSide('height').set!.call(canvas, height);
-        }
+        if (!this.alpha) return;
         this.enter(() => {
             if (!this.frameUploaded) this.upload(this.frame, video);
             this.frameUploaded = false;
-            let behind: WebGLTexture;
-            let cover = [1, 1];
-            if (background.kind === 'image') {
-                const { image } = background;
-                behind = this.imageTexture(image);
-                // Cropped to fill, like `cover`.
-                const ratio =
-                    width / height / (image.naturalWidth / image.naturalHeight);
-                cover = ratio > 1 ? [1, 1 / ratio] : [ratio, 1];
-            } else {
-                behind = this.blur(width, height, background.radius, alpha);
-            }
-            const feather = Math.max(1, height / 360);
-            this.pass(this.programs.compose, null, width, height, {
-                textures: {
-                    uAlpha: alpha.texture,
-                    uBackground: behind,
-                    uFrame: this.frame,
-                },
-                values: {
-                    uCover: cover,
-                    uFeather: [feather / width, feather / height],
-                    uFlip: [1],
-                },
-            });
+            this.compose(this.frame, width, height, background);
         });
+    }
+
+    /**
+     * Draws the person of the frame held by `sample` over the background,
+     * with the mask so far (its own, once it came), on `canvas`. Returns
+     * whether there was one to draw.
+     */
+    drawHeld(background: CompositorBackground): boolean {
+        const { heldSize } = this;
+        if (!this.alpha || !heldSize) return false;
+        this.enter(() =>
+            this.compose(
+                this.held,
+                heldSize.width,
+                heldSize.height,
+                background,
+            ),
+        );
+        return true;
     }
 
     /**
@@ -345,9 +385,14 @@ export class CallCompositor {
         gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
         const side = new Uint8Array(width * height);
         for (let i = 0; i < side.length; i++) side[i] = pixels[i * 4] ? 1 : 0;
-        const kept = keepLargeRegions(side, width);
+        // Sticky: a patch whose join to the person comes and goes between
+        // checks stays as it was, instead of switching with them.
+        if (this.sticky?.size !== side.length) {
+            this.sticky = new StickyStray(side.length);
+        }
+        const removed = this.sticky.update(side, keepLargeRegions(side, width));
         for (let i = 0; i < side.length; i++) {
-            pixels[i * 4] = side[i] && !kept[i] ? 255 : 0;
+            pixels[i * 4] = removed[i] ? 255 : 0;
         }
         this.enter(() => this.uploadStray(pixels, width, height));
     }
@@ -355,10 +400,18 @@ export class CallCompositor {
     /**
      * Sends the frame to the GPU (the next `draw` uses it), and asks for a
      * copy of it `width` by `height`, read back without waiting for the
-     * GPU: `takeSample` gives it on a later frame. Returns whether one was
-     * asked for: not while another is on its way.
+     * GPU: `takeSample` gives it once there. Returns whether one was asked
+     * for: not while another is on its way.
+     *
+     * @param hold - The frame's own size, to hold it for `drawHeld` (when
+     * a copy is asked for): it stays held until the next one.
      */
-    sample(video: TexImageSource, width: number, height: number): boolean {
+    sample(
+        video: TexImageSource,
+        width: number,
+        height: number,
+        hold?: { height: number; width: number },
+    ): boolean {
         const { gl } = this;
         const asking = !this.sampling;
         this.enter(() => {
@@ -384,6 +437,12 @@ export class CallCompositor {
             gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
             this.sampling = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
             gl.flush();
+            if (hold) {
+                // Kept as it is: the next frames go to the other texture.
+                [this.frame, this.held] = [this.held, this.frame];
+                this.heldSize = { height: hold.height, width: hold.width };
+                this.frameUploaded = false;
+            }
         });
         return asking;
     }
@@ -410,9 +469,29 @@ export class CallCompositor {
 
     /**
      * A new mask: how sure each pixel is background, as a texture of this
-     * context (first row on top), blended with the previous ones.
+     * context (first row on top), blended with the previous ones: as much
+     * as `memory` keeps 33 ms after the last (`MASK_MEMORY` by default; see
+     * `MaskMemory`), less the later it comes. `at`: when it came, on
+     * `performance.now()`'s clock (now by default).
      */
-    update(mask: WebGLTexture, width: number, height: number) {
+    update(
+        mask: WebGLTexture,
+        width: number,
+        height: number,
+        {
+            at = performance.now(),
+            memory = MASK_MEMORY,
+        }: { at?: number; memory?: MaskMemory } = {},
+    ) {
+        const first = !this.masked;
+        const exponent = Math.max(0, at - this.lastMaskAt) / MASK_FRAME_MS;
+        this.lastMaskAt = at;
+        // By motion: against the previous mask's frame, at the mask's size.
+        const held = typeof memory === 'object' && this.heldSize !== null;
+        const { moving, still } =
+            typeof memory === 'object'
+                ? memory
+                : { moving: memory, still: memory };
         this.enter(() => {
             if (
                 this.states?.[0].width !== width ||
@@ -430,13 +509,35 @@ export class CallCompositor {
                 );
                 this.stray = this.texture();
                 this.uploadStray(new Uint8Array(4), 1, 1);
+                this.last = this.target(width, height);
             }
             const [previous, next] = this.states;
+            const motion = held && this.lastFilled;
             this.pass(this.programs.smooth, next, width, height, {
                 raw: 'uMask',
-                textures: { uMask: mask, uPrevious: previous.texture },
-                values: { uMemory: [this.masked ? MASK_MEMORY : 0] },
+                textures: {
+                    uFrame: held ? this.held : mask,
+                    uLast: this.last!.texture,
+                    uMask: mask,
+                    uPrevious: previous.texture,
+                },
+                values: {
+                    uExponent: [exponent],
+                    uFirst: [first ? 1 : 0],
+                    uMotion: [motion ? 1 : 0],
+                    // No frame to compare yet: as if it moved.
+                    uMoving: [moving],
+                    uStill: [motion ? still : moving],
+                },
             });
+            if (held) {
+                // This frame, for the next mask's motion.
+                this.pass(this.programs.sample, this.last, width, height, {
+                    textures: { uFrame: this.held },
+                    values: { uTexel: [0, 0] },
+                });
+                this.lastFilled = true;
+            }
             this.states = [next, previous];
             this.masked = true;
             this.askRegions(next);
@@ -451,7 +552,12 @@ export class CallCompositor {
      * is background (255: sure), rows from the top. Uploaded, then as
      * `update`.
      */
-    updateBytes(mask: Uint8Array, width: number, height: number) {
+    updateBytes(
+        mask: Uint8Array,
+        width: number,
+        height: number,
+        options?: { at?: number; memory?: MaskMemory },
+    ) {
         const { gl } = this;
         this.enter(() => {
             this.byteMask ??= this.texture();
@@ -472,7 +578,7 @@ export class CallCompositor {
             );
             gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
         });
-        this.update(this.byteMask!, width, height);
+        this.update(this.byteMask!, width, height, options);
     }
 
     /**
@@ -501,6 +607,7 @@ export class CallCompositor {
 
     /** The frame without the person, blurred. */
     private blur(
+        frame: WebGLTexture,
         width: number,
         height: number,
         radius: number,
@@ -516,7 +623,7 @@ export class CallCompositor {
         }
         const [one, two] = this.blurs;
         this.pass(this.programs.cut, one, w, h, {
-            textures: { uAlpha: alpha.texture, uFrame: this.frame },
+            textures: { uAlpha: alpha.texture, uFrame: frame },
             values: { uTexel: [1 / w, 1 / h] },
         });
         const uSigma = [Math.max(1, radius / scale)];
@@ -529,6 +636,54 @@ export class CallCompositor {
             values: { uSigma, uStep: [0, 1 / h] },
         });
         return one.texture;
+    }
+
+    // The person of `frame` over the background, on the canvas.
+    private compose(
+        frame: WebGLTexture,
+        width: number,
+        height: number,
+        background: CompositorBackground,
+    ) {
+        const { alpha, canvas } = this;
+        if (!alpha) return;
+        if (canvas.width !== width || canvas.height !== height) {
+            canvasSide('width').set!.call(canvas, width);
+            canvasSide('height').set!.call(canvas, height);
+        }
+        {
+            let behind: WebGLTexture;
+            let cover = [1, 1];
+            if (background.kind === 'image') {
+                const { image } = background;
+                behind = this.imageTexture(image);
+                // Cropped to fill, like `cover`.
+                const ratio =
+                    width / height / (image.naturalWidth / image.naturalHeight);
+                cover = ratio > 1 ? [1, 1 / ratio] : [ratio, 1];
+            } else {
+                behind = this.blur(
+                    frame,
+                    width,
+                    height,
+                    background.radius,
+                    alpha,
+                );
+            }
+            const feather = Math.max(1, height / 360);
+            this.pass(this.programs.compose, null, width, height, {
+                textures: {
+                    uAlpha: alpha.texture,
+                    uBackground: behind,
+                    uFrame: frame,
+                },
+                values: {
+                    uCover: cover,
+                    uFeather: [feather / width, feather / height],
+                    uFlip: [1],
+                },
+            });
+        }
     }
 
     /**
@@ -555,7 +710,7 @@ export class CallCompositor {
             gl.bindVertexArray(null);
             gl.bindFramebuffer(gl.FRAMEBUFFER, null);
             gl.useProgram(null);
-            for (let unit = 2; unit >= 0; unit--) {
+            for (let unit = 3; unit >= 0; unit--) {
                 gl.activeTexture(gl.TEXTURE0 + unit);
                 gl.bindTexture(gl.TEXTURE_2D, null);
                 gl.bindSampler(unit, null);
@@ -576,11 +731,15 @@ export class CallCompositor {
         for (const target of this.states ?? []) this.free(target);
         this.free(this.alpha);
         this.free(this.regions);
+        this.free(this.last);
         gl.deleteTexture(this.stray);
         gl.deleteSync(this.reading);
         this.states = null;
         this.alpha = null;
         this.regions = null;
+        this.last = null;
+        this.lastFilled = false;
+        this.sticky = null;
         this.stray = null;
         this.reading = null;
         this.masked = false;
