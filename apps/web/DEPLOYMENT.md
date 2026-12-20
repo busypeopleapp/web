@@ -39,7 +39,7 @@ A missing or malformed value stops the container with a message saying which.
 
 ### What it serves
 
-- `/config.js`: the configuration above, written at start.
+- `/.well-known/busypeople.json`: the configuration above, written at start, with this image's version: `{"api_url":"https://api.example.com","app_domain":"example.com","version":"v1.2.3"}`. The app reads it when it starts, and other clients, such as the command line app, read it to find the API from any address of the app (the app domain, `admin.example.com` or a workspace). Never cached, readable from any origin. Clients rely on `api_url` and `app_domain` only: `version` may be missing. A proxy in front of several instances may answer this path itself, for each host it serves.
 - `/assets/*`: cached for a year (hashed names).
 - `/e2ee-vault.html`: the key vault the workspaces embed from the bare app domain; only the app domain's subdomains may frame it, and it answers the workspaces only (never `admin.example.com`).
 - `/healthz`: `ok`, for the health check.

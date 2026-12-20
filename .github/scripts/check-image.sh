@@ -11,7 +11,10 @@ get / && grep -q '<div id="root">' /tmp/body
 get /some/deep/link && grep -q '<div id="root">' /tmp/body
 grep -q "Content-Security-Policy: default-src 'self'" /tmp/headers
 grep -q "frame-ancestors 'none'" /tmp/headers
-get /config.js && grep -q "API_URL: 'https://api.example.com'" /tmp/body
+get /.well-known/busypeople.json && grep -q "{\"api_url\":\"https://api.example.com\",\"app_domain\":\"example.com\",\"version\":\"${VERSION}\"}" /tmp/body
+grep -q "Cache-Control: no-cache" /tmp/headers
+grep -qi "Content-Type: application/json" /tmp/headers
+grep -q "Access-Control-Allow-Origin: \*" /tmp/headers
 get /version.json && grep -q "\"version\":\"${VERSION}\"" /tmp/body
 grep -q "Cache-Control: no-cache" /tmp/headers
 get /e2ee-vault.html && grep -q 'frame-ancestors https://\*.example.com' /tmp/headers

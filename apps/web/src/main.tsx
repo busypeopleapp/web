@@ -13,6 +13,7 @@ import {
 } from '@busypeople/lib/mocks/oauth';
 import { installViaAppMock } from '@busypeople/lib/mocks/via-app';
 import { leaveBareDomain, onBareDomain } from '@busypeople/web/bare-domain';
+import { loadWebConfig, webConfig } from '@busypeople/web/config';
 import { webPlatform } from '@busypeople/web/web-platform';
 
 import { Logger } from 'tslog';
@@ -52,20 +53,32 @@ const oauthMock = import.meta.env.DEV
     ? localStorage.getItem(OAUTH_MOCK_STORAGE_KEY)
     : null;
 
-// The pages for people outside the workspace: their own app, without the
-// members' session. First: what follows may log the address, where their
-// link is.
-if (isGuestPath(window.location.pathname)) {
-    void import('@busypeople/web/guest-root').then(({ GuestRoot }) =>
-        createRoot(document.getElementById('root')!).render(
-            <GuestRoot logger={logger} />,
-        ),
-    );
-} else if (onBareDomain()) {
-    // The bare app domain serves no app any more: its visitors go elsewhere.
-    void leaveBareDomain(logger);
-} else {
-    renderApp();
+// The configuration first (where the API is, the app domain): everything
+// below needs it.
+loadWebConfig().then(start, (err: unknown) =>
+    getLogger('@busypeople/web/main:config', logger).error(
+        'configuration unavailable',
+        describe(err),
+    ),
+);
+
+function start() {
+    // The pages for people outside the workspace: their own app, without
+    // the members' session. First: what follows may log the address, where
+    // their link is.
+    if (isGuestPath(window.location.pathname)) {
+        void import('@busypeople/web/guest-root').then(({ GuestRoot }) =>
+            createRoot(document.getElementById('root')!).render(
+                <GuestRoot logger={logger} />,
+            ),
+        );
+    } else if (onBareDomain()) {
+        // The bare app domain serves no app any more: its visitors go
+        // elsewhere.
+        void leaveBareDomain(logger);
+    } else {
+        renderApp();
+    }
 }
 
 function installMocks(http: HTTPClient) {
@@ -80,11 +93,11 @@ function installMocks(http: HTTPClient) {
 function renderApp() {
     createRoot(document.getElementById('root')!).render(
         <AppRoot
-            client={webClientHeader(webPlatform.version)}
+            client={webClientHeader(webPlatform().version)}
             configureHTTP={oauthMock ? installMocks : undefined}
             logger={logger}
-            platform={webPlatform}
-            serverURL={window.__BUSYPEOPLE_CONFIG__.API_URL}
+            platform={webPlatform()}
+            serverURL={webConfig().apiURL}
         />,
     );
 }

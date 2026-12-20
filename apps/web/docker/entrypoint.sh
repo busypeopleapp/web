@@ -1,6 +1,8 @@
 #!/bin/sh
 # Configures the web app from the container's environment, then starts Caddy:
-# writes /config.js and the Content-Security-Policy the Caddyfile serves.
+# writes /.well-known/busypeople.json (the app's configuration, read by the
+# app and by other clients such as the command line app) and the
+# Content-Security-Policy the Caddyfile serves.
 #
 #   BUSYPEOPLE_API_URL         required, the API's origin: https://api.example.com
 #   BUSYPEOPLE_APP_DOMAIN      required, the app's domain, whose subdomains are
@@ -46,12 +48,14 @@ APP="https://$APP_DOMAIN"
 
 RUNTIME_DIR="${BUSYPEOPLE_RUNTIME_DIR:-/tmp/busypeople}"
 mkdir -p "$RUNTIME_DIR"
-cat >"$RUNTIME_DIR/config.js" <<CONFIG
-window.__BUSYPEOPLE_CONFIG__ = {
-    API_URL: '$API_URL',
-    APP_DOMAIN: '$APP_DOMAIN',
-};
-CONFIG
+# The app's configuration, the same on every host of the app: where the
+# API is, the app's domain, and the version of this app. The version is the
+# build's (/version.json), checked by the build already.
+APP_VERSION=$(sed -n 's/.*"version":"\([A-Za-z0-9._-]*\)".*/\1/p' /srv/version.json 2>/dev/null || true)
+mkdir -p "$RUNTIME_DIR/.well-known"
+cat >"$RUNTIME_DIR/.well-known/busypeople.json" <<DISCOVERY
+{"api_url":"$API_URL","app_domain":"$APP_DOMAIN","version":"${APP_VERSION:-dev}"}
+DISCOVERY
 
 # Scripts only from the app itself, and WebAssembly (the call effects).
 # Styles allow inline ones: the UI libraries inject <style> elements.

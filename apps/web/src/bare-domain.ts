@@ -4,6 +4,7 @@ import { createLoggedAxios } from '@busypeople/lib/http/logged-axios';
 import { getLogger } from '@busypeople/lib/logger/get';
 import { SettingsApi } from '@busypeople/server/client/api';
 import { Configuration as APIConfiguration } from '@busypeople/server/client/configuration';
+import { webConfig } from '@busypeople/web/config';
 import { webPlatform } from '@busypeople/web/web-platform';
 
 import type { Logger } from 'tslog';
@@ -15,7 +16,7 @@ import type { Logger } from 'tslog';
  * entry point) stays there.
  */
 export function onBareDomain(): boolean {
-    return webPlatform.host.kind === 'bare';
+    return webPlatform().host.kind === 'bare';
 }
 
 /**
@@ -26,11 +27,11 @@ export function onBareDomain(): boolean {
  */
 export async function leaveBareDomain(appLogger: Logger<unknown>) {
     const logger = getLogger('@busypeople/web/bare-domain', appLogger);
-    const { API_URL, APP_DOMAIN } = window.__BUSYPEOPLE_CONFIG__;
+    const { apiURL, appDomain } = webConfig();
     let target: null | string = null;
     try {
         const api = new SettingsApi(
-            new APIConfiguration({ basePath: API_URL.replace(/\/+$/, '') }),
+            new APIConfiguration({ basePath: apiURL.replace(/\/+$/, '') }),
             undefined,
             createLoggedAxios(logger),
         );
@@ -38,7 +39,7 @@ export async function leaveBareDomain(appLogger: Logger<unknown>) {
         const value = data.list.find(
             (s) => s.key === ROOT_REDIRECT_SETTING,
         )?.value;
-        target = rootRedirectTarget(value, APP_DOMAIN);
+        target = rootRedirectTarget(value, appDomain);
         if (!target) {
             logger.warn('root redirect unusable here', { value });
         }
@@ -48,7 +49,7 @@ export async function leaveBareDomain(appLogger: Logger<unknown>) {
         });
     }
     const { hash, pathname, search } = window.location;
-    target ??= webPlatform.instanceURL(`${pathname}${search}${hash}`);
+    target ??= webPlatform().instanceURL(`${pathname}${search}${hash}`);
     logger.info('leaving the bare app domain', { target });
     window.location.replace(target);
 }
