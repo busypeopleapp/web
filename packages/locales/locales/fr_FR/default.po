@@ -17,19 +17,19 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #: packages/app/src/layouts/admin-dashboard.tsx:47
-#: packages/app/src/layouts/dashboard.tsx:526
+#: packages/app/src/layouts/dashboard.tsx:527
 msgctxt "navigation"
 msgid "Settings"
 msgstr "Paramètres"
 
 #: packages/app/src/layouts/admin-dashboard.tsx:54
-#: packages/app/src/layouts/dashboard.tsx:533
+#: packages/app/src/layouts/dashboard.tsx:534
 msgctxt "navigation-utilities"
 msgid "Preferences"
 msgstr "Préférences"
 
 #: packages/app/src/layouts/admin-dashboard.tsx:67
-#: packages/app/src/layouts/dashboard.tsx:567
+#: packages/app/src/layouts/dashboard.tsx:568
 msgctxt "navigation-settings"
 msgid "Account"
 msgstr "Compte"
@@ -99,150 +99,150 @@ msgctxt "navigation-instance"
 msgid "Users"
 msgstr "Utilisateurs"
 
-#: packages/app/src/layouts/dashboard.tsx:364
+#: packages/app/src/layouts/dashboard.tsx:365
 msgctxt "navigation-workspace"
 msgid "More in this group"
 msgstr "Plus dans ce groupe"
 
-#: packages/app/src/layouts/dashboard.tsx:383
+#: packages/app/src/layouts/dashboard.tsx:384
 msgctxt "navigation-workspace"
 msgid "All projects"
 msgstr "Tous les projets"
 
-#: packages/app/src/layouts/dashboard.tsx:389
+#: packages/app/src/layouts/dashboard.tsx:390
 msgctxt "navigation-workspace"
 msgid "Project groups"
 msgstr "Groupes de projets"
 
-#: packages/app/src/layouts/dashboard.tsx:395
+#: packages/app/src/layouts/dashboard.tsx:396
 msgctxt "navigation-workspace"
 msgid "Create project"
 msgstr "Créer un projet"
 
-#: packages/app/src/layouts/dashboard.tsx:407
+#: packages/app/src/layouts/dashboard.tsx:408
 #: packages/app/src/layouts/palette/use-palette-host.tsx:787
 msgctxt "navigation-workspace"
 msgid "Projects"
 msgstr "Projets"
 
-#: packages/app/src/layouts/dashboard.tsx:415
+#: packages/app/src/layouts/dashboard.tsx:416
 msgctxt "navigation-workspace"
 msgid "Other projects"
 msgstr "Autres projets"
 
-#: packages/app/src/layouts/dashboard.tsx:419
+#: packages/app/src/layouts/dashboard.tsx:420
 msgctxt "navigation-workspace"
 msgid "My Projects"
 msgstr "Mes projets"
 
-#: packages/app/src/layouts/dashboard.tsx:439
+#: packages/app/src/layouts/dashboard.tsx:440
 msgctxt "navigation-workspace"
 msgid "Archived (%s)"
 msgstr "Archivés (%s)"
 
-#: packages/app/src/layouts/dashboard.tsx:454
-#: packages/app/src/layouts/dashboard.tsx:483
+#: packages/app/src/layouts/dashboard.tsx:455
+#: packages/app/src/layouts/dashboard.tsx:484
 msgctxt "navigation"
 msgid "Overview"
 msgstr "Vue d’ensemble"
 
-#: packages/app/src/layouts/dashboard.tsx:461
+#: packages/app/src/layouts/dashboard.tsx:462
 msgctxt "navigation"
 msgid "Home"
 msgstr "Accueil"
 
-#: packages/app/src/layouts/dashboard.tsx:473
+#: packages/app/src/layouts/dashboard.tsx:474
 msgctxt "navigation"
 msgid "Inbox"
 msgstr "Boîte de réception"
 
-#: packages/app/src/layouts/dashboard.tsx:480
+#: packages/app/src/layouts/dashboard.tsx:481
 msgctxt "navigation"
 msgid "My reminders"
 msgstr "Mes rappels"
 
-#: packages/app/src/layouts/dashboard.tsx:493
+#: packages/app/src/layouts/dashboard.tsx:494
 #: packages/app/src/layouts/palette/use-palette-host.tsx:410
 msgctxt "navigation-workspace"
 msgid "Documents"
 msgstr "Documents"
 
-#: packages/app/src/layouts/dashboard.tsx:543
+#: packages/app/src/layouts/dashboard.tsx:544
 msgctxt "navigation-settings"
 msgid "Encryption"
 msgstr "Chiffrement"
 
-#: packages/app/src/layouts/dashboard.tsx:548
+#: packages/app/src/layouts/dashboard.tsx:549
 msgctxt "navigation-settings"
 msgid "Calls"
 msgstr "Appels"
 
-#: packages/app/src/layouts/dashboard.tsx:558
+#: packages/app/src/layouts/dashboard.tsx:559
 msgctxt "navigation-settings"
 msgid "Connected apps"
 msgstr "Applications connectées"
 
-#: packages/app/src/layouts/dashboard.tsx:574
+#: packages/app/src/layouts/dashboard.tsx:575
 msgctxt "navigation-settings"
 msgid "Custom emoji"
 msgstr "Emoji personnalisés"
 
-#: packages/app/src/layouts/dashboard.tsx:577
+#: packages/app/src/layouts/dashboard.tsx:578
 msgctxt "navigation-settings"
 msgid "Workspace"
 msgstr "Espace de travail"
 
-#: packages/app/src/layouts/dashboard.tsx:599
+#: packages/app/src/layouts/dashboard.tsx:600
 msgctxt "navigation"
 msgid "Workspace"
 msgstr "Espace de travail"
 
-#: packages/app/src/layouts/dashboard.tsx:607
+#: packages/app/src/layouts/dashboard.tsx:608
 msgctxt "navigation-workspace-admin"
 msgid "Settings"
 msgstr "Réglages"
 
-#: packages/app/src/layouts/dashboard.tsx:616
+#: packages/app/src/layouts/dashboard.tsx:617
 msgctxt "navigation-workspace-admin"
 msgid "Members"
 msgstr "Membres"
 
-#: packages/app/src/layouts/dashboard.tsx:625
+#: packages/app/src/layouts/dashboard.tsx:626
 msgctxt "navigation-workspace-admin"
 msgid "External people"
 msgstr "Personnes externes"
 
-#: packages/app/src/layouts/dashboard.tsx:634
+#: packages/app/src/layouts/dashboard.tsx:635
 msgctxt "navigation-workspace-admin"
 msgid "Groups"
 msgstr "Groupes"
 
-#: packages/app/src/layouts/dashboard.tsx:643
+#: packages/app/src/layouts/dashboard.tsx:644
 msgctxt "navigation-workspace-admin"
 msgid "Integrations"
 msgstr "Intégrations"
 
-#: packages/app/src/layouts/dashboard.tsx:652
+#: packages/app/src/layouts/dashboard.tsx:653
 msgctxt "navigation-workspace-admin"
 msgid "Pages to read first"
 msgstr "À lire en premier"
 
-#: packages/app/src/layouts/dashboard.tsx:658
+#: packages/app/src/layouts/dashboard.tsx:659
 msgctxt "navigation-workspace-admin"
 msgid "Workspace"
 msgstr "Espace de travail"
 
-#: packages/app/src/layouts/dashboard.tsx:666
+#: packages/app/src/layouts/dashboard.tsx:667
 msgctxt "navigation-workspace-admin"
 msgid "Domains"
 msgstr "Domaines"
 
-#: packages/app/src/layouts/dashboard.tsx:675
+#: packages/app/src/layouts/dashboard.tsx:676
 msgctxt "navigation-workspace-admin"
 msgid "Identity providers"
 msgstr "Fournisseurs d’identité"
 
-#: packages/app/src/layouts/dashboard.tsx:681
+#: packages/app/src/layouts/dashboard.tsx:682
 msgctxt "navigation-workspace-admin"
 msgid "Sign-in"
 msgstr "Connexion"
@@ -416,7 +416,7 @@ msgstr "Vos espaces de travail"
 
 #: packages/app/src/pages/account/index.tsx:176
 #: packages/app/src/layouts/admin-dashboard.tsx:59
-#: packages/app/src/layouts/dashboard.tsx:538
+#: packages/app/src/layouts/dashboard.tsx:539
 msgctxt "navigation-settings"
 msgid "Security"
 msgstr "Sécurité"
@@ -3576,6 +3576,39 @@ msgstr "Changer le mot de passe"
 msgid "Set password"
 msgstr "Définir le mot de passe"
 
+#: packages/app/src/pages/common/preferences/app-links.tsx:32
+msgctxt "open links in the app"
+msgid "Ask"
+msgstr "Demander"
+
+#: packages/app/src/pages/common/preferences/app-links.tsx:33
+msgctxt "open links in the app"
+msgid "Always"
+msgstr "Toujours"
+
+#: packages/app/src/pages/common/preferences/app-links.tsx:34
+msgctxt "open links in the app"
+msgid "Never"
+msgstr "Jamais"
+
+#: packages/app/src/pages/common/preferences/app-links.tsx:38
+msgid "The BusyPeople app installed on this device."
+msgstr "L’application BusyPeople installée sur cet appareil."
+
+#: packages/app/src/pages/common/preferences/app-links.tsx:40
+#: packages/app/src/pages/common/preferences/index.tsx:61
+msgid "BusyPeople app"
+msgstr "Application BusyPeople"
+
+#: packages/app/src/pages/common/preferences/app-links.tsx:42
+#: packages/app/src/pages/common/preferences/app-links.tsx:44
+msgid "Open links in the BusyPeople app"
+msgstr "Ouvrir les liens dans l’application BusyPeople"
+
+#: packages/app/src/pages/common/preferences/app-links.tsx:66
+msgid "Pages of your workspaces opened from a link, in this browser."
+msgstr "Les pages de vos espaces de travail ouvertes depuis un lien, dans ce navigateur."
+
 #: packages/app/src/pages/common/preferences/appearance.tsx:122
 #: packages/app/src/pages/common/preferences/summary.tsx:66
 #: packages/app/src/layouts/palette/use-palette-host.tsx:585
@@ -3599,7 +3632,7 @@ msgid "How BusyPeople looks on this device."
 msgstr "L'apparence de BusyPeople sur cet appareil."
 
 #: packages/app/src/pages/common/preferences/appearance.tsx:131
-#: packages/app/src/pages/common/preferences/index.tsx:51
+#: packages/app/src/pages/common/preferences/index.tsx:55
 msgid "Appearance"
 msgstr "Apparence"
 
@@ -3656,7 +3689,7 @@ msgstr ""
 "Jamais pendant que vous êtes en ligne."
 
 #: packages/app/src/pages/common/preferences/emails.tsx:131
-#: packages/app/src/pages/common/preferences/index.tsx:56
+#: packages/app/src/pages/common/preferences/index.tsx:60
 msgid "Notification emails"
 msgstr "E-mails de notification"
 
@@ -3740,42 +3773,42 @@ msgid "To change them, ask a workspace admin."
 msgstr ""
 "Pour les modifier, demandez à un administrateur de l’espace de travail."
 
-#: packages/app/src/pages/common/preferences/index.tsx:37
+#: packages/app/src/pages/common/preferences/index.tsx:41
 msgid "How BusyPeople looks, speaks and reaches you."
 msgstr "L'apparence de BusyPeople, sa langue et comment il vous contacte."
 
-#: packages/app/src/pages/common/preferences/index.tsx:38
+#: packages/app/src/pages/common/preferences/index.tsx:42
 #: packages/app/src/pages/common/preferences/more.tsx:32
 msgid "Preferences"
 msgstr "Préférences"
 
-#: packages/app/src/pages/common/preferences/index.tsx:42
+#: packages/app/src/pages/common/preferences/index.tsx:46
 #: packages/app/src/pages/common/preferences/summary.tsx:72
 msgctxt "preferences-section"
 msgid "Summary"
 msgstr "Résumé"
 
-#: packages/app/src/pages/common/preferences/index.tsx:46
+#: packages/app/src/pages/common/preferences/index.tsx:50
 #: packages/app/src/pages/common/preferences/picture.tsx:49
 #: packages/app/src/pages/common/preferences/picture.tsx:87
 msgid "Your picture"
 msgstr "Votre photo"
 
-#: packages/app/src/pages/common/preferences/index.tsx:48
+#: packages/app/src/pages/common/preferences/index.tsx:52
 msgid "Your position"
 msgstr "Votre poste"
 
-#: packages/app/src/pages/common/preferences/index.tsx:52
+#: packages/app/src/pages/common/preferences/index.tsx:56
 #: packages/app/src/pages/common/preferences/region.tsx:84
 msgid "Language and region"
 msgstr "Langue et région"
 
-#: packages/app/src/pages/common/preferences/index.tsx:57
+#: packages/app/src/pages/common/preferences/index.tsx:62
 #: packages/app/src/pages/common/preferences/more.tsx:62
 msgid "More settings"
 msgstr "Autres réglages"
 
-#: packages/app/src/pages/common/preferences/index.tsx:64
+#: packages/app/src/pages/common/preferences/index.tsx:69
 #: packages/app/src/pages/common/erase-my-data/section.tsx:25
 msgctxt "preferences-section"
 msgid "Danger zone"
@@ -3932,7 +3965,7 @@ msgstr ""
 "Là où vous êtes connecté, dans chaque espace de travail. Déconnectez un "
 "appareil que vous ne reconnaissez pas."
 
-#: packages/app/src/pages/guest/call.tsx:59
+#: packages/app/src/pages/guest/call.tsx:66
 msgid "The call could not be loaded"
 msgstr "L’appel n’a pas pu être chargé"
 
@@ -8788,7 +8821,7 @@ msgid "Finish setting up"
 msgstr "Terminer la configuration"
 
 #: packages/app/src/pages/workspace/home/today.tsx:74
-#: packages/app/src/layouts/dashboard.tsx:564
+#: packages/app/src/layouts/dashboard.tsx:565
 msgid "Restart setup"
 msgstr "Recommencer la configuration"
 
@@ -9900,7 +9933,7 @@ msgstr ""
 "supprimer vos données."
 
 #: packages/app/src/pages/workspace/locked/locked.tsx:94
-#: packages/app/src/pages/common/preferences/index.tsx:61
+#: packages/app/src/pages/common/preferences/index.tsx:66
 #: packages/app/src/pages/common/exports/section.tsx:40
 #: packages/app/src/pages/common/exports/section.tsx:60
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:209
@@ -9921,7 +9954,7 @@ msgstr "Supprimer mes données de cet espace de travail"
 #: packages/app/src/pages/admin/users/inspector.tsx:774
 #: packages/app/src/pages/account/index.tsx:163
 #: packages/app/src/layouts/admin-dashboard.tsx:64
-#: packages/app/src/layouts/dashboard.tsx:553
+#: packages/app/src/layouts/dashboard.tsx:554
 msgctxt "navigation-settings"
 msgid "My exports"
 msgstr "Mes exports"
@@ -9934,7 +9967,7 @@ msgstr "Aller sur BusyPeople"
 #: packages/app/src/pages/workspace/locked/locked.tsx:127
 #: packages/app/src/pages/account/index.tsx:185
 #: packages/app/src/layouts/admin-dashboard.tsx:73
-#: packages/app/src/layouts/dashboard.tsx:584
+#: packages/app/src/layouts/dashboard.tsx:585
 #: packages/app/src/layouts/log-out-dialog.tsx:46
 msgid "Log out"
 msgstr "Se déconnecter"
@@ -13696,7 +13729,7 @@ msgstr "Ce qui a changé récemment dans votre équipe."
 
 #: packages/app/src/pages/workspace/pulse/pulse.tsx:70
 #: packages/app/src/pages/workspace/pulse/welcome-dialog.tsx:81
-#: packages/app/src/layouts/dashboard.tsx:466
+#: packages/app/src/layouts/dashboard.tsx:467
 msgctxt "navigation"
 msgid "Pulse"
 msgstr "Pulse"
@@ -17474,7 +17507,7 @@ msgstr "Rien reçu ? Vérifiez vos courriers indésirables."
 
 #: packages/ui/src/components/ui/guest-entry.tsx:367
 #: packages/app/src/pages/common/preferences/identity.tsx:126
-#: packages/app/src/pages/common/preferences/index.tsx:47
+#: packages/app/src/pages/common/preferences/index.tsx:51
 msgid "Your name"
 msgstr "Votre nom"
 
@@ -19146,7 +19179,7 @@ msgstr[1] "%s notifications non lues"
 #: packages/app/src/pages/common/preferences/device-notifications.tsx:20
 #: packages/app/src/pages/common/preferences/emails.tsx:154
 #: packages/app/src/pages/common/preferences/emails.tsx:159
-#: packages/app/src/pages/common/preferences/index.tsx:54
+#: packages/app/src/pages/common/preferences/index.tsx:58
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -19556,6 +19589,44 @@ msgstr ""
 #: packages/app/src/layouts/palette/use-palette-host.tsx:705
 msgid "On this page"
 msgstr "Sur cette page"
+
+#: packages/ui/src/components/ui/open-in-app-banner.tsx:33
+msgid "Open in the BusyPeople app"
+msgstr "Ouvrir dans l’application BusyPeople"
+
+#: packages/ui/src/components/ui/open-in-app-banner.tsx:59
+msgid "Open this page in the BusyPeople app?"
+msgstr "Ouvrir cette page dans l’application BusyPeople ?"
+
+#: packages/ui/src/components/ui/open-in-app-banner.tsx:64
+msgid "Open in the app"
+msgstr "Ouvrir dans l’application"
+
+#: packages/ui/src/components/ui/open-in-app-banner.tsx:69
+msgid "Always open in the app"
+msgstr "Toujours ouvrir dans l’application"
+
+#: packages/ui/src/components/ui/open-in-app-banner.tsx:72
+#: packages/ui/src/components/ui/open-in-app-banner.tsx:77
+#: packages/ui/src/components/ui/open-in-app-banner.tsx:79
+msgid "Not now"
+msgstr "Pas maintenant"
+
+#: packages/ui/src/components/ui/opened-in-app.tsx:51
+msgid "Opened in the BusyPeople app"
+msgstr "Ouverte dans l’application BusyPeople"
+
+#: packages/ui/src/components/ui/opened-in-app.tsx:53
+msgid "Nothing happened? The app may not be installed on this device any more."
+msgstr "Rien ne s’est passé ? L’application n’est peut-être plus installée sur cet appareil."
+
+#: packages/ui/src/components/ui/opened-in-app.tsx:62
+msgid "Continue in the browser"
+msgstr "Continuer dans le navigateur"
+
+#: packages/ui/src/components/ui/opened-in-app.tsx:65
+msgid "Don’t offer this again"
+msgstr "Ne plus le proposer"
 
 #: packages/ui/src/components/ui/outside-work-hours-dialog.tsx:48
 msgctxt "work-hours"
@@ -22452,7 +22523,7 @@ msgstr "Chargement…"
 msgid "No member found."
 msgstr "Aucun membre trouvé."
 
-#: packages/ui/src/hooks/calls/provider.tsx:338
+#: packages/ui/src/hooks/calls/provider.tsx:340
 #: packages/ui/src/components/ui/incoming-call.tsx:218
 msgid "Incoming call"
 msgstr "Appel entrant"
@@ -22501,7 +22572,7 @@ msgstr ""
 msgid "No microphone was found."
 msgstr "Aucun micro n’a été trouvé."
 
-#: packages/ui/src/hooks/collab/use-document.tsx:533
+#: packages/ui/src/hooks/collab/use-document.tsx:535
 msgid ""
 "The document was changed elsewhere: some of your latest changes could not be "
 "kept."

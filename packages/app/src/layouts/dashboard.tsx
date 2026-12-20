@@ -15,6 +15,7 @@ import { useStatusSection } from '@busypeople/app/layouts/use-status-section';
 import { useUpdateNotice } from '@busypeople/app/layouts/use-update-notice';
 import { useIsWorkspaceAdmin } from '@busypeople/app/layouts/use-workspace-admin';
 import { WorkspaceProviders } from '@busypeople/app/layouts/workspace-providers';
+import { useOpenInAppOffer } from '@busypeople/app/open-in-app/use-offer';
 import { useCalendarModule } from '@busypeople/app/pages/workspace/calendar/use-calendar-module';
 import { CallLayer } from '@busypeople/app/pages/workspace/chats/call-layer';
 import { useChatNames } from '@busypeople/app/pages/workspace/chats/use-chat-names';
@@ -688,6 +689,9 @@ const DashboardContent = ({
     useWorkspaceStateSync();
 
     // The command palette (⌘K): every module, the tools and settings too.
+    // A page opened from outside, the BusyPeople app installed here.
+    const openInApp = useOpenInAppOffer();
+
     const palette = usePaletteHost({
         canCreateProject,
         canCreateProjectGroup,
@@ -713,6 +717,7 @@ const DashboardContent = ({
                 onModuleSelect={palette.onModuleSelect}
                 onSearch={palette.onSearch}
             >
+                {openInApp.banner}
                 <ReadOnlyBanner />
                 {/* Dates are built in the user's time zone: rebuilt on change. */}
                 <MyProjectsContext.Provider value={myProjects}>
@@ -729,6 +734,7 @@ const DashboardContent = ({
             />
             <LogOutDialog open={loggingOut} onOpenChange={setLoggingOut} />
             {palette.element}
+            {openInApp.opened}
         </PaletteContext.Provider>
     );
 };
