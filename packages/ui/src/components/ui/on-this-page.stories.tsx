@@ -61,3 +61,34 @@ export const JumpsAndMarks: Story = {
         );
     },
 };
+
+/**
+ * Opened on a section (`#otp-emails` in the address): it's scrolled to and
+ * marked, without a click.
+ */
+export const OpensOnTheAddressSection: Story = {
+    beforeEach: () => {
+        const url = new URL(window.location.href);
+        window.history.replaceState(
+            null,
+            '',
+            `${url.pathname}${url.search}#otp-emails`,
+        );
+        return () => {
+            window.history.replaceState(
+                null,
+                '',
+                `${url.pathname}${url.search}`,
+            );
+        };
+    },
+    play: async ({ canvas, canvasElement }) => {
+        const target = canvasElement.querySelector('#otp-emails');
+        await waitFor(() =>
+            expect(target?.getBoundingClientRect().top).toBeLessThan(200),
+        );
+        await expect(
+            canvas.getByRole('link', { name: 'Notification emails' }),
+        ).toHaveAttribute('aria-current', 'location');
+    },
+};

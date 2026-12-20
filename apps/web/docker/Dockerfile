@@ -29,13 +29,13 @@ RUN apk add --no-cache ca-certificates mailcap \
 COPY --from=caddy /usr/bin/caddy /usr/bin/caddy
 COPY docker/Caddyfile /etc/caddy/Caddyfile
 COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/entrypoint.sh
-# Owned by root: the server can read the site, not change it. The default
-# config.js is left out, written at start instead.
+# Owned by root: the server can read the site, not change it. The build's
+# .well-known/busypeople.json is left out, written at start instead.
 COPY --chmod=a+rX dist/ /srv/
-RUN rm -f /srv/config.js
+RUN rm -f /srv/.well-known/busypeople.json
 
 USER busypeople
-# Caddy's own files and config.js: under /tmp, a tmpfs when the container
+# Caddy's own files and busypeople.json: under /tmp, a tmpfs when the container
 # runs read-only.
 ENV XDG_CONFIG_HOME=/tmp/caddy/config \
     XDG_DATA_HOME=/tmp/caddy/data \

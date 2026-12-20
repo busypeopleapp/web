@@ -201,12 +201,13 @@ Every package of `packages/` is public on npm under `@busypeople/` (`@busypeople
 
 ## Configuration
 
-The app reads `window.__BUSYPEOPLE_CONFIG__`, set by [`apps/web/public/config.js`](apps/web/public/config.js). The Docker image writes that file when the container starts, from environment variables, so a deployment needs no rebuild (see [Deploying the web app](apps/web/DEPLOYMENT.md)). In development, the variables below override it (see [Local HTTPS](#local-https)).
+The app reads its configuration at start from `/.well-known/busypeople.json`, on whatever host it is served from: `{"api_url":"https://api.example.com","app_domain":"example.com","version":"v1.2.3"}`. Other clients, such as the command line app, read the same file to find the API from any address of the app. The Docker image writes it when the container starts, from environment variables, so a deployment needs no rebuild (see [Deploying the web app](apps/web/DEPLOYMENT.md)). In development and in `pnpm build`, Vite serves and writes it from the same variables (see [Local HTTPS](#local-https)):
 
-| Key          | Env override             | Description        |
-| ------------ | ------------------------ | ------------------ |
-| `APP_DOMAIN` | `BUSYPEOPLE_APP_DOMAIN`  | Application domain |
-| `API_URL`    | `BUSYPEOPLE_API_URL`     | API base URL       |
+| Field        | Variable                | Default                      | Description        |
+| ------------ | ----------------------- | ---------------------------- | ------------------ |
+| `app_domain` | `BUSYPEOPLE_APP_DOMAIN` | `busypeople.app`             | Application domain |
+| `api_url`    | `BUSYPEOPLE_API_URL`    | `https://api.busypeople.app` | API base URL       |
+| `version`    | `BUSYPEOPLE_VERSION`    | `dev`                        | The app's version  |
 
 ## License
 

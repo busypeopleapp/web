@@ -152,7 +152,7 @@ export function parseConfig(
             value = written;
         }
         if (setting.sensitive && value === MASK) return;
-        const detail = settingValueError(setting.type, value);
+        const detail = settingValueError(setting, value);
         if (detail !== undefined) {
             problems.push({ detail, key, kind: 'invalid', line });
             return;

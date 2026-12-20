@@ -6,10 +6,14 @@ import usePlatform from '@busypeople/app/platform/use';
 import { AppAuthorize } from '@busypeople/ui/components/app-authorize';
 
 /**
- * Where the desktop or mobile app sends the user to sign in, in their browser
+ * Where a desktop, mobile or command line app sends the user to sign in,
+ * in their browser
  * (`/app/authorize?code_challenge=…&code_challenge_method=S256&redirect_uri=…&state=…`),
- * outside the workspace's chrome. Signed out, the login form shows on this
- * URL, with every sign-in method of the workspace, and the page follows.
+ * outside the workspace's chrome: in a workspace, or on the admin host for
+ * instance admins. Signed out, the login form shows on this URL, with
+ * every sign-in method, and the page follows. Out of band
+ * (`redirect_uri=urn:ietf:wg:oauth:2.0:oob`), the page shows the code for
+ * the user to type in the app.
  */
 const AppAuthorizePage = () => {
     const [params] = useSearchParams();

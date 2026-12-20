@@ -19,6 +19,7 @@ import StorageProvider from '@busypeople/ui/hooks/storage/provider';
 import { ThemeProvider } from '@busypeople/ui/hooks/theme/provider';
 import { keepCallSetupApart } from '@busypeople/ui/lib/call-setup-storage';
 import { cn } from '@busypeople/ui/lib/utils';
+import { webConfig } from '@busypeople/web/config';
 import { webPlatform } from '@busypeople/web/web-platform';
 
 import type { Logger } from 'tslog';
@@ -80,14 +81,14 @@ export function GuestRoot({ logger }: { logger: Logger<unknown> }) {
         ]),
     );
     return (
-        <PlatformProvider platform={webPlatform}>
+        <PlatformProvider platform={webPlatform()}>
             <LoggerProvider logger={logger}>
                 <StorageProvider storer={storer}>
                     <I18NProvider>
                         <ThemeProvider>
                             <GuestsProvider
-                                client={webClientHeader(webPlatform.version)}
-                                serverURL={window.__BUSYPEOPLE_CONFIG__.API_URL}
+                                client={webClientHeader(webPlatform().version)}
+                                serverURL={webConfig().apiURL}
                             >
                                 <RouterProvider router={router} />
                             </GuestsProvider>

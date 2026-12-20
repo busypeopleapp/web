@@ -4,7 +4,11 @@
     "tasks": {
         "build": {
             "dependsOn": ["^build"],
-            "env": ["BUSYPEOPLE_VERSION"],
+            "env": [
+                "BUSYPEOPLE_API_URL",
+                "BUSYPEOPLE_APP_DOMAIN",
+                "BUSYPEOPLE_VERSION"
+            ],
             "outputs": ["dist/**"]
         },
         "transit": {

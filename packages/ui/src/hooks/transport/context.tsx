@@ -39,9 +39,10 @@ export interface ISessionSource {
     /** Asks the platform to refresh the session now. */
     refresh(): Promise<void>;
     /**
-     * Starts the sign-in in the system browser (`/app/authorize`); resolves
-     * once the browser is open, the session coming later through
-     * `subscribe`.
+     * Starts the sign-in in the system browser (`/app/authorize`, which
+     * hands it to desktop, mobile and command line apps, or shows the code
+     * out of band); resolves once the browser is open, the session coming
+     * later through `subscribe`.
      */
     signIn(): Promise<void>;
     /** Revokes the session on the server and forgets it. */

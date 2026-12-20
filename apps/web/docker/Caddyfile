@@ -33,10 +33,14 @@
 		respond "ok" 200
 	}
 
-	# Written at start from the environment (entrypoint.sh).
-	handle /config.js {
+	# The app's configuration, written at start from the environment
+	# (entrypoint.sh): read by the app, and by other clients (the command
+	# line app) to find the API from any host of the app. Public, so any
+	# origin may read it.
+	handle /.well-known/busypeople.json {
 		root * {$BUSYPEOPLE_RUNTIME_DIR}
 		header Cache-Control no-cache
+		header Access-Control-Allow-Origin *
 		file_server
 	}
 

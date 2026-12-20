@@ -2,6 +2,8 @@ import {
     formatQuota,
     intWithin,
     quotaLevel,
+    settingControl,
+    valueLabel,
 } from '@busypeople/app/pages/workspace/settings/format';
 
 import { describe, it } from 'vitest';
@@ -33,5 +35,34 @@ describe.concurrent('@busypeople/app/pages/workspace/settings/format', () => {
         expect(intWithin('4.5', 3, 50)).toBe(false);
         expect(intWithin('', 3, 50)).toBe(false);
         expect(intWithin('7', null, undefined)).toBe(true);
+    });
+
+    it.concurrent('picks the control the server describes', ({ expect }) => {
+        const values = [{ label: 'Français', value: 'fr_FR' }];
+        expect(settingControl({ kind: 'bool' })).toBe('switch');
+        expect(settingControl({ kind: 'string', values })).toBe('values');
+        // An empty list is no choice: a plain field.
+        expect(settingControl({ kind: 'string', values: [] })).toBe('input');
+        expect(settingControl({ format: 'timezone', kind: 'string' })).toBe(
+            'timezone',
+        );
+        expect(settingControl({ format: 'domains', kind: 'string' })).toBe(
+            'domains',
+        );
+        expect(settingControl({ format: 'other', kind: 'string' })).toBe(
+            'input',
+        );
+        expect(settingControl({ kind: 'int' })).toBe('input');
+    });
+
+    it.concurrent('reads a value by its label', ({ expect }) => {
+        const values = [
+            { label: 'Français', value: 'fr_FR' },
+            { value: 'en_US' },
+        ];
+        expect(valueLabel(values, 'fr_FR')).toBe('Français');
+        expect(valueLabel(values, 'en_US')).toBe('en_US');
+        expect(valueLabel(values, 'de_DE')).toBe('de_DE');
+        expect(valueLabel(undefined, 'x')).toBe('x');
     });
 });

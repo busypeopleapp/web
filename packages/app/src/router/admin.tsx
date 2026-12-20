@@ -2,7 +2,9 @@ import type { RouteObject } from 'react-router';
 import { Navigate } from 'react-router';
 
 import AdminDashboardLayoutRoute from '@busypeople/app/layouts/admin-dashboard';
+import SingleLayoutRoute from '@busypeople/app/layouts/single';
 import { lazy } from '@busypeople/app/router/lazy';
+import { cn } from '@busypeople/ui/lib/utils';
 
 export const adminRoutes: RouteObject[] = [
     {
@@ -96,6 +98,27 @@ export const adminRoutes: RouteObject[] = [
             },
         ],
         element: <AdminDashboardLayoutRoute />,
+    },
+    {
+        children: [
+            {
+                // An app's sign-in (desktop, mobile, command line): its
+                // session is outside any workspace, as the admin's here.
+                ...lazy(
+                    () => import('@busypeople/app/pages/common/app-authorize'),
+                ),
+                path: '/app/authorize',
+            },
+            {
+                // Where the app's loopback server sends the browser once it
+                // has its code.
+                ...lazy(
+                    () => import('@busypeople/app/pages/common/app-authorized'),
+                ),
+                path: '/app/authorized',
+            },
+        ],
+        element: <SingleLayoutRoute contentClassName={cn('bg-transparent')} />,
     },
     {
         element: <Navigate replace to="/" />,

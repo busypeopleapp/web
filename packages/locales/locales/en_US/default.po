@@ -671,35 +671,59 @@ msgstr ""
 msgid "Apply saves each changed setting, for every workspace at once."
 msgstr ""
 
-#: packages/app/src/pages/admin/settings/inspector.tsx:106
+#: packages/app/src/pages/admin/settings/display.ts:52
+msgid "A value from %s to %s."
+msgstr ""
+
+#: packages/app/src/pages/admin/settings/display.ts:54
+msgid "A value of at least %s."
+msgstr ""
+
+#: packages/app/src/pages/admin/settings/display.ts:55
+msgid "A value of at most %s."
+msgstr ""
+
+#: packages/app/src/pages/admin/settings/display.ts:56
+msgid "Pick one of the values offered."
+msgstr ""
+
+#: packages/app/src/pages/admin/settings/display.ts:64
+msgid "At least %s"
+msgstr ""
+
+#: packages/app/src/pages/admin/settings/display.ts:65
+msgid "At most %s"
+msgstr ""
+
+#: packages/app/src/pages/admin/settings/inspector.tsx:114
 msgid "An error occurred while loading the setting."
 msgstr ""
 
-#: packages/app/src/pages/admin/settings/inspector.tsx:178
+#: packages/app/src/pages/admin/settings/inspector.tsx:186
 msgid "Public"
 msgstr ""
 
-#: packages/app/src/pages/admin/settings/inspector.tsx:181
+#: packages/app/src/pages/admin/settings/inspector.tsx:189
 msgid "Sensitive"
 msgstr ""
 
-#: packages/app/src/pages/admin/settings/inspector.tsx:256
+#: packages/app/src/pages/admin/settings/inspector.tsx:266
 msgid "Reveal to change"
 msgstr ""
 
-#: packages/app/src/pages/admin/settings/inspector.tsx:304
+#: packages/app/src/pages/admin/settings/inspector.tsx:314
 msgid "Key"
 msgstr ""
 
-#: packages/app/src/pages/admin/settings/inspector.tsx:316
+#: packages/app/src/pages/admin/settings/inspector.tsx:326
 msgid "Type"
 msgstr ""
 
-#: packages/app/src/pages/admin/settings/inspector.tsx:329
+#: packages/app/src/pages/admin/settings/inspector.tsx:339
 msgid "Visible to"
 msgstr ""
 
-#: packages/app/src/pages/admin/settings/inspector.tsx:332
+#: packages/app/src/pages/admin/settings/inspector.tsx:342
 msgid "Instance admins"
 msgstr ""
 
@@ -810,7 +834,7 @@ msgid "Saved: type a new one to replace it"
 msgstr ""
 
 #: packages/app/src/pages/admin/sign-in/index.tsx:421
-#: packages/app/src/pages/admin/settings/inspector.tsx:247
+#: packages/app/src/pages/admin/settings/inspector.tsx:257
 msgid "Not set"
 msgstr ""
 
@@ -7869,7 +7893,7 @@ msgid "%s · from %s"
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/blocks.tsx:768
-#: packages/app/src/pages/admin/settings/inspector.tsx:332
+#: packages/app/src/pages/admin/settings/inspector.tsx:342
 msgid "Everyone"
 msgstr ""
 
@@ -13258,37 +13282,37 @@ msgid "How members sign in to the workspace."
 msgstr ""
 
 #: packages/app/src/pages/workspace/settings/index.tsx:178
-#: packages/app/src/pages/workspace/settings/index.tsx:277
+#: packages/app/src/pages/workspace/settings/index.tsx:273
 msgid "Sign-in methods"
 msgstr ""
 
 #: packages/app/src/pages/workspace/settings/index.tsx:211
-#: packages/app/src/pages/workspace/settings/inspector.tsx:281
+#: packages/app/src/pages/workspace/settings/inspector.tsx:278
 #: packages/app/src/pages/admin/sign-in/index.tsx:208
-#: packages/app/src/pages/admin/settings/display.ts:23
-#: packages/app/src/pages/admin/settings/setting-value.tsx:96
+#: packages/app/src/pages/admin/settings/display.ts:24
+#: packages/app/src/pages/admin/settings/setting-value.tsx:97
 msgid "On"
 msgstr ""
 
 #: packages/app/src/pages/workspace/settings/index.tsx:211
-#: packages/app/src/pages/workspace/settings/inspector.tsx:281
+#: packages/app/src/pages/workspace/settings/inspector.tsx:278
 #: packages/app/src/pages/admin/sign-in/index.tsx:208
-#: packages/app/src/pages/admin/settings/display.ts:23
-#: packages/app/src/pages/admin/settings/setting-value.tsx:96
+#: packages/app/src/pages/admin/settings/display.ts:24
+#: packages/app/src/pages/admin/settings/setting-value.tsx:97
 msgid "Off"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:232
+#: packages/app/src/pages/workspace/settings/index.tsx:228
 #: packages/app/src/pages/admin/settings.tsx:102
 msgid "An error occurred while loading settings."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:246
+#: packages/app/src/pages/workspace/settings/index.tsx:242
 msgid "Only workspace admins can change these settings."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:300
-#: packages/app/src/pages/workspace/settings/index.tsx:407
+#: packages/app/src/pages/workspace/settings/index.tsx:296
+#: packages/app/src/pages/workspace/settings/index.tsx:403
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:150
 #: packages/app/src/pages/workspace/chats/details/index.tsx:96
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:148
@@ -13298,126 +13322,126 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:318
+#: packages/app/src/pages/workspace/settings/index.tsx:314
 #: packages/app/src/pages/admin/settings/list-view.tsx:127
 msgid "Pick a setting to see and change it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:359
+#: packages/app/src/pages/workspace/settings/index.tsx:355
 #: packages/app/src/pages/admin/settings/list-view.tsx:166
 msgid "Search settings"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:361
+#: packages/app/src/pages/workspace/settings/index.tsx:357
 #: packages/app/src/pages/admin/settings/list-view.tsx:168
 msgid "Search by name, key or description…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:382
+#: packages/app/src/pages/workspace/settings/index.tsx:378
 #: packages/app/src/pages/admin/settings/list-view.tsx:189
 msgid "Modified only"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:392
+#: packages/app/src/pages/workspace/settings/index.tsx:388
 #: packages/app/src/pages/admin/settings/list-view.tsx:199
 msgid "%d setting"
 msgid_plural "%d settings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:512
-#: packages/app/src/pages/workspace/settings/index.tsx:614
-#: packages/app/src/pages/workspace/settings/inspector.tsx:665
-#: packages/app/src/pages/admin/settings/inspector.tsx:324
+#: packages/app/src/pages/workspace/settings/index.tsx:508
+#: packages/app/src/pages/workspace/settings/index.tsx:610
+#: packages/app/src/pages/workspace/settings/inspector.tsx:650
+#: packages/app/src/pages/admin/settings/inspector.tsx:334
 #: packages/app/src/pages/admin/settings/list-view.tsx:329
 msgid "Empty"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:641
+#: packages/app/src/pages/workspace/settings/index.tsx:637
 #: packages/app/src/pages/admin/settings/list-view.tsx:334
 msgid "Modified"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/index.tsx:667
+#: packages/app/src/pages/workspace/settings/index.tsx:663
 #: packages/app/src/pages/admin/settings/list-view.tsx:359
 msgid "No settings match."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:159
+#: packages/app/src/pages/workspace/settings/inspector.tsx:156
 msgid "A whole number from %s to %s."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:164
+#: packages/app/src/pages/workspace/settings/inspector.tsx:161
 msgid "A whole number."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:187
+#: packages/app/src/pages/workspace/settings/inspector.tsx:184
 msgid ""
 "Your plan doesn’t allow this. Ask your instance administrators to change it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:197
-#: packages/app/src/pages/admin/settings/inspector.tsx:126
+#: packages/app/src/pages/workspace/settings/inspector.tsx:194
+#: packages/app/src/pages/admin/settings/inspector.tsx:134
 msgid ""
 "Add a second factor of your own first (Settings, Security), then require one."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:205
-#: packages/app/src/pages/workspace/settings/inspector.tsx:455
+#: packages/app/src/pages/workspace/settings/inspector.tsx:202
+#: packages/app/src/pages/workspace/settings/inspector.tsx:440
 msgid ""
 "Sign in with one of the workspace’s identity providers before turning off "
 "passwords."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:213
+#: packages/app/src/pages/workspace/settings/inspector.tsx:210
 msgid "This change would lock you out of the workspace."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:227
+#: packages/app/src/pages/workspace/settings/inspector.tsx:224
 #: packages/app/src/pages/admin/sign-in/index.tsx:165
 #: packages/app/src/pages/admin/sign-in/index.tsx:400
 #: packages/app/src/pages/admin/settings/code-view.tsx:160
-#: packages/app/src/pages/admin/settings/inspector.tsx:134
+#: packages/app/src/pages/admin/settings/inspector.tsx:142
 msgid "An error occurred while saving the setting."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:434
+#: packages/app/src/pages/workspace/settings/inspector.tsx:419
 msgid ""
 "Off, they’re hidden everywhere, but not deleted: they come back when it’s "
 "turned on again."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:445
+#: packages/app/src/pages/workspace/settings/inspector.tsx:430
 msgid ""
 "Turned off on this instance: this setting stays off. Ask your instance "
 "administrators to turn it on."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:463
+#: packages/app/src/pages/workspace/settings/inspector.tsx:448
 msgid ""
 "Passwords come back on their own while none of the workspace’s identity "
 "providers can sign in."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:473
+#: packages/app/src/pages/workspace/settings/inspector.tsx:458
 msgid ""
 "%s isn’t included in your plan: this setting stays off. Ask your instance "
 "administrators to change it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:477
+#: packages/app/src/pages/workspace/settings/inspector.tsx:462
 msgid "Not included in your plan: this setting stays off."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:494
+#: packages/app/src/pages/workspace/settings/inspector.tsx:479
 msgid "Your plan allows up to %s."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:503
+#: packages/app/src/pages/workspace/settings/inspector.tsx:488
 msgid "From %s to %s."
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:525
+#: packages/app/src/pages/workspace/settings/inspector.tsx:510
 msgid ""
 "%d member can no longer sign in: their email address is outside these "
 "domains."
@@ -13427,41 +13451,41 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:563
-#: packages/app/src/pages/admin/settings/inspector.tsx:284
+#: packages/app/src/pages/workspace/settings/inspector.tsx:548
+#: packages/app/src/pages/admin/settings/inspector.tsx:294
 msgid "Use the default"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:577
+#: packages/app/src/pages/workspace/settings/inspector.tsx:562
 msgid "Save these domains?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:580
+#: packages/app/src/pages/workspace/settings/inspector.tsx:565
 msgid "%d member will no longer be able to sign in."
 msgid_plural "%d members will no longer be able to sign in."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:610
+#: packages/app/src/pages/workspace/settings/inspector.tsx:595
 msgid "Turn off signing in with %s?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:660
-#: packages/app/src/pages/admin/settings/inspector.tsx:319
+#: packages/app/src/pages/workspace/settings/inspector.tsx:645
+#: packages/app/src/pages/admin/settings/inspector.tsx:329
 msgctxt "setting"
 msgid "Default"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:671
+#: packages/app/src/pages/workspace/settings/inspector.tsx:656
 #: packages/app/src/pages/admin/users/inspector.tsx:1548
 #: packages/app/src/pages/admin/storages/inspector.tsx:467
-#: packages/app/src/pages/admin/settings/inspector.tsx:334
+#: packages/app/src/pages/admin/settings/inspector.tsx:344
 #: packages/app/src/pages/admin/plans/inspector.tsx:256
 msgid "Changed"
 msgstr ""
 
-#: packages/app/src/pages/workspace/settings/inspector.tsx:679
-#: packages/app/src/pages/admin/settings/inspector.tsx:342
+#: packages/app/src/pages/workspace/settings/inspector.tsx:664
+#: packages/app/src/pages/admin/settings/inspector.tsx:352
 msgid "Never: default value"
 msgstr ""
 
@@ -13704,7 +13728,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:238
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:454
-#: packages/ui/src/components/ui/app-authorize.tsx:170
+#: packages/ui/src/components/ui/app-authorize.tsx:302
 #: packages/ui/src/components/ui/call-guests.tsx:180
 #: packages/ui/src/components/ui/guest-entry.tsx:105
 #: packages/ui/src/components/ui/identity-providers.tsx:1260
@@ -13736,7 +13760,7 @@ msgstr ""
 #: packages/ui/src/components/ui/emoji-picker.tsx:144
 #: packages/ui/src/components/ui/reauth-dialog.tsx:208
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:416
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:368
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:363
 #: packages/app/src/pages/workspace/members/choice-picker.tsx:71
 msgid "Loading…"
 msgstr ""
@@ -13790,9 +13814,9 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:88
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:361
 #: packages/app/src/pages/workspace/settings/identity.tsx:183
-#: packages/app/src/pages/workspace/settings/inspector.tsx:553
-#: packages/app/src/pages/workspace/settings/inspector.tsx:589
-#: packages/app/src/pages/workspace/settings/inspector.tsx:623
+#: packages/app/src/pages/workspace/settings/inspector.tsx:538
+#: packages/app/src/pages/workspace/settings/inspector.tsx:574
+#: packages/app/src/pages/workspace/settings/inspector.tsx:608
 #: packages/app/src/pages/workspace/projects/statuses-card.tsx:842
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:1304
 #: packages/app/src/pages/workspace/projects/tasks/list.tsx:1790
@@ -13837,7 +13861,7 @@ msgstr ""
 #: packages/app/src/pages/admin/users/erase-data-dialog.tsx:80
 #: packages/app/src/pages/admin/users/export-data-dialog.tsx:59
 #: packages/app/src/pages/admin/storages/inspector.tsx:425
-#: packages/app/src/pages/admin/settings/inspector.tsx:274
+#: packages/app/src/pages/admin/settings/inspector.tsx:284
 #: packages/app/src/pages/admin/plans/inspector.tsx:288
 #: packages/app/src/layouts/log-out-dialog.tsx:39
 msgid "Cancel"
@@ -13894,7 +13918,7 @@ msgstr ""
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:459
 #: packages/ui/src/components/ui/dialog.tsx:123
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:98
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:156
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:142
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:221
 msgid "Close"
 msgstr ""
@@ -13903,57 +13927,92 @@ msgstr ""
 msgid "Start again"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:82
+#: packages/ui/src/components/ui/app-authorize.tsx:107
+msgid "This code has expired"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:108
+msgid "Start signing in again from the command line."
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:124
+msgid "Your sign-in code"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:126
+msgid "Type it in the terminal where you ran the command."
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:150
+msgid "Expires in %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:189
 #: packages/app/src/pages/guest/invalid-link.tsx:12
 msgid "This link isn’t valid"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:83
-msgid "Start signing in again from the BusyPeople app."
+#: packages/ui/src/components/ui/app-authorize.tsx:190
+msgid "Start signing in again from the app or the command line."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:121
+#: packages/ui/src/components/ui/app-authorize.tsx:196
+msgid "Not available here"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:197
+msgid ""
+"Only instance administrators can sign an app in from here. Open it from a "
+"workspace instead."
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:253
 msgid "Opening BusyPeople…"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:126
+#: packages/ui/src/components/ui/app-authorize.tsx:258
 msgid ""
 "You can close this tab once the app is open. Nothing happened? Open it again."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:134
+#: packages/ui/src/components/ui/app-authorize.tsx:266
 msgid "Open BusyPeople again"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:152
-msgid "Open the BusyPeople app"
+#: packages/ui/src/components/ui/app-authorize.tsx:284
+msgid "Sign in a BusyPeople app"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:155
+#: packages/ui/src/components/ui/app-authorize.tsx:287
 msgid "The app will be signed in to %s, as you."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:159
-msgid "The app will be signed in to this workspace, as you."
+#: packages/ui/src/components/ui/app-authorize.tsx:291
+msgid "The app will be signed in to the instance administration, as you."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:165
-msgid "Didn’t start this from the BusyPeople app? Close this page."
+#: packages/ui/src/components/ui/app-authorize.tsx:297
+msgid ""
+"Didn’t start this from a BusyPeople app or the command line? Close this page."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorize.tsx:176
+#: packages/ui/src/components/ui/app-authorize.tsx:308
+msgid "Show the code"
+msgstr ""
+
+#: packages/ui/src/components/ui/app-authorize.tsx:308
 msgid "Open BusyPeople"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorized.tsx:32
+#: packages/ui/src/components/ui/app-authorized.tsx:33
 msgid "You’re signed in to the app"
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorized.tsx:34
-msgid "BusyPeople is open on your computer."
+#: packages/ui/src/components/ui/app-authorized.tsx:35
+msgid "Go back to the app or the terminal to continue."
 msgstr ""
 
-#: packages/ui/src/components/ui/app-authorized.tsx:44
+#: packages/ui/src/components/ui/app-authorized.tsx:45
 #: packages/app/src/pages/anonymous/login/recover-2.tsx:35
 msgid "You can now close this window."
 msgstr ""
@@ -14804,7 +14863,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/chat-attachments.tsx:453
 #: packages/ui/src/components/ui/recovery-codes.tsx:94
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:538
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:573
 #: packages/app/src/pages/common/encryption/recovery-key-step.tsx:83
 msgid "Download"
 msgstr ""
@@ -15103,8 +15162,8 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:363
 #: packages/ui/src/components/ui/rich-text-editor-widget-dialog.tsx:381
 #: packages/app/src/pages/workspace/settings/identity.tsx:177
-#: packages/app/src/pages/workspace/settings/inspector.tsx:543
-#: packages/app/src/pages/workspace/settings/inspector.tsx:600
+#: packages/app/src/pages/workspace/settings/inspector.tsx:528
+#: packages/app/src/pages/workspace/settings/inspector.tsx:585
 #: packages/app/src/pages/workspace/projects/admin.tsx:418
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:673
 #: packages/app/src/pages/workspace/projects/statuses-card.tsx:383
@@ -15128,7 +15187,7 @@ msgstr ""
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:462
 #: packages/app/src/pages/admin/users/inspector.tsx:1212
 #: packages/app/src/pages/admin/storages/inspector.tsx:282
-#: packages/app/src/pages/admin/settings/inspector.tsx:262
+#: packages/app/src/pages/admin/settings/inspector.tsx:272
 #: packages/app/src/pages/admin/plans/inspector.tsx:220
 msgid "Save"
 msgstr ""
@@ -16073,7 +16132,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/document.tsx:201
 #: packages/ui/src/components/ui/document.tsx:219
-#: packages/app/src/pages/workspace/settings/index.tsx:230
+#: packages/app/src/pages/workspace/settings/index.tsx:226
 #: packages/app/src/pages/workspace/projects/activities.tsx:197
 #: packages/app/src/pages/workspace/projects/admin.tsx:406
 #: packages/app/src/pages/workspace/projects/create.tsx:242
@@ -16796,14 +16855,14 @@ msgid "%s could not be removed."
 msgstr ""
 
 #: packages/ui/src/components/ui/identity-providers.tsx:549
-#: packages/app/src/pages/workspace/settings/index.tsx:627
-#: packages/app/src/pages/workspace/settings/inspector.tsx:419
+#: packages/app/src/pages/workspace/settings/index.tsx:623
+#: packages/app/src/pages/workspace/settings/inspector.tsx:404
 msgid "Turned off on this instance"
 msgstr ""
 
 #: packages/ui/src/components/ui/identity-providers.tsx:550
-#: packages/app/src/pages/workspace/settings/index.tsx:630
-#: packages/app/src/pages/workspace/settings/inspector.tsx:420
+#: packages/app/src/pages/workspace/settings/index.tsx:626
+#: packages/app/src/pages/workspace/settings/inspector.tsx:405
 msgid "Not in your plan"
 msgstr ""
 
@@ -16960,14 +17019,14 @@ msgid "Turn off %s?"
 msgstr ""
 
 #: packages/ui/src/components/ui/identity-providers.tsx:828
-#: packages/app/src/pages/workspace/settings/inspector.tsx:616
+#: packages/app/src/pages/workspace/settings/inspector.tsx:601
 msgid ""
 "Members signed in with %s are signed out at their next request, and sign in "
 "another way."
 msgstr ""
 
 #: packages/ui/src/components/ui/identity-providers.tsx:845
-#: packages/app/src/pages/workspace/settings/inspector.tsx:633
+#: packages/app/src/pages/workspace/settings/inspector.tsx:618
 msgid "Turn off"
 msgstr ""
 
@@ -19660,45 +19719,50 @@ msgstr ""
 msgid "A page you can't open."
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:89
-msgid "View full size"
-msgstr ""
-
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:137
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:123
 #: packages/app/src/pages/workspace/emoji/add-dialog.tsx:264
 msgid "Image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:354
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:297
+msgid "View full size"
+msgstr ""
+
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:349
 msgid "You can't see this image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:359
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:354
 msgid "Image deleted"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:364
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:359
 msgid "Image unavailable"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:392
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:387
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:404
+msgid "Expand the image"
+msgstr ""
+
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:427
 msgid "Resize image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:423
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:458
 msgid ""
 "Drag or use arrow keys to resize, double-click to restore the original size"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:529
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:564
 msgid "You can't see this file"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:531
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:566
 msgid "File deleted"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:533
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:568
 msgid "Download failed"
 msgstr ""
 
@@ -21211,8 +21275,8 @@ msgstr ""
 #: packages/ui/src/components/ui/verified-domains.tsx:446
 #: packages/app/src/pages/workspace/settings/identity.tsx:158
 #: packages/app/src/pages/workspace/settings/identity.tsx:167
-#: packages/app/src/pages/workspace/settings/inspector.tsx:514
-#: packages/app/src/pages/admin/settings/inspector.tsx:209
+#: packages/app/src/pages/workspace/settings/inspector.tsx:499
+#: packages/app/src/pages/admin/settings/inspector.tsx:218
 msgid "Value"
 msgstr ""
 

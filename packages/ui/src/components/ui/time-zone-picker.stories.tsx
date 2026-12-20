@@ -41,6 +41,21 @@ export const SearchesByName: Story = {
     },
 };
 
+/** UTC is a zone of its own, found and picked like the others. */
+export const PicksUTC: Story = {
+    play: async ({ args, canvas, canvasElement }) => {
+        await userEvent.click(canvas.getByRole('button'));
+        const body = within(canvasElement.ownerDocument.body);
+        const search = await body.findByRole('combobox', {
+            name: 'Search time zones',
+        });
+        await userEvent.type(search, 'UTC');
+        const utc = await body.findByRole('option', { name: /^UTC$|· UTC$/ });
+        await userEvent.click(utc);
+        await expect(args.onValueChange).toHaveBeenCalledWith('UTC');
+    },
+};
+
 /** The keyboard: arrows through the matches, Enter picks. */
 export const Keyboard: Story = {
     play: async ({ args, canvas, canvasElement }) => {

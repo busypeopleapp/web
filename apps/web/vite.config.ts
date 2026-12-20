@@ -1,64 +1,52 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vite';
 
-/** The configuration's keys, by the environment variable overriding each. */
-const CONFIG_ENV: Record<string, string> = {
-    API_URL: 'BUSYPEOPLE_API_URL',
-    APP_DOMAIN: 'BUSYPEOPLE_APP_DOMAIN',
-};
-
 /**
- * `/config.js` (`public/config.js`) with the values of the environment
- * variables set, if any: served so in development, written so in the
- * build. Null when none is set (the file as it is).
+ * `/.well-known/busypeople.json`, the app's configuration: where the API
+ * is, and the domain whose subdomains are the workspaces. Taken from
+ * `BUSYPEOPLE_API_URL` and `BUSYPEOPLE_APP_DOMAIN` when they are set, these
+ * defaults otherwise, the API without a trailing slash. Other clients (the
+ * command line app) read it too.
  */
-function configOverride(): null | string {
-    const overrides: Record<string, string> = {};
-    for (const [key, envVar] of Object.entries(CONFIG_ENV)) {
-        const value = process.env[envVar];
-        if (value) overrides[key] = value;
-    }
-    if (Object.keys(overrides).length === 0) return null;
-    return `Object.assign(window.__BUSYPEOPLE_CONFIG__, ${JSON.stringify(overrides)});\n`;
+function discovery(version: string): string {
+    return `${JSON.stringify({
+        api_url: (
+            process.env.BUSYPEOPLE_API_URL || 'https://api.busypeople.app'
+        ).replace(/\/$/, ''),
+        app_domain: process.env.BUSYPEOPLE_APP_DOMAIN || 'busypeople.app',
+        version,
+    })}\n`;
 }
 
 /**
- * Overrides `window.__BUSYPEOPLE_CONFIG__` values with environment variables
- * when they are set, after the defaults of `public/config.js`. Deployed, the
- * container writes the file instead (see `docker/entrypoint.sh`).
+ * Serves `/.well-known/busypeople.json` in development, and writes it in
+ * the build. Deployed in the image, the container writes it at start
+ * instead, from its own environment (see `docker/entrypoint.sh`).
  */
-function configEnvOverrides(): Plugin {
-    let outDir = 'dist';
-    const defaults = () =>
-        readFileSync(
-            path.resolve(import.meta.dirname, 'public/config.js'),
-            'utf8',
-        );
+function discoveryFile(version: string): Plugin {
     return {
-        configResolved(config) {
-            outDir = path.resolve(config.root, config.build.outDir);
-        },
         configureServer(server) {
-            server.middlewares.use('/config.js', (_req, res, next) => {
-                const override = configOverride();
-                if (!override) return next();
-                res.setHeader('Content-Type', 'text/javascript');
-                res.end(defaults() + override);
-            });
-        },
-        name: 'busypeople-config-env',
-        writeBundle() {
-            const override = configOverride();
-            if (!override) return;
-            writeFileSync(
-                path.join(outDir, 'config.js'),
-                defaults() + override,
+            server.middlewares.use(
+                '/.well-known/busypeople.json',
+                (_req, res) => {
+                    res.setHeader('Content-Type', 'application/json');
+                    res.setHeader('Cache-Control', 'no-cache');
+                    res.setHeader('Access-Control-Allow-Origin', '*');
+                    res.end(discovery(version));
+                },
             );
         },
+        generateBundle() {
+            this.emitFile({
+                fileName: '.well-known/busypeople.json',
+                source: discovery(version),
+                type: 'asset',
+            });
+        },
+        name: 'busypeople-discovery',
     };
 }
 
@@ -114,7 +102,7 @@ export default defineConfig({
     plugins: [
         react(),
         tailwindcss(),
-        configEnvOverrides(),
+        discoveryFile(builtVersion()),
         versionFile(builtVersion()),
     ],
     resolve: {
