@@ -113,6 +113,25 @@ export const Statuses: Story = {
     ),
 };
 
+/** Away because idle on every device: the away dot, with its own label. */
+export const AwayWhenInactive: Story = {
+    play: async ({ canvas }) => {
+        presence.set([{ auto: true, status: 'away', user: 'u6' }]);
+        const dot = await canvas.findByRole('img', {
+            name: 'Away (inactive)',
+        });
+        await expect(dot).toBeVisible();
+        await expect(dot).toHaveAttribute('data-status', 'away');
+        await expect(dot).toHaveAttribute('data-auto', '');
+        // Chosen: the plain label.
+        presence.set([{ status: 'away', user: 'u6' }]);
+        await waitFor(() =>
+            expect(canvas.getByRole('img', { name: 'Away' })).toBeVisible(),
+        );
+    },
+    render: () => <PresenceDot user="u6" />,
+};
+
 /** An avatar shows the dot only when asked to. */
 export const OnAnAvatar: Story = {
     play: async ({ canvasElement }) => {

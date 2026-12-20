@@ -10,6 +10,7 @@ import {
     RealtimeUnavailableError,
     realtimeSocketURL,
 } from '@busypeople/lib/realtime/client';
+import { watchIdle } from '@busypeople/lib/realtime/idle';
 import {
     type IPresence,
     PresenceStore,
@@ -34,6 +35,11 @@ interface IRealtimeProviderProps {
      * stories). Throws `RealtimeUnavailableError` when realtime is off.
      */
     getTicket?: () => Promise<string>;
+    /**
+     * How long without input makes the user idle here, in ms; 5 minutes
+     * by default (for stories).
+     */
+    idleAfter?: number;
 }
 
 /**
@@ -46,6 +52,7 @@ export default function RealtimeProvider({
     children,
     createSocket,
     getTicket,
+    idleAfter,
 }: React.PropsWithChildren<IRealtimeProviderProps>) {
     const {
         ready,
@@ -53,7 +60,11 @@ export default function RealtimeProvider({
         serverURL,
         workspaces: workspacesAPI,
     } = useAPI();
-    const { createSocket: openSocket } = useTransport();
+    const {
+        createSocket: openSocket,
+        idleWhenHidden,
+        reportsIdle,
+    } = useTransport();
     const { appState } = useAppState();
     const { realtimeEnabled } = usePublicSettings();
     const { expire, session, signedIn, user } = useAuth();
@@ -172,6 +183,15 @@ export default function RealtimeProvider({
             socketURL: (ticket) => realtimeSocketURL(serverURL, ticket),
         });
         setClient(next);
+        // Idle in this tab (no input for a while): said to the server,
+        // which shows the user away once every device is. Unless the
+        // platform says it itself.
+        const stopIdle = reportsIdle
+            ? () => undefined
+            : watchIdle(appState, (idle) => next.setIdle(idle), {
+                  after: idleAfter,
+                  whenHidden: idleWhenHidden,
+              });
         next.start();
 
         // Activity (a key, a touch) keeps the user online.
@@ -184,6 +204,7 @@ export default function RealtimeProvider({
         });
 
         return () => {
+            stopIdle();
             stopActivity();
             stopListening();
             next.stop();
@@ -195,11 +216,14 @@ export default function RealtimeProvider({
         createSocket,
         frameListeners,
         getTicket,
+        idleAfter,
+        idleWhenHidden,
         logger,
         openSocket,
         presence,
         ready,
         realtimeEnabled,
+        reportsIdle,
         serverURL,
         connection,
         watched,

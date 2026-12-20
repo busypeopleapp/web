@@ -1,4 +1,4 @@
-import { PresenceStore } from '@busypeople/lib/realtime/presence';
+import { chosenStatus, PresenceStore } from '@busypeople/lib/realtime/presence';
 
 import { describe, it } from 'vitest';
 
@@ -28,4 +28,22 @@ describe.concurrent('@busypeople/lib/realtime/presence', () => {
         expect(notified).toBe(1);
         expect(store.get('a')?.status).toBe('away');
     });
+
+    it.concurrent(
+        'keeps the chosen status under an automatic away',
+        ({ expect }) => {
+            expect(chosenStatus(undefined)).toBe('online');
+            expect(chosenStatus({ status: 'online', user: 'a' })).toBe(
+                'online',
+            );
+            expect(chosenStatus({ status: 'offline', user: 'a' })).toBe(
+                'online',
+            );
+            expect(chosenStatus({ status: 'away', user: 'a' })).toBe('away');
+            expect(chosenStatus({ status: 'dnd', user: 'a' })).toBe('dnd');
+            expect(
+                chosenStatus({ auto: true, status: 'away', user: 'a' }),
+            ).toBe('online');
+        },
+    );
 });

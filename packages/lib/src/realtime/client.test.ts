@@ -337,6 +337,64 @@ describe('@busypeople/lib/realtime/client', () => {
         expect(socket.sent.filter((f) => f.type !== 'ping')).toHaveLength(2);
     });
 
+    it('says once when the user is idle, and when back', async ({ expect }) => {
+        const { client, open } = setup();
+        client.start();
+        const socket = await open();
+        client.setIdle(true);
+        client.setIdle(true);
+        client.setIdle(false);
+        client.setIdle(false);
+        expect(socket.sent.filter((f) => f.type !== 'ping')).toEqual([
+            { type: 'presence.idle' },
+            { type: 'presence.active' },
+        ]);
+    });
+
+    it('says again it is idle on a new socket', async ({ expect }) => {
+        const { client, open, sockets } = setup();
+        client.start();
+        (await open()).serverClose(1001);
+        // Idle while away: said once the next socket opens.
+        client.setIdle(true);
+        await vi.advanceTimersByTimeAsync(1000);
+        const socket = await open();
+        expect(sockets).toHaveLength(2);
+        expect(socket.sent).toEqual([{ type: 'presence.idle' }]);
+        // Still idle, lost again: said on the next one too.
+        socket.serverClose(1001);
+        await vi.advanceTimersByTimeAsync(1000);
+        expect((await open()).sent).toEqual([{ type: 'presence.idle' }]);
+    });
+
+    it('says nothing on a new socket while active', async ({ expect }) => {
+        const { client, open } = setup();
+        client.start();
+        const first = await open();
+        client.setIdle(true);
+        client.setIdle(false);
+        first.serverClose(1001);
+        await vi.advanceTimersByTimeAsync(1000);
+        expect((await open()).sent).toEqual([]);
+    });
+
+    it('ignores a server that does not know idle frames', async ({
+        expect,
+    }) => {
+        const { client, frames, open } = setup();
+        client.start();
+        const socket = await open();
+        client.setIdle(true);
+        socket.receive({ data: { code: 'unknown_type' }, type: 'error' });
+        expect(frames).toEqual([]);
+        // Not sent again to that server.
+        client.setIdle(false);
+        expect(socket.sent).toEqual([{ type: 'presence.idle' }]);
+        // Other errors still come through.
+        socket.receive({ data: { code: 'invalid_frame' }, type: 'error' });
+        expect(frames).toHaveLength(1);
+    });
+
     it('logs connections at info and frames at trace, without contents', async ({
         expect,
     }) => {

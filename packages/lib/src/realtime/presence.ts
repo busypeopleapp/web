@@ -3,9 +3,28 @@ export type PresenceStatus = 'away' | 'dnd' | 'offline' | 'online';
 
 /** Someone's presence, as `GET /realtime/presence` and frames give it. */
 export interface IPresence {
+    /**
+     * Away on its own, the user being idle on every device, not by choice.
+     * Absent: false.
+     */
+    auto?: boolean;
     last_seen?: null | string;
     status: PresenceStatus;
     user: string;
+}
+
+/** A status the user may choose (`PUT /realtime/presence`). */
+export type ChosenStatus = 'away' | 'dnd' | 'online';
+
+/**
+ * The status the user chose, from their own presence: online unless they
+ * chose away or do not disturb. An automatic away (idle on every device)
+ * is not a choice: it lies over online, the only status it replaces.
+ */
+export function chosenStatus(presence: IPresence | undefined): ChosenStatus {
+    if (presence?.auto) return 'online';
+    const status = presence?.status;
+    return status === 'away' || status === 'dnd' ? status : 'online';
 }
 
 /**

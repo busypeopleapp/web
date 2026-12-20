@@ -53,6 +53,18 @@ function listen<T extends Event>(
     return () => target.removeEventListener(type, handler);
 }
 
+/** The page's inputs that make `activity`. */
+const INPUTS = [
+    'keydown',
+    'pointerdown',
+    'pointermove',
+    'touchstart',
+    'wheel',
+] as const;
+
+/** At most one `activity` per listener in this time, in ms. */
+const ACTIVITY_THROTTLE = 1_000;
+
 /** One function that stops each of `stops`. */
 function all(...stops: (() => void)[]): () => void {
     return () => {
@@ -79,11 +91,21 @@ function listenToPage(event: AppStateEvent, listener: () => void) {
             });
         case 'online':
             return listen(window, 'online', listener);
-        case 'activity':
+        case 'activity': {
+            // A moving pointer fires many times a second.
+            let last = -Infinity;
+            const throttled = () => {
+                const now = Date.now();
+                if (now - last < ACTIVITY_THROTTLE) return;
+                last = now;
+                listener();
+            };
             return all(
-                listen(window, 'keydown', listener, { passive: true }),
-                listen(window, 'pointerdown', listener, { passive: true }),
+                ...INPUTS.map((type) =>
+                    listen(window, type, throttled, { passive: true }),
+                ),
             );
+        }
         case 'leave':
             return listen(window, 'pagehide', listener);
     }
@@ -91,7 +113,9 @@ function listenToPage(event: AppStateEvent, listener: () => void) {
 
 /**
  * The page's own app state: its `visibilitychange`, `focus`, `resume`,
- * `pageshow`, `online`, `keydown`, `pointerdown` and `pagehide` events.
+ * `pageshow`, `online`, `pagehide` events, and its inputs (`keydown`,
+ * `pointerdown`, `pointermove`, `touchstart`, `wheel`) as `activity`, at
+ * most once a second.
  * Without the DOM's events, it hears nothing and says the app is shown and
  * focused.
  */

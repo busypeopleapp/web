@@ -62,7 +62,9 @@ export interface ISessionSource {
  * - `resume`: resumed after the system froze it;
  * - `restore`: restored from the back/forward cache;
  * - `online`: the network came back;
- * - `activity`: the user typed or touched it;
+ * - `activity`: the user typed, touched it or moved the pointer on it
+ *   (a platform may send it at most every few seconds; the page, once a
+ *   second);
  * - `leave`: it is going away (closed, navigated off).
  *
  * After `visible`, `resume`, `restore` and `online` the app may have been
@@ -119,6 +121,21 @@ export interface ITransport {
     appState?: IAppState;
     /** Opens the realtime socket; `new WebSocket(url)` by default. */
     createSocket?: (url: string) => IWebSocketLike;
+    /**
+     * Hidden makes the user idle at once (the mobile apps: their timers
+     * stop in the background, the 5 minutes may never end there). Unset,
+     * as for a page, a hidden tab is idle only after 5 minutes without
+     * input: the user may be in another window.
+     */
+    idleWhenHidden?: boolean;
+    /**
+     * The platform tells the server itself when the user is idle (the
+     * desktop app, from the system, on the sockets it holds): the page
+     * then never sends `presence.idle` and `presence.active`. Unset, the
+     * page tells it, from `appState`: idle after 5 minutes without
+     * `activity`, back at the next one or when `visible`.
+     */
+    reportsIdle?: boolean;
     /**
      * Where the end-to-end encryption secrets are kept; the key vault on
      * the app domain by default. The desktop app gives its own. Given once,

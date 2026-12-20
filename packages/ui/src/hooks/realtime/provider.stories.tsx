@@ -51,11 +51,19 @@ function createEnv(
     getTicket: () => Promise<string>,
     {
         appState,
+        idleAfter,
+        idleWhenHidden,
         realtimeEnabled = true,
+        reportsIdle,
     }: {
         /** The platform's app state; the page's events otherwise. */
         appState?: IAppState;
+        idleAfter?: number;
+        /** Hidden is idle at once (the mobile apps). */
+        idleWhenHidden?: boolean;
         realtimeEnabled?: boolean;
+        /** The platform says itself when the user is idle. */
+        reportsIdle?: boolean;
     } = {},
 ) {
     const sockets: FakeSocket[] = [];
@@ -74,7 +82,9 @@ function createEnv(
             }),
     } as unknown as RealtimeApi;
     const decorator = (Story: React.ComponentType) => (
-        <TransportContext.Provider value={{ appState }}>
+        <TransportContext.Provider
+            value={{ appState, idleWhenHidden, reportsIdle }}
+        >
             <APIContext.Provider
                 value={{
                     ...apiDefault,
@@ -112,6 +122,7 @@ function createEnv(
                             <RealtimeProvider
                                 createSocket={createSocket}
                                 getTicket={getTicket}
+                                idleAfter={idleAfter}
                             >
                                 <Story />
                             </RealtimeProvider>
@@ -386,5 +397,158 @@ export const TriesAgainWhenThePlatformSaysItIsBack: Story = {
         await tries(2);
         platform.emit('online');
         await tries(3);
+    },
+};
+
+// Idle after so long without input, in the stories below.
+const IDLE_AFTER = 300;
+
+/** The idle frames sent on a socket. */
+const idleFrames = (socket: FakeSocket | undefined) =>
+    (socket?.sent ?? [])
+        .map((frame) => frame.type)
+        .filter(
+            (type) => type === 'presence.idle' || type === 'presence.active',
+        );
+
+const idleApp = createAppState();
+const idle = createEnv(() => Promise.resolve('ticket'), {
+    appState: idleApp,
+    idleAfter: IDLE_AFTER,
+});
+
+/**
+ * Without input for a while, the tab says once that the user is idle;
+ * the first input says once they are back.
+ */
+export const SaysWhenIdle: Story = {
+    decorators: [idle.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        const socket = idle.sockets.at(-1);
+        await waitFor(() =>
+            expect(idleFrames(socket)).toEqual(['presence.idle']),
+        );
+        await new Promise((resolve) => setTimeout(resolve, IDLE_AFTER * 2));
+        await expect(idleFrames(socket)).toEqual(['presence.idle']);
+        idleApp.emit('activity');
+        idleApp.emit('activity');
+        await expect(idleFrames(socket)).toEqual([
+            'presence.idle',
+            'presence.active',
+        ]);
+    },
+};
+
+const hiddenApp = createAppState();
+const hidden = createEnv(() => Promise.resolve('ticket'), {
+    appState: hiddenApp,
+    idleAfter: IDLE_AFTER,
+});
+
+/** Hidden for a while, the tab is idle; shown again, it is back. */
+export const IdleWhileHidden: Story = {
+    decorators: [hidden.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        hiddenApp.set({ visible: false });
+        hiddenApp.emit('hidden');
+        const socket = hidden.sockets.at(-1);
+        await waitFor(() =>
+            expect(idleFrames(socket)).toEqual(['presence.idle']),
+        );
+        hiddenApp.set({ visible: true });
+        hiddenApp.emit('visible');
+        await waitFor(() =>
+            expect(idleFrames(socket)).toEqual([
+                'presence.idle',
+                'presence.active',
+            ]),
+        );
+    },
+};
+
+const reconnectApp = createAppState();
+const reconnect = createEnv(() => Promise.resolve('ticket'), {
+    appState: reconnectApp,
+    idleAfter: IDLE_AFTER,
+});
+
+/** A socket that opens while the tab is idle says it at once. */
+export const SaysIdleAgainAfterAReconnection: Story = {
+    decorators: [reconnect.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(idleFrames(reconnect.sockets.at(-1))).toEqual([
+                'presence.idle',
+            ]),
+        );
+        const first = reconnect.sockets.at(-1);
+        // Lost: the next socket, a second later, opens active.
+        first?.onclose?.({ code: 1006 });
+        await waitFor(() => expect(reconnect.sockets.at(-1)).not.toBe(first), {
+            timeout: 3000,
+        });
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        await expect(idleFrames(reconnect.sockets.at(-1))).toEqual([
+            'presence.idle',
+        ]);
+    },
+};
+
+const desktopApp = createAppState();
+const desktop = createEnv(() => Promise.resolve('ticket'), {
+    appState: desktopApp,
+    idleAfter: IDLE_AFTER,
+    reportsIdle: true,
+});
+
+/**
+ * The platform says itself when the user is idle (the desktop app, from
+ * the system): the page never does.
+ */
+export const LeavesIdleToThePlatform: Story = {
+    decorators: [desktop.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        await new Promise((resolve) => setTimeout(resolve, IDLE_AFTER * 2));
+        desktopApp.emit('activity');
+        await expect(idleFrames(desktop.sockets.at(-1))).toEqual([]);
+    },
+};
+
+// A mobile app, in the background when its client is made.
+const backgroundApp = createAppState({ visible: false });
+const background = createEnv(() => Promise.resolve('ticket'), {
+    appState: backgroundApp,
+    idleWhenHidden: true,
+});
+
+/**
+ * Hidden is idle at once on a mobile app, even for a client made in the
+ * background (a session refreshed there): its socket says it first.
+ */
+export const IdleWhenMadeInTheBackground: Story = {
+    decorators: [background.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('status').textContent).toBe('open'),
+        );
+        const socket = background.sockets.at(-1);
+        await expect(socket?.sent[0]).toEqual({ type: 'presence.idle' });
+        backgroundApp.set({ visible: true });
+        backgroundApp.emit('visible');
+        await expect(idleFrames(socket)).toEqual([
+            'presence.idle',
+            'presence.active',
+        ]);
     },
 };
