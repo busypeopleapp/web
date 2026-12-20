@@ -375,7 +375,7 @@ msgstr ""
 msgid "You can read and export its content, but not change it."
 msgstr ""
 
-#: packages/app/src/layouts/use-status-section.tsx:80
+#: packages/app/src/layouts/use-status-section.tsx:85
 msgctxt "navigation-settings"
 msgid "Status"
 msgstr ""
@@ -4637,7 +4637,7 @@ msgid "Read-only"
 msgstr ""
 
 #: packages/app/src/pages/workspace/chats/chat.tsx:234
-#: packages/app/src/pages/workspace/chats/chat.tsx:717
+#: packages/app/src/pages/workspace/chats/chat.tsx:718
 #: packages/app/src/pages/workspace/chats/directory.tsx:60
 #: packages/app/src/pages/workspace/chats/index.tsx:94
 #: packages/app/src/pages/workspace/chats/index.tsx:96
@@ -4648,115 +4648,115 @@ msgctxt "navigation"
 msgid "Chats"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:492
+#: packages/app/src/pages/workspace/chats/chat.tsx:493
 #: packages/app/src/pages/workspace/chats/verify-dialog.tsx:111
 msgid "Their identity changed"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:494
+#: packages/app/src/pages/workspace/chats/chat.tsx:495
 #: packages/app/src/pages/workspace/chats/verify-dialog.tsx:108
 #: packages/app/src/pages/workspace/chats/details/verified-badge.tsx:25
 msgid "Verified"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:495
+#: packages/app/src/pages/workspace/chats/chat.tsx:496
 msgid "Not verified"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:562
+#: packages/app/src/pages/workspace/chats/chat.tsx:563
 msgid "Joins the call in progress."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:570
+#: packages/app/src/pages/workspace/chats/chat.tsx:571
 msgid "Starts a call."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:576
+#: packages/app/src/pages/workspace/chats/chat.tsx:577
 msgid "Starts a video call."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:586
+#: packages/app/src/pages/workspace/chats/chat.tsx:587
 msgid "Shows the pinned messages."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:596
+#: packages/app/src/pages/workspace/chats/chat.tsx:597
 msgid "Compares safety codes, to check who they are."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:609
+#: packages/app/src/pages/workspace/chats/chat.tsx:610
 msgid "Shows the chat’s details, members and settings."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:622
+#: packages/app/src/pages/workspace/chats/chat.tsx:623
 msgid "Opens the task #%d."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:646
+#: packages/app/src/pages/workspace/chats/chat.tsx:647
 msgid "Open the task #%d"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:686
+#: packages/app/src/pages/workspace/chats/chat.tsx:687
 #: packages/app/src/pages/workspace/chats/verify-dialog.tsx:270
 #: packages/app/src/pages/workspace/chats/details/members-tab.tsx:246
 #: packages/app/src/pages/workspace/chats/details/members-tab.tsx:253
 msgid "Verify their identity"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:697
+#: packages/app/src/pages/workspace/chats/chat.tsx:698
 msgid "Details"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:727
+#: packages/app/src/pages/workspace/chats/chat.tsx:728
 msgid "Notes to self"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:730
+#: packages/app/src/pages/workspace/chats/chat.tsx:731
 msgid "Not end-to-end encrypted"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:752
+#: packages/app/src/pages/workspace/chats/chat.tsx:753
 msgid "This chat is not available"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:762
+#: packages/app/src/pages/workspace/chats/chat.tsx:763
 msgid "Chat not found"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:764
+#: packages/app/src/pages/workspace/chats/chat.tsx:765
 msgid "It may have been deleted, or you are not a member of it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:827
+#: packages/app/src/pages/workspace/chats/chat.tsx:828
 msgid "not end-to-end encrypted"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:855
+#: packages/app/src/pages/workspace/chats/chat.tsx:856
 msgid "This bot isn’t answering right now."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:871
+#: packages/app/src/pages/workspace/chats/chat.tsx:872
 msgid "Joining a chat you are not invited to is recorded in the workspace admin log."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:882
+#: packages/app/src/pages/workspace/chats/chat.tsx:883
 msgid "This chat is end-to-end encrypted: waiting for another member’s device to add yours, which happens when one of them is online."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:885
+#: packages/app/src/pages/workspace/chats/chat.tsx:886
 msgid "Waiting for an admin to add you to this chat."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:917
-#: packages/app/src/pages/workspace/chats/chat.tsx:963
+#: packages/app/src/pages/workspace/chats/chat.tsx:918
+#: packages/app/src/pages/workspace/chats/chat.tsx:964
 msgid "Thread"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:966
-#: packages/app/src/pages/workspace/chats/chat.tsx:968
+#: packages/app/src/pages/workspace/chats/chat.tsx:967
+#: packages/app/src/pages/workspace/chats/chat.tsx:969
 msgid "Close the thread"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:1004
+#: packages/app/src/pages/workspace/chats/chat.tsx:1005
 msgid "Join this chat to read its messages."
 msgstr ""
 
@@ -7581,7 +7581,7 @@ msgid "Open"
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/stay-in-touch.tsx:94
-#: packages/app/src/pages/workspace/chats/chat.tsx:517
+#: packages/app/src/pages/workspace/chats/chat.tsx:518
 #: packages/app/src/pages/workspace/chats/directory.tsx:87
 msgid "Failed to join the chat."
 msgstr ""
@@ -12226,7 +12226,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/list.tsx:78
 #: packages/app/src/pages/workspace/docs/header.tsx:33
 #: packages/app/src/pages/workspace/chats/chat.tsx:225
-#: packages/app/src/pages/workspace/chats/chat.tsx:713
+#: packages/app/src/pages/workspace/chats/chat.tsx:714
 #: packages/app/src/pages/workspace/chats/directory.tsx:56
 #: packages/app/src/pages/workspace/chats/index.tsx:93
 #: packages/app/src/pages/workspace/chats/search.tsx:181
@@ -12325,7 +12325,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/pulse/channels.tsx:111
 #: packages/app/src/pages/workspace/home/meet-team.tsx:312
 #: packages/app/src/pages/workspace/home/stay-in-touch.tsx:173
-#: packages/app/src/pages/workspace/chats/chat.tsx:733
+#: packages/app/src/pages/workspace/chats/chat.tsx:734
 #: packages/app/src/pages/workspace/chats/directory.tsx:177
 msgid "%d member"
 msgid_plural "%d members"
@@ -13171,7 +13171,7 @@ msgstr ""
 #: packages/ui/src/components/ui/emoji-picker.tsx:144
 #: packages/ui/src/components/ui/reauth-dialog.tsx:208
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:416
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:363
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:390
 #: packages/app/src/pages/workspace/members/choice-picker.tsx:71
 msgid "Loading…"
 msgstr ""
@@ -13328,7 +13328,7 @@ msgstr ""
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:459
 #: packages/ui/src/components/ui/dialog.tsx:123
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:98
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:142
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:148
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:221
 msgid "Close"
 msgstr ""
@@ -13893,7 +13893,7 @@ msgstr ""
 #: packages/ui/src/components/ui/chat-call.tsx:67
 #: packages/ui/src/components/ui/chat-message.tsx:564
 #: packages/ui/src/components/ui/event-call.tsx:72
-#: packages/app/src/pages/workspace/chats/chat.tsx:659
+#: packages/app/src/pages/workspace/chats/chat.tsx:660
 msgid "Call"
 msgstr ""
 
@@ -14035,8 +14035,8 @@ msgstr ""
 #: packages/ui/src/components/ui/call-setup-dialog.tsx:177
 #: packages/ui/src/components/ui/chat-call.tsx:143
 #: packages/app/src/pages/workspace/home/stay-in-touch.tsx:206
-#: packages/app/src/pages/workspace/chats/chat.tsx:651
-#: packages/app/src/pages/workspace/chats/chat.tsx:840
+#: packages/app/src/pages/workspace/chats/chat.tsx:652
+#: packages/app/src/pages/workspace/chats/chat.tsx:841
 #: packages/app/src/pages/workspace/chats/directory.tsx:196
 msgid "Join"
 msgstr ""
@@ -14261,7 +14261,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/chat-attachments.tsx:453
 #: packages/ui/src/components/ui/recovery-codes.tsx:94
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:573
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:609
 #: packages/app/src/pages/common/encryption/recovery-key-step.tsx:83
 msgid "Download"
 msgstr ""
@@ -14287,13 +14287,13 @@ msgid "This workspace is read-only."
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-call.tsx:45
-#: packages/app/src/pages/workspace/chats/chat.tsx:818
+#: packages/app/src/pages/workspace/chats/chat.tsx:819
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:117
 msgid "Video call in progress"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-call.tsx:46
-#: packages/app/src/pages/workspace/chats/chat.tsx:819
+#: packages/app/src/pages/workspace/chats/chat.tsx:820
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:118
 msgid "Call in progress"
 msgstr ""
@@ -14315,12 +14315,12 @@ msgid "Call ended after 12 hours"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-call.tsx:67
-#: packages/app/src/pages/workspace/chats/chat.tsx:666
+#: packages/app/src/pages/workspace/chats/chat.tsx:667
 msgid "Video call"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-call.tsx:72
-#: packages/app/src/pages/workspace/chats/chat.tsx:820
+#: packages/app/src/pages/workspace/chats/chat.tsx:821
 msgid "%d person"
 msgid_plural "%d people"
 msgstr[0] ""
@@ -14760,7 +14760,7 @@ msgid "The pinned messages could not be loaded."
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-pins.tsx:115
-#: packages/app/src/pages/workspace/chats/chat.tsx:676
+#: packages/app/src/pages/workspace/chats/chat.tsx:677
 msgid "Pinned messages"
 msgstr ""
 
@@ -15494,7 +15494,7 @@ msgid "Saving…"
 msgstr ""
 
 #: packages/ui/src/components/ui/document.tsx:120
-#: packages/app/src/pages/workspace/chats/chat.tsx:500
+#: packages/app/src/pages/workspace/chats/chat.tsx:501
 msgid "Offline"
 msgstr ""
 
@@ -17774,8 +17774,8 @@ msgstr ""
 msgid "The app will be told it can’t do what you left unchecked, and some of its features may not work."
 msgstr ""
 
-#: packages/ui/src/components/ui/on-this-page.tsx:74
-#: packages/ui/src/components/ui/on-this-page.tsx:94
+#: packages/ui/src/components/ui/on-this-page.tsx:114
+#: packages/ui/src/components/ui/on-this-page.tsx:134
 #: packages/app/src/layouts/palette/use-palette-host.tsx:705
 msgid "On this page"
 msgstr ""
@@ -18090,21 +18090,26 @@ msgstr ""
 msgid "Drop an image here, or click to choose one"
 msgstr ""
 
-#: packages/ui/src/components/ui/presence-dot.tsx:21
-#: packages/app/src/pages/workspace/chats/chat.tsx:498
-#: packages/app/src/layouts/use-status-section.tsx:68
-msgid "Away"
-msgstr ""
-
-#: packages/ui/src/components/ui/presence-dot.tsx:22
+#: packages/ui/src/components/ui/presence-dot.tsx:23
 #: packages/app/src/pages/workspace/chats/chat.tsx:499
-#: packages/app/src/layouts/use-status-section.tsx:69
-msgid "Do not disturb"
+msgid "Away (inactive)"
 msgstr ""
 
 #: packages/ui/src/components/ui/presence-dot.tsx:23
-#: packages/app/src/pages/workspace/chats/chat.tsx:501
-#: packages/app/src/layouts/use-status-section.tsx:70
+#: packages/app/src/pages/workspace/chats/chat.tsx:499
+#: packages/app/src/layouts/use-status-section.tsx:73
+msgid "Away"
+msgstr ""
+
+#: packages/ui/src/components/ui/presence-dot.tsx:24
+#: packages/app/src/pages/workspace/chats/chat.tsx:500
+#: packages/app/src/layouts/use-status-section.tsx:74
+msgid "Do not disturb"
+msgstr ""
+
+#: packages/ui/src/components/ui/presence-dot.tsx:25
+#: packages/app/src/pages/workspace/chats/chat.tsx:502
+#: packages/app/src/layouts/use-status-section.tsx:75
 msgid "Online"
 msgstr ""
 
@@ -18960,49 +18965,49 @@ msgstr ""
 msgid "A page you can't open."
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:123
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:129
 #: packages/app/src/pages/workspace/emoji/add-dialog.tsx:264
 msgid "Image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:297
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:324
 msgid "View full size"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:349
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:376
 msgid "You can't see this image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:354
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:381
 msgid "Image deleted"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:359
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:386
 msgid "Image unavailable"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:387
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:404
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:413
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:415
 msgid "Expand the image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:427
-msgid "Resize image"
-msgstr ""
-
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:458
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:456
 msgid "Drag or use arrow keys to resize, double-click to restore the original size"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:564
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:461
+msgid "Resize image"
+msgstr ""
+
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:600
 msgid "You can't see this file"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:566
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:602
 msgid "File deleted"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:568
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:604
 msgid "Download failed"
 msgstr ""
 

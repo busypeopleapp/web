@@ -478,7 +478,8 @@ const ChatPage = () => {
                 ),
             );
     };
-    const peerStatus = usePresence(peer ? [peer] : [])[peer ?? '']?.status;
+    const peerPresence = usePresence(peer ? [peer] : [])[peer ?? ''];
+    const peerStatus = peerPresence?.status;
     // Their identity, as the user checked it (encryption set up here).
     const [verifyRound, setVerifyRound] = React.useState(0);
     const safety = useSafetyCode(
@@ -495,7 +496,7 @@ const ChatPage = () => {
                 : __('Not verified');
     const presenceLabel = peerStatus
         ? {
-              away: __('Away'),
+              away: peerPresence?.auto ? __('Away (inactive)') : __('Away'),
               dnd: __('Do not disturb'),
               offline: __('Offline'),
               online: __('Online'),

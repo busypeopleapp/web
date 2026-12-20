@@ -9,16 +9,18 @@ interface IPresenceDotProps {
 }
 
 /**
- * Someone's presence as a dot: green when online, amber when away, red
- * when they don't want to be disturbed, nothing when offline or unknown
- * (realtime disabled). Said to screen readers and on hover.
+ * Someone's presence as a dot: green when online, amber when away (chosen,
+ * or idle on every device), red when they don't want to be disturbed,
+ * nothing when offline or unknown (realtime disabled). Said to screen
+ * readers and on hover.
  */
 function PresenceDot({ className, user }: IPresenceDotProps) {
     const { __ } = useI18N();
-    const status = usePresence([user])[user]?.status;
+    const presence = usePresence([user])[user];
+    const status = presence?.status;
     if (!status || status === 'offline') return null;
     const label = {
-        away: __('Away'),
+        away: presence.auto ? __('Away (inactive)') : __('Away'),
         dnd: __('Do not disturb'),
         online: __('Online'),
     }[status];
@@ -36,6 +38,7 @@ function PresenceDot({ className, user }: IPresenceDotProps) {
                 status === 'dnd' && 'bg-red-500',
                 className,
             )}
+            data-auto={presence.auto ? '' : undefined}
             data-slot="presence-dot"
             data-status={status}
             role="img"

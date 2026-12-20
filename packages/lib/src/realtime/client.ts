@@ -140,6 +140,14 @@ export class RealtimeClient {
     private connectingSince = 0;
     private connectTimer: ReturnType<typeof setTimeout> | null = null;
     private everOpened = false;
+    // Whether the user is idle here, as last told by `setIdle`.
+    private idle = false;
+    // An idle frame was sent on this socket: an `unknown_type` error may
+    // answer it.
+    private idleSent = false;
+    // The socket's server answered an idle frame with `unknown_type`: it
+    // predates them, they are no longer sent to it.
+    private idleUnknown = false;
     private lastHeartbeat = -Infinity;
     private lastSeen = 0;
     private readonly options: Required<
@@ -276,6 +284,18 @@ export class RealtimeClient {
         });
         if (sent) this.typing.set(key, now);
         return sent;
+    }
+
+    /**
+     * Tells the server whether the user is idle on this device
+     * (`presence.idle`) or back (`presence.active`), once for each change.
+     * A socket opens active: one that opens while idle says it at once.
+     * The server shows the user away once every socket of theirs is idle.
+     */
+    setIdle(idle: boolean) {
+        if (this.idle === idle) return;
+        this.idle = idle;
+        this.sendIdle();
     }
 
     /** Connects, unless already started. */
@@ -432,6 +452,20 @@ export class RealtimeClient {
         }
         this.options.logger.trace('frame received', describeFrame(frame));
         if (frame.type === 'pong') return;
+        if (
+            frame.type === 'error' &&
+            this.idleSent &&
+            (frame.data as { code?: unknown } | undefined)?.code ===
+                'unknown_type'
+        ) {
+            // A server from before idle frames: it keeps the socket open.
+            this.options.logger.debug(
+                'the server does not know idle frames, no longer sending them',
+            );
+            this.idleUnknown = true;
+            this.idleSent = false;
+            return;
+        }
         this.options.onFrame(frame);
     }
 
@@ -447,8 +481,12 @@ export class RealtimeClient {
             this.connectTimer = null;
             this.attempt = 0;
             this.lastSeen = Date.now();
+            this.idleSent = false;
+            this.idleUnknown = false;
             this.options.logger.info(reconnected ? 'reconnected' : 'connected');
             this.setStatus('open');
+            // A new socket is active.
+            if (this.idle) this.sendIdle();
             this.pingTimer = setInterval(
                 () => this.ping(run),
                 this.options.pingInterval,
@@ -498,6 +536,18 @@ export class RealtimeClient {
             delayMs: Math.round(delay),
         });
         this.retryTimer = setTimeout(() => this.connect(), delay);
+    }
+
+    // Tells the open socket whether the user is idle.
+    private sendIdle() {
+        if (this.idleUnknown) return;
+        if (
+            this.send({
+                type: this.idle ? 'presence.idle' : 'presence.active',
+            })
+        ) {
+            this.idleSent = true;
+        }
     }
 
     private setStatus(status: RealtimeStatus) {
