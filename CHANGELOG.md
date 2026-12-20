@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+<a name="unreleased"></a>
+
+## [Unreleased]
+
+### Feat
+
+#### lib
+- let a platform find the person and the face for the camera effects (#26) ([ee633e7](https://github.com/busypeopleapp/web/commit/ee633e77ef5b2f65bf627d2c7ed8b3b75967fd7c))
+
+#### ui
+- let a platform find the person and the face for the camera effects (#26) ([ee633e7](https://github.com/busypeopleapp/web/commit/ee633e77ef5b2f65bf627d2c7ed8b3b75967fd7c))
+
+
 <a name="v1.10.0"></a>
 
 ## [v1.10.0] - 2026-12-20
@@ -288,6 +301,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - restore the generated files into packages/ in CI (#1) ([31b4be9](https://github.com/busypeopleapp/web/commit/31b4be9f302809a621280a6c2c95fe447b160999))
 
 
+[Unreleased]: https://github.com/busypeopleapp/web/compare/v1.10.0...HEAD
 [v1.10.0]: https://github.com/busypeopleapp/web/compare/v1.9.0...v1.10.0
 [v1.9.0]: https://github.com/busypeopleapp/web/compare/v1.8.0...v1.9.0
 [v1.8.0]: https://github.com/busypeopleapp/web/compare/v1.7.0...v1.8.0
