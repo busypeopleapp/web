@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { useLocation } from 'react-router';
 
 import { WorkspaceRoot } from '@busypeople/app/app-root';
+import { CallLayer } from '@busypeople/app/pages/workspace/chats/call-layer';
 import type { IPlatform } from '@busypeople/app/platform/context';
 import type { HTTPAdapter } from '@busypeople/lib/http/logged-axios';
 import type { IWebSocketLike } from '@busypeople/lib/realtime/client';
@@ -26,6 +27,9 @@ import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const API = 'https://api.example.test';
+
+/** The sockets the made-up servers opened, the last one last. */
+const sockets: IWebSocketLike[] = [];
 
 /** A workspace of the made-up server, and its signed-in user. */
 interface IWorkspace {
@@ -83,14 +87,18 @@ function transport(
             statusText: '',
         });
     };
-    const createSocket = (): IWebSocketLike => ({
-        close: () => undefined,
-        onclose: null,
-        onerror: null,
-        onmessage: null,
-        onopen: null,
-        send: () => undefined,
-    });
+    const createSocket = (): IWebSocketLike => {
+        const socket: IWebSocketLike = {
+            close: () => undefined,
+            onclose: null,
+            onerror: null,
+            onmessage: null,
+            onopen: null,
+            send: () => undefined,
+        };
+        sockets.push(socket);
+        return socket;
+    };
     // The platform holds the session (the desktop app).
     const session: ISessionSource = {
         current: () =>
@@ -254,6 +262,7 @@ afterEach(() => {
     host?.remove();
     root = null;
     host = null;
+    sockets.length = 0;
 });
 
 describe('WorkspaceRoot', () => {
@@ -322,5 +331,89 @@ describe('WorkspaceRoot', () => {
         expect(shown.querySelector('[aria-label="globex"]')).toBeNull();
         expect(text('acme')).toContain('Acme as ada@example.test');
         expect(text('acme')).toContain('chatsreal');
+    });
+});
+
+/** The server tells a socket of a video call ringing for Ada. */
+function ringACall(socket: IWebSocketLike) {
+    socket.onopen?.({});
+    socket.onmessage?.({
+        data: JSON.stringify({
+            chat: 'c1',
+            data: {
+                data: {
+                    id: 'call-1',
+                    kind: 'video',
+                    participants: [],
+                    ring: true,
+                    started_at: new Date().toISOString(),
+                    started_by: 'u9',
+                },
+                type: 'call.started',
+            },
+            type: 'chat.event',
+            workspace: ACME.id,
+        }),
+    });
+}
+
+/**
+ * The incoming-call dialog of `CallLayer` in a `WorkspaceRoot`, once a call
+ * rings, and the workspace it says (null: none).
+ */
+async function ringing(severalWorkspaces?: boolean) {
+    host = document.createElement('div');
+    document.body.append(host);
+    root = createRoot(host);
+    const value = transport('active');
+    await act(async () => {
+        root!.render(
+            <WorkspaceRoot
+                platform={{ ...platform, severalWorkspaces }}
+                serverURL={API}
+                transport={value}
+            >
+                <CallLayer />
+            </WorkspaceRoot>,
+        );
+        await Promise.resolve();
+    });
+    const socket = await vi.waitFor(
+        () => {
+            const opened = sockets.at(-1);
+            if (!opened) throw new Error('no socket yet');
+            return opened;
+        },
+        { timeout: 5_000 },
+    );
+    // Told again until the providers follow the calls.
+    const dialog = await vi.waitFor(
+        () => {
+            act(() => ringACall(socket));
+            const found = document.body.querySelector<HTMLElement>(
+                '[data-slot="dialog-content"]',
+            );
+            if (!found) throw new Error('no incoming-call dialog');
+            return found;
+        },
+        { timeout: 5_000 },
+    );
+    expect(dialog.textContent).toContain('Incoming video call');
+    return dialog.querySelector('[data-slot="incoming-call-workspace"]');
+}
+
+describe('CallLayer', () => {
+    it('names the workspace of a call ringing when the window shows several', async () => {
+        const named = await ringing(true);
+        expect(named?.textContent).toContain('Acme');
+    });
+
+    it('names no workspace in a window of one', async () => {
+        expect(await ringing()).toBeNull();
+        act(() => root?.unmount());
+        host?.remove();
+        root = null;
+        sockets.length = 0;
+        expect(await ringing(false)).toBeNull();
     });
 });

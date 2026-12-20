@@ -6,6 +6,7 @@ import { Conversation } from '@busypeople/app/pages/workspace/chats/conversation
 import { useCallBackgrounds } from '@busypeople/app/pages/workspace/chats/use-call-backgrounds';
 import { useChatNames } from '@busypeople/app/pages/workspace/chats/use-chat-names';
 import { useChatPermissions } from '@busypeople/app/pages/workspace/chats/use-chat-permissions';
+import usePlatform from '@busypeople/app/platform/use';
 import { callGuests } from '@busypeople/lib/chats/calls';
 import {
     AlertDialog,
@@ -117,6 +118,7 @@ export function CallLayer({
     const chatPermissions = useChatPermissions();
     const { workspaces: workspacesAPI } = useAPI();
     const { workspace } = useWorkspace();
+    const { severalWorkspaces } = usePlatform();
     const { user } = useAuth();
     const workspaceId = workspace?.id ?? '';
     const { active, incoming } = calls;
@@ -301,6 +303,10 @@ export function CallLayer({
                 chatName={incomingChat ? name(incomingChat) : ''}
                 open={!!incoming}
                 video={incoming?.kind === 'video'}
+                // The window shows several workspaces: which one rings.
+                workspaceName={
+                    severalWorkspaces ? workspace?.name || undefined : undefined
+                }
                 onAnswer={(kind) => void calls.answer(kind)}
                 onDecline={() => void calls.decline()}
                 onDismiss={calls.dismiss}
