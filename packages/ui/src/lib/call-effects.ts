@@ -8,8 +8,17 @@ import {
 } from '@busypeople/lib/media/framing';
 import {
     CallCompositor,
+    type CompositorBackground,
     createSharedCanvas,
 } from '@busypeople/ui/lib/call-compositor';
+import {
+    type CallVisionLoader,
+    FACE_EVERY_MS,
+    type FaceListener,
+    type ICallFinder,
+    type IFinderNeeds,
+    PlatformFinder,
+} from '@busypeople/ui/lib/call-vision';
 
 import type { FaceDetector, ImageSegmenter } from '@mediapipe/tasks-vision';
 
@@ -29,8 +38,6 @@ export interface IVideoProcessing {
     centered: boolean;
 }
 
-/** How often the face is looked for, in milliseconds. */
-const FACE_EVERY_MS = 100;
 /** Without a face this long, the whole frame comes back. */
 const FACE_LOST_MS = 1_500;
 
@@ -137,195 +144,75 @@ export function canRunEffects(): boolean {
 }
 
 /**
- * A camera, processed: with a background, each frame is segmented (who is
- * the person) and drawn over a blurred copy of itself or an image; kept
- * centered, the face is found a few times a second and the frame cropped
- * and zoomed smoothly around it. The canvas's video is the `output` track,
- * sent in the camera's place. Switching camera or processing keeps the
- * same output track.
+ * MediaPipe in the page, behind `ICallFinder`: the default. Each frame is
+ * drawn small on a canvas; the segmenter reads it on the GPU, in the
+ * compositor's WebGL context, and the face detector a few times a second.
  */
-export class VideoEffectsProcessor {
-    /** The processed video, to send and show. */
-    readonly output: MediaStreamTrack;
+class MediaPipeFinder implements ICallFinder {
+    // Its masks are on the frame they're drawn over already.
+    readonly synced = false;
 
-    private readonly canvas = document.createElement('canvas');
-    // Draws the person over the background, on the segmenter's canvas.
-    private compositor: CallCompositor | null = null;
-    private readonly ctx: CanvasRenderingContext2D;
     private faceDetector: FaceDetector | null = null;
-    // When the face was last looked for, and last seen.
+    // When the face was last looked for.
     private faceLooked = -Infinity;
-    private faceSeen = -Infinity;
-    // What is shown now, and where it heads.
-    private framing: IFraming = FULL_FRAME;
-    private framingTarget: IFraming = FULL_FRAME;
-    private image: HTMLImageElement | null = null;
-    private input: MediaStreamTrack;
-    private lastTime = -1;
-    private processing: IVideoProcessing;
+    // Draws the person over the background, on the segmenter's canvas.
+    private own: CallCompositor | null = null;
     private running = true;
-    // The frame as the segmenter gets it, small.
+    // The frame as the models get it, small.
     private readonly segment = document.createElement('canvas');
     private readonly segmentCtx: CanvasRenderingContext2D;
     private segmenter: ImageSegmenter | null = null;
-    private readonly video = document.createElement('video');
 
-    private constructor(input: MediaStreamTrack, processing: IVideoProcessing) {
-        this.input = input;
-        this.processing = processing;
-        this.ctx = this.canvas.getContext('2d')!;
+    constructor(private readonly onFace: FaceListener) {
         this.segmentCtx = this.segment.getContext('2d', {
             willReadFrequently: false,
         })!;
-        const settings = input.getSettings();
-        this.resize(settings.width ?? 1280, settings.height ?? 720);
-        this.output = this.canvas.captureStream(FRAME_RATE).getVideoTracks()[0];
-        this.video.muted = true;
-        this.video.playsInline = true;
     }
 
-    /**
-     * A processor for a camera track, once what it needs is loaded (the
-     * segmenter, the face detector, the image). Rejects when it can't run
-     * here.
-     */
-    static async create(
-        input: MediaStreamTrack,
-        processing: IVideoProcessing,
-    ): Promise<VideoEffectsProcessor> {
-        const processor = new VideoEffectsProcessor(input, processing);
-        try {
-            await processor.setProcessing(processing);
-            await processor.attach(input);
-        } catch (err) {
-            processor.stop();
-            throw err;
-        }
-        processor.loop();
-        return processor;
+    compose(
+        video: HTMLVideoElement,
+        width: number,
+        height: number,
+        background: CompositorBackground,
+    ): HTMLCanvasElement | null {
+        const { own } = this;
+        if (!own?.ready) return null;
+        own.draw(video, width, height, background);
+        return own.canvas;
     }
 
-    /** Another camera, same output. */
-    async setInput(input: MediaStreamTrack) {
-        this.input = input;
-        await this.attach(input);
-    }
-
-    /** Another processing, same output (what it needs loaded first). */
-    async setProcessing(processing: IVideoProcessing) {
-        const { background, centered } = processing;
-        if (background && !this.segmenter) await this.loadSegmenter();
-        if (centered && !this.faceDetector) {
-            this.faceDetector = await getFaceDetector();
-        }
-        if (background?.kind === 'image') {
-            const image = new Image();
-            image.decoding = 'async';
-            image.src = background.imageURL;
-            await image.decode();
-            this.image = image;
-        } else {
-            this.image = null;
-        }
-        if (!centered) this.framingTarget = FULL_FRAME;
-        this.processing = processing;
-    }
-
-    /** Stops drawing; the output track ends. The input is left as is. */
-    stop() {
+    dispose() {
         this.running = false;
-        this.output.stop();
-        this.video.srcObject = null;
-        this.compositor?.dispose();
-        this.compositor = null;
+        this.own?.dispose();
+        this.own = null;
         this.segmenter = null;
     }
 
-    private async attach(input: MediaStreamTrack) {
-        this.video.srcObject = new MediaStream([input]);
-        await this.video.play().catch(() => undefined);
-    }
-
-    // The frame with its background, on the segmenter's canvas.
-    private compose(
-        background: VideoEffect,
-        now: number,
-    ): HTMLCanvasElement | null {
-        const { compositor, segmenter, video } = this;
-        if (!compositor || !segmenter) return null;
-        if (compositor.lost) {
-            this.reload();
-            return null;
-        }
-        compositor.findStray();
-        this.segmentFrame(segmenter, compositor, now);
-        if (!compositor.ready) return null;
-        const { videoHeight: height, videoWidth: width } = video;
-        compositor.draw(
-            video,
-            width,
-            height,
-            background.kind === 'image' && this.image
-                ? { image: this.image, kind: 'image' }
-                : {
-                      kind: 'blur',
-                      radius: blurRadius(
-                          background.kind === 'blur' ? background.level : 2,
-                          height,
-                      ),
-                  },
-        );
-        return compositor.canvas;
-    }
-
-    private draw() {
-        const video = this.video;
-        if (video.readyState < 2 || !video.videoWidth) return;
-        if (
-            video.videoWidth !== this.canvas.width ||
-            video.videoHeight !== this.canvas.height
-        ) {
-            this.resize(video.videoWidth, video.videoHeight);
-        }
-        // Timestamps must grow for the models' video mode.
-        const now = Math.max(performance.now(), this.lastTime + 1);
-        this.lastTime = now;
-        const { background, centered } = this.processing;
-        if (background || centered) this.shrink();
+    frame(video: HTMLVideoElement, now: number, needs: IFinderNeeds) {
+        this.shrink(video);
         // Before the segmenter: the face is read back from the GPU, and
         // would wait for the segmenter's work too.
-        if (centered && this.faceDetector) {
+        if (needs.face && this.faceDetector) {
             this.findFace(this.faceDetector, now);
         }
-
-        let source: HTMLCanvasElement | HTMLVideoElement = video;
-        if (background) {
-            const composed = this.compose(background, now);
-            // Nothing to show yet, or the GPU was reset: the last frame
-            // stays, never the raw one (it would show the background).
-            if (!composed) return;
-            source = composed;
+        const { own, segmenter } = this;
+        if (!needs.person || !own || !segmenter) return;
+        if (own.lost) {
+            this.reload();
+            return;
         }
-        this.framing = easeFraming(this.framing, this.framingTarget);
-
-        // What is shown of the frame, filling the output.
-        const { height, width } = this.canvas;
-        const rect = framingRect(this.framing, width, height);
-        this.ctx.drawImage(
-            source,
-            rect.x,
-            rect.y,
-            rect.width,
-            rect.height,
-            0,
-            0,
-            width,
-            height,
-        );
+        own.findStray();
+        this.segmentFrame(segmenter, own, now);
     }
 
-    // Where the face is, now and then: the framing heads around it; lost
-    // for a while, back to the whole frame.
+    async load(needs: IFinderNeeds) {
+        if (needs.person && !this.segmenter) await this.loadSegmenter();
+        if (needs.face && !this.faceDetector) {
+            this.faceDetector = await getFaceDetector();
+        }
+    }
+
+    // Where the face is, now and then.
     private findFace(detector: FaceDetector, now: number) {
         if (now - this.faceLooked < FACE_EVERY_MS) return;
         this.faceLooked = now;
@@ -341,58 +228,33 @@ export class VideoEffectsProcessor {
         } catch {
             return;
         }
-        if (box) {
-            this.faceSeen = now;
-            this.framingTarget = frameFace({
-                height: box.height / segment.height,
-                width: box.width / segment.width,
-                x: box.originX / segment.width,
-                y: box.originY / segment.height,
-            });
-        } else if (now - this.faceSeen > FACE_LOST_MS) {
-            this.framingTarget = FULL_FRAME;
-        }
+        this.onFace(
+            box
+                ? {
+                      height: box.height / segment.height,
+                      width: box.width / segment.width,
+                      x: box.originX / segment.width,
+                      y: box.originY / segment.height,
+                  }
+                : null,
+            now,
+        );
     }
 
     private async loadSegmenter() {
         const { canvas, segmenter } = await getSegmenter();
         if (!this.running) return;
-        this.compositor = new CallCompositor(canvas);
+        this.own = new CallCompositor(canvas);
         this.segmenter = segmenter;
-    }
-
-    // One frame: segmented, then composed. Driven by the camera's frames
-    // when the browser says when they come, else by animation frames.
-    private loop() {
-        const next = () => {
-            if (!this.running) return;
-            if ('requestVideoFrameCallback' in this.video) {
-                this.video.requestVideoFrameCallback(() => {
-                    this.draw();
-                    next();
-                });
-            } else {
-                requestAnimationFrame(() => {
-                    this.draw();
-                    next();
-                });
-            }
-        };
-        next();
     }
 
     // The GPU was reset: the segmenter again. Not at once when it fails.
     private reload() {
-        this.compositor = null;
+        this.own = null;
         this.segmenter = null;
         this.loadSegmenter().catch(() => {
             if (this.running) setTimeout(() => this.reload(), RELOAD_MS);
         });
-    }
-
-    private resize(width: number, height: number) {
-        this.canvas.width = width;
-        this.canvas.height = height;
     }
 
     // Who is the person: the mask, updated. A frame the segmenter misses
@@ -420,8 +282,8 @@ export class VideoEffectsProcessor {
     }
 
     // The frame, small, for the models: they work at 256 pixels or less.
-    private shrink() {
-        const { segment, segmentCtx, video } = this;
+    private shrink(video: HTMLVideoElement) {
+        const { segment, segmentCtx } = this;
         const segmentHeight = Math.max(
             1,
             Math.round((SEGMENT_WIDTH * video.videoHeight) / video.videoWidth),
@@ -434,5 +296,321 @@ export class VideoEffectsProcessor {
             segment.height = segmentHeight;
         }
         segmentCtx.drawImage(video, 0, 0, segment.width, segment.height);
+    }
+}
+
+/** How a processor finds the person and the face. */
+export interface IVideoEffectsOptions {
+    /**
+     * Makes the default finder, MediaPipe's; for tests.
+     *
+     * @defaultValue a `MediaPipeFinder`.
+     */
+    createDefault?: (onFace: FaceListener) => ICallFinder;
+    /**
+     * The platform failed to load its vision, or failed during the call:
+     * MediaPipe took over. Called once, with why, to log it.
+     */
+    onFallback?: (error: unknown) => void;
+    /**
+     * Loads the platform's own vision (`ITransport.callVision`), used in
+     * place of MediaPipe. None: MediaPipe.
+     */
+    vision?: CallVisionLoader;
+}
+
+/**
+ * A camera, processed: with a background, each frame is segmented (who is
+ * the person) and drawn over a blurred copy of itself or an image; kept
+ * centered, the face is found a few times a second and the frame cropped
+ * and zoomed smoothly around it. The canvas's video is the `output` track,
+ * sent in the camera's place. Switching camera or processing keeps the
+ * same output track.
+ *
+ * The person and the face are found by MediaPipe in the page, or by the
+ * platform's own vision when it gives one (`options.vision`); when that
+ * fails, MediaPipe takes over for the rest of the call. Until a mask
+ * comes, the last frame stays: never the raw one, which would show the
+ * background.
+ */
+export class VideoEffectsProcessor {
+    /** The processed video, to send and show. */
+    readonly output: MediaStreamTrack;
+
+    /** Who finds the person and the face now. */
+    get finding(): 'default' | 'platform' {
+        return this.finder instanceof PlatformFinder ? 'platform' : 'default';
+    }
+
+    private readonly canvas = document.createElement('canvas');
+    private readonly ctx: CanvasRenderingContext2D;
+    // When the face was last seen.
+    private faceSeen = -Infinity;
+    // The platform's vision failed: MediaPipe from then on.
+    private fellBack = false;
+    private finder: ICallFinder | null = null;
+    // What is shown now, and where it heads.
+    private framing: IFraming = FULL_FRAME;
+    private framingTarget: IFraming = FULL_FRAME;
+    private image: HTMLImageElement | null = null;
+    private input: MediaStreamTrack;
+    private lastTime = -1;
+    private readonly options: IVideoEffectsOptions;
+    private processing: IVideoProcessing;
+    private running = true;
+    private readonly video = document.createElement('video');
+
+    private constructor(
+        input: MediaStreamTrack,
+        processing: IVideoProcessing,
+        options: IVideoEffectsOptions,
+    ) {
+        this.input = input;
+        this.processing = processing;
+        this.options = options;
+        this.ctx = this.canvas.getContext('2d')!;
+        const settings = input.getSettings();
+        this.resize(settings.width ?? 1280, settings.height ?? 720);
+        this.output = this.canvas.captureStream(FRAME_RATE).getVideoTracks()[0];
+        this.video.muted = true;
+        this.video.playsInline = true;
+    }
+
+    /**
+     * A processor for a camera track, once what it needs is loaded (the
+     * finder, the image). Rejects when it can't run here.
+     */
+    static async create(
+        input: MediaStreamTrack,
+        processing: IVideoProcessing,
+        options: IVideoEffectsOptions = {},
+    ): Promise<VideoEffectsProcessor> {
+        const processor = new VideoEffectsProcessor(input, processing, options);
+        try {
+            await processor.setProcessing(processing);
+            await processor.attach(input);
+        } catch (err) {
+            processor.stop();
+            throw err;
+        }
+        processor.loop();
+        return processor;
+    }
+
+    /** Another camera, same output. */
+    async setInput(input: MediaStreamTrack) {
+        this.input = input;
+        await this.attach(input);
+    }
+
+    /** Another processing, same output (what it needs loaded first). */
+    async setProcessing(processing: IVideoProcessing) {
+        const { background, centered } = processing;
+        const needs = { face: centered, person: !!background };
+        if (needs.face || needs.person) await this.loadFinder(needs);
+        if (background?.kind === 'image') {
+            const image = new Image();
+            image.decoding = 'async';
+            image.src = background.imageURL;
+            await image.decode();
+            this.image = image;
+        } else {
+            this.image = null;
+        }
+        if (!centered) this.framingTarget = FULL_FRAME;
+        this.processing = processing;
+    }
+
+    /** Stops drawing; the output track ends. The input is left as is. */
+    stop() {
+        this.running = false;
+        this.output.stop();
+        this.video.srcObject = null;
+        this.finder?.dispose();
+        this.finder = null;
+    }
+
+    private async attach(input: MediaStreamTrack) {
+        this.video.srcObject = new MediaStream([input]);
+        await this.video.play().catch(() => undefined);
+    }
+
+    // The frame with its background, on the finder's canvas; null until a
+    // mask came (synced: until a frame and its mask came).
+    private compose(background: VideoEffect): HTMLCanvasElement | null {
+        const { finder, video } = this;
+        if (!finder) return null;
+        const { videoHeight: height, videoWidth: width } = video;
+        return finder.compose(
+            video,
+            width,
+            height,
+            background.kind === 'image' && this.image
+                ? { image: this.image, kind: 'image' }
+                : {
+                      kind: 'blur',
+                      radius: blurRadius(
+                          background.kind === 'blur' ? background.level : 2,
+                          height,
+                      ),
+                  },
+        );
+    }
+
+    // MediaPipe's finder.
+    private createDefault(): ICallFinder {
+        return (
+            this.options.createDefault?.(this.onFace) ??
+            new MediaPipeFinder(this.onFace)
+        );
+    }
+
+    private draw() {
+        const video = this.video;
+        if (video.readyState < 2 || !video.videoWidth) return;
+        if (
+            video.videoWidth !== this.canvas.width ||
+            video.videoHeight !== this.canvas.height
+        ) {
+            this.resize(video.videoWidth, video.videoHeight);
+        }
+        // Timestamps must grow for the models' video mode.
+        const now = Math.max(performance.now(), this.lastTime + 1);
+        this.lastTime = now;
+        const { background, centered } = this.processing;
+        if (background || centered) {
+            this.finder?.frame(video, now, {
+                face: centered,
+                person: !!background,
+            });
+        }
+
+        if (!background) {
+            this.show(video);
+            return;
+        }
+        // Synced, a frame is shown when its mask comes (`onMask`).
+        if (this.finder?.synced) return;
+        const composed = this.compose(background);
+        // Nothing to show yet, or the GPU was reset: the last frame stays,
+        // never the raw one (it would show the background).
+        if (composed) this.show(composed);
+    }
+
+    // The platform's vision failed: told once, and MediaPipe takes over
+    // (tried again now and then while it can't load). Meanwhile the last
+    // frame stays. `load`: not when the caller loads it itself.
+    private fallBack(error: unknown, load = true) {
+        if (this.fellBack) return;
+        this.fellBack = true;
+        this.options.onFallback?.(error);
+        this.finder?.dispose();
+        this.finder = this.createDefault();
+        if (load && this.running) this.loadDefault();
+    }
+
+    // MediaPipe after a fallback, with what the processing needs.
+    private loadDefault() {
+        const finder = this.finder;
+        const { background, centered } = this.processing;
+        finder?.load({ face: centered, person: !!background }).catch(() => {
+            if (this.running && finder === this.finder) {
+                setTimeout(() => this.loadDefault(), RELOAD_MS);
+            }
+        });
+    }
+
+    // The finder, with what `needs` asks for loaded: the platform's when it
+    // gives one and it loads, MediaPipe's otherwise.
+    private async loadFinder(needs: IFinderNeeds) {
+        const { vision } = this.options;
+        if (!this.finder && vision && !this.fellBack) {
+            let platform: null | PlatformFinder = null;
+            try {
+                platform = new PlatformFinder(await vision(), {
+                    onFace: this.onFace,
+                    onFail: (error) => this.fallBack(error),
+                    onMask: this.onMask,
+                });
+                await platform.load();
+                if (this.fellBack) {
+                    platform.dispose();
+                } else {
+                    this.finder = platform;
+                }
+            } catch (error) {
+                platform?.dispose();
+                // Loaded below.
+                this.fallBack(error, false);
+            }
+        }
+        this.finder ??= this.createDefault();
+        await this.finder.load(needs);
+    }
+
+    // One frame: segmented, then composed. Driven by the camera's frames
+    // when the browser says when they come, else by animation frames.
+    private loop() {
+        const next = () => {
+            if (!this.running) return;
+            if ('requestVideoFrameCallback' in this.video) {
+                this.video.requestVideoFrameCallback(() => {
+                    this.draw();
+                    next();
+                });
+            } else {
+                requestAnimationFrame(() => {
+                    this.draw();
+                    next();
+                });
+            }
+        };
+        next();
+    }
+
+    // Where the face is: the framing heads around it; lost for a while,
+    // back to the whole frame.
+    private readonly onFace: FaceListener = (face, at) => {
+        if (!this.processing.centered) return;
+        if (face) {
+            this.faceSeen = at;
+            this.framingTarget = frameFace(face);
+        } else if (at - this.faceSeen > FACE_LOST_MS) {
+            this.framingTarget = FULL_FRAME;
+        }
+    };
+
+    // Synced: a frame and its mask came, shown now (not on the next camera
+    // frame).
+    private readonly onMask = () => {
+        const { background } = this.processing;
+        if (!this.running || !background) return;
+        const composed = this.compose(background);
+        if (composed) this.show(composed);
+    };
+
+    private resize(width: number, height: number) {
+        this.canvas.width = width;
+        this.canvas.height = height;
+    }
+
+    // Shows a frame, as the framing says.
+    private show(source: HTMLCanvasElement | HTMLVideoElement) {
+        this.framing = easeFraming(this.framing, this.framingTarget);
+
+        // What is shown of the frame, filling the output.
+        const { height, width } = this.canvas;
+        const rect = framingRect(this.framing, width, height);
+        this.ctx.drawImage(
+            source,
+            rect.x,
+            rect.y,
+            rect.width,
+            rect.height,
+            0,
+            0,
+            width,
+            height,
+        );
     }
 }

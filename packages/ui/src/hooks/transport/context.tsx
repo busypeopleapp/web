@@ -8,6 +8,7 @@ import type {
     SessionsPostOutputUser as User,
 } from '@busypeople/server/client/api';
 import type { SignOutReason } from '@busypeople/ui/hooks/auth/context';
+import type { CallVisionLoader } from '@busypeople/ui/lib/call-vision';
 
 /** A session the platform holds: everything but its token. */
 export interface ISourceSession {
@@ -119,6 +120,14 @@ export interface ITransport {
      * app's life.
      */
     appState?: IAppState;
+    /**
+     * Finds the person and the face for the camera's effects (a background,
+     * centering), in place of MediaPipe in the page: the desktop app's,
+     * with the system's own vision. Loaded when an effect is first used;
+     * when it fails to load or during a call, MediaPipe takes over. The
+     * camera, the composition and WebRTC stay in the page.
+     */
+    callVision?: CallVisionLoader;
     /** Opens the realtime socket; `new WebSocket(url)` by default. */
     createSocket?: (url: string) => IWebSocketLike;
     /**
