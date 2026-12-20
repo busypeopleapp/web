@@ -30,6 +30,12 @@ interface IIncomingCallProps {
     onDismiss: () => void;
     open: boolean;
     video: boolean;
+    /**
+     * The workspace the call is in, when the window shows several (the
+     * desktop's): said above the chat's name, on one line. Absent: not
+     * said.
+     */
+    workspaceName?: string;
 }
 
 interface IAction {
@@ -154,6 +160,7 @@ export function IncomingCall({
     onDismiss,
     open,
     video,
+    workspaceName,
 }: IIncomingCallProps) {
     const { __ } = useI18N();
     // A read-only workspace: calls aren't joined, only declined.
@@ -210,8 +217,28 @@ export function IncomingCall({
                             ? __('Incoming video call')
                             : __('Incoming call')}
                     </DialogTitle>
-                    <DialogDescription className={cn('wrap-break-word')}>
-                        {chatName}
+                    <DialogDescription className={cn('min-w-0')}>
+                        {workspaceName && (
+                            // One line, a long name cut, whole on hover;
+                            // read as a sentence.
+                            <span
+                                className={cn(
+                                    'block',
+                                    'font-medium',
+                                    'truncate',
+                                )}
+                                data-slot="incoming-call-workspace"
+                                title={workspaceName}
+                            >
+                                <span className={cn('sr-only')}>
+                                    {__('In the workspace %s', workspaceName)}
+                                </span>
+                                <span aria-hidden>{workspaceName}</span>
+                            </span>
+                        )}
+                        <span className={cn('block', 'wrap-break-word')}>
+                            {chatName}
+                        </span>
                     </DialogDescription>
                 </DialogHeader>
                 <div

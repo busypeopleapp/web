@@ -76,6 +76,10 @@ export const Video: Story = {
             await dialog.findByText('Incoming video call'),
         ).toBeInTheDocument();
         await expectFits(body);
+        // No workspace given: none said.
+        await expect(
+            body.querySelector('[data-slot="incoming-call-workspace"]'),
+        ).toBeNull();
         await userEvent.click(
             dialog.getByRole('button', { name: 'Answer with video' }),
         );
@@ -119,6 +123,86 @@ export const Audio: Story = {
         await expectFits(body);
         await userEvent.click(dialog.getByRole('button', { name: 'Decline' }));
         await expect(args.onDecline).toHaveBeenCalled();
+    },
+};
+
+/** The window shows several workspaces: the call's is said, and read. */
+export const WithWorkspace: Story = {
+    args: { video: true, workspaceName: 'Acme' },
+    play: async ({ canvasElement }) => {
+        const body = canvasElement.ownerDocument.body;
+        const dialog = within(body);
+        const named = await waitFor(() => {
+            const el = body.querySelector<HTMLElement>(
+                '[data-slot="incoming-call-workspace"]',
+            );
+            if (!el) throw new Error('no workspace said');
+            return el;
+        });
+        await expect(named).toHaveTextContent('Acme');
+        await expect(named).toHaveAttribute('title', 'Acme');
+        // Read as a sentence, with the chat's name.
+        await expect(dialog.getByRole('dialog')).toHaveAccessibleDescription(
+            'In the workspace Acme Alice',
+        );
+        await expectFits(body);
+    },
+};
+
+const LONG_WORKSPACE =
+    'The International Association of Very Long Workspace Names and Friends';
+
+/**
+ * A long workspace name, at the dialog's narrowest: one line, cut, whole
+ * in its tooltip; the actions on their row as without it, all inside.
+ */
+export const LongWorkspaceNarrow: Story = {
+    args: { video: false, workspaceName: LONG_WORKSPACE },
+    play: async ({ canvasElement }) => {
+        const body = canvasElement.ownerDocument.body;
+        const dialog = await waitFor(() => {
+            const el = body.querySelector<HTMLElement>(
+                '[data-slot="dialog-content"]',
+            );
+            if (!el) throw new Error('no dialog');
+            return el;
+        });
+        // The narrowest it gets (its min-width).
+        dialog.style.width = '320px';
+        dialog.style.minWidth = '320px';
+        dialog.style.maxWidth = '320px';
+
+        const named = dialog.querySelector<HTMLElement>(
+            '[data-slot="incoming-call-workspace"]',
+        )!;
+        await expect(named).toHaveAttribute('title', LONG_WORKSPACE);
+        // One line, cut with an ellipsis.
+        const lineHeight = parseFloat(getComputedStyle(named).lineHeight);
+        await waitFor(() =>
+            expect(named.scrollWidth).toBeGreaterThan(named.clientWidth),
+        );
+        await expect(named.getBoundingClientRect().height).toBeLessThan(
+            lineHeight * 1.5,
+        );
+        await expect(getComputedStyle(named).textOverflow).toBe('ellipsis');
+
+        // The actions: on one row (as without a workspace), whole, inside.
+        await expectFits(body);
+        const answer = within(dialog).getByRole('button', { name: 'Answer' });
+        const decline = within(dialog).getByRole('button', {
+            name: 'Decline',
+        });
+        await waitFor(() =>
+            expect(answer.getBoundingClientRect().top).toBe(
+                decline.getBoundingClientRect().top,
+            ),
+        );
+        const box = dialog.getBoundingClientRect();
+        for (const button of [answer, decline]) {
+            const r = button.getBoundingClientRect();
+            await expect(r.left).toBeGreaterThanOrEqual(box.left);
+            await expect(r.right).toBeLessThanOrEqual(box.right);
+        }
     },
 };
 

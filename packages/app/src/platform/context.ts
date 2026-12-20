@@ -134,6 +134,13 @@ export interface IPlatform {
      * @param count - The count; `0` removes it.
      */
     setBadge: (count: number) => void;
+    /**
+     * The window shows several workspaces (the desktop's: the one shown,
+     * the others alive behind it): what rings across them names its
+     * workspace, as the incoming-call dialog does. Absent: false, one
+     * workspace per window (a browser tab).
+     */
+    severalWorkspaces?: boolean;
     /** The version running: a git tag, or `dev`. */
     version: string;
     /**
