@@ -1565,12 +1565,20 @@ export const FullSizeImageIsNotClickable: Story = {
         await expect(
             canvas.queryByRole('button', { name: 'View full size' }),
         ).toBeNull();
+        await expect(
+            canvas.queryByRole('button', { name: 'Expand the image' }),
+        ).toBeNull();
     },
 };
 
-export const EditedImageIsNotClickable: Story = {
+/**
+ * While editing, a click on the image selects it: its expand button opens
+ * it full size.
+ */
+export const EditedImageExpands: Story = {
     args: { files: fakeFiles() },
-    play: async function ({ canvas }) {
+    play: async function ({ canvas, canvasElement }) {
+        const body = within(canvasElement.ownerDocument.body);
         await waitFor(() => {
             expect(canvas.getByAltText('Resizable')).toHaveAttribute(
                 'src',
@@ -1580,6 +1588,25 @@ export const EditedImageIsNotClickable: Story = {
         await expect(
             canvas.queryByRole('button', { name: 'View full size' }),
         ).toBeNull();
+
+        const expand = canvas.getByRole('button', { name: 'Expand the image' });
+        // Its tooltip, on hover.
+        await userEvent.hover(expand);
+        await expect(await body.findByRole('tooltip')).toHaveTextContent(
+            'Expand the image',
+        );
+        await userEvent.click(expand);
+        const dialog = await body.findByRole('dialog', { name: 'Resizable' });
+        await expect(within(dialog).getByAltText('Resizable')).toHaveAttribute(
+            'width',
+            '400',
+        );
+        await userEvent.click(
+            within(dialog).getByRole('button', { name: 'Close' }),
+        );
+        await waitFor(() => {
+            expect(body.queryByRole('dialog')).toBeNull();
+        });
     },
     render: (args) => (
         <Harness {...args} initialValue={imageDoc({ displayWidth: 120 })} />

@@ -14681,7 +14681,7 @@ msgstr ""
 #: packages/ui/src/components/ui/emoji-picker.tsx:144
 #: packages/ui/src/components/ui/reauth-dialog.tsx:208
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:416
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:368
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:363
 #: packages/app/src/pages/workspace/members/choice-picker.tsx:71
 msgid "Loading…"
 msgstr "Chargement…"
@@ -14843,7 +14843,7 @@ msgstr "Cette configuration a expiré. Recommencez."
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:459
 #: packages/ui/src/components/ui/dialog.tsx:123
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:98
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:156
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:142
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:221
 msgid "Close"
 msgstr "Fermer"
@@ -15819,7 +15819,7 @@ msgstr "Télécharger %s"
 
 #: packages/ui/src/components/ui/chat-attachments.tsx:453
 #: packages/ui/src/components/ui/recovery-codes.tsx:94
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:538
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:573
 #: packages/app/src/pages/common/encryption/recovery-key-step.tsx:83
 msgid "Download"
 msgstr "Télécharger"
@@ -20929,47 +20929,52 @@ msgstr "Cette page a été supprimée."
 msgid "A page you can't open."
 msgstr "Une page que vous ne pouvez pas ouvrir."
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:89
-msgid "View full size"
-msgstr "Afficher en taille réelle"
-
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:137
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:123
 #: packages/app/src/pages/workspace/emoji/add-dialog.tsx:264
 msgid "Image"
 msgstr "Image"
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:354
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:297
+msgid "View full size"
+msgstr "Afficher en taille réelle"
+
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:349
 msgid "You can't see this image"
 msgstr "Vous ne pouvez pas voir cette image"
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:359
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:354
 msgid "Image deleted"
 msgstr "Image supprimée"
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:364
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:359
 msgid "Image unavailable"
 msgstr "Image indisponible"
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:392
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:387
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:404
+msgid "Expand the image"
+msgstr "Agrandir l’image"
+
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:427
 msgid "Resize image"
 msgstr "Redimensionner l’image"
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:423
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:458
 msgid ""
 "Drag or use arrow keys to resize, double-click to restore the original size"
 msgstr ""
 "Faites glisser ou utilisez les flèches pour redimensionner, double-cliquez "
 "pour revenir à la taille d’origine"
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:529
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:564
 msgid "You can't see this file"
 msgstr "Vous ne pouvez pas voir ce fichier"
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:531
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:566
 msgid "File deleted"
 msgstr "Fichier supprimé"
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:533
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:568
 msgid "Download failed"
 msgstr "Échec du téléchargement"
 

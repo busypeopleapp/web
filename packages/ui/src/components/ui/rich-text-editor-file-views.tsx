@@ -3,6 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import { describeError } from '@busypeople/lib/error/describe';
 import { formatBytes } from '@busypeople/lib/numbers/format';
 import { Button } from '@busypeople/ui/components/button';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from '@busypeople/ui/components/tooltip';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import { useFileAvailability } from '@busypeople/ui/hooks/references/use';
@@ -21,7 +27,8 @@ import {
     ImageOff as ImageOffIcon,
     Lock as LockIcon,
     Loader2 as LoaderIcon,
-    MoveDiagonal2 as ResizeIcon,
+    Maximize2 as ExpandIcon,
+    MoveHorizontal as ResizeIcon,
     X as XIcon,
 } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
@@ -60,22 +67,24 @@ const useIsNarrowerThan = (
     return narrower;
 };
 
-interface IImageLightboxProps extends React.PropsWithChildren {
+interface IImageLightboxProps {
     alt: string | null;
     height: number | null;
+    onOpenChange: (open: boolean) => void;
+    open: boolean;
     src: string;
     title: string | null;
     width: number | null;
 }
 
 /**
- * Makes its children open the image at its original size, bounded by the
- * viewport, in a dialog.
+ * The image at its original size, bounded by the viewport, in a dialog.
  */
 const ImageLightbox = ({
     alt,
-    children,
     height,
+    onOpenChange,
+    open,
     src,
     title,
     width,
@@ -83,24 +92,7 @@ const ImageLightbox = ({
     const { __ } = useI18N();
 
     return (
-        <DialogPrimitive.Root>
-            <DialogPrimitive.Trigger asChild>
-                <button
-                    aria-label={__('View full size')}
-                    className={cn(
-                        'block',
-                        'cursor-pointer',
-                        'focus-visible:ring-[3px]',
-                        'focus-visible:ring-ring/50',
-                        'outline-none',
-                        'rounded-md',
-                        'w-full',
-                    )}
-                    type="button"
-                >
-                    {children}
-                </button>
-            </DialogPrimitive.Trigger>
+        <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
             <DialogPrimitive.Portal>
                 <DialogPrimitive.Overlay
                     className={cn(
@@ -181,6 +173,27 @@ const ImageLightbox = ({
     );
 };
 
+/**
+ * A button of the image with its tooltip; `hidden` keeps the tooltip
+ * closed (while the image is resized).
+ */
+const ImageButtonTip = ({
+    children,
+    hidden = false,
+    tip,
+}: {
+    children: React.ReactElement;
+    hidden?: boolean;
+    tip: string;
+}) => (
+    <TooltipProvider delayDuration={300}>
+        <Tooltip open={hidden ? false : undefined}>
+            <TooltipTrigger asChild>{children}</TooltipTrigger>
+            <TooltipContent>{tip}</TooltipContent>
+        </Tooltip>
+    </TooltipProvider>
+);
+
 const ImageView = ({
     editor,
     extension,
@@ -232,8 +245,10 @@ const ImageView = ({
 
     // A document being read can show an image smaller than its original,
     // because it was resized or does not fit: it then opens full size.
+    // While editing too, a button opens it: a click on it selects it.
     const narrower = useIsNarrowerThan(frameRef, width);
     const zoomable = !editable && narrower;
+    const [fullSize, setFullSize] = useState(false);
 
     const renderedWidth = () =>
         frameRef.current?.getBoundingClientRect().width ?? shownWidth ?? 0;
@@ -305,12 +320,19 @@ const ImageView = ({
                 }}
             >
                 {url && zoomable ? (
-                    <ImageLightbox
-                        alt={alt}
-                        height={height}
-                        src={url}
-                        title={title}
-                        width={width}
+                    <button
+                        aria-label={__('View full size')}
+                        className={cn(
+                            'block',
+                            'cursor-pointer',
+                            'focus-visible:ring-[3px]',
+                            'focus-visible:ring-ring/50',
+                            'outline-none',
+                            'rounded-md',
+                            'w-full',
+                        )}
+                        type="button"
+                        onClick={() => setFullSize(true)}
                     >
                         <img
                             alt={alt ?? ''}
@@ -321,7 +343,7 @@ const ImageView = ({
                             title={title ?? undefined}
                             width={width ?? undefined}
                         />
-                    </ImageLightbox>
+                    </button>
                 ) : url ? (
                     <img
                         alt={alt ?? ''}
@@ -387,55 +409,104 @@ const ImageView = ({
                         {dragWidth} px
                     </span>
                 )}
+                {url && narrower && (
+                    <ImageButtonTip tip={__('Expand the image')}>
+                        <button
+                            aria-label={__('Expand the image')}
+                            className={cn(
+                                'absolute',
+                                'bg-background/80',
+                                'cursor-pointer',
+                                'focus-visible:ring-[3px]',
+                                'focus-visible:ring-ring/50',
+                                'hover:bg-muted',
+                                'outline-none',
+                                'p-1',
+                                'right-2',
+                                'rounded-sm',
+                                'text-muted-foreground',
+                                'top-2',
+                                'z-10',
+                            )}
+                            data-slot="rich-text-editor-image-expand"
+                            type="button"
+                            onClick={() => setFullSize(true)}
+                        >
+                            <ExpandIcon
+                                aria-hidden
+                                className={cn('pointer-events-none', 'size-4')}
+                            />
+                        </button>
+                    </ImageButtonTip>
+                )}
+                {url && (
+                    <ImageLightbox
+                        alt={alt}
+                        height={height}
+                        open={fullSize}
+                        src={url}
+                        title={title}
+                        width={width}
+                        onOpenChange={setFullSize}
+                    />
+                )}
                 {editable && (
-                    <button
-                        aria-label={__('Resize image')}
-                        className={cn(
-                            '-bottom-2',
-                            '-right-2',
-                            'absolute',
-                            'bg-primary',
-                            'border-2',
-                            'border-background',
-                            'cursor-pointer',
-                            'flex',
-                            'focus-visible:opacity-100',
-                            'focus-visible:ring-[3px]',
-                            'focus-visible:ring-ring/50',
-                            'hover:opacity-100',
-                            'hover:scale-110',
-                            'items-center',
-                            'justify-center',
-                            'opacity-70',
-                            'outline-none',
-                            'rounded-full',
-                            'shadow-md',
-                            'size-6',
-                            'text-primary-foreground',
-                            'touch-none',
-                            'transition-[opacity,transform]',
-                            'z-10',
-
-                            (selected || dragWidth !== null) && 'opacity-100',
-                        )}
-                        data-slot="rich-text-editor-image-resize"
-                        draggable={false}
-                        title={__(
+                    <ImageButtonTip
+                        hidden={dragWidth !== null}
+                        tip={__(
                             'Drag or use arrow keys to resize, double-click to restore the original size',
                         )}
-                        type="button"
-                        onDoubleClick={() =>
-                            updateAttributes({ displayWidth: null })
-                        }
-                        onDragStart={(event) => event.preventDefault()}
-                        onKeyDown={resizeWithKeyboard}
-                        onPointerDown={startResize}
                     >
-                        <ResizeIcon
-                            aria-hidden
-                            className={cn('pointer-events-none', 'size-3.5')}
-                        />
-                    </button>
+                        <button
+                            aria-label={__('Resize image')}
+                            className={cn(
+                                '-bottom-2',
+                                '-right-2',
+                                'absolute',
+                                'bg-primary',
+                                'border-2',
+                                'border-background',
+                                'cursor-pointer',
+                                'flex',
+                                'focus-visible:opacity-100',
+                                'focus-visible:ring-[3px]',
+                                'focus-visible:ring-ring/50',
+                                'hover:opacity-100',
+                                'hover:scale-110',
+                                'items-center',
+                                'justify-center',
+                                'opacity-70',
+                                'outline-none',
+                                'rounded-full',
+                                'shadow-md',
+                                'size-6',
+                                'text-primary-foreground',
+                                'touch-none',
+                                'transition-[opacity,transform]',
+                                'z-10',
+
+                                (selected || dragWidth !== null) &&
+                                    'opacity-100',
+                            )}
+                            data-slot="rich-text-editor-image-resize"
+                            draggable={false}
+                            type="button"
+                            onDoubleClick={() =>
+                                updateAttributes({ displayWidth: null })
+                            }
+                            onDragStart={(event) => event.preventDefault()}
+                            onKeyDown={resizeWithKeyboard}
+                            onPointerDown={startResize}
+                        >
+                            <ResizeIcon
+                                aria-hidden
+                                className={cn(
+                                    'pointer-events-none',
+                                    'size-3.5',
+                                )}
+                            />
+                        </button>
+                    </ImageButtonTip>
                 )}
             </div>
         </NodeViewWrapper>
