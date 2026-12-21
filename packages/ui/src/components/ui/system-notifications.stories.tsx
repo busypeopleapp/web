@@ -11,6 +11,7 @@ import type {
 } from '@busypeople/server/client/api';
 import type { Notification } from '@busypeople/ui/components/notification-item';
 import { SystemNotifications } from '@busypeople/ui/components/system-notifications';
+import type { ISystemNotification } from '@busypeople/ui/components/system-notifications';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
 import AuthContext from '@busypeople/ui/hooks/auth/context';
@@ -21,6 +22,7 @@ import NotificationsContext from '@busypeople/ui/hooks/notifications/context';
 import PrivateChatsContext, {
     type ISealedMessage,
     type OpenResult,
+    type PrivateChatState,
 } from '@busypeople/ui/hooks/private-chats/context';
 import privateChatsDefault from '@busypeople/ui/hooks/private-chats/default';
 import RealtimeContext from '@busypeople/ui/hooks/realtime/context';
@@ -54,6 +56,34 @@ const threadGet = fn(async (_w: string, _c: string, root: string) => ({
         root: { id: root, unread_replies: root === 'followed' ? 1 : 0 },
     },
 }));
+
+/** The server takes a posted message (seq 500). */
+const messagesPost = fn(
+    async (_w: string, chat: string, input: Record<string, unknown>) => ({
+        data: { ...input, author: ME, chat, seq: 500 },
+    }),
+);
+/** The chats list told the member read a chat, or a thread. */
+const markRead = fn();
+const markThreadRead = fn();
+/** The server moves the member's read position (in a chat, a thread). */
+const readPost = fn(
+    async (_w: string, _chat: string, input: { seq: number }) => ({
+        data: { last_read_seq: input.seq },
+    }),
+);
+const threadReadPost = fn(async () => ({ data: {} }));
+/** A message's seq, from its id (`m<seq>`, as `posted` makes them). */
+const seqOf = (id: string) => Number(id.slice(1));
+/** A private chat's message, encrypted. */
+const seal = fn(async () => ({
+    ciphertext: 'sealed-reply',
+    epoch: 3,
+    generation: 1,
+}));
+/** Where this device stands in a private chat: `locked` isn't ready. */
+const chatState = (chat: string): PrivateChatState =>
+    chat === 'locked' ? 'waiting' : 'ready';
 
 const membersBatchGet = async (_w: string, ids?: string[]) => ({
     data: {
@@ -121,6 +151,8 @@ function mention(id: string, actor: string): Notification {
 const membership = (notify: string, muted = false) =>
     ({ muted, notify }) as Chat['membership'];
 
+// `team`, `vault` (private), `locked` (private, encryption not ready
+// here) and `archive` (archived) say whether they're open, for a reply.
 const CHATS = new Map<string, Chat>(
     (
         [
@@ -128,10 +160,21 @@ const CHATS = new Map<string, Chat>(
             ['quiet', 'channel', 'public', membership('all', true)],
             ['mentions', 'channel', 'public', membership('mentions')],
             ['secret', 'group', 'private', membership('all')],
+            ['team', 'channel', 'public', membership('all'), 'open'],
+            ['vault', 'group', 'private', membership('all'), 'open'],
+            ['locked', 'group', 'private', membership('all'), 'open'],
+            ['archive', 'channel', 'public', membership('all'), 'archived'],
         ] as const
-    ).map(([id, kind, visibility, m]) => [
+    ).map(([id, kind, visibility, m, state]) => [
         id,
-        { id, kind, membership: m, name: id, visibility } as unknown as Chat,
+        {
+            id,
+            kind,
+            membership: m,
+            name: id,
+            state,
+            visibility,
+        } as unknown as Chat,
     ]),
 );
 
@@ -180,9 +223,12 @@ const LinkStub = ({ children }: { children: React.ReactNode }) => children;
 function Harness({
     chats = false,
     focused,
+    readOnly = false,
 }: {
     chats?: boolean;
     focused: boolean;
+    /** A read-only workspace. */
+    readOnly?: boolean;
 }) {
     const [unread, setUnread] = useState(2);
     const [signedIn, setSignedIn] = useState(true);
@@ -191,6 +237,9 @@ function Harness({
         ...apiDefault,
         chats: {
             chatsIdMessagesMessageIdThreadGet: threadGet,
+            chatsIdMessagesPost: messagesPost,
+            chatsIdReadPost: readPost,
+            chatsIdThreadsMessageIdReadPost: threadReadPost,
         } as unknown as ChatsApi,
         notifications: { notificationsGet } as unknown as NotificationsApi,
         ready: true,
@@ -252,6 +301,7 @@ function Harness({
                 <WorkspaceContext.Provider
                     value={{
                         ready: true,
+                        state: readOnly ? 'read_only' : 'active',
                         workspace: { id: WORKSPACE, name: 'Acme' } as Workspace,
                     }}
                 >
@@ -268,12 +318,19 @@ function Harness({
                             value={{
                                 ...chatsDefault,
                                 chats: chats ? CHATS : new Map(),
+                                markRead,
+                                markThreadRead,
                                 reactionSeqs: REACTION_SEQS,
                                 unread: chats ? CHAT_UNREAD : new Map(),
                             }}
                         >
                             <PrivateChatsContext.Provider
-                                value={{ ...privateChatsDefault, open }}
+                                value={{
+                                    ...privateChatsDefault,
+                                    chatState,
+                                    open,
+                                    seal,
+                                }}
                             >
                                 <NotificationsContext.Provider
                                     value={{
@@ -304,7 +361,13 @@ const meta: Meta<typeof Harness> = {
         unreadList = [];
         listeners.clear();
         notificationsGet.mockClear();
+        markRead.mockClear();
+        markThreadRead.mockClear();
+        messagesPost.mockClear();
+        readPost.mockClear();
+        threadReadPost.mockClear();
         notify.mockClear();
+        seal.mockClear();
         setBadge.mockClear();
         threadGet.mockClear();
     },
@@ -547,5 +610,216 @@ export const PrivateChat: Story = {
                 ),
             BURST,
         );
+    },
+};
+
+/** The notification shown for a chat, once its burst is worded. */
+async function shownFor(title: string): Promise<ISystemNotification> {
+    await waitFor(
+        () =>
+            expect(notify).toHaveBeenCalledWith(
+                expect.objectContaining({ title }),
+            ),
+        BURST,
+    );
+    return notify.mock.lastCall![0] as ISystemNotification;
+}
+
+/**
+ * Answered from the notification, in a public chat: in the thread of the
+ * message it is about (started by the reply), the text as its body,
+ * trimmed as the composer sends it. The path still opens the message.
+ * Then the chat is read up to it, once sent.
+ */
+export const ReplyInChat: Story = {
+    args: { chats: true },
+    play: async () => {
+        await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+        const id = posted('team');
+        const shown = await shownFor('#team');
+        await expect(shown.path).toBe(`/chats/team?message=${id}`);
+        await shown.reply!('  On it  ');
+        await expect(messagesPost).toHaveBeenCalledWith(
+            WORKSPACE,
+            'team',
+            expect.objectContaining({ body: 'On it', thread_root: id }),
+        );
+        const sent = messagesPost.mock.lastCall![2];
+        await expect(sent.id).toEqual(expect.any(String));
+        await expect(sent.id).not.toBe(id);
+        await expect(sent.ciphertext).toBeUndefined();
+        await expect(readPost).toHaveBeenCalledWith(WORKSPACE, 'team', {
+            seq: seqOf(id),
+        });
+        await expect(markRead).toHaveBeenCalledWith('team', seqOf(id));
+        await expect(threadReadPost).not.toHaveBeenCalled();
+        await expect(readPost.mock.invocationCallOrder[0]).toBeGreaterThan(
+            messagesPost.mock.invocationCallOrder[0],
+        );
+        // Nothing to send: refused.
+        await expect(shown.reply!('   ')).rejects.toThrow();
+        await expect(messagesPost).toHaveBeenCalledTimes(1);
+    },
+};
+
+/**
+ * In a private chat: sealed, the server given no body, in the message's
+ * thread.
+ */
+export const ReplyInPrivateChat: Story = {
+    args: { chats: true },
+    play: async () => {
+        await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+        const id = posted('vault', { body: '', ciphertext: 'sealed' });
+        const shown = await shownFor('#vault');
+        await shown.reply!('On it');
+        await expect(seal).toHaveBeenCalledWith('vault', expect.any(String), {
+            body: 'On it',
+        });
+        await expect(messagesPost).toHaveBeenCalledWith(
+            WORKSPACE,
+            'vault',
+            expect.objectContaining({
+                body: '',
+                ciphertext: 'sealed-reply',
+                epoch: 3,
+                generation: 1,
+                thread_root: id,
+            }),
+        );
+        // Sealed under the id it's posted with.
+        await expect(messagesPost.mock.lastCall![2].id).toBe(
+            (seal.mock.lastCall as unknown as [string, string])[1],
+        );
+    },
+};
+
+/**
+ * A thread reply's notification answers in its thread, and reads the
+ * thread up to it, not the chat (its other messages unseen).
+ */
+export const ReplyInThread: Story = {
+    args: { chats: true },
+    play: async () => {
+        await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+        const id = posted('team', {
+            body: 'A reply',
+            thread_root: 'followed',
+        });
+        const shown = await shownFor('#team');
+        await shown.reply!('On it');
+        await expect(messagesPost).toHaveBeenCalledWith(
+            WORKSPACE,
+            'team',
+            expect.objectContaining({ body: 'On it', thread_root: 'followed' }),
+        );
+        await expect(threadReadPost).toHaveBeenCalledWith(
+            WORKSPACE,
+            'team',
+            'followed',
+            { seq: seqOf(id) },
+        );
+        await expect(markThreadRead).toHaveBeenCalled();
+        // The chat's own read position doesn't move for a thread.
+        await expect(readPost).not.toHaveBeenCalled();
+        await expect(markRead).not.toHaveBeenCalled();
+    },
+};
+
+/**
+ * Several messages in one notification ("3 new messages"): answered in
+ * the thread of the last one, the one it opens.
+ */
+export const ReplyToBurst: Story = {
+    args: { chats: true },
+    play: async () => {
+        await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+        posted('team');
+        posted('team');
+        const last = posted('team');
+        const shown = await shownFor('#team');
+        await expect(shown.body).toBe('3 new messages');
+        await expect(shown.path).toBe(`/chats/team?message=${last}`);
+        await shown.reply!('On it');
+        await expect(messagesPost).toHaveBeenCalledWith(
+            WORKSPACE,
+            'team',
+            expect.objectContaining({ body: 'On it', thread_root: last }),
+        );
+        // Read up to the last: the others are before it.
+        await expect(readPost).toHaveBeenCalledWith(WORKSPACE, 'team', {
+            seq: seqOf(last),
+        });
+    },
+};
+
+/**
+ * Sent, but marking the chat read failed: the reply still resolves (the
+ * message is there), the chats list left as it was.
+ */
+export const ReplyReadFails: Story = {
+    args: { chats: true },
+    play: async () => {
+        await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+        posted('team');
+        const shown = await shownFor('#team');
+        readPost.mockRejectedValueOnce(new Error('offline'));
+        await expect(shown.reply!('On it')).resolves.toBeUndefined();
+        await expect(messagesPost).toHaveBeenCalledOnce();
+        await expect(markRead).not.toHaveBeenCalled();
+    },
+};
+
+/** Refused by the server: the reply rejects, nothing marked read. */
+export const ReplyRefused: Story = {
+    args: { chats: true },
+    play: async () => {
+        await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+        posted('team');
+        const shown = await shownFor('#team');
+        messagesPost.mockRejectedValueOnce(new Error('refused'));
+        await expect(shown.reply!('On it')).rejects.toThrow('refused');
+        await expect(readPost).not.toHaveBeenCalled();
+        await expect(markRead).not.toHaveBeenCalled();
+    },
+};
+
+/**
+ * No reply where the member can't post now: an archived chat, a private
+ * chat whose encryption isn't ready here; nor the bell's notifications.
+ */
+export const NoReplyWhereNotPosting: Story = {
+    args: { chats: true },
+    beforeEach: () => {
+        unreadList = [];
+    },
+    play: async () => {
+        await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+        posted('archive');
+        posted('locked', { body: '', ciphertext: 'sealed' });
+        await shownFor('#archive');
+        await shownFor('#locked');
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        unreadList = [mention('new', 'u1')];
+        notified();
+        await waitFor(() =>
+            expect(notify).toHaveBeenCalledWith(
+                expect.objectContaining({ title: 'Acme' }),
+            ),
+        );
+        for (const [shown] of notify.mock.calls) {
+            await expect((shown as ISystemNotification).reply).toBeUndefined();
+        }
+    },
+};
+
+/** A read-only workspace: no reply, even in an open chat. */
+export const NoReplyInReadOnlyWorkspace: Story = {
+    args: { chats: true, readOnly: true },
+    play: async () => {
+        await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+        posted('team');
+        const shown = await shownFor('#team');
+        await expect(shown.reply).toBeUndefined();
     },
 };

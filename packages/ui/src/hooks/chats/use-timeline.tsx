@@ -1,6 +1,5 @@
 import React from 'react';
 
-import type { ISealedReaction } from '@busypeople/lib/chats/reactions';
 import {
     ChatEventsGoneError,
     ChatTimelineSync,
@@ -23,7 +22,6 @@ import {
     withPage,
     withSending,
 } from '@busypeople/lib/chats/timeline';
-import type { IPrivateFile } from '@busypeople/lib/e2ee/files';
 import { describeError } from '@busypeople/lib/error/describe';
 import type {
     ChatsMessageOutput as Message,
@@ -32,6 +30,11 @@ import type {
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useChats from '@busypeople/ui/hooks/chats/use';
+import usePostMessage, {
+    type IOutgoing,
+    type ISealed,
+    retryingStale,
+} from '@busypeople/ui/hooks/chats/use-post-message';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import { useMemberErased } from '@busypeople/ui/hooks/members/use-member';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
@@ -115,22 +118,6 @@ const POLL_INTERVAL_MS = 5_000;
 const READ_INTERVAL_MS = 1_000;
 /** The "New messages" line goes this long after what follows it was seen. */
 const NEW_LINE_MS = 5_000;
-
-/** What a message carries besides its text. */
-export interface IOutgoing {
-    /** An edit of the message (its new text), not a new one. */
-    editing?: boolean;
-    /** Ids of its files, in order, uploaded already. */
-    files?: string[];
-    /** In a private chat, its files as its ciphertext carries them. */
-    privateFiles?: IPrivateFile[];
-    /** In a private chat: only a reaction to another message. */
-    reaction?: ISealedReaction;
-    /** The message it quotes. */
-    replyTo?: string;
-    /** A voice message: its length and waveform (its audio in `files`). */
-    voice?: { duration_ms: number; waveform?: number[] };
-}
 
 /** Result of {@link useChatTimeline}. */
 export interface IUseChatTimeline {
@@ -220,19 +207,6 @@ export interface IUseChatTimeline {
  * - `thread` makes it a thread's replies (its first message in `root`),
  *   sending replies there and marking the thread read.
  */
-/** A send refused for an older generation of its chat's group (409). */
-function isStaleGeneration(err: unknown): boolean {
-    const response = (
-        err as {
-            response?: {
-                data?: { fields?: Record<string, unknown> };
-                status?: number;
-            };
-        } | null
-    )?.response;
-    return response?.status === 409 && !!response.data?.fields?.generation;
-}
-
 export default function useChatTimeline(
     chat: { id: string; lastReadSeq: number; lastSeq: number },
     enabled: boolean,
@@ -253,11 +227,7 @@ export default function useChatTimeline(
          * A private chat: encrypts a message (its text, files' keys and
          * voice) for it, sent as a ciphertext; or an edit of one.
          */
-        seal?: (
-            id: string,
-            body: string,
-            extra: IOutgoing,
-        ) => Promise<{ ciphertext: string; epoch: number; generation: number }>;
+        seal?: (id: string, body: string, extra: IOutgoing) => Promise<ISealed>;
         thread?: string;
     } = {},
 ): IUseChatTimeline {
@@ -265,18 +235,12 @@ export default function useChatTimeline(
     const { workspace } = useWorkspace();
     const { markRead: markListRead, markThreadRead, unread } = useChats();
     const { user } = useAuth();
+    const postMessage = usePostMessage();
     // A sealed send, tried again once its chat's group is caught up when
     // refused for an older generation.
     const retrying = React.useCallback(
-        async <T,>(send: () => Promise<T>): Promise<T> => {
-            try {
-                return await send();
-            } catch (err) {
-                if (!recover || !isStaleGeneration(err)) throw err;
-                await recover();
-                return send();
-            }
-        },
+        <T,>(send: () => Promise<T>): Promise<T> =>
+            retryingStale(send, recover),
         [recover],
     );
     const me = user?.id;
@@ -721,31 +685,13 @@ export default function useChatTimeline(
     const post = React.useCallback(
         (id: string, body: string, extra: IOutgoing = {}) => {
             if (!workspaceId) return;
-            retrying(() =>
-                (seal ? seal(id, body, extra) : Promise.resolve(null)).then(
-                    (sealed) =>
-                        api.chatsIdMessagesPost(workspaceId, chatId, {
-                            body: sealed ? '' : body,
-                            ciphertext: sealed?.ciphertext,
-                            epoch: sealed?.epoch,
-                            files: extra.files?.length
-                                ? extra.files
-                                : undefined,
-                            generation: sealed?.generation,
-                            id,
-                            reply_to: extra.replyTo,
-                            thread_root: thread,
-                            // Inside the ciphertext in a private chat.
-                            voice: sealed ? undefined : extra.voice,
-                        }),
-                ),
-            )
-                .then((res) => {
+            postMessage(chatId, id, body, extra, { recover, seal, thread })
+                .then((message) => {
                     // Off the latest messages, it shows once back there.
                     setTimeline((t) =>
                         withoutPending(
                             applyTimelineEvent(t, {
-                                data: res.data,
+                                data: message,
                                 type: 'message.created',
                             }),
                             id,
@@ -754,9 +700,8 @@ export default function useChatTimeline(
                     // Sending reads the chat (or the thread) up to it.
                     lastReadRef.current = Math.max(
                         lastReadRef.current,
-                        res.data.seq,
+                        message.seq,
                     );
-                    if (!thread) markListRead(chatId, res.data.seq);
                 })
                 .catch((err: unknown) => {
                     logger.debug('failed to send a message', {
@@ -766,16 +711,7 @@ export default function useChatTimeline(
                     setTimeline((t) => withFailure(t, id, sendFailure(err)));
                 });
         },
-        [
-            api,
-            chatId,
-            logger,
-            markListRead,
-            retrying,
-            seal,
-            thread,
-            workspaceId,
-        ],
+        [chatId, logger, postMessage, recover, seal, thread, workspaceId],
     );
 
     // Replaces the messages by the latest ones (after a jump).

@@ -5,16 +5,23 @@ import type {
     CalendarsApi,
     ChatsApi,
     CallsrestCallOutput as Call,
+    ChatsChatOutput as Chat,
+    WorkspacesApi,
 } from '@busypeople/server/client/api';
 import { CallPanel } from '@busypeople/ui/components/call-panel';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
 import AuthContext, { type User } from '@busypeople/ui/hooks/auth/context';
 import authDefault from '@busypeople/ui/hooks/auth/default';
+import type { ICallRinging } from '@busypeople/ui/hooks/calls/context';
 import CallsProvider from '@busypeople/ui/hooks/calls/provider';
 import useCalls from '@busypeople/ui/hooks/calls/use';
+import ChatsContext from '@busypeople/ui/hooks/chats/context';
+import chatsDefault from '@busypeople/ui/hooks/chats/default';
 import RealtimeContext from '@busypeople/ui/hooks/realtime/context';
 import realtimeDefault from '@busypeople/ui/hooks/realtime/default';
+import WorkHoursContext from '@busypeople/ui/hooks/work-hours/context';
+import workHoursDefault from '@busypeople/ui/hooks/work-hours/default';
 import WorkspaceContext, {
     type Workspace,
 } from '@busypeople/ui/hooks/workspace/context';
@@ -47,13 +54,46 @@ const joinChat = fn((_ws: string, _chat: string, id: string) =>
 const readCurrent = fn((): Promise<{ data: unknown; status: number }> =>
     Promise.reject(Object.assign(new Error('none'), { response: {} })),
 );
+const declineChat = fn(() => Promise.resolve({ data: {} }));
 const api = {
-    chatsIdCallsCallIdDeclinePost: () => Promise.resolve({ data: {} }),
+    chatsIdCallsCallIdDeclinePost: declineChat,
     chatsIdCallsCallIdJoinPost: joinChat,
     chatsIdCallsCallIdLeavePost: () => Promise.resolve({ data: {} }),
     chatsIdCallsCurrentGet: readCurrent,
     chatsIdCallsPost: startChat,
 } as unknown as ChatsApi;
+
+// The workspace's members, by id: `someone` is Grace Hopper; `nameless`
+// is never answered (its name never comes).
+const membersBatchGet = (_ws: string, ids?: string[]) =>
+    ids?.includes('nameless')
+        ? new Promise(() => undefined)
+        : Promise.resolve({
+              data: {
+                  list: (ids ?? []).map((id) => ({
+                      account: 'active',
+                      first_name: id === 'someone' ? 'Grace' : 'Ada',
+                      is_admin: false,
+                      kind: 'person',
+                      last_name: id === 'someone' ? 'Hopper' : 'Lovelace',
+                      removed: false,
+                      since: '2026-01-01T00:00:00Z',
+                      user_id: id,
+                  })),
+              },
+          });
+const workspacesAPI = {
+    workspacesMembersBatchGet: membersBatchGet,
+} as unknown as WorkspacesApi;
+
+// The chats the calls ring in: a channel, and a direct chat.
+const CHATS = new Map<string, Chat>([
+    [
+        'general',
+        { id: 'general', kind: 'channel', name: 'General' } as unknown as Chat,
+    ],
+    ['direct', { id: 'direct', kind: 'direct' } as unknown as Chat],
+]);
 
 // An event's call, the same way; `frames` tells its live changes.
 const eventCall = { ...call, chat: null, event: 'e1' } as unknown as Call;
@@ -163,6 +203,7 @@ const meta: Meta<typeof Harness> = {
                     calendars: calendarsAPI,
                     chats: api,
                     ready: true,
+                    workspaces: workspacesAPI,
                 }}
             >
                 <AuthContext.Provider
@@ -185,11 +226,17 @@ const meta: Meta<typeof Harness> = {
                                 subscribe,
                             }}
                         >
-                            <CallsProvider
-                                ring={(parameters as { ring?: boolean }).ring}
+                            <ChatsContext.Provider
+                                value={{ ...chatsDefault, chats: CHATS }}
                             >
-                                <Story />
-                            </CallsProvider>
+                                <CallsProvider
+                                    ring={
+                                        (parameters as { ring?: boolean }).ring
+                                    }
+                                >
+                                    <Story />
+                                </CallsProvider>
+                            </ChatsContext.Provider>
                         </RealtimeContext.Provider>
                     </WorkspaceContext.Provider>
                 </AuthContext.Provider>
@@ -666,11 +713,11 @@ const RINGING = {
     started_by: 'someone',
 } as unknown as Call;
 
-/** Tells the page of a call event in `general`. */
-function tell(type: string, data: Call) {
+/** Tells the page of a call event in `general` (or `chat`). */
+function tell(type: string, data: Call, chat = 'general') {
     frames.forEach((listener) =>
         listener({
-            chat: 'general',
+            chat,
             data: { data, type },
             type: 'chat.event',
             workspace: 'w1',
@@ -735,12 +782,29 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /** Each story starts with nobody told. */
 const clearRinging = () => {
     ringingTold.mockClear();
+    declineChat.mockClear();
+    joinChat.mockClear();
     return mockDevices({ camera: null, microphone: null });
 };
 
+/** The call ringing `RINGING`, as the platform is told of it. */
+const TOLD_RINGING = {
+    answer: expect.any(Function),
+    body: 'Incoming video call',
+    chat: 'general',
+    decline: expect.any(Function),
+    id: 'call-2',
+    kind: 'video',
+    title: 'Grace Hopper in General',
+};
+
+/** The last call the platform was told of. */
+const lastTold = () => ringingTold.mock.lastCall?.[0] as ICallRinging;
+
 /**
- * A call starting to ring: the platform told once, with its chat and id;
- * the same call updated (someone joins) tells it nothing more.
+ * A call starting to ring: the platform told once, with its chat, id and
+ * kind, who calls and what it is, as the dialog words them; the same call
+ * updated (someone joins) tells it nothing more.
  */
 export const RingingToldOnce: Story = {
     beforeEach: clearRinging,
@@ -749,10 +813,7 @@ export const RingingToldOnce: Story = {
         tell('call.started', RINGING);
         await canvas.findByText('Ringing call-2');
         await waitFor(() => expect(ringingTold).toHaveBeenCalledOnce());
-        await expect(ringingTold).toHaveBeenCalledWith({
-            chat: 'general',
-            id: 'call-2',
-        });
+        await expect(ringingTold).toHaveBeenCalledWith(TOLD_RINGING);
         tell('call.updated', {
             ...RINGING,
             participants: [inCall('someone-else')],
@@ -840,14 +901,14 @@ export const SecondCallTold: Story = {
         await canvas.findByText('Ringing call-3');
         await waitFor(() =>
             expect(ringingTold).toHaveBeenLastCalledWith({
-                chat: 'general',
+                ...TOLD_RINGING,
                 id: 'call-3',
             }),
         );
         await expect(ringingTold.mock.calls).toEqual([
-            [{ chat: 'general', id: 'call-2' }],
+            [TOLD_RINGING],
             [null],
-            [{ chat: 'general', id: 'call-3' }],
+            [{ ...TOLD_RINGING, id: 'call-3' }],
         ]);
     },
     render: () => <RingingPage />,
@@ -877,4 +938,159 @@ export const RingingStopsWhenGone: Story = {
         await expect(ringingTold).toHaveBeenCalledTimes(2);
     },
     render: () => <RingingPage />,
+};
+
+/**
+ * Answered from the platform (the desktop's notification): with the call's
+ * own kind, as the dialog's main button; told `null` after.
+ */
+export const RingingAnsweredFromPlatform: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        await stopsOnce(canvas, () => lastTold().answer!());
+        await expect(joinChat).toHaveBeenCalledWith(
+            'w1',
+            'general',
+            'call-2',
+            expect.anything(),
+        );
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Hang up' }),
+        );
+    },
+    render: () => <RingingPage />,
+};
+
+/**
+ * Declined from the platform: declined as the dialog's Decline, told `null`
+ * after. Answering it then does nothing: it rings no more.
+ */
+export const RingingDeclinedFromPlatform: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        let told: ICallRinging | undefined;
+        await stopsOnce(canvas, () => {
+            told = lastTold();
+            return told.decline();
+        });
+        await expect(declineChat).toHaveBeenCalledWith(
+            'w1',
+            'general',
+            'call-2',
+        );
+        await told!.answer!();
+        await pause(100);
+        await expect(joinChat).not.toHaveBeenCalled();
+        await expect(canvas.getByText('Quiet')).toBeInTheDocument();
+    },
+    render: () => <RingingPage />,
+};
+
+/**
+ * An audio call in a direct chat: worded as such, the caller named once
+ * (the chat is named after them).
+ */
+export const RingingAudioInDirectChat: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        tell(
+            'call.started',
+            { ...RINGING, chat: 'direct', kind: 'audio' } as unknown as Call,
+            'direct',
+        );
+        await canvas.findByText('Ringing call-2');
+        await waitFor(() => expect(ringingTold).toHaveBeenCalledOnce());
+        await expect(ringingTold).toHaveBeenCalledWith({
+            ...TOLD_RINGING,
+            body: 'Incoming call',
+            chat: 'direct',
+            kind: 'audio',
+            title: 'Grace Hopper',
+        });
+        await userEvent.click(canvas.getByRole('button', { name: 'Dismiss' }));
+    },
+    render: () => <RingingPage />,
+};
+
+/**
+ * The caller's name not coming: told after a few seconds, with "Someone",
+ * and only once.
+ */
+export const RingingToldWithoutTheName: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        tell('call.started', {
+            ...RINGING,
+            started_by: 'nameless',
+        } as unknown as Call);
+        await canvas.findByText('Ringing call-2');
+        await pause(1_000);
+        await expect(ringingTold).not.toHaveBeenCalled();
+        await waitFor(() => expect(ringingTold).toHaveBeenCalledOnce(), {
+            timeout: 4_000,
+        });
+        await expect(ringingTold).toHaveBeenCalledWith({
+            ...TOLD_RINGING,
+            title: 'Someone in General',
+        });
+        await pause(200);
+        await expect(ringingTold).toHaveBeenCalledOnce();
+        await userEvent.click(canvas.getByRole('button', { name: 'Dismiss' }));
+    },
+    render: () => <RingingPage />,
+};
+
+/**
+ * Outside working hours, calls closed: told without `answer` (the dialog
+ * offers none either), declining still offered.
+ */
+export const RingingWithoutAnswerOutsideWorkHours: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        await stopsOnce(canvas, () => {
+            const told = lastTold();
+            expect(told).not.toHaveProperty('answer');
+            expect(told).toEqual({ ...TOLD_RINGING, answer: undefined });
+            return told.decline();
+        });
+        await expect(declineChat).toHaveBeenCalledWith(
+            'w1',
+            'general',
+            'call-2',
+        );
+    },
+    render: () => (
+        <WorkHoursContext.Provider
+            value={{
+                ...workHoursDefault,
+                restricted: { ...workHoursDefault.restricted, calls: true },
+            }}
+        >
+            <RingingPage />
+        </WorkHoursContext.Provider>
+    ),
+};
+
+/** A read-only workspace: told without `answer`. */
+export const RingingWithoutAnswerInReadOnlyWorkspace: Story = {
+    beforeEach: clearRinging,
+    play: async ({ canvas }) => {
+        tell('call.started', RINGING);
+        await canvas.findByText('Ringing call-2');
+        await waitFor(() => expect(ringingTold).toHaveBeenCalledOnce());
+        await expect(lastTold()).not.toHaveProperty('answer');
+        await expect(typeof lastTold().decline).toBe('function');
+        await userEvent.click(canvas.getByRole('button', { name: 'Dismiss' }));
+    },
+    render: () => (
+        <WorkspaceContext.Provider
+            value={{
+                ready: true,
+                state: 'read_only',
+                workspace: { id: 'w1' } as Workspace,
+            }}
+        >
+            <RingingPage />
+        </WorkspaceContext.Provider>
+    ),
 };

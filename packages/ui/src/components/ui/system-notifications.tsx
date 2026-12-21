@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { mentionedIds, messagePreview } from '@busypeople/lib/chats/messages';
+import { chatPermissions } from '@busypeople/lib/chats/permissions';
 import type { IChatEvent } from '@busypeople/lib/chats/sync';
+import { newMessageId } from '@busypeople/lib/chats/timeline';
 import { chatBadgeCount, messageNotice } from '@busypeople/lib/chats/unread';
+import { nativeShortcodes } from '@busypeople/lib/emoji/catalog';
 import { describeError } from '@busypeople/lib/error/describe';
 import { isKnownNotification } from '@busypeople/lib/notifications/kinds';
 import type {
@@ -16,6 +19,8 @@ import {
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useChats from '@busypeople/ui/hooks/chats/use';
+import usePostMessage from '@busypeople/ui/hooks/chats/use-post-message';
+import useEmoji from '@busypeople/ui/hooks/emoji/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import {
@@ -25,7 +30,9 @@ import {
 import useNotifications from '@busypeople/ui/hooks/notifications/use';
 import usePrivateChats from '@busypeople/ui/hooks/private-chats/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useWorkHours from '@busypeople/ui/hooks/work-hours/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
+import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 
 /** The newest unread notifications read on a frame: a burst fits. */
 const NEWEST = 'items=0-4';
@@ -41,6 +48,16 @@ export interface ISystemNotification {
     body: string;
     /** The page a click on it opens, from `/`; none: just the app. */
     path?: string;
+    /**
+     * Answers it from the notification (a chat's: the desktop's reply
+     * field): sends `text` as a reply in the thread of the message it is
+     * about (started if none), as the composer would, then marks the chat
+     * read up to that message (a thread reply's: its thread). Resolves
+     * once the server has the message (marking read may fail: logged),
+     * rejects when it isn't sent. Absent: it can't be answered (the
+     * bell's, or a chat the member can't post in now).
+     */
+    reply?: (text: string) => Promise<void>;
     title: string;
 }
 
@@ -300,7 +317,12 @@ export function SystemNotifications({
  * - one message: "<author>: <text>", its text plain and cut; in a private
  *   chat, decrypted with the keys at hand, else "New message" (never what
  *   the server holds);
- * - several: "3 new messages".
+ * - several: "3 new messages";
+ * - `reply`, when the member may post in the chat now (open, not
+ *   read-only for them, encryption ready in a private chat): answers the
+ *   last message in its thread (started if none; a thread reply's: that
+ *   thread), then marks the chat read up to it (a thread reply's: its
+ *   thread).
  *
  * Only reactions (private chats) give nothing. Given once the names it
  * holds are read, or after a few seconds.
@@ -315,11 +337,32 @@ function ChatBurstText({
     onText: (notification: ISystemNotification | null) => void;
 }) {
     const { __, __n } = useI18N();
-    const { workspaces: api } = useAPI();
+    const { chats: chatsAPI, workspaces: api } = useAPI();
     const { workspace } = useWorkspace();
+    const { getLogger } = useLogger();
     const memberName = useMemberName();
-    const { open } = usePrivateChats();
+    const privateChats = usePrivateChats();
+    const { chatState, open } = privateChats;
+    const { markRead, markThreadRead, workspaceAdmin } = useChats();
+    const { restricted } = useWorkHours();
+    const { readOnly } = useWorkspaceState();
+    const postMessage = usePostMessage();
+    // Read when replying: loaded by then, most likely.
+    const emoji = useEmoji();
+    const emojiRef = useRef(emoji);
+    useEffect(() => {
+        emojiRef.current = emoji;
+    }, [emoji]);
     const { chat } = burst;
+    const isPrivate = chat.visibility === 'private';
+    // Posting in it now, as its composer would be offered.
+    const canReply =
+        !readOnly &&
+        chatPermissions(chat, {
+            outsideWorkHours: restricted.chat,
+            workspaceAdmin,
+        }).write &&
+        (!isPrivate || chatState(chat.id) === 'ready');
 
     // Each message's text: null when it can't be read here.
     const texts = burst.messages.flatMap((message): (null | string)[] => {
@@ -351,7 +394,60 @@ function ChatBurstText({
     if (texts.length > 0) {
         const nameOf = (id: string) => memberName(members[id]);
         const preview = text === null ? '' : messagePreview(text, nameOf);
-        const root = last.thread_root;
+        const root = last.thread_root ?? undefined;
+        // Answered in the thread of the message it is about, as "reply in
+        // thread": a thread reply's own, or the one it starts.
+        const thread = root ?? last.id;
+        const reply = async (typed: string) => {
+            const trimmed = typed.trim();
+            if (!trimmed) throw new Error('empty message');
+            // As the composer sends it: `:tada:` as its emoji.
+            const catalog = emojiRef.current?.catalog;
+            const body = catalog ? nativeShortcodes(trimmed, catalog) : trimmed;
+            await postMessage(
+                chat.id,
+                newMessageId(),
+                body,
+                {},
+                isPrivate
+                    ? {
+                          recover: () => privateChats.recover(chat.id),
+                          seal: (id, sealedBody) =>
+                              privateChats.seal(chat.id, id, {
+                                  body: sealedBody,
+                              }),
+                          thread,
+                      }
+                    : { thread },
+            );
+            // Answered, so read: the chat up to the message (a thread
+            // reply's: its thread, the chat's other messages unseen).
+            // Sent either way: a failure here is only logged.
+            const workspaceId = workspace?.id;
+            if (!workspaceId) return;
+            try {
+                if (root) {
+                    await chatsAPI.chatsIdThreadsMessageIdReadPost(
+                        workspaceId,
+                        chat.id,
+                        root,
+                        { seq: last.seq },
+                    );
+                    markThreadRead();
+                } else {
+                    const res = await chatsAPI.chatsIdReadPost(
+                        workspaceId,
+                        chat.id,
+                        { seq: last.seq },
+                    );
+                    markRead(chat.id, res.data.last_read_seq);
+                }
+            } catch (err) {
+                getLogger(
+                    '@busypeople/ui/components/ui/system-notifications',
+                ).debug('chat not marked read', describeError(err));
+            }
+        };
         notification = {
             body: !single
                 ? __n(
@@ -367,6 +463,7 @@ function ChatBurstText({
                 ? `/chats/${chat.id}?message=${root}&thread=${root}`
                 : `/chats/${chat.id}?message=${last.id}`,
             title: chatName(chat),
+            ...(canReply ? { reply } : {}),
         };
     }
 

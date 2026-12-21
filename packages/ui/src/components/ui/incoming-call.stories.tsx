@@ -3,6 +3,8 @@ import * as React from 'react';
 import { IncomingCall } from '@busypeople/ui/components/incoming-call';
 import I18NProvider from '@busypeople/ui/hooks/i18n/provider';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
+import WorkHoursContext from '@busypeople/ui/hooks/work-hours/context';
+import workHoursDefault from '@busypeople/ui/hooks/work-hours/default';
 import WorkspaceContext from '@busypeople/ui/hooks/workspace/context';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -89,10 +91,19 @@ export const Video: Story = {
 
 /** Outside working hours: only Decline, and why. */
 export const AnswerBlocked: Story = {
-    args: {
-        answerBlocked: 'Outside working hours: calls are unavailable.',
-        video: true,
-    },
+    args: { video: true },
+    decorators: [
+        (Story) => (
+            <WorkHoursContext.Provider
+                value={{
+                    ...workHoursDefault,
+                    restricted: { ...workHoursDefault.restricted, calls: true },
+                }}
+            >
+                <Story />
+            </WorkHoursContext.Provider>
+        ),
+    ],
     play: async ({ args, canvasElement }) => {
         const dialog = within(canvasElement.ownerDocument.body);
         await expect(

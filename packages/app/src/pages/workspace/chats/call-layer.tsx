@@ -34,7 +34,6 @@ import {
 import usePublicSettings from '@busypeople/ui/hooks/public-settings/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import useWorkHours from '@busypeople/ui/hooks/work-hours/use';
-import useCallsClosed from '@busypeople/ui/hooks/work-hours/use-calls-closed';
 import useWorkspaceSettings from '@busypeople/ui/hooks/workspace-settings/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { callOthers } from '@busypeople/ui/lib/call-people';
@@ -114,7 +113,6 @@ export function CallLayer({
     const memberName = useMemberName();
     const { chats, workspaceAdmin } = useChats();
     const workHours = useWorkHours();
-    const callsClosed = useCallsClosed();
     const chatPermissions = useChatPermissions();
     const { workspaces: workspacesAPI } = useAPI();
     const { workspace } = useWorkspace();
@@ -266,7 +264,6 @@ export function CallLayer({
                 </AlertDialogContent>
             </AlertDialog>
             <IncomingCall
-                answerBlocked={callsClosed}
                 caller={
                     incoming?.started_by ? (
                         <div

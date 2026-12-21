@@ -2577,53 +2577,53 @@ msgstr ""
 msgid "Connected apps"
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:88
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:95
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:87
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:94
 msgid "This code can not be used. Show a new one."
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:108
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:107
 #: packages/app/src/pages/common/encryption/setup.tsx:117
 msgid "The device could not be added. Try again."
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:118
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:117
 #: packages/app/src/pages/common/encryption/devices-card.tsx:136
 msgid "Add a device"
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:120
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:119
 msgid ""
 "On the new device, open Settings, then Encryption, and show a link code."
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:132
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:131
 msgid "Sent. The new device finishes on its own in a few seconds."
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:139
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:138
 msgid "Check that the new device shows exactly these numbers:"
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:156
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:155
 msgid ""
 "If they differ, cancel: someone else may be trying to read your messages."
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:165
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:164
 msgid "Scan the code"
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:168
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:167
 msgid "Paste the code"
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:186
-#: packages/app/src/pages/common/encryption/link-panel.tsx:76
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:185
+#: packages/app/src/pages/common/encryption/link-panel.tsx:75
 msgid "Link code"
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:218
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:217
 msgid "The numbers match, add it"
 msgstr ""
 
@@ -2820,29 +2820,29 @@ msgstr ""
 msgid "Keys that keep your private chats readable only by their members."
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/link-panel.tsx:54
+#: packages/app/src/pages/common/encryption/link-panel.tsx:53
 msgid "Linking did not complete. The code may have expired: start again."
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/link-panel.tsx:61
+#: packages/app/src/pages/common/encryption/link-panel.tsx:60
 msgid "The link could not be started."
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/link-panel.tsx:62
+#: packages/app/src/pages/common/encryption/link-panel.tsx:61
 msgid "Show a link code"
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/link-panel.tsx:72
+#: packages/app/src/pages/common/encryption/link-panel.tsx:71
 msgid ""
 "On a device where encryption is already set up, open Settings, then "
 "Encryption, choose \"Add a device\", and scan this code or paste it."
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/link-panel.tsx:99
+#: packages/app/src/pages/common/encryption/link-panel.tsx:98
 msgid "Check that the other device shows the same numbers:"
 msgstr ""
 
-#: packages/app/src/pages/common/encryption/link-panel.tsx:122
+#: packages/app/src/pages/common/encryption/link-panel.tsx:121
 msgid "Waiting for the other device…"
 msgstr ""
 
@@ -5077,75 +5077,75 @@ msgstr ""
 msgid "Join this chat to read its messages."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:143
+#: packages/app/src/pages/workspace/chats/conversation.tsx:142
 msgid ""
 "This chat is end-to-end encrypted. This device can write once another of "
 "your devices adds it, which happens when it is online."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:147
+#: packages/app/src/pages/workspace/chats/conversation.tsx:146
 msgid ""
 "This chat is end-to-end encrypted. This device can write once another "
 "member’s device adds it, which happens when one of them is online."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:152
+#: packages/app/src/pages/workspace/chats/conversation.tsx:151
 msgid ""
 "This chat is end-to-end encrypted. Set up encryption on this device to read "
 "and write in it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:159
+#: packages/app/src/pages/workspace/chats/conversation.tsx:158
 #: packages/app/src/pages/workspace/chats/private-access-notice.tsx:40
 msgid "Encryption settings"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:344
+#: packages/app/src/pages/workspace/chats/conversation.tsx:343
 msgid "Creates a poll."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:352
+#: packages/app/src/pages/workspace/chats/conversation.tsx:351
 msgid "Sets a reminder, for example “/remindme call Bob tomorrow at 9:00”."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:356
+#: packages/app/src/pages/workspace/chats/conversation.tsx:355
 msgid "/remindme <what> <when>"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:359
+#: packages/app/src/pages/workspace/chats/conversation.tsx:358
 msgid ""
 "Reminds someone else, for example “/remind @Paul send the quote on Monday”."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:363
+#: packages/app/src/pages/workspace/chats/conversation.tsx:362
 msgid "/remind @someone <what> <when>"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:518
+#: packages/app/src/pages/workspace/chats/conversation.tsx:517
 msgid "The thread could not be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:519
+#: packages/app/src/pages/workspace/chats/conversation.tsx:518
 msgid "The messages could not be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:552
+#: packages/app/src/pages/workspace/chats/conversation.tsx:551
 msgid "This is the start of the thread."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:630
+#: packages/app/src/pages/workspace/chats/conversation.tsx:629
 msgid "Reply in the thread…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:631
+#: packages/app/src/pages/workspace/chats/conversation.tsx:630
 msgid "Write a message…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:653
+#: packages/app/src/pages/workspace/chats/conversation.tsx:652
 msgid "Files"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/conversation.tsx:662
+#: packages/app/src/pages/workspace/chats/conversation.tsx:661
 msgid "Poll"
 msgstr ""
 
@@ -5880,7 +5880,7 @@ msgid "Safety code"
 msgstr ""
 
 #: packages/app/src/pages/workspace/chats/verify-dialog.tsx:143
-#: packages/app/src/pages/common/encryption/link-panel.tsx:92
+#: packages/app/src/pages/common/encryption/link-panel.tsx:91
 msgid "Copy the code"
 msgstr ""
 
@@ -13849,8 +13849,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:154
 #: packages/app/src/pages/workspace/calendar/use-subscription.tsx:127
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:268
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:210
-#: packages/app/src/pages/common/encryption/link-panel.tsx:132
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:209
+#: packages/app/src/pages/common/encryption/link-panel.tsx:131
 #: packages/app/src/pages/common/encryption/revoke-dialog.tsx:109
 #: packages/app/src/pages/anonymous/login/login.tsx:390
 #: packages/app/src/pages/anonymous/login/recover-1.tsx:131
@@ -15355,7 +15355,7 @@ msgid "Not sent: the message was refused."
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-message.tsx:1022
-#: packages/app/src/pages/workspace/chats/conversation.tsx:721
+#: packages/app/src/pages/workspace/chats/conversation.tsx:720
 msgid "Voice message"
 msgstr ""
 
@@ -16113,7 +16113,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/home/welcome.tsx:357
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:256
 #: packages/app/src/pages/workspace/calendar/repeat-dialog.tsx:246
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:201
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:200
 #: packages/app/src/pages/common/encryption/recovery-key-step.tsx:94
 msgid "Done"
 msgstr ""
@@ -16443,12 +16443,6 @@ msgstr ""
 msgid "Request changes"
 msgstr ""
 
-#: packages/ui/src/components/ui/guest-call.tsx:57
-#: packages/ui/src/components/ui/notification-item.tsx:49
-#: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:690
-msgid "Someone"
-msgstr ""
-
 #: packages/ui/src/components/ui/guest-call.tsx:84
 #: packages/ui/src/components/ui/guest-call.tsx:146
 msgid "Call with %s"
@@ -16606,7 +16600,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/guest-entry.tsx:389
 #: packages/app/src/pages/common/auth-callback.tsx:367
-#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:191
+#: packages/app/src/pages/common/encryption/add-device-dialog.tsx:190
 #: packages/app/src/pages/common/encryption/backup-card.tsx:226
 msgid "Continue"
 msgstr ""
@@ -17410,10 +17404,6 @@ msgstr ""
 msgid "Decline"
 msgstr ""
 
-#: packages/ui/src/components/ui/incoming-call.tsx:217
-msgid "Incoming video call"
-msgstr ""
-
 #: packages/ui/src/components/ui/incoming-call.tsx:234
 msgid "In the workspace %s"
 msgstr ""
@@ -17507,7 +17497,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:112
 #: packages/app/src/pages/workspace/home/step-dialogs.tsx:318
-#: packages/app/src/pages/workspace/chats/conversation.tsx:647
+#: packages/app/src/pages/workspace/chats/conversation.tsx:646
 msgid "Send"
 msgstr ""
 
@@ -19283,7 +19273,7 @@ msgid "Your directory password"
 msgstr ""
 
 #: packages/ui/src/components/ui/reauth-dialog.tsx:598
-#: packages/ui/src/components/ui/sessions-list.tsx:207
+#: packages/ui/src/components/ui/sessions-list.tsx:221
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:218
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:220
 #: packages/app/src/pages/common/password.tsx:138
@@ -20797,59 +20787,59 @@ msgstr ""
 msgid "Unknown device"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:213
+#: packages/ui/src/components/ui/sessions-list.tsx:227
 #: packages/app/src/pages/common/security.tsx:105
 #: packages/app/src/pages/admin/users/inspector.tsx:1270
 msgid "Sessions"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:220
+#: packages/ui/src/components/ui/sessions-list.tsx:234
 msgid "Outside any workspace"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:223
+#: packages/ui/src/components/ui/sessions-list.tsx:237
 msgid "Unknown location"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:280
+#: packages/ui/src/components/ui/sessions-list.tsx:295
 msgid "This session"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:308
+#: packages/ui/src/components/ui/sessions-list.tsx:325
 msgid "Signed in on %s, expires on %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:315
+#: packages/ui/src/components/ui/sessions-list.tsx:332
 msgid "Active now"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:316
+#: packages/ui/src/components/ui/sessions-list.tsx:333
 msgid "Last active %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:331
+#: packages/ui/src/components/ui/sessions-list.tsx:348
 msgctxt "session-action"
 msgid "Rename"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:337
+#: packages/ui/src/components/ui/sessions-list.tsx:354
 msgid "This device will have to sign in again."
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:340
+#: packages/ui/src/components/ui/sessions-list.tsx:357
 msgid "Sign out \"%s\"?"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:350
+#: packages/ui/src/components/ui/sessions-list.tsx:367
 msgctxt "session-action"
 msgid "Sign out"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:363
+#: packages/ui/src/components/ui/sessions-list.tsx:380
 msgid "More sessions could not be loaded."
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:371
+#: packages/ui/src/components/ui/sessions-list.tsx:388
 msgid ""
 "The %d other device will have to sign in again. This one stays signed in."
 msgid_plural ""
@@ -20857,11 +20847,11 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:377
+#: packages/ui/src/components/ui/sessions-list.tsx:394
 msgid "Sign out all other sessions?"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:383
+#: packages/ui/src/components/ui/sessions-list.tsx:400
 msgid "Sign out all other sessions"
 msgstr ""
 
@@ -21089,17 +21079,17 @@ msgid_plural "%d other subtasks don’t match: show them"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/system-notifications.tsx:357
+#: packages/ui/src/components/ui/system-notifications.tsx:420
 msgid "%d new message"
 msgid_plural "%d new messages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/system-notifications.tsx:364
+#: packages/ui/src/components/ui/system-notifications.tsx:427
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/system-notifications.tsx:365
+#: packages/ui/src/components/ui/system-notifications.tsx:428
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:372
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:176
 #: packages/app/src/pages/workspace/chats/with.tsx:73
@@ -21406,9 +21396,26 @@ msgstr ""
 msgid "No member found."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:340
+#: packages/ui/src/hooks/calls/provider.tsx:343
+#: packages/ui/src/hooks/calls/provider.tsx:646
 #: packages/ui/src/components/ui/incoming-call.tsx:218
 msgid "Incoming call"
+msgstr ""
+
+#: packages/ui/src/hooks/calls/provider.tsx:630
+#: packages/ui/src/components/ui/guest-call.tsx:57
+#: packages/ui/src/components/ui/notification-item.tsx:49
+#: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:690
+msgid "Someone"
+msgstr ""
+
+#: packages/ui/src/hooks/calls/provider.tsx:645
+#: packages/ui/src/components/ui/incoming-call.tsx:217
+msgid "Incoming video call"
+msgstr ""
+
+#: packages/ui/src/hooks/calls/provider.tsx:654
+msgid "%1$s in %2$s"
 msgstr ""
 
 #: packages/ui/src/hooks/calls/use-device-problem-text.tsx:18

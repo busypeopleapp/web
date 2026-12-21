@@ -8,18 +8,13 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@busypeople/ui/components/dialog';
+import useAnswerBlocked from '@busypeople/ui/hooks/calls/use-answer-blocked';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { Phone, PhoneOff, Video } from 'lucide-react';
 
 interface IIncomingCallProps {
-    /**
-     * Why it can't be answered right now (working hours): only Decline is
-     * offered, and this said.
-     */
-    answerBlocked?: string;
     /** Who calls, as shown (an avatar and a name). */
     caller: React.ReactNode;
     /** Where: the chat's name. */
@@ -150,9 +145,12 @@ function CallActions({ actions }: { actions: IAction[] }) {
     );
 }
 
-/** Someone calls: answer (with or without video), or decline. */
+/**
+ * Someone calls: answer (with or without video), or decline. When it can't
+ * be answered here now (`useAnswerBlocked`: a read-only workspace, outside
+ * working hours), only Decline is offered, and why said.
+ */
 export function IncomingCall({
-    answerBlocked: blocked,
     caller,
     chatName,
     onAnswer,
@@ -163,11 +161,7 @@ export function IncomingCall({
     workspaceName,
 }: IIncomingCallProps) {
     const { __ } = useI18N();
-    // A read-only workspace: calls aren't joined, only declined.
-    const { readOnly } = useWorkspaceState();
-    const answerBlocked = readOnly
-        ? __('This workspace is read-only.')
-        : blocked;
+    const answerBlocked = useAnswerBlocked();
     // The main action first.
     const answers: IAction[] = [
         ...(video

@@ -127,12 +127,35 @@ export type ICallElsewhere =
 
 /**
  * A call ringing for the user, as the platform is told of it (see
- * `CallsProvider`'s `ringing`): its chat and its id. Only a chat's calls
- * ring.
+ * `CallsProvider`'s `ringing`), to show it outside the page (the desktop's
+ * notification of the system) and act on it from there. Only a chat's
+ * calls ring.
  */
 export interface ICallRinging {
+    /**
+     * Answers it with its own kind, as the incoming-call dialog's main
+     * button does (with `openCall`: in the call window). Nothing once it
+     * no longer rings here. Absent: it can't be answered here now (the
+     * dialog shows no Answer either: a read-only workspace, outside
+     * working hours); not told again if that changes while it rings.
+     */
+    answer?: () => Promise<void>;
+    /** What it is, translated: "Incoming video call", "Incoming call". */
+    body: string;
     chat: string;
+    /**
+     * Declines it, as the dialog's Decline does. Nothing once it no longer
+     * rings here.
+     */
+    decline: () => Promise<void>;
     id: string;
+    /** The call's own kind. */
+    kind: CallKind;
+    /**
+     * Who calls, as the dialog names them: the caller's name ("Someone"
+     * when unknown), and in a chat other than a direct one, its name too.
+     */
+    title: string;
 }
 
 /** The call this tab is in: the chat `chatId`'s, or a calendar event's. */

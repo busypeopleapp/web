@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { RouterLink } from '@busypeople/app/layouts/router-link';
 import { useIsWorkspaceAdmin } from '@busypeople/app/layouts/use-workspace-admin';
 import { eventPath } from '@busypeople/app/pages/workspace/calendar/paths';
+import { useChatNames } from '@busypeople/app/pages/workspace/chats/use-chat-names';
 import {
     documentPath,
     folderPath,
@@ -90,6 +91,9 @@ export function WorkspaceProviders({
     // Chats follow the server: a workspace admin by membership only.
     const isChatsAdmin = useIsWorkspaceAdmin({ instanceAdmins: false });
     const { openCall, ringing } = usePlatform();
+    // Names a ringing call's chat for the platform: never a direct chat
+    // (named after the caller), so no member to look up.
+    const chatName = useChatNames([]);
     const navigate = useNavigate();
     const manageEmoji = React.useCallback(
         () => void navigate('/workspace/emoji'),
@@ -107,6 +111,7 @@ export function WorkspaceProviders({
                                         <PrivateChatsProvider>
                                             <CameraEffectsProvider>
                                                 <CallsProvider
+                                                    chatName={chatName}
                                                     openCall={openCall}
                                                     ring={ring}
                                                     ringing={ringing}
