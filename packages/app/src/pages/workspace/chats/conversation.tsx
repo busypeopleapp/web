@@ -54,9 +54,8 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useCalls from '@busypeople/ui/hooks/calls/use';
 import useChats from '@busypeople/ui/hooks/chats/use';
-import useChatTimeline, {
-    type IOutgoing,
-} from '@busypeople/ui/hooks/chats/use-timeline';
+import type { IOutgoing } from '@busypeople/ui/hooks/chats/use-post-message';
+import useChatTimeline from '@busypeople/ui/hooks/chats/use-timeline';
 import useTyping from '@busypeople/ui/hooks/chats/use-typing';
 import useUploads from '@busypeople/ui/hooks/chats/use-uploads';
 import useI18N from '@busypeople/ui/hooks/i18n/use';

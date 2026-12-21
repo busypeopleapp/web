@@ -15,8 +15,10 @@ import type {
 export type IPlatformCall = ICallElsewhere;
 
 /**
- * A call ringing for the user (see `IPlatform.ringing`): its chat and its
- * id. Only a chat's calls ring.
+ * A call ringing for the user (see `IPlatform.ringing`): its chat, its id
+ * and kind, who calls and what it is, worded as the incoming-call dialog
+ * words them (for a notification of the system), and how to answer or
+ * decline it from there. Only a chat's calls ring.
  */
 export type IPlatformRinging = ICallRinging;
 
@@ -29,6 +31,20 @@ export interface IPlatformNotification {
      * window.
      */
     path?: string;
+    /**
+     * Answers it from the notification itself (the desktop's reply field):
+     * sends `text` as a reply in the thread of the message it is about
+     * (started if none), exactly as the composer would reply there (sealed
+     * in a private chat; mentions not resolved, as pasted text), then
+     * marks the chat read up to that message (a thread reply's: its
+     * thread). Resolves once the
+     * server has the message; rejects when it wasn't sent, for the
+     * platform to say so. The platform keeps it with the notification and
+     * may call it later, while the page lives. Absent: it can't be answered
+     * (the bell's, or a chat the user can't post in now). A browser ignores
+     * it.
+     */
+    reply?: (text: string) => Promise<void>;
     title: string;
 }
 
@@ -122,8 +138,10 @@ export interface IPlatform {
      * A call started or stopped ringing for the user in this page (null:
      * none rings any more), told once per call. The desktop brings its
      * window forward, on the call's workspace, so the incoming-call dialog
-     * is seen. Never told where calls don't ring (`WorkspaceRoot`'s
-     * `ring={false}`). Absent: nothing.
+     * is seen, and shows a notification of the system (`title`, `body`)
+     * whose buttons call `answer` (when given: absent, it can't be
+     * answered here now) and `decline`. Never told where calls
+     * don't ring (`WorkspaceRoot`'s `ring={false}`). Absent: nothing.
      */
     ringing?: (call: IPlatformRinging | null) => void;
     /** Where the user's location is kept. */

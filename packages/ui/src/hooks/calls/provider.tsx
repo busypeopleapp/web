@@ -11,6 +11,7 @@ import { getServiceErrorCode } from '@busypeople/lib/error/service.error';
 import type {
     CallsrestCallAccessOutput as CallAccess,
     CallsrestCallOutput as Call,
+    ChatsChatOutput as Chat,
 } from '@busypeople/server/client/api';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
@@ -22,11 +23,17 @@ import CallsContext, {
     type ICallsValue,
     type IEventCall,
 } from '@busypeople/ui/hooks/calls/context';
+import useAnswerBlocked from '@busypeople/ui/hooks/calls/use-answer-blocked';
 import useCallSession, {
     type ICallTransport,
 } from '@busypeople/ui/hooks/calls/use-session';
+import useChats from '@busypeople/ui/hooks/chats/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import {
+    useMemberDisplayName,
+    useMembers,
+} from '@busypeople/ui/hooks/members/use-member';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import useStorageScope from '@busypeople/ui/hooks/storage/use-scope';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
@@ -35,6 +42,12 @@ import { playRingtone } from '@busypeople/ui/lib/ringtone';
 
 /** The tab title blinks this often while a call rings. */
 const BLINK_MS = 1_000;
+
+/**
+ * How long telling the platform of a call ringing waits for the caller's
+ * name, as a chat's notification waits for its names.
+ */
+const NAMES_WAIT = 3_000;
 
 /** Where this tab keeps the call it is in, for a reload. */
 const CALL_KEY = 'busypeople-call';
@@ -49,6 +62,11 @@ const ENDED_GRACE_MS = 3_000;
 type CallPlace = { chatId: string; event?: undefined } | { event: IEventCall };
 
 interface ICallsProviderProps extends React.PropsWithChildren {
+    /**
+     * A chat's name, as the chat list shows it, for the platform told of
+     * a call ringing (see `ringing`). Its own name by default.
+     */
+    chatName?: (chat: Chat) => string;
     /**
      * Runs the calls somewhere else than this page (the desktop's call
      * window): joining, starting and answering go there, no device opened
@@ -68,15 +86,20 @@ interface ICallsProviderProps extends React.PropsWithChildren {
      * replacing it too), and with `null` once none rings any more
      * (answered, declined, dismissed, ended, answered on another device,
      * or this provider gone): the desktop brings its window forward so the
-     * incoming-call dialog is seen. Once per call, never at mount while
-     * nothing rings. Never told with `ring={false}`, where nothing rings.
-     * Absent: nobody is told.
+     * incoming-call dialog is seen, and shows a notification of the
+     * system that answers or declines it. Worded as the dialog words it
+     * (see `ICallRinging`): told once the caller's name is known, or
+     * after a few seconds with what is known. Once per call, never at
+     * mount while nothing rings. Never told with `ring={false}`, where
+     * nothing rings. Absent: nobody is told.
      */
     ringing?: (call: ICallRinging | null) => void;
 }
 
 /** A chat's current call, as the server says: none, or unknown (failed). */
 type CurrentCall = Call | null | undefined;
+
+const ownName = (chat: Chat) => chat.name ?? '';
 
 /**
  * Calls of the workspace's chats (§8 of the chats contract): the ones
@@ -85,12 +108,19 @@ type CurrentCall = Call | null | undefined;
  * or a calendar event's.
  */
 export default function CallsProvider({
+    chatName = ownName,
     children,
     openCall,
     ring = true,
     ringing,
 }: ICallsProviderProps) {
-    const { calendars: calendarsAPI, chats: api } = useAPI();
+    const {
+        calendars: calendarsAPI,
+        chats: api,
+        workspaces: workspacesAPI,
+    } = useAPI();
+    const { chats } = useChats();
+    const memberDisplayName = useMemberDisplayName();
     const { user } = useAuth();
     const { workspace } = useWorkspace();
     const { subscribe } = useRealtime();
@@ -300,32 +330,6 @@ export default function CallsProvider({
             timers.forEach(clearTimeout);
         };
     }, [calendarsAPI, current, logger, subscribe, update, workspaceId]);
-
-    // The platform told of the call ringing, once per call, and once when
-    // none rings any more.
-    const ringingRef = React.useRef(ringing);
-    React.useEffect(() => {
-        ringingRef.current = ringing;
-    });
-    const toldRinging = React.useRef<null | string>(null);
-    const ringingId = incoming?.chat ? incoming.id : null;
-    const ringingChat = incoming?.chat ?? null;
-    React.useEffect(() => {
-        if (ringingId === toldRinging.current) return;
-        toldRinging.current = ringingId;
-        ringingRef.current?.(
-            ringingId && ringingChat
-                ? { chat: ringingChat, id: ringingId }
-                : null,
-        );
-    }, [ringingChat, ringingId]);
-    // Gone while one rings: it rings no more here.
-    React.useEffect(
-        () => () => {
-            if (toldRinging.current) ringingRef.current?.(null);
-        },
-        [],
-    );
 
     // Ringing: the ringtone and a blinking tab title (in a page: a platform
     // without one, React Native, has no title to blink).
@@ -579,6 +583,105 @@ export default function CallsProvider({
             return null;
         });
     }, []);
+
+    // The platform told of the call ringing, once per call, and once when
+    // none rings any more.
+    const ringingRef = React.useRef(ringing);
+    const chatNameRef = React.useRef(chatName);
+    // Answering or declining from the platform: the call it was told of,
+    // while it still rings here.
+    const incomingRef = React.useRef(incoming);
+    const answerRef = React.useRef(answer);
+    const declineRef = React.useRef(decline);
+    React.useEffect(() => {
+        ringingRef.current = ringing;
+        chatNameRef.current = chatName;
+        incomingRef.current = incoming;
+        answerRef.current = answer;
+        declineRef.current = decline;
+    });
+    const toldRinging = React.useRef<null | string>(null);
+    const ringingId = incoming?.chat ? incoming.id : null;
+    const ringingChat = incoming?.chat ?? null;
+    const ringingKind = incoming?.kind ?? 'audio';
+    // Who calls, once known; told after a few seconds anyway.
+    const callerId = (ringingId && incoming?.started_by) || null;
+    const callers = useMembers(
+        workspacesAPI,
+        workspaceId,
+        callerId ? [callerId] : [],
+    );
+    const caller = callerId ? callers[callerId] : null;
+    const [waited, setWaited] = React.useState<null | string>(null);
+    React.useEffect(() => {
+        if (!ringingId) return;
+        const timer = setTimeout(() => setWaited(ringingId), NAMES_WAIT);
+        return () => clearTimeout(timer);
+    }, [ringingId]);
+    const namesPending = caller === undefined && waited !== ringingId;
+    const ringingChatInfo = ringingChat ? chats.get(ringingChat) : undefined;
+    // As the dialog: no Answer when it can't be answered here now. Read
+    // when told only: once per call, whatever changes after.
+    const answerBlocked = !!useAnswerBlocked();
+    const answerBlockedRef = React.useRef(answerBlocked);
+    React.useEffect(() => {
+        answerBlockedRef.current = answerBlocked;
+    });
+    React.useEffect(() => {
+        if (ringingId === toldRinging.current) return;
+        if (ringingId && namesPending) return;
+        toldRinging.current = ringingId;
+        if (!ringingId || !ringingChat) {
+            ringingRef.current?.(null);
+            return;
+        }
+        const who = caller ? memberDisplayName(caller) : __('Someone');
+        // A direct chat is named after the caller: said once.
+        const where =
+            ringingChatInfo && ringingChatInfo.kind !== 'direct'
+                ? chatNameRef.current(ringingChatInfo)
+                : '';
+        const id = ringingId;
+        const kind = ringingKind;
+        ringingRef.current?.({
+            ...(answerBlockedRef.current
+                ? {}
+                : {
+                      answer: async () => {
+                          if (incomingRef.current?.id !== id) return;
+                          await answerRef.current(kind);
+                      },
+                  }),
+            body:
+                kind === 'video'
+                    ? __('Incoming video call')
+                    : __('Incoming call'),
+            chat: ringingChat,
+            decline: async () => {
+                if (incomingRef.current?.id !== id) return;
+                await declineRef.current();
+            },
+            id,
+            kind,
+            title: where ? __('%1$s in %2$s', who, where) : who,
+        });
+    }, [
+        __,
+        caller,
+        memberDisplayName,
+        namesPending,
+        ringingChat,
+        ringingChatInfo,
+        ringingId,
+        ringingKind,
+    ]);
+    // Gone while one rings: it rings no more here.
+    React.useEffect(
+        () => () => {
+            if (toldRinging.current) ringingRef.current?.(null);
+        },
+        [],
+    );
 
     const value = React.useMemo<ICallsValue>(
         () => ({
