@@ -14,6 +14,7 @@ import type {
 import { SecondFactors } from '@busypeople/ui/components/second-factors';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
+import TransportContext from '@busypeople/ui/hooks/transport/context';
 import WorkspaceContext, {
     type Workspace,
 } from '@busypeople/ui/hooks/workspace/context';
@@ -509,5 +510,68 @@ export const NoRecoveryCodeLeft: Story = {
         await expect(
             await canvas.findByText('0 recovery codes left'),
         ).toBeVisible();
+    },
+};
+
+const openInBrowser = fn();
+
+/** Off the workspace's address (the desktop app): keys in the browser. */
+const authInBrowser = (Story: React.ComponentType) => (
+    <TransportContext.Provider value={{ authInBrowser: true }}>
+        <Story />
+    </TransportContext.Provider>
+);
+
+/**
+ * In the desktop app: adding a security key opens the Security page in the
+ * browser, and says so; the authenticator app is still added here. Back
+ * in the window, the list is read again.
+ */
+export const KeyInTheBrowser: Story = {
+    args: { openInBrowser },
+    beforeEach: () => openInBrowser.mockReset(),
+    decorators: [authInBrowser],
+    play: async ({ canvas, canvasElement }) => {
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Add a security key' }),
+        );
+        await expect(openInBrowser).toHaveBeenCalledTimes(1);
+        await expect(canvas.getByText('Add it in your browser')).toBeVisible();
+        const body = within(canvasElement.ownerDocument.body);
+        await expect(body.queryByRole('dialog')).not.toBeInTheDocument();
+        await expect(
+            users.usersMeMfaWebauthnOptionsPost,
+        ).not.toHaveBeenCalled();
+
+        const reads = users.usersMeMfaGet.mock.calls.length;
+        window.dispatchEvent(new Event('focus'));
+        await waitFor(() =>
+            expect(users.usersMeMfaGet.mock.calls.length).toBeGreaterThan(
+                reads,
+            ),
+        );
+
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Add an authenticator app' }),
+        );
+        await expect(
+            await body.findByRole('dialog', { name: /authenticator app/i }),
+        ).toBeVisible();
+        await expect(openInBrowser).toHaveBeenCalledTimes(1);
+    },
+};
+
+/** Off the workspace's address, nowhere to open: no key to add here. */
+export const KeyWithoutBrowser: Story = {
+    decorators: [authInBrowser],
+    play: async ({ canvas }) => {
+        await expect(
+            await canvas.findByRole('button', {
+                name: 'Add an authenticator app',
+            }),
+        ).toBeVisible();
+        await expect(
+            canvas.queryByRole('button', { name: 'Add a security key' }),
+        ).not.toBeInTheDocument();
     },
 };

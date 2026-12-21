@@ -1,18 +1,21 @@
 import * as React from 'react';
 
-import type { SessionsApi } from '@busypeople/server/client/api';
+import { mfaRefusal } from '@busypeople/lib/mocks/mfa';
+import type { SessionsApi, UsersApi } from '@busypeople/server/client/api';
 import {
     AppAuthorize,
     OUT_OF_BAND_REDIRECT,
 } from '@busypeople/ui/components/app-authorize';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
+import AuthContext, { type User } from '@busypeople/ui/hooks/auth/context';
+import authDefault from '@busypeople/ui/hooks/auth/default';
 import WorkspaceContext, {
     type Workspace,
 } from '@busypeople/ui/hooks/workspace/context';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 /** A service error, as the API client throws it. */
 const serviceError = (status: number, type: string) =>
@@ -22,6 +25,8 @@ const serviceError = (status: number, type: string) =>
 
 const navigate = fn();
 const post = fn();
+const reauthPost = fn();
+const mfaGet = fn();
 
 const REDIRECT = 'http://127.0.0.1:49152/callback?code=c0de&state=st4te';
 
@@ -37,17 +42,30 @@ const withAPI = (Story: React.ComponentType) => (
         value={{
             ...apiDefault,
             ready: true,
-            sessions: { sessionsAppPost: post } as unknown as SessionsApi,
+            sessions: {
+                sessionsAppPost: post,
+                sessionsReauthPost: reauthPost,
+            } as unknown as SessionsApi,
+            users: { usersMeMfaGet: mfaGet } as unknown as UsersApi,
         }}
     >
-        <WorkspaceContext.Provider
+        <AuthContext.Provider
             value={{
+                ...authDefault,
                 ready: true,
-                workspace: { id: 'w1', name: 'Acme' } as Workspace,
+                signedIn: true,
+                user: { password: true } as User,
             }}
         >
-            <Story />
-        </WorkspaceContext.Provider>
+            <WorkspaceContext.Provider
+                value={{
+                    ready: true,
+                    workspace: { id: 'w1', name: 'Acme' } as Workspace,
+                }}
+            >
+                <Story />
+            </WorkspaceContext.Provider>
+        </AuthContext.Provider>
     </APIContext.Provider>
 );
 
@@ -56,6 +74,18 @@ const meta: Meta<typeof AppAuthorize> = {
     beforeEach: () => {
         navigate.mockReset();
         post.mockReset();
+        reauthPost.mockReset();
+        reauthPost.mockResolvedValue({ data: {} });
+        mfaGet.mockReset();
+        mfaGet.mockResolvedValue({
+            data: {
+                enabled: true,
+                factors: [],
+                kinds: ['totp', 'webauthn'],
+                recovery_codes_left: 0,
+                trusted_browsers: [],
+            },
+        });
         post.mockResolvedValue({
             data: { code: 'c0de', expires: '', redirect: REDIRECT },
         });
@@ -293,5 +323,100 @@ export const NotInstanceAdmin: Story = {
         ).toBeInTheDocument();
         await expect(canvas.queryByRole('alert')).toBeNull();
         await expect(navigate).not.toHaveBeenCalled();
+    },
+};
+
+/** The app asks the user to confirm it is them, for its session. */
+const REAUTH = { ...request, intent: 'reauth' };
+
+/**
+ * Confirming it is them, recently signed in here: said what for, then
+ * the click hands it to the app, asked once, with its intent.
+ */
+export const Reauth: Story = {
+    args: { request: REAUTH },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByText('Confirm it’s you for the BusyPeople app'),
+        ).toBeInTheDocument();
+        await expect(post).not.toHaveBeenCalled();
+        await userEvent.dblClick(
+            canvas.getByRole('button', { name: 'Open BusyPeople' }),
+        );
+        await waitFor(() => expect(navigate).toHaveBeenCalledWith(REDIRECT));
+        await expect(post).toHaveBeenCalledTimes(1);
+        await expect(post).toHaveBeenCalledWith({
+            code_challenge: request.challenge,
+            code_challenge_method: 'S256',
+            intent: 'reauth',
+            redirect_uri: request.redirect,
+            state: request.state,
+        });
+        await expect(reauthPost).not.toHaveBeenCalled();
+    },
+};
+
+/**
+ * Not confirmed recently in this browser: its own dialog first (here, the
+ * password), then asked again, and handed to the app.
+ */
+export const ReauthNotRecent: Story = {
+    args: { request: REAUTH },
+    play: async ({ canvas, canvasElement }) => {
+        post.mockRejectedValueOnce(mfaRefusal('RecentAuthRequired', 403));
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Open BusyPeople' }),
+        );
+        const body = within(canvasElement.ownerDocument.body);
+        const dialog = within(
+            await body.findByRole('dialog', { name: 'Confirm it is you' }),
+        );
+        await userEvent.type(
+            await dialog.findByLabelText(/Password/),
+            'correct horse',
+        );
+        await userEvent.click(dialog.getByRole('button', { name: 'Confirm' }));
+        await waitFor(() => expect(navigate).toHaveBeenCalledWith(REDIRECT));
+        await expect(reauthPost).toHaveBeenCalledWith({
+            password: 'correct horse',
+        });
+        await expect(post).toHaveBeenCalledTimes(2);
+        await expect(post).toHaveBeenLastCalledWith(
+            expect.objectContaining({ intent: 'reauth' }),
+        );
+    },
+};
+
+/** Not confirmed, and the user gives up: nothing opens, they can retry. */
+export const ReauthCancelled: Story = {
+    args: { request: REAUTH },
+    play: async ({ canvas, canvasElement }) => {
+        post.mockRejectedValueOnce(mfaRefusal('RecentAuthRequired', 403));
+        const open = canvas.getByRole('button', { name: 'Open BusyPeople' });
+        await userEvent.click(open);
+        const body = within(canvasElement.ownerDocument.body);
+        await body.findByRole('dialog', { name: 'Confirm it is you' });
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() =>
+            expect(
+                body.queryByRole('dialog', { name: 'Confirm it is you' }),
+            ).not.toBeInTheDocument(),
+        );
+        await expect(navigate).not.toHaveBeenCalled();
+        await expect(canvas.queryByRole('alert')).toBeNull();
+        await waitFor(() => expect(open).toBeEnabled());
+        await userEvent.click(open);
+        await waitFor(() => expect(navigate).toHaveBeenCalledWith(REDIRECT));
+    },
+};
+
+/** An intent the page doesn't know: the link isn't valid. */
+export const UnknownIntent: Story = {
+    args: { request: { ...request, intent: 'other' } },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByText('This link isn’t valid'),
+        ).toBeInTheDocument();
+        await expect(canvas.queryByRole('button')).not.toBeInTheDocument();
     },
 };

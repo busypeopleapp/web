@@ -47,6 +47,7 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useRecentAuth from '@busypeople/ui/hooks/auth/use-recent-auth';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useTransport from '@busypeople/ui/hooks/transport/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -341,7 +342,10 @@ function SecurityKeyStep({ onAdded, onCancel, run }: IStepProps) {
     const { __ } = useI18N();
     const { users } = useAPI();
     const { getLogger } = useLogger();
-    const supported = isWebAuthnSupported();
+    // Off the workspace's address, the ceremony fails even where the
+    // page has `PublicKeyCredential`: added in the browser instead.
+    const { authInBrowser } = useTransport();
+    const supported = !authInBrowser && isWebAuthnSupported();
     const form = useForm<SecurityKeyNameValues>({
         defaultValues: { name: '' },
         resolver: zodResolver(securityKeyNameSchema),
@@ -402,9 +406,13 @@ function SecurityKeyStep({ onAdded, onCancel, run }: IStepProps) {
             {!supported && (
                 <Alert variant="warning">
                     <AlertDescription>
-                        {__(
-                            'This browser cannot use security keys or passkeys.',
-                        )}
+                        {authInBrowser
+                            ? __(
+                                  'Add it in your browser, on the Security page of your workspace.',
+                              )
+                            : __(
+                                  'This browser cannot use security keys or passkeys.',
+                              )}
                     </AlertDescription>
                 </Alert>
             )}

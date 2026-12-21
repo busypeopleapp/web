@@ -2737,7 +2737,7 @@ msgid "Too many wrong codes. Sign in again."
 msgstr "Trop de codes erronés. Connectez-vous à nouveau."
 
 #: packages/app/src/pages/common/auth-callback.tsx:339
-#: packages/app/src/pages/common/security.tsx:88
+#: packages/app/src/pages/common/security.tsx:92
 #: packages/app/src/pages/anonymous/login/login.tsx:259
 msgid "Two-step verification"
 msgstr "Validation en deux étapes"
@@ -3491,11 +3491,11 @@ msgstr ""
 msgid "Your export could not be asked for. Try again."
 msgstr "Impossible de demander votre export. Réessayez."
 
-#: packages/app/src/pages/common/mfa-enrollment.tsx:27
+#: packages/app/src/pages/common/mfa-enrollment.tsx:29
 msgid "Add a second factor"
 msgstr "Ajouter un second facteur"
 
-#: packages/app/src/pages/common/mfa-enrollment.tsx:29
+#: packages/app/src/pages/common/mfa-enrollment.tsx:31
 msgid ""
 "A second factor is required here: add an authenticator app or a security key "
 "to continue. Each time you sign in, it confirms it is you."
@@ -3504,7 +3504,7 @@ msgstr ""
 "ou une clé de sécurité pour continuer. À chaque connexion, il confirme votre "
 "identité."
 
-#: packages/app/src/pages/common/mfa-enrollment.tsx:42
+#: packages/app/src/pages/common/mfa-enrollment.tsx:45
 msgid "Sign out"
 msgstr "Se déconnecter"
 
@@ -3965,25 +3965,25 @@ msgstr "Une erreur inattendue est survenue lors de l’affichage de cette page."
 msgid "Reload the page"
 msgstr "Recharger la page"
 
-#: packages/app/src/pages/common/security.tsx:33
+#: packages/app/src/pages/common/security.tsx:37
 msgid "How you confirm it is you when you sign in."
 msgstr "Comment vous confirmez votre identité à la connexion."
 
-#: packages/app/src/pages/common/security.tsx:34
-#: packages/app/src/pages/common/security.tsx:63
+#: packages/app/src/pages/common/security.tsx:38
+#: packages/app/src/pages/common/security.tsx:67
 #: packages/app/src/pages/common/preferences/more.tsx:46
 msgid "Security"
 msgstr "Sécurité"
 
-#: packages/app/src/pages/common/security.tsx:70
+#: packages/app/src/pages/common/security.tsx:74
 msgid "Signed in with %s on %s."
 msgstr "Connecté avec %s le %s."
 
-#: packages/app/src/pages/common/security.tsx:77
+#: packages/app/src/pages/common/security.tsx:81
 msgid "Signed in with your password on %s."
 msgstr "Connecté avec votre mot de passe le %s."
 
-#: packages/app/src/pages/common/security.tsx:94
+#: packages/app/src/pages/common/security.tsx:101
 msgid ""
 "Where you are signed in, in every workspace. Sign out a device you don’t "
 "recognize."
@@ -9142,7 +9142,7 @@ msgstr "Ensuite, vous irez sur %s pour terminer sa configuration."
 
 #: packages/app/src/pages/workspace/integrations/add-dialog.tsx:453
 #: packages/app/src/pages/common/auth-callback.tsx:395
-#: packages/app/src/pages/common/security.tsx:54
+#: packages/app/src/pages/common/security.tsx:58
 #: packages/app/src/pages/common/exports/index.tsx:251
 msgid "Back"
 msgstr "Retour"
@@ -14597,21 +14597,22 @@ msgstr "Voir plus"
 msgid "Applies to every workspace on this server."
 msgstr "S’applique à tous les espaces de travail de ce serveur."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:115
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:116
 msgid "Save your recovery codes"
 msgstr "Enregistrez vos codes de récupération"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:117
-#: packages/ui/src/components/ui/second-factors.tsx:163
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:118
+#: packages/ui/src/components/ui/second-factors.tsx:179
+#: packages/ui/src/components/ui/second-factors.tsx:192
 msgid "Add a security key"
 msgstr "Ajouter une clé de sécurité"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:118
-#: packages/ui/src/components/ui/second-factors.tsx:153
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:119
+#: packages/ui/src/components/ui/second-factors.tsx:169
 msgid "Add an authenticator app"
 msgstr "Ajouter une application d’authentification"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:122
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:123
 msgid ""
 "Your second factor is set up. If you lose it, a recovery code signs you in "
 "instead."
@@ -14619,7 +14620,7 @@ msgstr ""
 "Votre second facteur est configuré. Si vous le perdez, un code de "
 "récupération vous connecte à sa place."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:126
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:127
 msgid ""
 "A security key, or a passkey on this device or your phone, confirms it is "
 "you when you sign in."
@@ -14627,7 +14628,7 @@ msgstr ""
 "Une clé de sécurité, ou une clé d’accès sur cet appareil ou votre téléphone, "
 "confirme votre identité à la connexion."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:129
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:130
 msgid ""
 "An app on your phone (such as Google Authenticator, Microsoft Authenticator "
 "or 1Password) shows a new code every 30 seconds."
@@ -14635,20 +14636,20 @@ msgstr ""
 "Une application sur votre téléphone (comme Google Authenticator, Microsoft "
 "Authenticator ou 1Password) affiche un nouveau code toutes les 30 secondes."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:139
-#: packages/ui/src/components/ui/second-factors.tsx:193
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:140
+#: packages/ui/src/components/ui/second-factors.tsx:227
 msgid "I saved them"
 msgstr "Je les ai enregistrés"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:228
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:229
 msgid "This code does not match. Enter the code the app shows now."
 msgstr ""
 "Ce code ne correspond pas. Saisissez le code que l’application affiche "
 "maintenant."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:238
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:454
-#: packages/ui/src/components/ui/app-authorize.tsx:302
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:239
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:462
+#: packages/ui/src/components/ui/app-authorize.tsx:361
 #: packages/ui/src/components/ui/call-guests.tsx:180
 #: packages/ui/src/components/ui/guest-entry.tsx:105
 #: packages/ui/src/components/ui/identity-providers.tsx:1260
@@ -14657,8 +14658,8 @@ msgstr ""
 #: packages/ui/src/components/ui/oauth-consent.tsx:173
 #: packages/ui/src/components/ui/page-guests.tsx:163
 #: packages/ui/src/components/ui/page-guests.tsx:185
-#: packages/ui/src/components/ui/reauth-dialog.tsx:399
-#: packages/ui/src/components/ui/reauth-dialog.tsx:483
+#: packages/ui/src/components/ui/reauth-dialog.tsx:497
+#: packages/ui/src/components/ui/reauth-dialog.tsx:581
 #: packages/ui/src/components/ui/verified-domains.tsx:117
 #: packages/ui/src/components/ui/verified-domains.tsx:261
 #: packages/app/src/pages/common/auth-callback.tsx:253
@@ -14670,50 +14671,50 @@ msgstr ""
 msgid "An error occurred, please try again."
 msgstr "Une erreur est survenue, veuillez réessayer."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:248
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:249
 msgid "Authenticator apps are turned off on this instance."
 msgstr ""
 "Les applications d’authentification sont désactivées sur cette instance."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:256
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:257
 #: packages/ui/src/components/ui/chat-timeline.tsx:348
 #: packages/ui/src/components/ui/chat-timeline.tsx:367
 #: packages/ui/src/components/ui/emoji-picker.tsx:144
-#: packages/ui/src/components/ui/reauth-dialog.tsx:208
+#: packages/ui/src/components/ui/reauth-dialog.tsx:232
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:416
 #: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:390
 #: packages/app/src/pages/workspace/members/choice-picker.tsx:71
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:269
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:270
 msgid "Scan this QR code with the app:"
 msgstr "Scannez ce QR code avec l’application :"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:272
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:273
 msgid "QR code to add BusyPeople to your app"
 msgstr "QR code pour ajouter BusyPeople à votre application"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:282
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:283
 msgid "Or type this key in the app:"
 msgstr "Ou saisissez cette clé dans l’application :"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:305
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:306
 msgid "Code the app shows"
 msgstr "Code affiché par l’application"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:325
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:414
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:326
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:422
 msgid "Name (optional)"
 msgstr "Nom (facultatif)"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:327
-#: packages/ui/src/components/ui/second-factors.tsx:264
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:328
+#: packages/ui/src/components/ui/second-factors.tsx:298
 msgid "Authenticator app"
 msgstr "Application d’authentification"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:331
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:425
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:332
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:433
 #: packages/ui/src/components/ui/button.tsx:121
 #: packages/ui/src/components/ui/call-setup-dialog.tsx:174
 #: packages/ui/src/components/ui/camera-capture.tsx:165
@@ -14788,59 +14789,63 @@ msgstr "Application d’authentification"
 msgid "Cancel"
 msgstr "Annuler"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:333
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:334
 msgid "Add the app"
 msgstr "Ajouter l’application"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:374
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:378
 msgid "This security key is already added."
 msgstr "Cette clé de sécurité est déjà ajoutée."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:376
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:380
 msgid "This security key could not be added: it may be added already."
 msgstr ""
 "Cette clé de sécurité n’a pas pu être ajoutée : elle l’est peut-être déjà."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:380
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:384
 msgid "This took too long. Try again."
 msgstr "Cela a pris trop de temps. Réessayez."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:382
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:386
 msgid "Security keys are turned off on this instance."
 msgstr "Les clés de sécurité sont désactivées sur cette instance."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:388
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:392
 #: packages/ui/src/components/ui/mfa-challenge.tsx:149
-#: packages/ui/src/components/ui/reauth-dialog.tsx:354
+#: packages/ui/src/components/ui/reauth-dialog.tsx:452
 msgid "Your security key could not be used. Try again."
 msgstr "Votre clé de sécurité n’a pas pu être utilisée. Réessayez."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:405
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:410
+msgid "Add it in your browser, on the Security page of your workspace."
+msgstr "Ajoutez-la dans votre navigateur, sur la page Sécurité de votre espace de travail."
+
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:413
 msgid "This browser cannot use security keys or passkeys."
 msgstr ""
 "Ce navigateur ne peut pas utiliser de clés de sécurité ni de clés d’accès."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:416
-#: packages/ui/src/components/ui/second-factors.tsx:263
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:424
+#: packages/ui/src/components/ui/second-factors.tsx:297
 msgid "Security key"
 msgstr "Clé de sécurité"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:419
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:427
 msgid ""
 "Your browser then asks for your key: insert or touch it, or choose a passkey."
 msgstr ""
 "Votre navigateur demande ensuite votre clé : insérez-la ou touchez-la, ou "
 "choisissez une clé d’accès."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:428
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:436
 msgid "Add the key"
 msgstr "Ajouter la clé"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:453
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:461
 msgid "This setup expired. Start again."
 msgstr "Cette configuration a expiré. Recommencez."
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:459
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:467
 #: packages/ui/src/components/ui/dialog.tsx:123
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:98
 #: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:148
@@ -14848,44 +14853,56 @@ msgstr "Cette configuration a expiré. Recommencez."
 msgid "Close"
 msgstr "Fermer"
 
-#: packages/ui/src/components/ui/add-factor-dialog.tsx:463
+#: packages/ui/src/components/ui/add-factor-dialog.tsx:471
 msgid "Start again"
 msgstr "Recommencer"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:107
+#: packages/ui/src/components/ui/app-authorize.tsx:116
 msgid "This code has expired"
 msgstr "Ce code a expiré"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:108
+#: packages/ui/src/components/ui/app-authorize.tsx:118
+msgid "Start again from the command line."
+msgstr "Recommencez depuis la ligne de commande."
+
+#: packages/ui/src/components/ui/app-authorize.tsx:119
 msgid "Start signing in again from the command line."
 msgstr "Recommencez la connexion depuis la ligne de commande."
 
-#: packages/ui/src/components/ui/app-authorize.tsx:124
+#: packages/ui/src/components/ui/app-authorize.tsx:137
+msgid "Your confirmation code"
+msgstr "Votre code de confirmation"
+
+#: packages/ui/src/components/ui/app-authorize.tsx:138
 msgid "Your sign-in code"
 msgstr "Votre code de connexion"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:126
+#: packages/ui/src/components/ui/app-authorize.tsx:141
 msgid "Type it in the terminal where you ran the command."
 msgstr "Saisissez-le dans le terminal où vous avez lancé la commande."
 
-#: packages/ui/src/components/ui/app-authorize.tsx:150
+#: packages/ui/src/components/ui/app-authorize.tsx:165
 msgid "Expires in %s"
 msgstr "Expire dans %s"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:189
+#: packages/ui/src/components/ui/app-authorize.tsx:213
 #: packages/app/src/pages/guest/invalid-link.tsx:12
 msgid "This link isn’t valid"
 msgstr "Ce lien n’est pas valide"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:190
+#: packages/ui/src/components/ui/app-authorize.tsx:215
+msgid "Start again from the app or the command line."
+msgstr "Recommencez depuis l’app ou la ligne de commande."
+
+#: packages/ui/src/components/ui/app-authorize.tsx:216
 msgid "Start signing in again from the app or the command line."
 msgstr "Recommencez la connexion depuis l’application ou la ligne de commande."
 
-#: packages/ui/src/components/ui/app-authorize.tsx:196
+#: packages/ui/src/components/ui/app-authorize.tsx:224
 msgid "Not available here"
 msgstr "Indisponible ici"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:197
+#: packages/ui/src/components/ui/app-authorize.tsx:225
 msgid ""
 "Only instance administrators can sign an app in from here. Open it from a "
 "workspace instead."
@@ -14893,47 +14910,67 @@ msgstr ""
 "Seuls les administrateurs de l’instance peuvent connecter une application "
 "ici. Ouvrez-la plutôt depuis un espace de travail."
 
-#: packages/ui/src/components/ui/app-authorize.tsx:253
+#: packages/ui/src/components/ui/app-authorize.tsx:299
 msgid "Opening BusyPeople…"
 msgstr "Ouverture de BusyPeople…"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:258
+#: packages/ui/src/components/ui/app-authorize.tsx:304
 msgid ""
 "You can close this tab once the app is open. Nothing happened? Open it again."
 msgstr ""
 "Vous pourrez fermer cet onglet une fois l’application ouverte. Rien ne s’est "
 "passé ? Ouvrez-la à nouveau."
 
-#: packages/ui/src/components/ui/app-authorize.tsx:266
+#: packages/ui/src/components/ui/app-authorize.tsx:312
 msgid "Open BusyPeople again"
 msgstr "Ouvrir BusyPeople à nouveau"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:284
+#: packages/ui/src/components/ui/app-authorize.tsx:332
+msgid "Confirm it’s you for the BusyPeople app"
+msgstr "Confirmez votre identité pour l’app BusyPeople"
+
+#: packages/ui/src/components/ui/app-authorize.tsx:333
 msgid "Sign in a BusyPeople app"
 msgstr "Connecter une application BusyPeople"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:287
+#: packages/ui/src/components/ui/app-authorize.tsx:338
+msgid ""
+"Before a change to your account in %s, the app asks you to confirm it’s you "
+"in this browser."
+msgstr ""
+"Avant une modification de votre compte dans %s, l’app vous demande de "
+"confirmer votre identité dans ce navigateur."
+
+#: packages/ui/src/components/ui/app-authorize.tsx:342
+msgid ""
+"Before a change to your account, the app asks you to confirm it’s you in "
+"this browser."
+msgstr ""
+"Avant une modification de votre compte, l’app vous demande de confirmer "
+"votre identité dans ce navigateur."
+
+#: packages/ui/src/components/ui/app-authorize.tsx:346
 msgid "The app will be signed in to %s, as you."
 msgstr "L’application sera connectée à %s, avec votre compte."
 
-#: packages/ui/src/components/ui/app-authorize.tsx:291
+#: packages/ui/src/components/ui/app-authorize.tsx:350
 msgid "The app will be signed in to the instance administration, as you."
 msgstr ""
 "L’application sera connectée à l’administration de l’instance, avec votre "
 "compte."
 
-#: packages/ui/src/components/ui/app-authorize.tsx:297
+#: packages/ui/src/components/ui/app-authorize.tsx:356
 msgid ""
 "Didn’t start this from a BusyPeople app or the command line? Close this page."
 msgstr ""
 "Vous n’avez pas lancé ceci depuis une application BusyPeople ou la ligne de "
 "commande ? Fermez cette page."
 
-#: packages/ui/src/components/ui/app-authorize.tsx:308
+#: packages/ui/src/components/ui/app-authorize.tsx:368
 msgid "Show the code"
 msgstr "Afficher le code"
 
-#: packages/ui/src/components/ui/app-authorize.tsx:308
+#: packages/ui/src/components/ui/app-authorize.tsx:368
 msgid "Open BusyPeople"
 msgstr "Ouvrir BusyPeople"
 
@@ -15004,8 +15041,8 @@ msgid "This action cannot be undone."
 msgstr "Cette action est irréversible."
 
 #: packages/ui/src/components/ui/button.tsx:128
-#: packages/ui/src/components/ui/reauth-dialog.tsx:434
-#: packages/ui/src/components/ui/reauth-dialog.tsx:507
+#: packages/ui/src/components/ui/reauth-dialog.tsx:532
+#: packages/ui/src/components/ui/reauth-dialog.tsx:605
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:610
 msgid "Confirm"
 msgstr "Confirmer"
@@ -16504,7 +16541,7 @@ msgstr "Retirer %s"
 #: packages/ui/src/components/ui/external-attendees.tsx:210
 #: packages/ui/src/components/ui/identity-providers.tsx:814
 #: packages/ui/src/components/ui/reference-chip.tsx:191
-#: packages/ui/src/components/ui/second-factors.tsx:327
+#: packages/ui/src/components/ui/second-factors.tsx:361
 #: packages/ui/src/components/ui/verified-domains.tsx:350
 #: packages/app/src/pages/workspace/members/members-card.tsx:284
 #: packages/app/src/pages/workspace/integrations/page.tsx:320
@@ -17524,7 +17561,7 @@ msgstr "Ce code a expiré. Demandez-en un nouveau."
 
 #: packages/ui/src/components/ui/guest-entry.tsx:227
 #: packages/ui/src/components/ui/mfa-challenge.tsx:170
-#: packages/ui/src/components/ui/reauth-dialog.tsx:396
+#: packages/ui/src/components/ui/reauth-dialog.tsx:494
 msgid "This code is wrong."
 msgstr "Ce code est erroné."
 
@@ -18899,78 +18936,83 @@ msgstr "Rechercher…"
 msgid "No value matches."
 msgstr "Aucune valeur ne correspond."
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:86
-#: packages/ui/src/components/ui/linked-accounts.tsx:229
-#: packages/ui/src/components/ui/linked-accounts.tsx:249
+#: packages/ui/src/components/ui/linked-accounts.tsx:103
+#: packages/ui/src/components/ui/linked-accounts.tsx:246
+#: packages/ui/src/components/ui/linked-accounts.tsx:266
 msgid "This is the last way to sign in to your account: set a password first."
 msgstr ""
 "C’est le dernier moyen de vous connecter à votre compte : définissez d’abord "
 "un mot de passe."
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:89
+#: packages/ui/src/components/ui/linked-accounts.tsx:106
 msgid "%s could not be unlinked."
 msgstr "%s n’a pas pu être délié."
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:104
+#: packages/ui/src/components/ui/linked-accounts.tsx:121
 msgid "This workspace doesn’t offer %s."
 msgstr "Cet espace de travail ne propose pas %s."
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:105
+#: packages/ui/src/components/ui/linked-accounts.tsx:122
 msgid "%s could not be linked."
 msgstr "%s n’a pas pu être lié."
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:116
+#: packages/ui/src/components/ui/linked-accounts.tsx:133
 msgid "Your linked accounts could not be loaded."
 msgstr "Vos comptes liés n’ont pas pu être chargés."
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:139
-#: packages/ui/src/components/ui/linked-accounts.tsx:149
-#: packages/app/src/pages/common/security.tsx:106
+#: packages/ui/src/components/ui/linked-accounts.tsx:156
+#: packages/ui/src/components/ui/linked-accounts.tsx:166
+#: packages/app/src/pages/common/security.tsx:113
 msgid "Linked accounts"
 msgstr "Comptes liés"
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:141
+#: packages/ui/src/components/ui/linked-accounts.tsx:158
 msgid "Sign in with an account you already have at one of these providers."
 msgstr ""
 "Connectez-vous avec un compte que vous avez déjà chez l’un de ces "
 "fournisseurs."
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:200
+#: packages/ui/src/components/ui/linked-accounts.tsx:217
 msgid "Linked on %s"
 msgstr "Lié le %s"
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:206
-#: packages/ui/src/components/ui/second-factors.tsx:301
-#: packages/ui/src/components/ui/second-factors.tsx:458
+#: packages/ui/src/components/ui/linked-accounts.tsx:223
+#: packages/ui/src/components/ui/second-factors.tsx:335
+#: packages/ui/src/components/ui/second-factors.tsx:492
 msgid "Last used on %s"
 msgstr "Dernière utilisation le %s"
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:210
-#: packages/ui/src/components/ui/second-factors.tsx:305
+#: packages/ui/src/components/ui/linked-accounts.tsx:227
+#: packages/ui/src/components/ui/second-factors.tsx:339
 msgid "Never used"
 msgstr "Jamais utilisé"
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:215
+#: packages/ui/src/components/ui/linked-accounts.tsx:232
 msgid "You will no longer sign in with this %s account."
 msgstr "Vous ne vous connecterez plus avec ce compte %s."
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:219
+#: packages/ui/src/components/ui/linked-accounts.tsx:236
 msgid "Unlink %s?"
 msgstr "Délier %s ?"
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:237
+#: packages/ui/src/components/ui/linked-accounts.tsx:254
 #: packages/app/src/pages/workspace/docs/page-links.tsx:137
 #: packages/app/src/pages/workspace/docs/page-links.tsx:148
 msgid "Unlink"
 msgstr "Délier"
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:244
+#: packages/ui/src/components/ui/linked-accounts.tsx:261
 msgid "No account is linked yet."
 msgstr "Aucun compte n’est encore lié."
 
-#: packages/ui/src/components/ui/linked-accounts.tsx:265
+#: packages/ui/src/components/ui/linked-accounts.tsx:282
+#: packages/ui/src/components/ui/linked-accounts.tsx:304
 msgid "Link %s"
 msgstr "Lier %s"
+
+#: packages/ui/src/components/ui/linked-accounts.tsx:311
+msgid "Link it in your browser"
+msgstr "Liez-le dans votre navigateur"
 
 #: packages/ui/src/components/ui/lucide-icon-picker.tsx:155
 msgid "Pick an icon"
@@ -19160,12 +19202,12 @@ msgstr ""
 "fois."
 
 #: packages/ui/src/components/ui/mfa-challenge.tsx:234
-#: packages/ui/src/components/ui/reauth-dialog.tsx:370
+#: packages/ui/src/components/ui/reauth-dialog.tsx:468
 msgid "Use your security key"
 msgstr "Utiliser votre clé de sécurité"
 
 #: packages/ui/src/components/ui/mfa-challenge.tsx:242
-#: packages/ui/src/components/ui/reauth-dialog.tsx:414
+#: packages/ui/src/components/ui/reauth-dialog.tsx:512
 msgid "Authentication code"
 msgstr "Code d’authentification"
 
@@ -19180,12 +19222,12 @@ msgstr[0] "Faire confiance à ce navigateur pendant %d jour"
 msgstr[1] "Faire confiance à ce navigateur pendant %d jours"
 
 #: packages/ui/src/components/ui/mfa-challenge.tsx:318
-#: packages/ui/src/components/ui/reauth-dialog.tsx:247
+#: packages/ui/src/components/ui/reauth-dialog.tsx:272
 msgid "Use your security key instead"
 msgstr "Utiliser plutôt votre clé de sécurité"
 
 #: packages/ui/src/components/ui/mfa-challenge.tsx:320
-#: packages/ui/src/components/ui/reauth-dialog.tsx:249
+#: packages/ui/src/components/ui/reauth-dialog.tsx:274
 msgid "Use your authenticator app instead"
 msgstr "Utiliser plutôt votre application d’authentification"
 
@@ -20377,52 +20419,73 @@ msgstr "vous"
 msgid "%1$s reacted with %2$s"
 msgstr "Réaction %2$s de %1$s"
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:201
+#: packages/ui/src/components/ui/reauth-dialog.tsx:215
 msgid "Confirm it is you"
 msgstr "Confirmez votre identité"
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:203
+#: packages/ui/src/components/ui/reauth-dialog.tsx:217
 msgid "This change needs a recent sign-in."
 msgstr "Cette modification nécessite une connexion récente."
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:225
+#: packages/ui/src/components/ui/reauth-dialog.tsx:227
+msgctxt "alternative"
+msgid "or"
+msgstr "ou"
+
+#: packages/ui/src/components/ui/reauth-dialog.tsx:250
 msgid ""
 "There is no way to confirm it is you here. Sign out, then sign in again."
 msgstr ""
 "Aucun moyen de confirmer votre identité ici. Déconnectez-vous, puis "
 "reconnectez-vous."
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:252
+#: packages/ui/src/components/ui/reauth-dialog.tsx:277
 msgid "Use your password instead"
 msgstr "Utiliser plutôt votre mot de passe"
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:284
+#: packages/ui/src/components/ui/reauth-dialog.tsx:325
+msgid "It could not be confirmed in your browser. Try again."
+msgstr "La confirmation dans votre navigateur n’a pas abouti. Réessayez."
+
+#: packages/ui/src/components/ui/reauth-dialog.tsx:341
+msgid "Confirm in your browser"
+msgstr "Confirmer dans votre navigateur"
+
+#: packages/ui/src/components/ui/reauth-dialog.tsx:351
+msgid "Waiting for your browser…"
+msgstr "En attente de votre navigateur…"
+
+#: packages/ui/src/components/ui/reauth-dialog.tsx:352
+msgid "With your security key, a passkey or a linked account."
+msgstr "Avec votre clé de sécurité, une clé d’accès ou un compte lié."
+
+#: packages/ui/src/components/ui/reauth-dialog.tsx:382
 msgid "%s could not be used. Try again."
 msgstr "%s n’a pas pu être utilisé. Réessayez."
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:305
+#: packages/ui/src/components/ui/reauth-dialog.tsx:403
 msgid "Confirm with %s"
 msgstr "Confirmer avec %s"
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:349
+#: packages/ui/src/components/ui/reauth-dialog.tsx:447
 msgid "Your security key was refused, or it took too long. Try again."
 msgstr ""
 "Votre clé de sécurité a été refusée, ou cela a pris trop de temps. Réessayez."
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:471
+#: packages/ui/src/components/ui/reauth-dialog.tsx:569
 msgid "This password is wrong."
 msgstr "Ce mot de passe est erroné."
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:477
+#: packages/ui/src/components/ui/reauth-dialog.tsx:575
 #: packages/app/src/pages/anonymous/login/login.tsx:241
 msgid "Your organization’s directory cannot be reached, try again later."
 msgstr "L’annuaire de votre organisation est injoignable, réessayez plus tard."
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:500
+#: packages/ui/src/components/ui/reauth-dialog.tsx:598
 msgid "Your directory password"
 msgstr "Votre mot de passe d’annuaire"
 
-#: packages/ui/src/components/ui/reauth-dialog.tsx:500
+#: packages/ui/src/components/ui/reauth-dialog.tsx:598
 #: packages/ui/src/components/ui/sessions-list.tsx:207
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:218
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:220
@@ -20445,7 +20508,7 @@ msgstr ""
 "que maintenant."
 
 #: packages/ui/src/components/ui/recovery-codes.tsx:59
-#: packages/ui/src/components/ui/second-factors.tsx:345
+#: packages/ui/src/components/ui/second-factors.tsx:379
 msgid "Recovery codes"
 msgstr "Codes de récupération"
 
@@ -21809,41 +21872,45 @@ msgstr "Afficher la barre d’outils"
 msgid "Dismiss"
 msgstr "Fermer"
 
-#: packages/ui/src/components/ui/second-factors.tsx:111
+#: packages/ui/src/components/ui/second-factors.tsx:127
 msgid "The second factor could not be removed."
 msgstr "Le second facteur n’a pas pu être retiré."
 
-#: packages/ui/src/components/ui/second-factors.tsx:117
+#: packages/ui/src/components/ui/second-factors.tsx:133
 msgid "New recovery codes could not be made."
 msgstr "De nouveaux codes de récupération n’ont pas pu être créés."
 
-#: packages/ui/src/components/ui/second-factors.tsx:125
+#: packages/ui/src/components/ui/second-factors.tsx:141
 msgid "The browser could not be forgotten."
 msgstr "Le navigateur n’a pas pu être oublié."
 
-#: packages/ui/src/components/ui/second-factors.tsx:132
+#: packages/ui/src/components/ui/second-factors.tsx:148
 msgid "Your second factors could not be loaded."
 msgstr "Vos seconds facteurs n’ont pas pu être chargés."
 
-#: packages/ui/src/components/ui/second-factors.tsx:184
+#: packages/ui/src/components/ui/second-factors.tsx:196
+msgid "Add it in your browser"
+msgstr "Ajoutez-la dans votre navigateur"
+
+#: packages/ui/src/components/ui/second-factors.tsx:218
 msgid "Your new recovery codes"
 msgstr "Vos nouveaux codes de récupération"
 
-#: packages/ui/src/components/ui/second-factors.tsx:187
+#: packages/ui/src/components/ui/second-factors.tsx:221
 msgid "Your old recovery codes no longer work."
 msgstr "Vos anciens codes de récupération ne fonctionnent plus."
 
-#: packages/ui/src/components/ui/second-factors.tsx:206
+#: packages/ui/src/components/ui/second-factors.tsx:240
 msgid "Second factors are turned off on this instance."
 msgstr "Les seconds facteurs sont désactivés sur cette instance."
 
-#: packages/ui/src/components/ui/second-factors.tsx:231
-#: packages/ui/src/components/ui/second-factors.tsx:241
+#: packages/ui/src/components/ui/second-factors.tsx:265
+#: packages/ui/src/components/ui/second-factors.tsx:275
 #: packages/app/src/pages/admin/users/inspector.tsx:1221
 msgid "Second factors"
 msgstr "Seconds facteurs"
 
-#: packages/ui/src/components/ui/second-factors.tsx:233
+#: packages/ui/src/components/ui/second-factors.tsx:267
 msgid ""
 "Besides your password, an authenticator app or a security key confirms it is "
 "you when you sign in."
@@ -21851,14 +21918,14 @@ msgstr ""
 "En plus de votre mot de passe, une application d’authentification ou une clé "
 "de sécurité confirme votre identité à la connexion."
 
-#: packages/ui/src/components/ui/second-factors.tsx:295
+#: packages/ui/src/components/ui/second-factors.tsx:329
 #: packages/ui/src/components/ui/user.tsx:180
 #: packages/ui/src/components/ui/verified-domains.tsx:386
 #: packages/app/src/pages/common/encryption/devices-card.tsx:95
 msgid "Added on %s"
 msgstr "Ajouté le %s"
 
-#: packages/ui/src/components/ui/second-factors.tsx:311
+#: packages/ui/src/components/ui/second-factors.tsx:345
 msgid ""
 "It is your last second factor: your recovery codes are deleted and your "
 "trusted browsers forgotten too."
@@ -21866,59 +21933,59 @@ msgstr ""
 "C’est votre dernier second facteur : vos codes de récupération sont aussi "
 "supprimés et vos navigateurs de confiance oubliés."
 
-#: packages/ui/src/components/ui/second-factors.tsx:314
+#: packages/ui/src/components/ui/second-factors.tsx:348
 msgid "It will no longer confirm it is you when you sign in."
 msgstr "Il ne confirmera plus votre identité à la connexion."
 
-#: packages/ui/src/components/ui/second-factors.tsx:317
+#: packages/ui/src/components/ui/second-factors.tsx:351
 msgid "Remove \"%s\"?"
 msgstr "Retirer « %s » ?"
 
-#: packages/ui/src/components/ui/second-factors.tsx:335
+#: packages/ui/src/components/ui/second-factors.tsx:369
 msgid "You have no second factor yet."
 msgstr "Vous n’avez pas encore de second facteur."
 
-#: packages/ui/src/components/ui/second-factors.tsx:347
+#: packages/ui/src/components/ui/second-factors.tsx:381
 msgid "Each one signs you in once when you lose your second factors."
 msgstr "Chacun vous connecte une fois si vous perdez vos seconds facteurs."
 
-#: packages/ui/src/components/ui/second-factors.tsx:362
+#: packages/ui/src/components/ui/second-factors.tsx:396
 msgid "%d recovery code left"
 msgid_plural "%d recovery codes left"
 msgstr[0] "%d code de récupération restant"
 msgstr[1] "%d codes de récupération restants"
 
-#: packages/ui/src/components/ui/second-factors.tsx:371
+#: packages/ui/src/components/ui/second-factors.tsx:405
 msgid "Your current recovery codes will stop working."
 msgstr "Vos codes de récupération actuels cesseront de fonctionner."
 
-#: packages/ui/src/components/ui/second-factors.tsx:374
+#: packages/ui/src/components/ui/second-factors.tsx:408
 msgid "Get new recovery codes?"
 msgstr "Obtenir de nouveaux codes de récupération ?"
 
-#: packages/ui/src/components/ui/second-factors.tsx:381
+#: packages/ui/src/components/ui/second-factors.tsx:415
 msgid "Get new recovery codes"
 msgstr "Obtenir de nouveaux codes de récupération"
 
-#: packages/ui/src/components/ui/second-factors.tsx:390
-#: packages/ui/src/components/ui/second-factors.tsx:399
+#: packages/ui/src/components/ui/second-factors.tsx:424
+#: packages/ui/src/components/ui/second-factors.tsx:433
 msgid "Trusted browsers"
 msgstr "Navigateurs de confiance"
 
-#: packages/ui/src/components/ui/second-factors.tsx:392
+#: packages/ui/src/components/ui/second-factors.tsx:426
 msgid "They skip the second factor when you sign in, until the date shown."
 msgstr ""
 "Ils évitent le second facteur à la connexion, jusqu’à la date indiquée."
 
-#: packages/ui/src/components/ui/second-factors.tsx:448
+#: packages/ui/src/components/ui/second-factors.tsx:482
 msgid "Another workspace"
 msgstr "Un autre espace de travail"
 
-#: packages/ui/src/components/ui/second-factors.tsx:463
+#: packages/ui/src/components/ui/second-factors.tsx:497
 msgid "Trusted until %s"
 msgstr "De confiance jusqu’au %s"
 
-#: packages/ui/src/components/ui/second-factors.tsx:475
+#: packages/ui/src/components/ui/second-factors.tsx:509
 msgid "Forget"
 msgstr "Oublier"
 
@@ -21962,7 +22029,7 @@ msgid "Unknown device"
 msgstr "Appareil inconnu"
 
 #: packages/ui/src/components/ui/sessions-list.tsx:213
-#: packages/app/src/pages/common/security.tsx:98
+#: packages/app/src/pages/common/security.tsx:105
 #: packages/app/src/pages/admin/users/inspector.tsx:1270
 msgid "Sessions"
 msgstr "Sessions"

@@ -1,3 +1,4 @@
+import useSecurityInBrowser from '@busypeople/app/platform/use-security-in-browser';
 import { Button } from '@busypeople/ui/components/button';
 import {
     Card,
@@ -21,6 +22,7 @@ import { cn } from '@busypeople/ui/lib/utils';
 const MfaEnrollmentPage = () => {
     const { __ } = useI18N();
     const { logout, reload } = useAuth();
+    const inBrowser = useSecurityInBrowser();
     return (
         <Card className={cn('max-w-xl', 'w-full')}>
             <CardHeader>
@@ -34,6 +36,7 @@ const MfaEnrollmentPage = () => {
             <CardContent>
                 <SecondFactors
                     enrollmentOnly
+                    openInBrowser={inBrowser}
                     onEnrolled={() => void reload()}
                 />
             </CardContent>

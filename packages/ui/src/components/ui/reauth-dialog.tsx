@@ -36,6 +36,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@busypeople/ui/components/dialog';
+import { FieldSeparator } from '@busypeople/ui/components/field';
 import {
     Form,
     FormField,
@@ -52,11 +53,12 @@ import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useRateLimitMessage from '@busypeople/ui/hooks/i18n/use-rate-limit-message';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import usePageLocation from '@busypeople/ui/hooks/page-location/use';
+import useTransport from '@busypeople/ui/hooks/transport/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { KeyRound } from 'lucide-react';
+import { ExternalLink, KeyRound } from 'lucide-react';
 
 /** How the user confirms it is them. */
 type Method = 'password' | 'totp' | 'webauthn';
@@ -88,9 +90,15 @@ interface IReauthProvider {
  * opened with, which leaves the page and comes back to it (the user
  * then makes the change again). The session then counts as a recent
  * sign-in for a few minutes.
+ *
+ * When the platform can confirm it in the system browser
+ * (`ISessionSource.reauth`: the desktop app, whose page is not on the
+ * workspace's address), that comes first, and stands for security keys and
+ * providers, which can't work here; the password and the authenticator
+ * app stay.
  */
 function ReauthDialog({ onConfirmed, onOpenChange, open }: IReauthDialogProps) {
-    const { __ } = useI18N();
+    const { __, __p } = useI18N();
     const { session, user } = useAuth();
     // Opened with an LDAP directory: its password confirms it is them.
     const directory = connectionKindOf(session?.method) === 'ldap';
@@ -98,6 +106,9 @@ function ReauthDialog({ onConfirmed, onOpenChange, open }: IReauthDialogProps) {
     const { getLogger } = useLogger();
     const { signIn } = useWorkspace();
     const { available: canStart } = useProviderStart();
+    // The platform's session, confirmed in the system browser.
+    const { session: source } = useTransport();
+    const inBrowser = !!source?.reauth;
     // What the user has: read when opened.
     const [kinds, setKinds] = React.useState<null | string[]>(null);
     const [linked, setLinked] = React.useState<IReauthProvider[]>([]);
@@ -141,7 +152,7 @@ function ReauthDialog({ onConfirmed, onOpenChange, open }: IReauthDialogProps) {
         const sessionConnection = connectionIdOf(session?.method)
             ? offered.filter((p) => p.id === session?.method)
             : [];
-        if (canStart && offered.length) {
+        if (canStart && offered.length && !inBrowser) {
             setLinked(sessionConnection);
             users
                 .usersMeIdentitiesGet()
@@ -166,11 +177,14 @@ function ReauthDialog({ onConfirmed, onOpenChange, open }: IReauthDialogProps) {
         return () => {
             cancelled = true;
         };
-    }, [canStart, getLogger, open, session?.method, signIn, users]);
+    }, [canStart, getLogger, inBrowser, open, session?.method, signIn, users]);
 
     const methods = (
         [
-            kinds?.includes('webauthn') && !noKey && isWebAuthnSupported()
+            kinds?.includes('webauthn') &&
+            !noKey &&
+            !inBrowser &&
+            isWebAuthnSupported()
                 ? 'webauthn'
                 : null,
             kinds?.includes('totp') ? 'totp' : null,
@@ -203,10 +217,21 @@ function ReauthDialog({ onConfirmed, onOpenChange, open }: IReauthDialogProps) {
                         {__('This change needs a recent sign-in.')}
                     </DialogDescription>
                 </DialogHeader>
+                {source?.reauth && (
+                    <BrowserStep
+                        reauth={() => source.reauth?.() ?? Promise.resolve()}
+                        onConfirmed={confirmed}
+                    />
+                )}
+                {inBrowser && kinds !== null && current && (
+                    <FieldSeparator>{__p('alternative', 'or')}</FieldSeparator>
+                )}
                 {kinds === null ? (
-                    <p className={cn('text-muted-foreground', 'text-sm')}>
-                        {__('Loading…')}
-                    </p>
+                    inBrowser ? null : (
+                        <p className={cn('text-muted-foreground', 'text-sm')}>
+                            {__('Loading…')}
+                        </p>
+                    )
                 ) : current === 'webauthn' ? (
                     <KeyStep
                         onConfirmed={confirmed}
@@ -219,7 +244,7 @@ function ReauthDialog({ onConfirmed, onOpenChange, open }: IReauthDialogProps) {
                         directory={directory}
                         onConfirmed={confirmed}
                     />
-                ) : linked.length ? null : (
+                ) : linked.length || inBrowser ? null : (
                     <Alert variant="destructive">
                         <AlertDescription>
                             {__(
@@ -256,6 +281,79 @@ function ReauthDialog({ onConfirmed, onOpenChange, open }: IReauthDialogProps) {
                 )}
             </DialogContent>
         </Dialog>
+    );
+}
+
+/**
+ * In the system browser (`ISessionSource.reauth`), with every method it
+ * has: security keys, passkeys, providers, the authenticator app, the
+ * password. Done once the app's session is confirmed.
+ */
+function BrowserStep({
+    onConfirmed,
+    reauth,
+}: {
+    onConfirmed: () => void;
+    reauth: () => Promise<void>;
+}) {
+    const { __ } = useI18N();
+    const { getLogger } = useLogger();
+    const [busy, setBusy] = React.useState(false);
+    const [error, setError] = React.useState<null | string>(null);
+    // Closed meanwhile: what the browser says comes too late.
+    const alive = React.useRef(true);
+    React.useEffect(() => {
+        alive.current = true;
+        return () => {
+            alive.current = false;
+        };
+    }, []);
+
+    const run = async () => {
+        setBusy(true);
+        setError(null);
+        try {
+            await reauth();
+            if (alive.current) onConfirmed();
+        } catch (err) {
+            getLogger(LOGGER).debug(
+                'browser confirmation failed',
+                describeError(err),
+            );
+            if (!alive.current) return;
+            setError(
+                __('It could not be confirmed in your browser. Try again.'),
+            );
+        } finally {
+            if (alive.current) setBusy(false);
+        }
+    };
+
+    return (
+        <div className={cn('flex', 'flex-col', 'gap-2')}>
+            {error && (
+                <Alert variant="destructive">
+                    <AlertDescription>{error}</AlertDescription>
+                </Alert>
+            )}
+            <Button disabled={busy} type="button" onClick={() => void run()}>
+                <ExternalLink />
+                {__('Confirm in your browser')}
+            </Button>
+            <p
+                className={cn(
+                    'text-center',
+                    'text-muted-foreground',
+                    'text-xs',
+                )}
+            >
+                {busy
+                    ? __('Waiting for your browser…')
+                    : __(
+                          'With your security key, a passkey or a linked account.',
+                      )}
+            </p>
+        </div>
     );
 }
 
