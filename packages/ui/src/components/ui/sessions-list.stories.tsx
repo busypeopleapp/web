@@ -49,6 +49,7 @@ const session = (
     client: { kind: 'web', name: 'Web browser', version: '1.2.3' },
     created: '2026-12-01T09:00:00Z',
     current: false,
+    device_name: null,
     expires_at: '2027-01-11T10:12:00Z',
     id: 's0',
     ip: '203.0.113.4',
@@ -493,5 +494,172 @@ export const CancelsARename: Story = {
         ).toBeNull();
         await expect(canvas.getByText('Firefox on macOS')).toBeVisible();
         await expect(sessions.sessionsPatch).not.toHaveBeenCalled();
+    },
+};
+
+/** A session of the desktop app 1.4.2 on macOS. */
+const desktop = (changes: Partial<UsersUserSessionOutput>) =>
+    session({
+        browser: null,
+        client: { kind: 'desktop', name: 'Desktop app', version: '1.4.2' },
+        ...changes,
+    });
+
+const DEVICE = 'Desktop app 1.4.2 on macOS';
+const MACBOOK = "Ada's MacBook Pro";
+
+/** Sessions listed: the current one, then `others`. */
+const listing = (others: UsersUserSessionOutput[]) => () => {
+    users.usersMeSessionsGet.mockImplementation((range?: string) =>
+        page([LIST[0]!, ...others], range),
+    );
+};
+
+/** A row's title and the line under it (null: none). */
+const lines = (row: HTMLElement) => ({
+    title:
+        row.querySelector('[data-slot="session-title"]')?.textContent ?? null,
+    under:
+        row.querySelector('[data-slot="session-device"]')?.textContent ?? null,
+});
+
+/** The rows of the list, once shown. */
+async function rows(canvas: ReturnType<typeof within>) {
+    const list = await canvas.findByRole('list', { name: 'Sessions' });
+    return within(list).getAllByRole('listitem');
+}
+
+/**
+ * A desktop session the user didn't name: its device's name as its
+ * title, what signed in under it.
+ */
+export const ShowsTheDeviceName: Story = {
+    beforeEach: listing([desktop({ device_name: MACBOOK, id: 'mac' })]),
+    play: async ({ canvas, canvasElement }) => {
+        const body = within(canvasElement.ownerDocument.body);
+        const mac = (await rows(canvas))[1]!;
+        await expect(lines(mac)).toEqual({ title: MACBOOK, under: DEVICE });
+        await expect(within(mac).getByText(MACBOOK)).toBeVisible();
+
+        await userEvent.click(
+            within(mac).getByRole('button', { name: 'Sign out' }),
+        );
+        const confirm = await body.findByText(`Sign out "${MACBOOK}"?`);
+        await waitFor(() => expect(confirm).toBeVisible());
+    },
+};
+
+/**
+ * The title and the line under it, with or without a name and a device's
+ * name: the session's name first, then the device's name, then what
+ * signed in; never the same thing twice.
+ */
+export const NamesEachCase: Story = {
+    beforeEach: listing([
+        desktop({ device_name: MACBOOK, id: 'both', name: 'Work' }),
+        desktop({ device_name: MACBOOK, id: 'device' }),
+        desktop({ id: 'name', name: 'Work' }),
+        desktop({ id: 'none' }),
+    ]),
+    play: async ({ canvas }) => {
+        const [, both, device, name, none] = await rows(canvas);
+        await expect(lines(both!)).toEqual({
+            title: 'Work',
+            under: `${DEVICE} · ${MACBOOK}`,
+        });
+        await expect(lines(device!)).toEqual({
+            title: MACBOOK,
+            under: DEVICE,
+        });
+        await expect(lines(name!)).toEqual({ title: 'Work', under: DEVICE });
+        await expect(lines(none!)).toEqual({ title: DEVICE, under: null });
+    },
+};
+
+/**
+ * Two computers on the same system and the same version of the app: told
+ * apart by their devices' names.
+ */
+export const TellsTwoDevicesApart: Story = {
+    beforeEach: listing([
+        desktop({ device_name: MACBOOK, id: 'mac' }),
+        desktop({ device_name: 'Office iMac', id: 'imac' }),
+    ]),
+    play: async ({ canvas }) => {
+        const [, mac, imac] = await rows(canvas);
+        await expect(lines(mac!)).toEqual({ title: MACBOOK, under: DEVICE });
+        await expect(lines(imac!)).toEqual({
+            title: 'Office iMac',
+            under: DEVICE,
+        });
+    },
+};
+
+/** An older server sends no device's name: as when there is none. */
+export const WithoutTheDeviceNameField: Story = {
+    beforeEach: () => {
+        // As an older server answers: no device_name at all.
+        const older = (changes: Partial<UsersUserSessionOutput>) => {
+            const found: Partial<UsersUserSessionOutput> = desktop(changes);
+            delete found.device_name;
+            return found as UsersUserSessionOutput;
+        };
+        listing([
+            older({ id: 'older' }),
+            older({ id: 'named', name: 'Work' }),
+        ])();
+    },
+    play: async ({ canvas }) => {
+        const [, older, named] = await rows(canvas);
+        await expect(lines(older!)).toEqual({ title: DEVICE, under: null });
+        await expect(lines(named!)).toEqual({ title: 'Work', under: DEVICE });
+    },
+};
+
+/**
+ * The current session renamed: the new name becomes its title, its
+ * device's name moves under it, beside what signed in.
+ */
+export const KeepsTheDeviceNameAfterARename: Story = {
+    beforeEach: () => {
+        let renamed = false;
+        sessions.sessionsPatch.mockImplementation(() => {
+            renamed = true;
+            return answer({});
+        });
+        users.usersMeSessionsGet.mockImplementation((range?: string) =>
+            page(
+                [
+                    desktop({
+                        current: true,
+                        device_name: MACBOOK,
+                        id: 'here',
+                        name: renamed ? 'Work' : null,
+                    }),
+                ],
+                range,
+            ),
+        );
+    },
+    play: async ({ canvas }) => {
+        const [here] = await rows(canvas);
+        await expect(lines(here!)).toEqual({ title: MACBOOK, under: DEVICE });
+
+        await userEvent.click(canvas.getByRole('button', { name: 'Rename' }));
+        const input = canvas.getByRole('textbox', { name: 'Session name' });
+        // The name only: the device's name isn't one to edit.
+        await expect(input).toHaveValue('');
+        await userEvent.type(input, 'Work{Enter}');
+        await waitFor(() =>
+            expect(sessions.sessionsPatch).toHaveBeenCalledWith({
+                name: 'Work',
+            }),
+        );
+        await waitFor(() =>
+            expect(lines(canvas.getAllByRole('listitem')[0]!)).toEqual({
+                title: 'Work',
+                under: `${DEVICE} · ${MACBOOK}`,
+            }),
+        );
     },
 };

@@ -78,8 +78,8 @@ function place(location: Location, locale: string): string {
  * last used; the current one first and marked (the server's order), the
  * next ones loaded by page as the list is scrolled. Any other can be
  * signed out, or all of them at once (after confirming it is the user).
- * A session's name, when given, is its title; the current one can be
- * renamed. Follows the sessions starting and ending elsewhere (`sessions.changed`).
+ * A session's name, when given, is its title, else its device's name;
+ * the current one can be renamed. Follows the sessions starting and ending elsewhere (`sessions.changed`).
  * Every change reads the list again from its first page.
  */
 function SessionsList() {
@@ -199,8 +199,22 @@ function SessionsList() {
         return app || session.os || __('Unknown device');
     };
 
-    // Its name when given, else what signed in.
-    const title = (session: Session) => session.name || device(session);
+    // Its name when given, else its device's name (set in its system, sent
+    // by the apps only), else what signed in. Older servers send no
+    // device's name: like none.
+    const title = (session: Session) =>
+        session.name || session.device_name || device(session);
+
+    // Under the title, what signed in when the title isn't it, and the
+    // device's name when the title is the session's own name.
+    const subtitle = (session: Session) => {
+        if (session.name) {
+            return [device(session), session.device_name]
+                .filter(Boolean)
+                .join(' · ');
+        }
+        return session.device_name ? device(session) : null;
+    };
 
     const method = (session: Session) =>
         session.method_name ??
@@ -272,6 +286,7 @@ function SessionsList() {
                                                     'font-medium',
                                                     'truncate',
                                                 )}
+                                                data-slot="session-title"
                                             >
                                                 {title(session)}
                                             </span>
@@ -282,14 +297,16 @@ function SessionsList() {
                                             )}
                                         </span>
                                     )}
-                                    {session.name && (
+                                    {subtitle(session) && (
                                         <span
                                             className={cn(
                                                 'text-muted-foreground',
                                                 'text-xs',
+                                                'truncate',
                                             )}
+                                            data-slot="session-device"
                                         >
-                                            {device(session)}
+                                            {subtitle(session)}
                                         </span>
                                     )}
                                     <span

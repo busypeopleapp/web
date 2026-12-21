@@ -22,6 +22,7 @@ const comment = (
     edited_at: null,
     edited_via_app: null,
     id,
+    markdown: null,
     reactions: [],
     via_app: null,
     ...overrides,
