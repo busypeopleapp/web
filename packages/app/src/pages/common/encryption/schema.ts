@@ -14,8 +14,3 @@ export type DeviceNameValues = z.infer<typeof deviceNameSchema>;
  * the user to keep or change.
  */
 export { browserName as defaultDeviceName } from '@busypeople/lib/strings/user-agent';
-
-/** Digits in groups, easier to read aloud and compare. */
-export function groupDigits(digits: string, size: number): string {
-    return (digits.match(new RegExp(`.{1,${size}}`, 'g')) ?? []).join(' ');
-}

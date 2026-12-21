@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
 
-import { groupDigits } from '@busypeople/app/pages/common/encryption/schema';
 import { describeError } from '@busypeople/lib/error/describe';
 import { Alert, AlertDescription } from '@busypeople/ui/components/alert';
 import { Button } from '@busypeople/ui/components/button';
@@ -148,7 +147,7 @@ export function AddDeviceDialog({ onOpenChange, open }: IAddDeviceDialogProps) {
                                 'tracking-wider',
                             )}
                         >
-                            {groupDigits(request.fingerprint, 4)}
+                            {request.fingerprint}
                         </output>
                         <span
                             className={cn('text-muted-foreground', 'text-sm')}
