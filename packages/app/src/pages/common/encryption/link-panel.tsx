@@ -1,7 +1,6 @@
 import * as React from 'react';
 
 import { DeviceNameForm } from '@busypeople/app/pages/common/encryption/device-name-form';
-import { groupDigits } from '@busypeople/app/pages/common/encryption/schema';
 import { describeError } from '@busypeople/lib/error/describe';
 import { Alert, AlertDescription } from '@busypeople/ui/components/alert';
 import { Button } from '@busypeople/ui/components/button';
@@ -106,7 +105,7 @@ export function LinkPanel() {
                         'tracking-wider',
                     )}
                 >
-                    {groupDigits(session.fingerprint, 4)}
+                    {session.fingerprint}
                 </output>
             </div>
             <p

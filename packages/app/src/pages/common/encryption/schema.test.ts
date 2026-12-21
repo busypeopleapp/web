@@ -1,7 +1,6 @@
 import {
     defaultDeviceName,
     deviceNameSchema,
-    groupDigits,
 } from '@busypeople/app/pages/common/encryption/schema';
 
 import { describe, expect, it } from 'vitest';
@@ -36,12 +35,5 @@ describe('deviceNameSchema', () => {
         expect(deviceNameSchema.parse({ name: ' Laptop ' })).toEqual({
             name: 'Laptop',
         });
-    });
-});
-
-describe('groupDigits', () => {
-    it('splits into groups', () => {
-        expect(groupDigits('123456789012', 4)).toBe('1234 5678 9012');
-        expect(groupDigits('1234567', 5)).toBe('12345 67');
     });
 });
