@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - gather the next release on next, main holds released code only (#31) ([d611613](https://github.com/busypeopleapp/web/commit/d6116134c8b4ad13ac56e2d63b284e8ae8283d7d))
 
 #### tooling
+- delete the old images of next each week (#36) ([1c4b695](https://github.com/busypeopleapp/web/commit/1c4b695b048cc048fffe802e3e7b5f6d8ddd3e78))
 - make a release's image from the one already tried (#35) ([18163c2](https://github.com/busypeopleapp/web/commit/18163c28c6154a3f953bde960d91a3ba6b5eb52a))
 - wait longer for npmjs.com to serve the staging packages (#34) ([6a3d8ed](https://github.com/busypeopleapp/web/commit/6a3d8ed8c9a06d3d5808b602ca655e21318065cc))
 - publish the npm packages of a commit of next on demand (#33) ([0534eb3](https://github.com/busypeopleapp/web/commit/0534eb3f16e138e234303b0f178a3302626d5dbb))
