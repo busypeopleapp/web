@@ -129,7 +129,7 @@ Maintainers never tag a release by hand either: the changelog at the tag would s
 gh workflow run release.yml -f version=v1.2.3
 ```
 
-It checks the version (`vX.Y.Z`, not tagged yet), regenerates `CHANGELOG.md` with that version's section dated today, commits it to `next` (`docs(documentation): changelog of v1.2.3`), fast-forwards `main` to that commit, then tags it. The tag runs the `Publish` workflow, which builds and publishes the release: the image, the npm packages and the GitHub release.
+It checks the version (`vX.Y.Z`, not tagged yet), regenerates `CHANGELOG.md` with that version's section dated today, commits it to `next` (`docs(documentation): changelog of v1.2.3`), fast-forwards `main` to that commit, then tags it. The tag runs the `Publish` workflow, which builds and publishes the release: the image (made from the one the `Staging image` workflow built of the same code, when there is one: only the version changes), the npm packages and the GitHub release.
 
 An app that needs the npm packages before a release can use those of a commit of `next`. They are published on demand only, for the latest commit by default:
 

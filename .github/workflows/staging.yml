@@ -50,6 +50,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      actions: read
     uses: ./.github/workflows/image.yml
     with:
       commit: ${{ needs.commit.outputs.commit }}

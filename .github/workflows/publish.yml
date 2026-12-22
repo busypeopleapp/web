@@ -2,7 +2,9 @@
 # app with the tag as its version, then the image is built from it, checked
 # and published on GitHub's container registry, ghcr.io/busypeopleapp/web:
 # pushed by commit, checked, then tagged like the git tag and latest, by
-# image.yml. The tag's GitHub release keeps the built app (web-v1.2.3.tar.gz) and the tag's
+# image.yml. When the Staging image workflow already built the same code, the
+# image is that one, with the version set
+# (.github/scripts/release-from-next.sh). The tag's GitHub release keeps the built app (web-v1.2.3.tar.gz) and the tag's
 # section of the changelog. The npm packages are published at the tag's
 # version on npmjs.com, through npm's trusted publishing (no npm token: npm
 # trusts this workflow of this repository).
@@ -45,12 +47,14 @@ jobs:
     permissions:
       contents: read
       packages: write
+      actions: read
     uses: ./.github/workflows/image.yml
     with:
       commit: ${{ github.sha }}
       version: ${{ github.ref_name }}
       tags: ${{ github.ref_name }} latest
       by-commit: true
+      from-next: true
 
   # The workspace packages, at the tag's version, on npmjs.com under
   # @busypeople. `pnpm pack` turns the workspace: dependencies into that
