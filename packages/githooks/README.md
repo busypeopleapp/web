@@ -58,8 +58,8 @@ needs `documentation` and `ui`. Every tracked path must map to a scope;
 `.husky/pre-commit` runs `src/pre-commit.ts`, then
 [lint-staged](https://github.com/lint-staged/lint-staged):
 
-1. **Branch:** refuses commits on `main`: every change goes through a merge
-   request.
+1. **Branch:** refuses commits on `main` and `next`: every change goes through a
+   pull request.
 2. **Generated files:** refuses added, copied, modified or renamed files
    matching `GENERATED_GLOBS` (`src/generated.ts`). They are gitignored and
    rebuilt by `pnpm generate`; this catches a `git add -f`. Removing one from
@@ -72,8 +72,8 @@ needs `documentation` and `ui`. Every tracked path must map to a scope;
 
 ## pre-push
 
-`.husky/pre-push` refuses pushes to `main` and suggests
-`gh pr create --fill`. GitHub protects `main` too; the hook only fails
+`.husky/pre-push` refuses pushes to `main` and `next` and suggests
+`gh pr create --fill`. GitHub protects them too; the hook only fails
 earlier.
 
 ## check-generated

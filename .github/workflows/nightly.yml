@@ -1,4 +1,4 @@
-# Every night on main: generate and the whole test suite, every UI story
+# Every night on next (the default branch, which scheduled runs use): generate and the whole test suite, every UI story
 # included. Can also be run by hand from the Actions tab.
 name: Nightly
 
