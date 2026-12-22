@@ -40,3 +40,4 @@ Guidance for AI coding agents working in this repository. The rules below always
 | [`project-layout`](skills/project-layout/SKILL.md)     | Finding where code lives, adding a page, route or package export |
 | [`forms`](skills/forms/SKILL.md)                       | Creating, changing or migrating a form, its validation or errors |
 | [`ai-contributions`](skills/ai-contributions/SKILL.md) | Committing, or opening or describing a pull request              |
+| [`next-branch`](skills/next-branch/SKILL.md)           | Starting a branch or a hotfix, or requiring our other packages   |

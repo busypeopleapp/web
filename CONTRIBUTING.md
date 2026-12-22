@@ -111,7 +111,7 @@ and lint what you staged: code with ESLint (which also formats it with Prettier)
 
 ## Review and merge
 
-Every push to a pull request runs the `Checks` workflow ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)): `pnpm generate`, then `pnpm lint`, `pnpm type-check` and `pnpm test`. Lint also fails on badly formatted code, on a tracked generated file, or if a dependency's license is forbidden, restricted (GPL, AGPL, LGPL) or unknown.
+Every push to a pull request runs the `Checks` workflow ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)): `pnpm generate`, then `pnpm lint`, `pnpm type-check` and `pnpm test`. Lint also fails on badly formatted code, on a tracked generated file, or if a dependency's license is forbidden, restricted (GPL, AGPL, LGPL) or unknown. It also checks that the repository depends on our other repositories only through published versions ([`.github/scripts/check-dependencies.sh`](.github/scripts/check-dependencies.sh)): releases on `main`, and also versions of a commit of `next` on `next`.
 
 The first pull request of a new contributor waits for a maintainer to approve its workflow run. A pull request is merged by a maintainer, once a maintainer approved it and its checks succeed. It lands on `next` as one squashed commit, titled after the pull request: give it a conventional commit title (`feat(calendars): ...`), it appears in the changelog.
 
@@ -130,6 +130,14 @@ gh workflow run release.yml -f version=v1.2.3
 ```
 
 It checks the version (`vX.Y.Z`, not tagged yet), regenerates `CHANGELOG.md` with that version's section dated today, commits it to `next` (`docs(documentation): changelog of v1.2.3`), fast-forwards `main` to that commit, then tags it. The tag runs the `Publish` workflow, which builds and publishes the release: the image, the npm packages and the GitHub release.
+
+An app that needs the npm packages before a release can use those of a commit of `next`. They are published on demand only, for the latest commit by default:
+
+```sh
+gh workflow run staging-npm.yml --ref next
+```
+
+The version is the next patch marked with the commit, like `1.14.1-staging.ge94dc92`, under the dist-tag `staging`: `latest` never moves. Unlike a release, it needs no approval on npmjs.com. The version must not go into a release of the app that uses it.
 
 A hotfix of the last release starts from `main`: branch from it (`git switch -c hotfix/my-fix --no-track upstream/main`), open a pull request to `main`, merge it, then release from `main` (`gh workflow run release.yml -f version=v1.2.4 -f from=main`). The workflow then merges `main` back into `next` itself, with a merge commit, and pushes it; `next` keeps its own `CHANGELOG.md`, which the `Changelog` workflow regenerates.
 
