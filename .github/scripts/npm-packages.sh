@@ -78,8 +78,9 @@ publish-next/?*)
 	for p in $missing; do
 		npm publish "./dist/npm/busypeople-$p-$version.tgz" --tag staging --access public --provenance
 	done
-	# npmjs.com takes a moment to serve a new version.
-	for _ in $(seq 30); do
+	# npmjs.com can take several minutes to serve a new version (6 seen): 15
+	# minutes at most.
+	for _ in $(seq 90); do
 		missing=$("$0" missing "$version")
 		[ -n "$missing" ] || break
 		sleep "${POLL_INTERVAL:-10}"
