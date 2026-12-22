@@ -1,0 +1,19 @@
+# The image of a release, from the one already built of the same code
+# (.github/scripts/release-from-next.sh): one more layer, with the two files
+# that hold the version (see vite.config.ts). The rest of the app is the same,
+# to the byte.
+ARG FROM
+FROM ${FROM}
+
+ARG VERSION
+ARG REVISION
+LABEL org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${REVISION}"
+
+USER root
+RUN set -eu; \
+    printf '%s' "$VERSION" | grep -Eqx '[A-Za-z0-9._-]+'; \
+    sed -i "s|<meta content=\"[^\"]*\" name=\"busypeople-version\">|<meta content=\"${VERSION}\" name=\"busypeople-version\">|" /srv/index.html; \
+    grep -qF "<meta content=\"${VERSION}\" name=\"busypeople-version\">" /srv/index.html; \
+    printf '{"version":"%s"}\n' "$VERSION" > /srv/version.json
+USER busypeople

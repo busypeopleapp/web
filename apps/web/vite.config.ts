@@ -67,16 +67,15 @@ function builtVersion(): string {
 }
 
 /**
- * The version, in the code (`__BUSYPEOPLE_VERSION__`) and in
- * `/version.json`, which a new deployment replaces: a client whose version
- * differs from the file's knows it's out of date (see
- * `useUpdateAvailable`).
+ * The version, in the page (`<meta name="busypeople-version">`, read by
+ * `src/version.ts`) and in `/version.json`, which a new deployment
+ * replaces: a client whose version differs from the file's knows it's out
+ * of date (see `useUpdateAvailable`). Never in the code: the same code
+ * builds the same files whatever its version, so the image of a release can
+ * be made from one already built (see `docker/Dockerfile.release`).
  */
 function versionFile(version: string): Plugin {
     return {
-        config: () => ({
-            define: { __BUSYPEOPLE_VERSION__: JSON.stringify(version) },
-        }),
         generateBundle() {
             this.emitFile({
                 fileName: 'version.json',
@@ -85,6 +84,20 @@ function versionFile(version: string): Plugin {
             });
         },
         name: 'busypeople-version',
+        // The app's page only: the key vault's doesn't read it.
+        transformIndexHtml: (_html, { path: page }) =>
+            page === '/index.html'
+                ? [
+                      {
+                          attrs: {
+                              content: version,
+                              name: 'busypeople-version',
+                          },
+                          injectTo: 'head',
+                          tag: 'meta',
+                      },
+                  ]
+                : [],
     };
 }
 

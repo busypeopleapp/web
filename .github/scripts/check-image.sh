@@ -8,6 +8,7 @@ set -e
 trap 'cat /tmp/caddy.log' EXIT
 get() { wget -q -S -O /tmp/body "http://127.0.0.1:8080$1" 2>/tmp/headers; }
 get / && grep -q '<div id="root">' /tmp/body
+grep -q "<meta content=\"${VERSION}\" name=\"busypeople-version\">" /tmp/body
 get /some/deep/link && grep -q '<div id="root">' /tmp/body
 grep -q "Content-Security-Policy: default-src 'self'" /tmp/headers
 grep -q "frame-ancestors 'none'" /tmp/headers

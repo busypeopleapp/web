@@ -1,6 +1,8 @@
 /**
- * The version running: the git tag it was built from, or `dev` (see
- * vite.config.ts; absent in the unit tests).
+ * The version running: the git tag it was released as, or `dev`. It comes
+ * from the page that loaded this code (see vite.config.ts; absent in the unit
+ * tests).
  */
 export const APP_VERSION: string =
-    typeof __BUSYPEOPLE_VERSION__ === 'string' ? __BUSYPEOPLE_VERSION__ : 'dev';
+    document.querySelector<HTMLMetaElement>('meta[name="busypeople-version"]')
+        ?.content || 'dev';
