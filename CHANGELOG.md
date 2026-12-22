@@ -11,9 +11,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Ci
 
 #### documentation
+- publish the npm packages of a commit of next on demand (#33) ([0534eb3](https://github.com/busypeopleapp/web/commit/0534eb3f16e138e234303b0f178a3302626d5dbb))
 - gather the next release on next, main holds released code only (#31) ([d611613](https://github.com/busypeopleapp/web/commit/d6116134c8b4ad13ac56e2d63b284e8ae8283d7d))
 
 #### tooling
+- publish the npm packages of a commit of next on demand (#33) ([0534eb3](https://github.com/busypeopleapp/web/commit/0534eb3f16e138e234303b0f178a3302626d5dbb))
 - build the image of a commit of next on demand (#32) ([36ab102](https://github.com/busypeopleapp/web/commit/36ab102fb95e1669c265e899442ac3079a6b73f0))
 - gather the next release on next, main holds released code only (#31) ([d611613](https://github.com/busypeopleapp/web/commit/d6116134c8b4ad13ac56e2d63b284e8ae8283d7d))
 
