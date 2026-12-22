@@ -131,7 +131,21 @@ gh workflow run release.yml -f version=v1.2.3
 
 It checks the version (`vX.Y.Z`, not tagged yet), regenerates `CHANGELOG.md` with that version's section dated today, commits it to `next` (`docs(documentation): changelog of v1.2.3`), fast-forwards `main` to that commit, then tags it. The tag runs the `Publish` workflow, which builds and publishes the release: the image, the npm packages and the GitHub release.
 
-A hotfix of the last release starts from `main`: branch from it (`git switch -c hotfix/my-fix --no-track upstream/main`), open a pull request to `main`, merge it, then release from `main` (`gh workflow run release.yml -f version=v1.2.4 -f from=main`). The workflow then opens a pull request merging `main` back into `next`: merge it with a merge commit, not squashed, or `main` can't fast-forward to `next` at the next release. A release from `next` refuses to run while `main` has commits `next` lacks.
+A hotfix of the last release starts from `main`: branch from it (`git switch -c hotfix/my-fix --no-track upstream/main`), open a pull request to `main`, merge it, then release from `main` (`gh workflow run release.yml -f version=v1.2.4 -f from=main`). The workflow then merges `main` back into `next` itself, with a merge commit, and pushes it; `next` keeps its own `CHANGELOG.md`, which the `Changelog` workflow regenerates.
+
+If that merge conflicts, the `Release` run fails after the release is published, and lists the files in conflict. An organization admin, whom the protection of `next` lets through, then merges by hand:
+
+```sh
+git fetch upstream
+git switch -c merge-main --no-track upstream/next
+git merge --no-ff --no-commit upstream/main
+git checkout HEAD -- CHANGELOG.md
+# ... resolve the other conflicts, git add them, then ...
+git commit -m "chore: merge v1.2.4 back into next"
+git push --no-verify upstream HEAD:next
+```
+
+It must stay a merge commit, never squashed, or `main` can't fast-forward to `next` at the next release. A release from `next` refuses to run while `main` has commits `next` lacks.
 
 ## Dependencies and third-party code
 
