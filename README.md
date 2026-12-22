@@ -195,9 +195,13 @@ Only BusyPeople maintainers publish releases; contributors have nothing to do fo
 
 The changelog and release workflows commit to `next`, move `main` and tag as the organization's release bot GitHub App (`RELEASE_BOT_CLIENT_ID` variable and `RELEASE_BOT_PRIVATE_KEY` secret), the only actor allowed past the protection of `next` and `main`.
 
+### The next branch
+
+`next` gathers the next release, and `main` only holds released code. Branch from `next` and open your pull request into it; only a hotfix starts from `main`. Merging into `next` releases nothing. See [CONTRIBUTING.md](CONTRIBUTING.md#releases) for releases, and the [`next-branch` skill](skills/next-branch/SKILL.md) for a summary, with the versions of our other packages each branch accepts.
+
 ### npm packages
 
-Every package of `packages/` is public on npm under `@busypeople/` (`@busypeople/ui`, `@busypeople/lib`, `@busypeople/server`, `@busypeople/locales`, `@busypeople/app`, and the `eslint-config`, `tsconfig` and `githooks` tooling), at the version of the release, so other apps can use them. They ship their TypeScript sources, generated code included: use them from a bundler that compiles TypeScript (Vite, for example). The `Publish` workflow stages them with npm's trusted publishing, with provenance, once the `NPM_PUBLISH` variable is `true`: each version waits on npmjs.com until a maintainer approves it (`npm stage approve`, with two-factor), and only then can it be installed.
+Every package of `packages/` is public on npm under `@busypeople/` (`@busypeople/ui`, `@busypeople/lib`, `@busypeople/server`, `@busypeople/locales`, `@busypeople/app`, and the `eslint-config`, `tsconfig` and `githooks` tooling), at the version of the release, so other apps can use them. They ship their TypeScript sources, generated code included: use them from a bundler that compiles TypeScript (Vite, for example). The `Publish` workflow stages them with npm's trusted publishing, with provenance, once the `NPM_PUBLISH` variable is `true`: each version waits on npmjs.com until a maintainer approves it (`npm stage approve`, with two-factor), and only then can it be installed. Those of a commit of `next` are published on demand and without that approval, at a version of their own (`1.14.1-staging.g…`, see [Releases](CONTRIBUTING.md#releases)).
 
 ## Configuration
 

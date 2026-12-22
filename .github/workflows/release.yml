@@ -55,6 +55,8 @@ jobs:
         with:
           ref: ${{ inputs.from }}
           fetch-depth: 0
+      - name: Check the dependencies on our other repositories
+        run: .github/scripts/check-dependencies.sh release
       - uses: ./.github/actions/pnpm
       - env:
           VERSION: ${{ inputs.version }}

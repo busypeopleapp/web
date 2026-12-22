@@ -1,0 +1,119 @@
+# Publishes the npm packages of a commit of next, for an app that needs them
+# before they're released: run by hand (Actions → Staging npm packages → Run
+# workflow, or gh workflow run staging-npm.yml [-f commit=<sha>]), for the
+# tip of next by default. Never done at each merge.
+#
+# The version is the next patch, marked with the commit
+# (1.14.1-staging.ge94dc92), under the dist-tag `staging`: `latest` never
+# moves, and a range like ^1.14.0 never picks it. Packages npmjs.com has at
+# that version already are left alone.
+#
+# They are published at once, unlike a release's, which wait on npmjs.com for
+# a maintainer's approval. npm trusts this workflow of this repository
+# (trusted publishing, no npm token) in the environment npm-staging only,
+# which must accept no other branch than next: that is what keeps the
+# workflow of another branch from publishing.
+name: Staging npm packages
+run-name: Staging npm packages of ${{ inputs.commit || 'next' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The commit to publish, on next (its SHA); empty for the tip of next
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-npm-${{ inputs.commit || github.sha }}
+  cancel-in-progress: false
+
+env:
+  HUSKY: '0'
+
+jobs:
+  commit:
+    runs-on: ubuntu-24.04
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+      version: ${{ steps.version.outputs.version }}
+      missing: ${{ steps.version.outputs.missing }}
+    steps:
+      - name: Check the branch
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/next ]; then
+            echo "run this workflow on next, not on ${GITHUB_REF_NAME}"; exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # Without an image to look for, only checks and resolves the commit.
+      - id: commit
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: .github/scripts/staging-commit.sh
+      - id: version
+        env:
+          COMMIT: ${{ steps.commit.outputs.commit }}
+        run: |
+          version=$(.github/scripts/npm-packages.sh next-version "$COMMIT")
+          missing=$(.github/scripts/npm-packages.sh missing "$version")
+          {
+            echo "version=${version}"
+            echo "missing=$(echo $missing)"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  # Its name tells the version to whoever started the workflow.
+  version:
+    name: Version ${{ needs.commit.outputs.version }}
+    needs: commit
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          VERSION: ${{ needs.commit.outputs.version }}
+          MISSING: ${{ needs.commit.outputs.missing }}
+        run: |
+          {
+            echo "Version \`${VERSION}\`, dist-tag \`staging\`."
+            echo
+            if [ -n "$MISSING" ]; then
+              echo "To publish: ${MISSING}."
+            else
+              echo "Already on npmjs.com: nothing to publish."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  generate:
+    needs: commit
+    if: needs.commit.outputs.missing != ''
+    uses: ./.github/workflows/generate.yml
+    with:
+      ref: ${{ needs.commit.outputs.commit }}
+
+  publish:
+    needs: [commit, generate]
+    runs-on: ubuntu-24.04
+    environment: npm-staging
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.commit.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.commit.outputs.commit }}
+      - uses: ./.github/actions/pnpm
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated
+          # Its files are stored relative to packages/, their common folder.
+          path: packages/
+      # npm 11.5.1 or later, for trusted publishing.
+      - run: npm install --global --no-audit --no-fund npm@11
+      - run: |
+          .github/scripts/npm-packages.sh pack "$VERSION"
+          .github/scripts/npm-packages.sh publish-next "$VERSION"
