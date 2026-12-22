@@ -5,7 +5,7 @@
 <h1 align="center">BusyPeople Web</h1>
 
 <p align="center">
-  <a href="https://github.com/busypeopleapp/web/actions/workflows/checks.yml"><img src="https://github.com/busypeopleapp/web/actions/workflows/checks.yml/badge.svg?branch=main" alt="Checks"></a>
+  <a href="https://github.com/busypeopleapp/web/actions/workflows/checks.yml"><img src="https://github.com/busypeopleapp/web/actions/workflows/checks.yml/badge.svg?branch=next" alt="Checks"></a>
   <a href="https://github.com/busypeopleapp/web/releases/latest"><img src="https://img.shields.io/github/v/release/busypeopleapp/web" alt="Latest release"></a>
   <a href="https://www.npmjs.com/org/busypeople"><img src="https://img.shields.io/npm/v/@busypeople/ui?label=%40busypeople%2Fui" alt="npm"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
@@ -189,11 +189,11 @@ pnpm --filter @busypeople/locales compile
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: fork the project, work on a branch and open a pull request; `main` is protected, a maintainer must approve it and its checks (`pnpm generate`, then `pnpm lint`, `pnpm type-check` and `pnpm test`) must pass before merging, and a workflow regenerates `CHANGELOG.md` after each merge.
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: fork the project, work on a branch and open a pull request to `next`; `next` (the next release) and `main` (released code) are protected, a maintainer must approve it and its checks (`pnpm generate`, then `pnpm lint`, `pnpm type-check` and `pnpm test`) must pass before merging, and a workflow regenerates `CHANGELOG.md` after each merge.
 
-Only BusyPeople maintainers publish releases; contributors have nothing to do for them. A release is a run of the `Release` workflow on `main` (`gh workflow run release.yml -f version=vX.Y.Z`), never a tag pushed by hand: it writes the version's changelog, commits it and tags that commit. The tag runs the `Publish` workflow: the static site (attached to the GitHub release), the image `ghcr.io/busypeopleapp/web`, and the npm packages.
+Only BusyPeople maintainers publish releases; contributors have nothing to do for them. A release is a run of the `Release` workflow, which releases `next` and moves `main` to it (`gh workflow run release.yml -f version=vX.Y.Z`), never a tag pushed by hand: it writes the version's changelog, commits it and tags that commit. The tag runs the `Publish` workflow: the static site (attached to the GitHub release), the image `ghcr.io/busypeopleapp/web`, and the npm packages.
 
-The changelog and release workflows commit to `main` and tag as the organization's release bot GitHub App (`RELEASE_BOT_CLIENT_ID` variable and `RELEASE_BOT_PRIVATE_KEY` secret), the only actor allowed past the protection of `main`.
+The changelog and release workflows commit to `next`, move `main` and tag as the organization's release bot GitHub App (`RELEASE_BOT_CLIENT_ID` variable and `RELEASE_BOT_PRIVATE_KEY` secret), the only actor allowed past the protection of `next` and `main`.
 
 ### npm packages
 

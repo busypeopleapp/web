@@ -54,18 +54,23 @@ The API client (`packages/server/src/client/`), its Zod schemas (`packages/serve
 
 ## Make a change
 
-`main` is protected: nobody commits or pushes to it directly. Every change goes through a pull request, from a branch of your fork.
+Two branches are protected, and nobody commits or pushes to them directly:
+
+- `next`, the default branch, gathers the changes of the next release: every pull request targets it;
+- `main` holds released code only. The `Release` workflow moves it to the released commit of `next`; the only pull requests into `main` are hotfixes of the last release, made by maintainers.
+
+Every change goes through a pull request to `next`, from a branch of your fork.
 
 ```sh
 git fetch upstream
-git switch -c my-change --no-track upstream/main
+git switch -c my-change --no-track upstream/next
 # … edit, then check …
 pnpm lint && pnpm type-check && pnpm test
 git commit -m "feat: add the thing"
 git push -u origin my-change
 ```
 
-Then open the pull request, from the link `git push` prints or from your fork's page on GitHub, with `main` of `busypeopleapp/web` as its base. Leave "Allow edits by maintainers" checked, so that a maintainer can help on your branch.
+Then open the pull request, from the link `git push` prints or from your fork's page on GitHub, with `next` of `busypeopleapp/web` as its base (the default). Leave "Allow edits by maintainers" checked, so that a maintainer can help on your branch.
 
 Maintainers, who can push to the project, work on a branch of the project itself, without a fork: `git push -u origin my-change`, then `gh pr create --fill`.
 
@@ -98,7 +103,7 @@ You don't need to get the scopes right: the `commit-msg` hook sets them from the
 
 `pnpm install` installs the hooks from [`.husky/`](.husky/). They refuse:
 
-- commits and pushes on `main`;
+- commits and pushes on `main` and `next`;
 - generated files;
 - edits to `CHANGELOG.md`;
 
@@ -108,23 +113,39 @@ and lint what you staged: code with ESLint (which also formats it with Prettier)
 
 Every push to a pull request runs the `Checks` workflow ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)): `pnpm generate`, then `pnpm lint`, `pnpm type-check` and `pnpm test`. Lint also fails on badly formatted code, on a tracked generated file, or if a dependency's license is forbidden, restricted (GPL, AGPL, LGPL) or unknown.
 
-The first pull request of a new contributor waits for a maintainer to approve its workflow run. A pull request is merged by a maintainer, once a maintainer approved it and its checks succeed. It lands on `main` as one squashed commit, titled after the pull request: give it a conventional commit title (`feat(calendars): ...`), it appears in the changelog.
+The first pull request of a new contributor waits for a maintainer to approve its workflow run. A pull request is merged by a maintainer, once a maintainer approved it and its checks succeed. It lands on `next` as one squashed commit, titled after the pull request: give it a conventional commit title (`feat(calendars): ...`), it appears in the changelog.
 
 ## Changelog
 
-Never edit [`CHANGELOG.md`](CHANGELOG.md) by hand. After each merge, the `Changelog` workflow regenerates it from the commit messages and commits it to `main` without running the checks.
+Never edit [`CHANGELOG.md`](CHANGELOG.md) by hand. After each merge, the `Changelog` workflow regenerates it from the commit messages and commits it to `next` without running the checks.
 
 ## Releases
 
 Releases are the responsibility of the BusyPeople staff. Contributors don't make them: don't create tags, change a version or write a changelog entry in a pull request. Your change ships with the next release after it's merged.
 
-Maintainers never tag a release by hand either: the changelog at the tag would still list its changes under "Unreleased". Run the `Release` workflow on `main` instead, with the new version:
+Maintainers never tag a release by hand either: the changelog at the tag would still list its changes under "Unreleased". Run the `Release` workflow instead, with the new version. It releases `next`:
 
 ```sh
 gh workflow run release.yml -f version=v1.2.3
 ```
 
-It checks the version (`vX.Y.Z`, not tagged yet), regenerates `CHANGELOG.md` with that version's section dated today, commits it to `main` (`docs(documentation): changelog of v1.2.3`), then tags that commit. The tag runs the `Publish` workflow, which builds and publishes the release: the image, the npm packages and the GitHub release.
+It checks the version (`vX.Y.Z`, not tagged yet), regenerates `CHANGELOG.md` with that version's section dated today, commits it to `next` (`docs(documentation): changelog of v1.2.3`), fast-forwards `main` to that commit, then tags it. The tag runs the `Publish` workflow, which builds and publishes the release: the image, the npm packages and the GitHub release.
+
+A hotfix of the last release starts from `main`: branch from it (`git switch -c hotfix/my-fix --no-track upstream/main`), open a pull request to `main`, merge it, then release from `main` (`gh workflow run release.yml -f version=v1.2.4 -f from=main`). The workflow then merges `main` back into `next` itself, with a merge commit, and pushes it; `next` keeps its own `CHANGELOG.md`, which the `Changelog` workflow regenerates.
+
+If that merge conflicts, the `Release` run fails after the release is published, and lists the files in conflict. An organization admin, whom the protection of `next` lets through, then merges by hand:
+
+```sh
+git fetch upstream
+git switch -c merge-main --no-track upstream/next
+git merge --no-ff --no-commit upstream/main
+git checkout HEAD -- CHANGELOG.md
+# ... resolve the other conflicts, git add them, then ...
+git commit -m "chore: merge v1.2.4 back into next"
+git push --no-verify upstream HEAD:next
+```
+
+It must stay a merge commit, never squashed, or `main` can't fast-forward to `next` at the next release. A release from `next` refuses to run while `main` has commits `next` lacks.
 
 ## Dependencies and third-party code
 

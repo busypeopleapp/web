@@ -13,6 +13,6 @@
 
 ## Checklist
 
-- [ ] The title is a conventional commit (`feat(calendars): …`): it becomes the commit on `main` and the changelog entry.
+- [ ] The title is a conventional commit (`feat(calendars): …`): it becomes the commit on `next` and the changelog entry.
 - [ ] `pnpm generate`, `pnpm lint`, `pnpm type-check` and `pnpm test` pass locally.
 - [ ] I read and understand every line of this change, AI-written or not, and can contribute it under the MIT license.

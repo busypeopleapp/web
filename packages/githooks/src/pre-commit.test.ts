@@ -10,9 +10,10 @@ import { describe, it } from 'vitest';
 
 describe('@busypeople/githooks/pre-commit', () => {
     describe.concurrent('checkBranch', () => {
-        it.concurrent('refuses main', ({ expect }) => {
+        it.concurrent('refuses main and next', ({ expect }) => {
             expect(() => checkBranch('main')).toThrow(CheckError);
             expect(() => checkBranch('main')).toThrow('git switch -c <branch>');
+            expect(() => checkBranch('next')).toThrow('Committing on next');
         });
 
         it.concurrent('allows other branches', ({ expect }) => {

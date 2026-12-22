@@ -1,8 +1,8 @@
 import { generatedPaths } from '@busypeople/githooks/generated';
 import { git, stagedPaths } from '@busypeople/githooks/git';
 
-/** Branch nobody commits on: every change goes through a pull request. */
-export const PROTECTED_BRANCH = 'main';
+/** Branches nobody commits on: every change goes through a pull request. */
+export const PROTECTED_BRANCHES: readonly string[] = ['main', 'next'];
 
 /** Files only automated tools may change, with the reason. */
 export const FORBIDDEN_FILES: Readonly<Record<string, string>> = {
@@ -14,11 +14,11 @@ export class CheckError extends Error {
     override name = 'CheckError';
 }
 
-/** Refuses commits on {@link PROTECTED_BRANCH}. */
+/** Refuses commits on {@link PROTECTED_BRANCHES}. */
 export function checkBranch(branch: string): void {
-    if (branch === PROTECTED_BRANCH) {
+    if (PROTECTED_BRANCHES.includes(branch)) {
         throw new CheckError(
-            `Committing on ${PROTECTED_BRANCH} is not allowed: every change goes through a pull request.\n` +
+            `Committing on ${branch} is not allowed: every change goes through a pull request.\n` +
                 'Move your work to a branch with: git switch -c <branch>',
         );
     }
