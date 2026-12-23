@@ -45,9 +45,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fix
 
 #### app
+- say when each notification email is really sent (#43) ([571b533](https://github.com/busypeopleapp/web/commit/571b533bc7db6ffc3bec059c1593604f344fbe14))
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### translations
+- say when each notification email is really sent (#43) ([571b533](https://github.com/busypeopleapp/web/commit/571b533bc7db6ffc3bec059c1593604f344fbe14))
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
