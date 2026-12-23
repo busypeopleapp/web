@@ -47,6 +47,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### ui
 - keep linked to-dos readable on narrow screens (#37) ([daa46a1](https://github.com/busypeopleapp/web/commit/daa46a193294f24af348ce1446e28906de72d8fe))
 
+### Test
+
+#### ui
+- wait for the authenticator dialog in the second factors story (#41) ([ca5dfbc](https://github.com/busypeopleapp/web/commit/ca5dfbc7e8080113506356f10c605b270666b594))
+
 
 <a name="v1.14.0"></a>
 
