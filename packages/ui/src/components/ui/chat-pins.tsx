@@ -5,6 +5,7 @@ import { DateTime } from '@busypeople/lib/time/types';
 import type { ChatsPinOutput as PinnedMessage } from '@busypeople/server/client/api';
 import { Alert, AlertDescription } from '@busypeople/ui/components/alert';
 import { Button } from '@busypeople/ui/components/button';
+import { ChatExcerpt } from '@busypeople/ui/components/chat-excerpt';
 import {
     Sheet,
     SheetContent,
@@ -180,9 +181,13 @@ function ChatPins({
                                     'whitespace-pre-wrap',
                                 )}
                             >
-                                {reveal
-                                    ? reveal(p.message).body
-                                    : p.message.body}
+                                <ChatExcerpt
+                                    body={
+                                        (reveal
+                                            ? reveal(p.message).body
+                                            : p.message.body) ?? ''
+                                    }
+                                />
                             </p>
                             <div
                                 className={cn(

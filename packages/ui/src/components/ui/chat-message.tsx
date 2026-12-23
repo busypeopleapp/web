@@ -18,6 +18,7 @@ import {
 } from '@busypeople/ui/components/chat-attachments';
 import { ChatCallMessage } from '@busypeople/ui/components/chat-call';
 import { ChatComposer } from '@busypeople/ui/components/chat-composer';
+import { ChatExcerpt } from '@busypeople/ui/components/chat-excerpt';
 import {
     type ChatMention,
     ChatMarkdown,
@@ -319,7 +320,7 @@ function QuotedMessage({
     let text: React.ReactNode;
     if (!message) text = __('Quoted message');
     else if (message.deleted_at) text = __('Message deleted');
-    else text = message.body;
+    else if (message.body) text = <ChatExcerpt body={message.body} />;
     return (
         <button
             className={cn(

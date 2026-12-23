@@ -43,7 +43,7 @@ const withPins = (Story: React.ComponentType) => (
                     Promise.resolve({
                         data: {
                             list: [
-                                pinned('m2', 'The release plan'),
+                                pinned('m2', 'The **release** plan'),
                                 pinned('m1', 'The meeting notes'),
                             ],
                         },

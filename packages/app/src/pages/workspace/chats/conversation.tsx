@@ -42,6 +42,7 @@ import {
     type IChatCommand,
 } from '@busypeople/ui/components/chat-composer';
 import { ChatEditHistory } from '@busypeople/ui/components/chat-edit-history';
+import { ChatExcerpt } from '@busypeople/ui/components/chat-excerpt';
 import {
     ChatMessage,
     ChatPendingMessage,
@@ -639,7 +640,11 @@ export function Conversation({
                                               workspaceId={workspace?.id ?? ''}
                                           />
                                       ),
-                                      text: quoting.body ?? '',
+                                      text: (
+                                          <ChatExcerpt
+                                              body={quoting.body ?? ''}
+                                          />
+                                      ),
                                   }
                                 : undefined
                         }

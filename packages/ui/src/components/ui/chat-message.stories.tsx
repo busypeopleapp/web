@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import type { IMessagePermissions } from '@busypeople/lib/chats/messages';
+import type { IEmoji } from '@busypeople/lib/emoji/catalog';
 import type {
     ChatsMessageOutput as Message,
     WorkspacesApi,
@@ -14,6 +15,8 @@ import {
 } from '@busypeople/ui/components/chat-message';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
+import EmojiContext from '@busypeople/ui/hooks/emoji/context';
+import emojiDefault from '@busypeople/ui/hooks/emoji/default';
 import WorkspaceSettingsContext from '@busypeople/ui/hooks/workspace-settings/context';
 import settingsDefault from '@busypeople/ui/hooks/workspace-settings/default';
 import WorkspaceContext, {
@@ -29,6 +32,21 @@ const ME = '0190a0e0-0000-7000-8000-0000000000e0';
 const ANN = '0190a0e0-0000-7000-8000-0000000000a0';
 const BOB = '0190a0e0-0000-7000-8000-0000000000b0';
 const WAIT = { timeout: 3000 };
+
+/** A custom emoji drawn from a URL (a file needs the API). */
+const OPEN_DAY: IEmoji = {
+    group: 'custom',
+    id: 'custom:open_day',
+    label: 'open_day',
+    order: 0,
+    shortcodes: ['open_day'],
+    tags: [],
+    url:
+        'data:image/svg+xml,' +
+        encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><rect width="8" height="8" fill="green"/></svg>',
+        ),
+};
 
 const people: Record<string, Partial<WorkspacesWorkspaceMemberOutput>> = {
     [ANN]: { first_name: 'Ann', last_name: 'Lee' },
@@ -486,6 +504,55 @@ export const Quoting: Story = {
         await expect(args.onPin).toHaveBeenCalledWith(false);
         await userEvent.click(canvas.getByRole('button', { name: 'Quote' }));
         await expect(args.onQuote).toHaveBeenCalled();
+    },
+};
+
+/**
+ * The quoted message reads as in the chat: names, no Markdown signs, the
+ * workspace's emoji, and no link nor empty line in the button.
+ */
+export const QuotingFormatted: Story = {
+    args: {
+        message: message({ body: 'Agreed', reply_to: 'm0' }),
+        onOpenQuote: fn(),
+        quoted: message({
+            author: BOB,
+            body: [
+                `<@${ANN}> and @here: **Thursday**, see [the plan](https://example.com) :open_day:`,
+                '',
+                '- ~~one~~ `two`',
+                '- <b>three</b> :nope:',
+            ].join('\n'),
+            id: 'm0',
+        }),
+    },
+    decorators: [
+        (Story) => (
+            <EmojiContext.Provider
+                value={{ ...emojiDefault, custom: [OPEN_DAY] }}
+            >
+                <Story />
+            </EmojiContext.Provider>
+        ),
+    ],
+    play: async ({ canvas, canvasElement }) => {
+        const quote = await waitFor(() => {
+            const el = canvasElement.querySelector<HTMLElement>(
+                '[data-slot="chat-quote"] > span:last-child',
+            );
+            if (!el?.textContent.includes('@Ann Lee')) {
+                throw new Error('no name yet');
+            }
+            return el;
+        }, WAIT);
+        await within(quote).findByRole('img', { name: ':open_day:' }, WAIT);
+        // The emoji's place in the text, on a copy.
+        const copy = quote.cloneNode(true) as HTMLElement;
+        copy.querySelector('img')?.replaceWith('(image)');
+        await expect(copy.textContent).toBe(
+            '@Ann Lee and @here: Thursday, see the plan (image)\none two\n<b>three</b> :nope:',
+        );
+        await expect(canvas.queryByRole('link')).toBeNull();
     },
 };
 
