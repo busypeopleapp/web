@@ -16,8 +16,16 @@ import {
     SIGN_IN_METHODS_GROUP,
     signInProviderOf,
 } from '@busypeople/app/pages/workspace/settings/setting-keys';
+import { WorkHoursInspector } from '@busypeople/app/pages/workspace/settings/work-hours';
+import {
+    WORK_HOURS_CATEGORY,
+    WORK_HOURS_KEYS,
+    type WorkHoursField,
+} from '@busypeople/app/pages/workspace/settings/work-hours-keys';
 import { parseDomains } from '@busypeople/lib/domains/list';
+import { isDefaultSchedule } from '@busypeople/lib/work-hours/edit';
 import type {
+    WorkspacesWorkHoursOutput,
     WorkspacesWorkspaceSettingsOutput,
     WorkspacesWorkspaceSettingOutput,
 } from '@busypeople/server/client/api';
@@ -38,20 +46,36 @@ import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
+import useWorkHours from '@busypeople/ui/hooks/work-hours/use';
 import useWorkspaceSettings from '@busypeople/ui/hooks/workspace-settings/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
+import { weekSummary } from '@busypeople/ui/lib/work-hours';
 
 import { Lock, MousePointerClick, Search } from 'lucide-react';
 
 type Setting = WorkspacesWorkspaceSettingOutput;
 
-/** The workspace's name or description, as a row above its settings. */
-interface IIdentityRow {
-    field: WorkspaceIdentityField;
+/**
+ * What the page edits beside the settings, as a row above those of its
+ * category: the workspace's name and description, its working hours.
+ */
+interface IExtraRow {
     key: string;
+    /** Not as it is by default. */
+    modified?: boolean;
     title: string;
     value: string;
+}
+
+/** The workspace's name or description. */
+interface IIdentityRow extends IExtraRow {
+    field: WorkspaceIdentityField;
+}
+
+/** The working hours, or the members exempt from them. */
+interface IWorkHoursRow extends IExtraRow {
+    field: WorkHoursField;
 }
 
 /** The setting whose category gets the name and description rows. */
@@ -62,13 +86,15 @@ const IDENTITY_CATEGORY_OF = 'workspace.time_zone';
  * then its settings by category, the server's order and titles, in a list
  * with the one picked in an inspector beside it (`?key=`). A setting the
  * plan leaves out is locked. The workspace's name and description come
- * first in its own category.
+ * first in its own category, the working hours and who is exempt from them
+ * before what they block.
  */
 const WorkspaceSettings = () => {
-    const { __, __n } = useI18N();
+    const { __, __n, __p, locale } = useI18N();
     const { workspaces: api } = useAPI();
     const { updateWorkspace, workspace } = useWorkspace();
     const { reload } = useWorkspaceSettings();
+    const { refresh: refreshWorkHours } = useWorkHours();
     // The server's rule: an admin by membership.
     const isAdmin = useIsWorkspaceAdmin({ instanceAdmins: false });
     const [params, setParams] = useSearchParams();
@@ -99,6 +125,26 @@ const WorkspaceSettings = () => {
         [api, isAdmin, workspaceId, /* effect dep */ planRound],
         '@busypeople/app/pages/workspace/settings:plan',
     );
+
+    // The working hours, as they are now: the app's own may be an hour old,
+    // or the defaults when they couldn't be read.
+    const { data: readHours, error: hoursError } = useAPIQuery(
+        () => api.workspacesWorkHoursGet(workspaceId),
+        [api, workspaceId],
+        '@busypeople/app/pages/workspace/settings:work-hours',
+    );
+    const [savedHours, setSavedHours] =
+        useState<null | WorkspacesWorkHoursOutput>(null);
+    const hours = savedHours ?? readHours;
+    // A setting saved: the time zone or what is blocked may have changed.
+    const readHoursAgain = () => {
+        refreshWorkHours();
+        api.workspacesWorkHoursGet(workspaceId).then(
+            (res) => setSavedHours(res.data),
+            // Already logged by the HTTP layer: what is shown stays.
+            () => undefined,
+        );
+    };
 
     useCompactPage({
         description: __(
@@ -135,8 +181,41 @@ const WorkspaceSettings = () => {
         [__, workspace?.description, workspace?.name],
     );
 
+    const workHours = useMemo<IWorkHoursRow[]>(
+        () =>
+            hours
+                ? [
+                      {
+                          field: 'schedule',
+                          key: WORK_HOURS_KEYS.schedule,
+                          modified: !isDefaultSchedule(hours.schedule),
+                          title: __p('work-hours', 'Working hours'),
+                          value:
+                              weekSummary(hours, locale.luxonCode) ||
+                              __p('work-hours', 'No day worked'),
+                      },
+                      {
+                          field: 'exempt',
+                          key: WORK_HOURS_KEYS.exempt,
+                          modified: hours.exempt.length > 0,
+                          title: __p('work-hours', 'Exempt members'),
+                          value: hours.exempt.length
+                              ? __n(
+                                    '%d member',
+                                    '%d members',
+                                    hours.exempt.length,
+                                    hours.exempt.length,
+                                )
+                              : __p('work-hours', 'Nobody'),
+                      },
+                  ]
+                : [],
+        [__n, __p, hours, locale.luxonCode],
+    );
+
     // By category, in the server's order; then by title. The name and
-    // description first in the workspace's category.
+    // description first in the workspace's category, the working hours in
+    // theirs.
     const groups = useMemo(() => {
         if (!settings) return [];
         const words = search.trim().toLowerCase();
@@ -150,9 +229,14 @@ const WorkspaceSettings = () => {
         const identityCategory =
             settings.list.find((s) => s.key === IDENTITY_CATEGORY_OF)
                 ?.category ?? settings.categories[0]?.key;
-        const identityShown = modifiedOnly
-            ? []
-            : identity.filter((r) => matches(r.title, r.value));
+        const extrasOf = (category: string): IExtraRow[] =>
+            [
+                ...(category === identityCategory ? identity : []),
+                ...(category === WORK_HOURS_CATEGORY ? workHours : []),
+            ].filter(
+                (r: IExtraRow) =>
+                    (!modifiedOnly || r.modified) && matches(r.title, r.value),
+            );
         // The sign-in methods: a group of their own, after their category.
         const isMethod = (s: Setting) =>
             s.key.startsWith(SIGN_IN_METHOD_PREFIX);
@@ -162,8 +246,7 @@ const WorkspaceSettings = () => {
                 const methods = items.filter(isMethod);
                 const group = {
                     category,
-                    identity:
-                        category.key === identityCategory ? identityShown : [],
+                    extras: extrasOf(category.key),
                     items: items.filter((s) => !isMethod(s)),
                 };
                 if (!methods.length) return [group];
@@ -177,19 +260,20 @@ const WorkspaceSettings = () => {
                             key: SIGN_IN_METHODS_GROUP,
                             title: __('Sign-in methods'),
                         },
-                        identity: [],
+                        extras: [],
                         items: methods,
                     },
                 ];
             })
-            .filter((g) => g.identity.length + g.items.length > 0);
-    }, [__, identity, modifiedOnly, search, settings]);
+            .filter((g) => g.extras.length + g.items.length > 0);
+    }, [__, identity, modifiedOnly, search, settings, workHours]);
     const keys = groups.flatMap((g) => [
-        ...g.identity.map((r) => r.key),
+        ...g.extras.map((r) => r.key),
         ...g.items.map((s) => s.key),
     ]);
     const current = settings?.list.find((s) => s.key === selected);
     const currentIdentity = identity.find((r) => r.key === selected);
+    const currentHours = workHours.find((r) => r.key === selected);
 
     // The selection stays in view when moved with the keyboard.
     useEffect(() => {
@@ -246,13 +330,26 @@ const WorkspaceSettings = () => {
             {plan && <PlanCard plan={plan} />}
             {/* Who to ask for what the plan or this page can't change. */}
             {isAdmin && <InstanceContact />}
+            {hoursError && !hours && (
+                <Alert variant="destructive">
+                    <AlertDescription>
+                        {__p(
+                            'work-hours',
+                            'The working hours could not be loaded.',
+                        )}
+                    </AlertDescription>
+                </Alert>
+            )}
             <MasterDetail
                 detail={({ close }) =>
                     currentIdentity ? (
                         <WorkspaceIdentityInspector
                             category={
-                                groups.find((g) => g.identity.length > 0)
-                                    ?.category.title
+                                groups.find((g) =>
+                                    g.extras.some(
+                                        (r) => r.key === currentIdentity.key,
+                                    ),
+                                )?.category.title
                             }
                             editable={isAdmin}
                             field={currentIdentity.field}
@@ -260,6 +357,26 @@ const WorkspaceSettings = () => {
                             key={`${currentIdentity.key}|${currentIdentity.value}`}
                             onSaved={(next) => {
                                 updateWorkspace?.(next);
+                                close();
+                            }}
+                        />
+                    ) : currentHours && hours ? (
+                        <WorkHoursInspector
+                            category={
+                                settings.categories.find(
+                                    (c) => c.key === WORK_HOURS_CATEGORY,
+                                )?.title
+                            }
+                            editable={isAdmin}
+                            field={currentHours.field}
+                            highlight={search}
+                            hours={hours}
+                            key={`${currentHours.key}|${JSON.stringify(hours)}`}
+                            title={currentHours.title}
+                            onSaved={(next) => {
+                                setSavedHours(next);
+                                // The app follows (calendars, chats, calls).
+                                refreshWorkHours();
                                 close();
                             }}
                         />
@@ -286,6 +403,7 @@ const WorkspaceSettings = () => {
                                     // the plan's use too.
                                     reload();
                                     setPlanRound((r) => r + 1);
+                                    readHoursAgain();
                                     close();
                                 }}
                             />
@@ -293,7 +411,10 @@ const WorkspaceSettings = () => {
                     )
                 }
                 detailLabel={
-                    currentIdentity?.title ?? current?.title ?? __('Settings')
+                    currentIdentity?.title ??
+                    currentHours?.title ??
+                    current?.title ??
+                    __('Settings')
                 }
                 empty={
                     <div
@@ -396,7 +517,7 @@ const WorkspaceSettings = () => {
                         <ScrollArea className={cn('flex-1', 'min-h-0')}>
                             <div
                                 aria-activedescendant={
-                                    current || currentIdentity
+                                    current || currentIdentity || currentHours
                                         ? `workspace-setting-${selected}`
                                         : undefined
                                 }
@@ -414,14 +535,16 @@ const WorkspaceSettings = () => {
                                         move(e.key === 'ArrowDown' ? 1 : -1);
                                     } else if (
                                         e.key === 'Enter' &&
-                                        (current || currentIdentity)
+                                        (current ||
+                                            currentIdentity ||
+                                            currentHours)
                                     ) {
                                         e.preventDefault();
                                         open();
                                     }
                                 }}
                             >
-                                {groups.map(({ category, identity, items }) => (
+                                {groups.map(({ category, extras, items }) => (
                                     <div
                                         aria-label={category.title}
                                         key={category.key}
@@ -442,7 +565,7 @@ const WorkspaceSettings = () => {
                                         >
                                             {category.title}
                                         </div>
-                                        {identity.map((r) => (
+                                        {extras.map((r) => (
                                             <div
                                                 aria-selected={
                                                     r.key === selected
@@ -464,7 +587,7 @@ const WorkspaceSettings = () => {
                                                     'py-1.5',
                                                     'text-sm',
                                                 )}
-                                                data-slot="workspace-identity-row"
+                                                data-slot="workspace-extra-row"
                                                 id={`workspace-setting-${r.key}`}
                                                 key={r.key}
                                                 role="option"
@@ -509,7 +632,25 @@ const WorkspaceSettings = () => {
                                                         </span>
                                                     )}
                                                 </span>
-                                                <span />
+                                                <span
+                                                    className={cn(
+                                                        'flex',
+                                                        'justify-center',
+                                                    )}
+                                                >
+                                                    {r.modified && (
+                                                        <span
+                                                            aria-label={__(
+                                                                'Modified',
+                                                            )}
+                                                            className={cn(
+                                                                'bg-primary',
+                                                                'rounded-full',
+                                                                'size-1.5',
+                                                            )}
+                                                        />
+                                                    )}
+                                                </span>
                                             </div>
                                         ))}
                                         {items.map((s) => {
