@@ -316,7 +316,8 @@ export default function PrivateChatsProvider({
 
     // Members' identities (null: none yet, added once they have one): the
     // ones read in the last IDENTITY_TTL_MS reused, the others read
-    // together, IDENTITIES_PAGE at a time.
+    // together, IDENTITIES_PAGE at a time. Rejects when one can't be read:
+    // that isn't having none, which takes a member's devices out of a group.
     const readIdentities = React.useCallback(
         async (
             userIds: string[],
@@ -328,16 +329,24 @@ export default function PrivateChatsProvider({
             });
             for (let i = 0; i < stale.length; i += IDENTITIES_PAGE) {
                 const asked = stale.slice(i, i + IDENTITIES_PAGE);
-                const batch = e2eeAPI.e2eeUsersIdentitiesGet(asked).then(
-                    (res) => new Map(res.data.list.map((id) => [id.user, id])),
-                    // Unreadable: as if none, tried again on the next pass.
-                    () => new Map<string, E2eeIdentityOutput>(),
-                );
+                const batch = e2eeAPI
+                    .e2eeUsersIdentitiesGet(asked)
+                    .then(
+                        (res) =>
+                            new Map(res.data.list.map((id) => [id.user, id])),
+                    );
                 for (const id of asked) {
-                    identities.current.set(id, {
+                    const reading = {
                         at: now,
                         // Left out of the answer: no identity yet.
                         identity: batch.then((found) => found.get(id) ?? null),
+                    };
+                    identities.current.set(id, reading);
+                    // A failure isn't kept: read again on the next pass.
+                    reading.identity.catch(() => {
+                        if (identities.current.get(id) === reading) {
+                            identities.current.delete(id);
+                        }
                     });
                 }
             }
@@ -401,7 +410,8 @@ export default function PrivateChatsProvider({
     // devices, retried when another device committed first. `force`: a
     // commit even with nothing to change (a group just started: the first
     // commit is what makes it the chat's).
-    // Whether it matches it at the end.
+    // Whether it matches it at the end. Rejects, the group unchanged, when
+    // the devices that should be in it can't be read.
     const maintain = React.useCallback(
         async (
             chatId: string,

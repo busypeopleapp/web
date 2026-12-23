@@ -32,15 +32,28 @@ const MESSAGE = '01900000-0000-7000-8000-00000000d001';
 const WORKSPACE = '01900000-0000-7000-8000-00000000e001';
 
 const notFound = () => Promise.reject({ response: { status: 404 } });
+const unavailable = () => Promise.reject({ response: { status: 503 } });
 const conflict = () => Promise.reject({ response: { status: 409 } });
 
 /**
  * A fake server, in memory: the e2ee identities and key packages of every
  * user, and a private group chat's members, commits and welcomes.
+ *
+ * @param others - Members without encryption, between Alice and Bob.
  */
-function createServer() {
+function createServer(others = 0) {
     /** How many times the browsers asked for each. */
-    const reads = { commits: 0, welcomes: 0 };
+    const reads = { commits: 0, identities: 0, welcomes: 0 };
+    /** Whose identity can't be read: the route fails when asked for it. */
+    const failing: { identity: null | string } = { identity: null };
+    const members = [
+        { pending: false, user: ALICE },
+        ...Array.from({ length: others }, (_, i) => ({
+            pending: true,
+            user: `01900000-0000-7000-8000-${String(i).padStart(12, 'f')}`,
+        })),
+        { pending: true, user: BOB },
+    ];
     const identities = new Map<string, E2eeIdentityOutput>();
     const packages = new Map<
         string,
@@ -122,8 +135,12 @@ function createServer() {
                 return Promise.resolve({ data: { list } });
             },
             // Those with an identity; the others left out.
-            e2eeUsersIdentitiesGet: (users: string[]) =>
-                Promise.resolve({
+            e2eeUsersIdentitiesGet: (users: string[]) => {
+                reads.identities++;
+                if (failing.identity && users.includes(failing.identity)) {
+                    return unavailable();
+                }
+                return Promise.resolve({
                     data: {
                         list: users.flatMap((user) => {
                             const identity = identities.get(user);
@@ -137,19 +154,17 @@ function createServer() {
                                 : [];
                         }),
                     },
-                }),
+                });
+            },
         }) as unknown as E2eeApi;
 
     const chats = {
-        chatsIdMembersGet: () =>
-            Promise.resolve({
-                data: {
-                    list: [
-                        { pending: false, user: ALICE },
-                        { pending: true, user: BOB },
-                    ],
-                },
-            }),
+        chatsIdMembersGet: (_w: string, _c: string, range = 'items=0-99') => {
+            const [first, last] = range.replace('items=', '').split('-');
+            return Promise.resolve({
+                data: { list: members.slice(Number(first), Number(last) + 1) },
+            });
+        },
         chatsIdMlsCommitsGet: (_w: string, _c: string, from = 0) => {
             reads.commits++;
             return Promise.resolve({
@@ -254,6 +269,9 @@ function createServer() {
 
     return {
         Browser,
+        /** How many commits changed the group. */
+        commitCount: () => commits.length,
+        failing,
         reads,
         /** The welcomes waiting for a device. */
         welcomeCount: () => welcomes.length,
@@ -404,6 +422,96 @@ export const GroupRoundTrip: Story = {
     ),
 };
 
+// Bob is on the second page of identities, read apart from Alice's.
+const unreadServer = createServer(99);
+
+/**
+ * Bob's identity can't be read while Alice's browser checks the group: it
+ * changes nothing (Bob's device stays in), then reads it again the next
+ * time, without waiting for the failure to be forgotten.
+ */
+export const UnreadIdentities: Story = {
+    play: async ({ canvasElement }) => {
+        const { commitCount, failing, reads, welcomeCount } = unreadServer;
+        const settle = () => new Promise((resolve) => setTimeout(resolve, 500));
+        const panel = (name: string) =>
+            within(
+                canvasElement.querySelector<HTMLElement>(
+                    `[aria-label="${name}"]`,
+                )!,
+            );
+        const alice = panel('Alice');
+        const bob = panel('Bob');
+        const click = (p: typeof alice, name: string) =>
+            userEvent.click(p.getByRole('button', { name }));
+        const shows = (p: typeof alice, id: string, text: string) =>
+            waitFor(
+                () => expect(p.getByTestId(id)).toHaveTextContent(text),
+                TIMEOUT,
+            );
+        for (const p of [alice, bob]) {
+            await shows(p, 'e2ee', 'none');
+            await click(p, 'set up');
+            await shows(p, 'e2ee', 'ready');
+        }
+        await click(alice, 'open chat');
+        await waitFor(() => expect(welcomeCount()).toBe(1), TIMEOUT);
+        await click(bob, 'open chat');
+        await shows(bob, 'chat', 'ready');
+        await settle();
+        await expect(commitCount()).toBe(1);
+
+        // Later: the identities read before are too old to be used.
+        // By hand: the interactions recorder reads the clock too, and never
+        // ends with a spy on it.
+        const clock = Date.now;
+        Date.now = () => clock() + 60_000;
+        try {
+            failing.identity = BOB;
+            let { identities } = reads;
+            await click(alice, 'open chat');
+            await waitFor(
+                () => expect(reads.identities).toBeGreaterThan(identities),
+                TIMEOUT,
+            );
+            await settle();
+            await expect(commitCount()).toBe(1);
+
+            failing.identity = null;
+            ({ identities } = reads);
+            await click(alice, 'open chat');
+            await waitFor(
+                () => expect(reads.identities).toBeGreaterThan(identities),
+                TIMEOUT,
+            );
+            await settle();
+            await expect(commitCount()).toBe(1);
+        } finally {
+            Date.now = clock;
+            failing.identity = null;
+        }
+
+        // Bob's device is still in the group: it reads what Alice sends.
+        sealed = null;
+        await click(alice, 'send');
+        await waitFor(() => expect(sealed).not.toBeNull(), TIMEOUT);
+        await click(bob, 'read');
+        await expect(bob.getByTestId('read')).toHaveTextContent(
+            'hello from Alice',
+        );
+    },
+    render: () => (
+        <>
+            <unreadServer.Browser user={ALICE}>
+                <Panel label="Alice" user={ALICE} />
+            </unreadServer.Browser>
+            <unreadServer.Browser user={BOB}>
+                <Panel label="Bob" user={BOB} />
+            </unreadServer.Browser>
+        </>
+    ),
+};
+
 const awayServer = createServer();
 const connects = new Set<(info: IRealtimeConnection) => void>();
 const awayRealtime = {
@@ -504,7 +612,7 @@ export const CatchesUpAfterACut: Story = {
         await click('chats read');
         await click('counts read');
         await settle();
-        await expect(reads).toEqual({ commits, welcomes });
+        await expect(reads).toMatchObject({ commits, welcomes });
 
         for (const l of [...connects]) l({ missed: false, reconnected: true });
         await waitFor(() => expect(reads.welcomes).toBeGreaterThan(welcomes));
@@ -519,7 +627,7 @@ export const CatchesUpAfterACut: Story = {
         await click('chats read');
         await click('counts read');
         await settle();
-        await expect(reads).toEqual({ commits, welcomes });
+        await expect(reads).toMatchObject({ commits, welcomes });
     },
     render: () => <Away />,
 };
