@@ -1,11 +1,35 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { Component, type ReactNode, useEffect, useMemo, useRef } from 'react';
 
+import { describeError } from '@busypeople/lib/error/describe';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { Canvas, invalidate, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { setConsoleFunction as setThreeJSConsole } from 'three';
+
+/**
+ * The animation is only a decoration: failing (no WebGL in the browser, a
+ * lost GPU…), it goes, and the page stays.
+ */
+class DecorationBoundary extends Component<
+    { children: ReactNode; onError: (err: unknown) => void },
+    { failed: boolean }
+> {
+    state = { failed: false };
+
+    static getDerivedStateFromError() {
+        return { failed: true };
+    }
+
+    componentDidCatch(err: unknown) {
+        this.props.onError(err);
+    }
+
+    render() {
+        return this.state.failed ? null : this.props.children;
+    }
+}
 
 interface IShaderPlaneProps {
     fragmentShader: string;
@@ -215,13 +239,21 @@ const SingleBackground = ({
                 className,
             )}
         >
-            <Canvas frameloop="always">
-                <ShaderPlane
-                    fragmentShader={fragmentShader}
-                    uniforms={shaderUniforms}
-                    vertexShader={vertexShader}
-                />
-            </Canvas>
+            <DecorationBoundary
+                onError={(err) =>
+                    getLogger(
+                        '@busypeople/ui/components/backgrounds/single',
+                    ).warn('background not animated', describeError(err))
+                }
+            >
+                <Canvas frameloop="always">
+                    <ShaderPlane
+                        fragmentShader={fragmentShader}
+                        uniforms={shaderUniforms}
+                        vertexShader={vertexShader}
+                    />
+                </Canvas>
+            </DecorationBoundary>
         </section>
     );
 };
