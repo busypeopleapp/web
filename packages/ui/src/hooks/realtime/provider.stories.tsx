@@ -13,6 +13,7 @@ import authDefault from '@busypeople/ui/hooks/auth/default';
 import PublicSettingsContext from '@busypeople/ui/hooks/public-settings/context';
 import RealtimeProvider from '@busypeople/ui/hooks/realtime/provider';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import usePresence from '@busypeople/ui/hooks/realtime/use-presence';
 import TransportContext, {
     type IAppState,
@@ -331,6 +332,189 @@ export const WatchesAChat: Story = {
         );
     },
     render: () => <WatchHarness />,
+};
+
+const changeId = (n: number) => `019b0000-0000-7000-8000-00000000000${n}`;
+const changed = (n: number) => ({ id: changeId(n), type: 'project.event' });
+const readyFrame = (n: number) => ({
+    data: { last_event_id: changeId(n), replayed: 0 },
+    type: 'realtime.ready',
+});
+
+/** What a screen does: reads on each change, and when some were missed. */
+const CatchUpHarness = ({
+    onRead,
+    onReload,
+}: {
+    onRead: () => void;
+    onReload: () => void;
+}) => {
+    const { onConnected, status, subscribe } = useRealtime();
+    const [round, setRound] = React.useState(0);
+    const [connections, setConnections] = React.useState(0);
+    React.useEffect(
+        () =>
+            subscribe((frame) => {
+                if (frame.type === 'project.event') setRound((r) => r + 1);
+            }),
+        [subscribe],
+    );
+    React.useEffect(
+        () => onConnected(() => setConnections((c) => c + 1)),
+        [onConnected],
+    );
+    React.useEffect(() => {
+        if (round) onRead();
+    }, [onRead, round]);
+    useMissedChanges(onReload);
+    return (
+        <div>
+            <span data-testid="status">{status}</span>
+            <span data-testid="connections">{connections}</span>
+            <span data-testid="round">{round}</span>
+        </div>
+    );
+};
+
+/** Cuts the socket, and gives the next one once open. */
+const cutAndReopen = async (sockets: FakeSocket[]) => {
+    const before = sockets.length;
+    sockets.at(-1)!.onclose?.({ code: 1006 });
+    await waitFor(() => expect(sockets).toHaveLength(before + 1), {
+        timeout: 5_000,
+    });
+    // Opens on the next tick.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    return sockets.at(-1)!;
+};
+
+const catchUp = createEnv(() => Promise.resolve('ticket'));
+const catchUpRead = fn();
+const catchUpReload = fn();
+
+/**
+ * After a cut, the changes missed come again, in one go: a screen reads
+ * once for all of them, and reloads nothing more.
+ */
+export const CatchesUpAfterACut: Story = {
+    decorators: [catchUp.decorator],
+    play: async ({ canvas }) => {
+        const connections = (n: number) =>
+            waitFor(() =>
+                expect(canvas.getByTestId('connections').textContent).toBe(
+                    String(n),
+                ),
+            );
+        await connections(1);
+        catchUp.sockets.at(-1)!.receive(readyFrame(1));
+        const socket = await cutAndReopen(catchUp.sockets);
+        await expect(socket.url).toContain(`last_event_id=${changeId(1)}`);
+        for (const n of [2, 3, 4]) socket.receive(changed(n));
+        await expect(canvas.getByTestId('round').textContent).toBe('0');
+        socket.receive(readyFrame(5));
+        await connections(2);
+        await expect(canvas.getByTestId('round').textContent).toBe('3');
+        // Read by an effect, run after the round shows.
+        await waitFor(() => expect(catchUpRead).toHaveBeenCalled());
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await expect(catchUpRead).toHaveBeenCalledTimes(1);
+        await expect(catchUpReload).not.toHaveBeenCalled();
+    },
+    render: () => (
+        <CatchUpHarness onRead={catchUpRead} onReload={catchUpReload} />
+    ),
+};
+
+const gapped = createEnv(() => Promise.resolve('ticket'));
+const gappedReload = fn();
+
+/** Away for too long: the screens reload, once. */
+export const ReloadsAfterAGap: Story = {
+    decorators: [gapped.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('connections').textContent).toBe('1'),
+        );
+        gapped.sockets.at(-1)!.receive(readyFrame(1));
+        const socket = await cutAndReopen(gapped.sockets);
+        socket.receive({
+            data: { last_event_id: changeId(1) },
+            type: 'realtime.gap',
+        });
+        socket.receive(readyFrame(5));
+        await waitFor(() => expect(gappedReload).toHaveBeenCalledTimes(1));
+    },
+    render: () => <CatchUpHarness onRead={fn()} onReload={gappedReload} />,
+};
+
+const older = createEnv(() => Promise.resolve('ticket'));
+const olderReload = fn();
+
+/** A server from before the catch-up: the screens reload at each cut. */
+export const ReloadsWithAnOlderServer: Story = {
+    decorators: [older.decorator],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('connections').textContent).toBe('1'),
+        );
+        await expect(olderReload).not.toHaveBeenCalled();
+        await cutAndReopen(older.sockets);
+        await waitFor(() => expect(olderReload).toHaveBeenCalledTimes(1));
+    },
+    render: () => <CatchUpHarness onRead={fn()} onReload={olderReload} />,
+};
+
+const renewed = createEnv(() => Promise.resolve('ticket'));
+const renewedReload = fn();
+// The sockets of the provider whose token changes, not the one around it.
+const renewedSockets: FakeSocket[] = [];
+const openRenewed = (url: string) => {
+    const socket = new FakeSocket(url);
+    renewedSockets.push(socket);
+    return socket;
+};
+const renewedTicket = () => Promise.resolve('ticket');
+
+/** A new token opens a new socket, which goes on from the same cursor. */
+export const CatchesUpWithANewToken: Story = {
+    decorators: [
+        (Story) => {
+            const [token, setToken] = React.useState('token');
+            const auth = React.useContext(AuthContext);
+            return (
+                <AuthContext.Provider
+                    value={{ ...auth, session: { token } as Session }}
+                >
+                    <button type="button" onClick={() => setToken('renewed')}>
+                        Renew
+                    </button>
+                    <RealtimeProvider
+                        createSocket={openRenewed}
+                        getTicket={renewedTicket}
+                    >
+                        <Story />
+                    </RealtimeProvider>
+                </AuthContext.Provider>
+            );
+        },
+        renewed.decorator,
+    ],
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(canvas.getByTestId('connections').textContent).toBe('1'),
+        );
+        renewedSockets.at(-1)!.receive(readyFrame(1));
+        const before = renewedSockets.length;
+        await userEvent.click(canvas.getByRole('button', { name: 'Renew' }));
+        await waitFor(() =>
+            expect(renewedSockets.length).toBeGreaterThan(before),
+        );
+        await expect(renewedSockets.at(-1)!.url).toContain(
+            `last_event_id=${changeId(1)}`,
+        );
+        await expect(renewedReload).not.toHaveBeenCalled();
+    },
+    render: () => <CatchUpHarness onRead={fn()} onReload={renewedReload} />,
 };
 
 const backTicket = fn(() => Promise.reject(new Error('offline')));

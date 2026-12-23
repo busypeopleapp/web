@@ -2,6 +2,7 @@ import {
     type SessionEndReason,
     sessionEndReason,
 } from '@busypeople/lib/auth/session-end';
+import { RealtimeCursor } from '@busypeople/lib/realtime/cursor';
 
 import type { Logger } from 'tslog';
 
@@ -22,9 +23,29 @@ const silentLogger: RealtimeLogger = {
 export interface IRealtimeFrame<T = unknown> {
     chat?: string;
     data?: T;
+    /**
+     * The id of the change it tells of, on the frames the server can send
+     * again after a cut; none on the others (chat events, presence…).
+     */
+    id?: string;
     seq?: number;
     type: string;
     workspace?: string;
+}
+
+/** What a connection follows, once caught up. */
+export interface IRealtimeConnection {
+    /**
+     * Changes may have been missed for good (away for too long, or a
+     * server that can't send them again): read what is shown again.
+     */
+    missed: boolean;
+    /**
+     * It was connected before. The changes missed since were handed over
+     * as frames, unless `missed`; what the server never sends again (chat
+     * events, presence…) must be read again.
+     */
+    reconnected: boolean;
 }
 
 /**
@@ -67,9 +88,19 @@ const CLOSE_CODES = {
 // Closes a socket that went silent; the server never uses it.
 const SILENT_CLOSE = 4000;
 
+// Sockets refused in a row before the cursor they gave is dropped: the
+// server refuses a bad one with a `400`, which a socket's close can't tell
+// from another failure.
+const MAX_REFUSED = 3;
+
 interface IRealtimeClientOptions {
     /** Delays between tries: doubling from `min` up to `max`, in ms. */
     backoff?: { max: number; min: number };
+    /**
+     * How long the server may take to catch up a new socket, in ms: past
+     * it, it is taken for one that can't (an older one).
+     */
+    catchUpTimeout?: number;
     /**
      * Longest wait for a ticket and the socket to open, in ms: past it, the
      * attempt is dropped and retried (a request sent before the page froze
@@ -78,6 +109,11 @@ interface IRealtimeClientOptions {
     connectTimeout?: number;
     /** Opens a socket; `new WebSocket(url)` by default. */
     createSocket?: (url: string) => IWebSocketLike;
+    /**
+     * How far the changes were followed: give the next client the same one
+     * for it to catch up. A new one by default.
+     */
+    cursor?: RealtimeCursor;
     /**
      * Gets a single-use ticket (`POST /realtime/tickets`). Throws
      * {@link RealtimeUnavailableError} on `501`.
@@ -92,10 +128,10 @@ interface IRealtimeClientOptions {
      */
     logger?: RealtimeLogger;
     /**
-     * The socket is open. `reconnected` when it was open before: what
-     * happened meanwhile must be caught up through REST.
+     * The socket is open and caught up: the frames of the changes missed
+     * came before.
      */
-    onConnected?: (info: { reconnected: boolean }) => void;
+    onConnected?: (info: IRealtimeConnection) => void;
     /** A frame from the server (pongs excluded). */
     onFrame: (frame: IRealtimeFrame) => void;
     /**
@@ -119,8 +155,11 @@ interface IRealtimeClientOptions {
     random?: () => number;
     /** A socket silent this long (ms) is considered lost. */
     silenceTimeout?: number;
-    /** The socket URL for a ticket (`wss://<api>/realtime?ticket=…`). */
-    socketURL: (ticket: string) => string;
+    /**
+     * The socket URL for a ticket (`wss://<api>/realtime?ticket=…`), and
+     * for the cursor to catch up from, if any (`&last_event_id=…`).
+     */
+    socketURL: (ticket: string, lastEventId?: string) => string;
     /** Shortest time between two typing frames for a chat, in ms. */
     typingInterval?: number;
 }
@@ -128,8 +167,15 @@ interface IRealtimeClientOptions {
 /**
  * The realtime socket (§5 of the chats contract): gets a ticket, opens
  * the socket, pings it, notices when it goes silent and reconnects with
- * backoff. Delivery is at most once: after a reconnect, catch up through
- * REST (`onConnected`).
+ * backoff.
+ *
+ * After a cut, the server sends the changes missed again, from the cursor
+ * (the last change handled): each is delivered at least once, some twice.
+ * They are held until all came (`realtime.ready`), then handed over in one
+ * go, before `onConnected`. When some can't be sent again (`realtime.gap`,
+ * or a server from before cursors), `onConnected` says `missed`. Frames
+ * without an `id` (chat events, presence, typing…) are delivered at most
+ * once: after a reconnect, read them again through REST.
  */
 export class RealtimeClient {
     get status(): RealtimeStatus {
@@ -139,7 +185,10 @@ export class RealtimeClient {
     // When the current attempt started.
     private connectingSince = 0;
     private connectTimer: ReturnType<typeof setTimeout> | null = null;
-    private everOpened = false;
+    // The server said (`realtime.gap`) it can't send all that was missed.
+    private gap = false;
+    // The frames of the catch-up in progress, null outside of one.
+    private held: IRealtimeFrame[] | null = null;
     // Whether the user is idle here, as last told by `setIdle`.
     private idle = false;
     // An idle frame was sent on this socket: an `unknown_type` error may
@@ -162,6 +211,11 @@ export class RealtimeClient {
         IRealtimeClientOptions;
     private pingTimer: ReturnType<typeof setInterval> | null = null;
     private probeTimer: ReturnType<typeof setTimeout> | null = null;
+    // This socket's `realtime.ready` came: ids may move the cursor.
+    private ready = false;
+    private readyTimer: ReturnType<typeof setTimeout> | null = null;
+    // Sockets with a cursor closed before opening, in a row.
+    private refused = 0;
     private retryTimer: ReturnType<typeof setTimeout> | null = null;
     // Bumped by every connect and stop: callbacks of older sockets are
     // ignored.
@@ -174,8 +228,11 @@ export class RealtimeClient {
     constructor(options: IRealtimeClientOptions) {
         this.options = {
             backoff: { max: 30_000, min: 1_000 },
+            // Longer than the 15 s the server gives itself.
+            catchUpTimeout: 20_000,
             connectTimeout: 15_000,
             createSocket: (url) => new WebSocket(url) as IWebSocketLike,
+            cursor: new RealtimeCursor(),
             heartbeatInterval: 20_000,
             logger: silentLogger,
             pingInterval: 25_000,
@@ -315,19 +372,37 @@ export class RealtimeClient {
         const socket = this.socket;
         this.socket = null;
         socket?.close(1000);
-        this.everOpened = false;
         this.setStatus('idle');
+    }
+
+    // Caught up, or nothing to catch up on: tells it.
+    private announce() {
+        const { cursor } = this.options;
+        const reconnected = cursor.connected;
+        const missed = this.gap || cursor.lost;
+        cursor.connected = true;
+        cursor.lost = false;
+        this.attempt = 0;
+        this.options.logger.info(reconnected ? 'reconnected' : 'connected', {
+            missed,
+        });
+        this.options.onConnected?.({ missed, reconnected });
     }
 
     private clearTimers() {
         if (this.connectTimer) clearTimeout(this.connectTimer);
         if (this.pingTimer) clearInterval(this.pingTimer);
         if (this.probeTimer) clearTimeout(this.probeTimer);
+        if (this.readyTimer) clearTimeout(this.readyTimer);
         if (this.retryTimer) clearTimeout(this.retryTimer);
         this.connectTimer = null;
         this.pingTimer = null;
         this.probeTimer = null;
+        this.readyTimer = null;
         this.retryTimer = null;
+        // An unfinished catch-up is forgotten: the next one starts again
+        // from the same cursor.
+        this.held = null;
     }
 
     private connect() {
@@ -346,11 +421,18 @@ export class RealtimeClient {
         this.options.logger.debug('getting a ticket', {
             attempt: this.attempt,
         });
-        this.options.getTicket().then(
+        const { cursor, getTicket } = this.options;
+        const loading = cursor.load();
+        (loading ? loading.then(getTicket) : getTicket()).then(
             (ticket) => {
                 if (run !== this.run) return;
                 try {
-                    this.open(run, this.options.socketURL(ticket));
+                    const from = cursor.value ?? undefined;
+                    this.open(
+                        run,
+                        this.options.socketURL(ticket, from),
+                        !!from,
+                    );
                 } catch (error) {
                     // A bad URL, or a socket the browser refuses.
                     this.options.logger.warn('could not open the socket', {
@@ -383,6 +465,20 @@ export class RealtimeClient {
         );
     }
 
+    // Hands a frame over, then moves the cursor past it. A listener that
+    // fails doesn't stop the frames after it.
+    private deliver(frame: IRealtimeFrame) {
+        try {
+            this.options.onFrame(frame);
+        } catch (error) {
+            this.options.logger.warn('a frame could not be handled', {
+                message: error instanceof Error ? error.message : String(error),
+                type: frame.type,
+            });
+        }
+        if (this.ready) this.options.cursor.advance(frame.id);
+    }
+
     // Forgets the attempt in progress: a late ticket or socket is ignored.
     private dropAttempt() {
         this.run++;
@@ -402,11 +498,36 @@ export class RealtimeClient {
         socket.close(SILENT_CLOSE);
     }
 
+    // The catch-up is over: hands over what it brought, all at once for
+    // the screens to read again only once, then says it.
+    private finishCatchUp(run: number) {
+        const frames = this.held ?? [];
+        this.held = null;
+        if (this.readyTimer) clearTimeout(this.readyTimer);
+        this.readyTimer = null;
+        for (const frame of frames) {
+            this.deliver(frame);
+            // Stopped by a listener: the next client catches up again.
+            if (run !== this.run) return false;
+        }
+        return true;
+    }
+
     private onClose(run: number, code: number, reason?: string) {
         if (run !== this.run) return;
         this.socket = null;
         this.clearTimers();
         const wasOpen = this.state === 'open';
+        if (!wasOpen && this.options.cursor.value) {
+            this.refused++;
+            if (this.refused >= MAX_REFUSED) {
+                this.options.logger.debug(
+                    'sockets refused in a row, dropping the cursor',
+                );
+                this.refused = 0;
+                this.options.cursor.drop();
+            }
+        }
         if (wasOpen) {
             this.options.logger.info('disconnected', {
                 code,
@@ -466,24 +587,63 @@ export class RealtimeClient {
             this.idleSent = false;
             return;
         }
-        this.options.onFrame(frame);
+        if (frame.type === 'realtime.gap') {
+            this.gap = true;
+        } else if (frame.type === 'realtime.ready') {
+            this.onReady(frame);
+        } else if (this.held) {
+            this.held.push(frame);
+        } else {
+            this.deliver(frame);
+        }
     }
 
-    private open(run: number, url: string) {
+    // The catch-up is over (or none was asked): the server's new cursor.
+    private onReady(frame: IRealtimeFrame) {
+        const { cursor } = this.options;
+        const catchingUp = !!this.held;
+        if (catchingUp && !this.finishCatchUp(this.run)) return;
+        this.ready = true;
+        const id = (frame.data as undefined | { last_event_id?: unknown })
+            ?.last_event_id;
+        // After a gap, the old cursor may be wrong (from the future).
+        if (this.gap) cursor.reset(id);
+        else cursor.advance(id);
+        if (catchingUp) this.announce();
+    }
+
+    // `catchingUp`: the URL gives a cursor.
+    private open(run: number, url: string, catchingUp: boolean) {
         this.options.logger.debug('opening the socket');
         const socket = this.options.createSocket(url);
         this.socket = socket;
         socket.onopen = () => {
             if (run !== this.run) return;
-            const reconnected = this.everOpened;
-            this.everOpened = true;
             if (this.connectTimer) clearTimeout(this.connectTimer);
             this.connectTimer = null;
-            this.attempt = 0;
+            this.refused = 0;
+            this.gap = false;
+            this.ready = false;
             this.lastSeen = Date.now();
             this.idleSent = false;
             this.idleUnknown = false;
-            this.options.logger.info(reconnected ? 'reconnected' : 'connected');
+            if (catchingUp) {
+                // The tries go on being spaced until it is over: a server
+                // that fails to catch up closes the socket.
+                this.held = [];
+                this.readyTimer = setTimeout(() => {
+                    if (run !== this.run) return;
+                    this.options.logger.debug(
+                        'no catch-up from the server, dropping the cursor',
+                    );
+                    this.options.cursor.drop();
+                    if (this.finishCatchUp(run)) this.announce();
+                }, this.options.catchUpTimeout);
+            } else if (this.options.cursor.connected) {
+                // Connected before without getting a cursor: an older
+                // server, or a cut before it came.
+                this.options.cursor.lost = true;
+            }
             this.setStatus('open');
             // A new socket is active.
             if (this.idle) this.sendIdle();
@@ -491,7 +651,7 @@ export class RealtimeClient {
                 () => this.ping(run),
                 this.options.pingInterval,
             );
-            this.options.onConnected?.({ reconnected });
+            if (!catchingUp) this.announce();
         };
         socket.onmessage = (event) => {
             if (run === this.run) this.onMessage(event.data);
@@ -585,6 +745,7 @@ function describeFrame(frame: IRealtimeFrame) {
         chat: frame.chat,
         // The chat event's own type (message.created…).
         event: typeof data?.type === 'string' ? data.type : undefined,
+        id: frame.id,
         seq: frame.seq,
         type: frame.type,
         workspace: frame.workspace,
@@ -593,11 +754,17 @@ function describeFrame(frame: IRealtimeFrame) {
 
 /**
  * The realtime socket URL of an API server for a ticket: `wss://` for
- * `https://`, `ws://` for `http://`.
+ * `https://`, `ws://` for `http://`. With `lastEventId`, the server sends
+ * the changes since that one again.
  */
-export function realtimeSocketURL(serverURL: string, ticket: string): string {
+export function realtimeSocketURL(
+    serverURL: string,
+    ticket: string,
+    lastEventId?: string,
+): string {
     const url = new URL(`${serverURL.replace(/\/+$/, '')}/realtime`);
     url.protocol = url.protocol === 'http:' ? 'ws:' : 'wss:';
     url.searchParams.set('ticket', ticket);
+    if (lastEventId) url.searchParams.set('last_event_id', lastEventId);
     return url.toString();
 }

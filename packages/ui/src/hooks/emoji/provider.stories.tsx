@@ -1,7 +1,10 @@
 import * as React from 'react';
 
 import type { ICustomEmoji } from '@busypeople/lib/emoji/custom';
-import type { IRealtimeFrame } from '@busypeople/lib/realtime/client';
+import type {
+    IRealtimeConnection,
+    IRealtimeFrame,
+} from '@busypeople/lib/realtime/client';
 import type { WorkspacesApi } from '@busypeople/server/client/api';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
@@ -42,14 +45,14 @@ const Harness = () => {
 /** The realtime hooks a story drives: frames sent, connections made. */
 function makeRealtime() {
     const listeners = new Set<(frame: IRealtimeFrame) => void>();
-    const connected = new Set<(info: { reconnected: boolean }) => void>();
+    const connected = new Set<(info: IRealtimeConnection) => void>();
     return {
         connect: (reconnected: boolean) =>
-            connected.forEach((l) => l({ reconnected })),
+            connected.forEach((l) => l({ missed: reconnected, reconnected })),
         send: (frame: IRealtimeFrame) => listeners.forEach((l) => l(frame)),
         value: {
             ...realtimeDefault,
-            onConnected: (l: (info: { reconnected: boolean }) => void) => {
+            onConnected: (l: (info: IRealtimeConnection) => void) => {
                 connected.add(l);
                 return () => connected.delete(l);
             },
