@@ -22,6 +22,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - build the image of a commit of next on demand (#32) ([36ab102](https://github.com/busypeopleapp/web/commit/36ab102fb95e1669c265e899442ac3079a6b73f0))
 - gather the next release on next, main holds released code only (#31) ([d611613](https://github.com/busypeopleapp/web/commit/d6116134c8b4ad13ac56e2d63b284e8ae8283d7d))
 
+### Feat
+
+#### documentation
+- catch up on the live changes missed after a cut (#38) ([2974217](https://github.com/busypeopleapp/web/commit/29742171cbf487469a4723763789c29549a3efcd))
+
+#### lib
+- catch up on the live changes missed after a cut (#38) ([2974217](https://github.com/busypeopleapp/web/commit/29742171cbf487469a4723763789c29549a3efcd))
+
+#### ui
+- catch up on the live changes missed after a cut (#38) ([2974217](https://github.com/busypeopleapp/web/commit/29742171cbf487469a4723763789c29549a3efcd))
+
 ### Fix
 
 #### ui
