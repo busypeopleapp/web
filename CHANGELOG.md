@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fix
 
 #### app
+- fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
 - say that deleting a plan leaves its workspaces without limits (#57) ([240cc2a](https://github.com/busypeopleapp/web/commit/240cc2a66574216b2d8337ee939e3ed7f0e15723))
 - fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
 - ask before leaving a page with changes not sent (#54) ([9629d3c](https://github.com/busypeopleapp/web/commit/9629d3cddee09b1daa287be0476bb0a6965aadb8))
@@ -75,6 +76,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 
 #### translations
+- fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
 - say that deleting a plan leaves its workspaces without limits (#57) ([240cc2a](https://github.com/busypeopleapp/web/commit/240cc2a66574216b2d8337ee939e3ed7f0e15723))
 - fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
 - ask before leaving a page with changes not sent (#54) ([9629d3c](https://github.com/busypeopleapp/web/commit/9629d3cddee09b1daa287be0476bb0a6965aadb8))
@@ -87,6 +89,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
 - read the earlier private messages in a browser added by link (#58) ([3a784c4](https://github.com/busypeopleapp/web/commit/3a784c4231c783962eb39425eab50b1ced9f8186))
 - show the sign-in page in a browser without WebGL (#56) ([13b5ef2](https://github.com/busypeopleapp/web/commit/13b5ef230b8497e47395f5ebb695a6ba1da73d69))
 - fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
