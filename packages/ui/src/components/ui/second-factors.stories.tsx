@@ -554,9 +554,11 @@ export const KeyInTheBrowser: Story = {
         await userEvent.click(
             canvas.getByRole('button', { name: 'Add an authenticator app' }),
         );
-        await expect(
-            await body.findByRole('dialog', { name: /authenticator app/i }),
-        ).toBeVisible();
+        // Visible once the dialog has opened.
+        const dialog = await body.findByRole('dialog', {
+            name: /authenticator app/i,
+        });
+        await waitFor(() => expect(dialog).toBeVisible());
         await expect(openInBrowser).toHaveBeenCalledTimes(1);
     },
 };
