@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fix
 
 #### app
+- fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
 - ask before leaving a page with changes not sent (#54) ([9629d3c](https://github.com/busypeopleapp/web/commit/9629d3cddee09b1daa287be0476bb0a6965aadb8))
 - say when an invitation can be sent again (#50) ([a4a1a7c](https://github.com/busypeopleapp/web/commit/a4a1a7ce1da4ef86557b2e11079950d591db908d))
 - show quoted messages as they read in the chat (#47) ([06e7eae](https://github.com/busypeopleapp/web/commit/06e7eaee36a588ae7a067f7a779b7459265e4abc))
@@ -72,6 +73,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 
 #### translations
+- fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
 - ask before leaving a page with changes not sent (#54) ([9629d3c](https://github.com/busypeopleapp/web/commit/9629d3cddee09b1daa287be0476bb0a6965aadb8))
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 - show quoted messages as they read in the chat (#47) ([06e7eae](https://github.com/busypeopleapp/web/commit/06e7eaee36a588ae7a067f7a779b7459265e4abc))
@@ -82,6 +84,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
 - ask before leaving a page with changes not sent (#54) ([9629d3c](https://github.com/busypeopleapp/web/commit/9629d3cddee09b1daa287be0476bb0a6965aadb8))
 - don't show later a notification received with the focus (#53) ([eeffa51](https://github.com/busypeopleapp/web/commit/eeffa519403256018c5e2c8fe9dd0bb93cf43325))
 - keep a device just added by another app in its private chats (#52) ([739b52d](https://github.com/busypeopleapp/web/commit/739b52d6a21e2ec0f4836f5b56a01dde239c234a))
