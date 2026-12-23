@@ -67,6 +67,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - clear a user's names and use the route of their names in the instance (#64) ([d7cedf0](https://github.com/busypeopleapp/web/commit/d7cedf038b49664a257fbe15cc15b6cc3a031d51))
 
 #### app
+- say that the workspace has no storage when it refuses a file (#65) ([888bfad](https://github.com/busypeopleapp/web/commit/888bfad22b313de62489ca1366cd4fbd48cc6ee9))
 - clear a user's names and use the route of their names in the instance (#64) ([d7cedf0](https://github.com/busypeopleapp/web/commit/d7cedf038b49664a257fbe15cc15b6cc3a031d51))
 - fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
 - say that deleting a plan leaves its workspaces without limits (#57) ([240cc2a](https://github.com/busypeopleapp/web/commit/240cc2a66574216b2d8337ee939e3ed7f0e15723))
@@ -84,6 +85,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 
 #### lib
+- say that the workspace has no storage when it refuses a file (#65) ([888bfad](https://github.com/busypeopleapp/web/commit/888bfad22b313de62489ca1366cd4fbd48cc6ee9))
 - read the earlier private messages in a browser added by link (#58) ([3a784c4](https://github.com/busypeopleapp/web/commit/3a784c4231c783962eb39425eab50b1ced9f8186))
 - say when an invitation can be sent again (#50) ([a4a1a7c](https://github.com/busypeopleapp/web/commit/a4a1a7ce1da4ef86557b2e11079950d591db908d))
 - keep a device just added by another app in its private chats (#52) ([739b52d](https://github.com/busypeopleapp/web/commit/739b52d6a21e2ec0f4836f5b56a01dde239c234a))
@@ -95,6 +97,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 
 #### translations
+- say that the workspace has no storage when it refuses a file (#65) ([888bfad](https://github.com/busypeopleapp/web/commit/888bfad22b313de62489ca1366cd4fbd48cc6ee9))
 - clear a user's names and use the route of their names in the instance (#64) ([d7cedf0](https://github.com/busypeopleapp/web/commit/d7cedf038b49664a257fbe15cc15b6cc3a031d51))
 - fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
 - say that deleting a plan leaves its workspaces without limits (#57) ([240cc2a](https://github.com/busypeopleapp/web/commit/240cc2a66574216b2d8337ee939e3ed7f0e15723))
@@ -109,6 +112,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- say that the workspace has no storage when it refuses a file (#65) ([888bfad](https://github.com/busypeopleapp/web/commit/888bfad22b313de62489ca1366cd4fbd48cc6ee9))
 - fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
 - read the earlier private messages in a browser added by link (#58) ([3a784c4](https://github.com/busypeopleapp/web/commit/3a784c4231c783962eb39425eab50b1ced9f8186))
 - show the sign-in page in a browser without WebGL (#56) ([13b5ef2](https://github.com/busypeopleapp/web/commit/13b5ef230b8497e47395f5ebb695a6ba1da73d69))
