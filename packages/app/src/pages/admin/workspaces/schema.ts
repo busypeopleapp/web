@@ -67,6 +67,8 @@ export function workspaceFormValues(
  * The create request for the form values. An empty slug or description is
  * left out (the server generates the slug from the name). `defaultStorage`
  * is the instance default storage, used when the storage wasn't picked.
+ * "None" over a default sends `no_storage`; without a default nothing is
+ * sent, and the server gives the workspace the first default set later.
  */
 export function toWorkspacePostInput(
     values: WorkspaceFormValues,
@@ -83,7 +85,11 @@ export function toWorkspacePostInput(
     if (values.plan !== PLAN_NONE) {
         input.plan = values.plan;
     }
-    input.storage = storage === STORAGE_NONE ? null : storage;
+    if (storage !== STORAGE_NONE) {
+        input.storage = storage;
+    } else if (defaultStorage) {
+        input.no_storage = true;
+    }
     return input;
 }
 

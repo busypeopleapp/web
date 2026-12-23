@@ -94,9 +94,14 @@ describe.concurrent('@busypeople/app/pages/admin/workspaces/schema', () => {
 
     it.concurrent('builds the create request', ({ expect }) => {
         const values = { ...workspaceFormValues(), name: 'New' };
-        expect(toWorkspacePostInput(values)).toEqual({
+        // No default: left out, the server gives it the first one set later.
+        expect(toWorkspacePostInput(values)).toEqual({ name: 'New' });
+        expect(
+            toWorkspacePostInput({ ...values, storage: STORAGE_NONE }),
+        ).toEqual({ name: 'New' });
+        expect(toWorkspacePostInput({ ...values, storage: STORAGE })).toEqual({
             name: 'New',
-            storage: null,
+            storage: STORAGE,
         });
         expect(toWorkspacePostInput(values, STORAGE)).toEqual({
             name: 'New',
@@ -116,9 +121,9 @@ describe.concurrent('@busypeople/app/pages/admin/workspaces/schema', () => {
         ).toEqual({
             description: 'D',
             name: 'New',
+            no_storage: true,
             plan: PLAN_A,
             slug: 'new',
-            storage: null,
         });
     });
 
@@ -142,6 +147,20 @@ describe.concurrent('@busypeople/app/pages/admin/workspaces/schema', () => {
                 { ...values, plan: PLAN_NONE },
                 { ...workspace, plan: undefined },
             ),
+        ).toEqual({});
+    });
+
+    it.concurrent('empties the description', ({ expect }) => {
+        const values = { ...workspaceFormValues(workspace), description: '' };
+        expect(toWorkspacePatchInput(values, workspace)).toEqual({
+            description: '',
+        });
+        // Already without one: nothing to send.
+        expect(
+            toWorkspacePatchInput(values, {
+                ...workspace,
+                description: '',
+            }),
         ).toEqual({});
     });
 
