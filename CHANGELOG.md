@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Feat
 
+#### app
+- refresh every screen after a realtime cut (#39) ([e93c4b9](https://github.com/busypeopleapp/web/commit/e93c4b9f6b3b3f79ce115d2dec58e6c1d1a580d2))
+
 #### documentation
 - catch up on the live changes missed after a cut (#38) ([2974217](https://github.com/busypeopleapp/web/commit/29742171cbf487469a4723763789c29549a3efcd))
 
@@ -31,6 +34,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - catch up on the live changes missed after a cut (#38) ([2974217](https://github.com/busypeopleapp/web/commit/29742171cbf487469a4723763789c29549a3efcd))
 
 #### ui
+- refresh every screen after a realtime cut (#39) ([e93c4b9](https://github.com/busypeopleapp/web/commit/e93c4b9f6b3b3f79ce115d2dec58e6c1d1a580d2))
 - catch up on the live changes missed after a cut (#38) ([2974217](https://github.com/busypeopleapp/web/commit/29742171cbf487469a4723763789c29549a3efcd))
 
 ### Fix
