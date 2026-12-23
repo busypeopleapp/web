@@ -46,6 +46,8 @@ describe('attachments', () => {
         expect(uploadFailure(http(413))).toBe('too-large');
         expect(uploadFailure(http(415))).toBe('type');
         expect(uploadFailure(http(403, 'PlanQuota'))).toBe('quota');
+        expect(uploadFailure(http(503, 'NoStorage'))).toBe('no-storage');
+        expect(uploadFailure(http(503))).toBe('failed');
         expect(uploadFailure(http(500))).toBe('failed');
         expect(uploadFailure(new Error('offline'))).toBe('failed');
     });

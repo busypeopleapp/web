@@ -222,9 +222,7 @@ export function AddEmojiDialog({ onOpenChange, open }: IAddEmojiDialogProps) {
                 });
             } else if (code === 'NoStorage') {
                 form.setError('root', {
-                    message: __(
-                        'This BusyPeople instance has no storage for files.',
-                    ),
+                    message: __('This workspace has no storage for files.'),
                 });
             } else if (status === 403) {
                 form.setError('root', {
