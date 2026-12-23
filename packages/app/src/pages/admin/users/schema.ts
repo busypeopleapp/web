@@ -74,9 +74,8 @@ const name = (field: NameField) =>
 
 /**
  * The edit form: the user's properties, and its names per scope (the
- * instance, slug '', then each workspace). The names are a list, not a
- * record keyed by slug: the instance slug is empty and a slug may hold
- * characters that a field path can't.
+ * instance, then each workspace). The names are a list, not a record: the
+ * instance's key is empty, which a field path can't hold.
  */
 export const userEditFormSchema = z.object({
     active: z.boolean(),
@@ -88,8 +87,9 @@ export const userEditFormSchema = z.object({
             last_name: name('last_name'),
             middle_name: name('middle_name'),
             nickname: name('nickname'),
-            slug: z.string(),
             title: name('title'),
+            /** The workspace's id; '' for the instance. */
+            workspace: z.string(),
         }),
     ),
     password: z.string(),
@@ -99,8 +99,8 @@ export type UserEditFormValues = z.infer<typeof userEditFormSchema>;
 
 type Locale = UserEditFormValues['locale'];
 
-/** The scopes of a user's names: the instance (''), then its workspaces. */
-export function nameSlugs(user: UsersUserDetailsOutput): string[] {
+/** The scopes of a user's names: the instance (''), then their workspaces' ids. */
+export function nameScopes(user: UsersUserDetailsOutput): string[] {
     return ['', ...Object.keys(user.workspaces)];
 }
 
@@ -121,15 +121,15 @@ export function userEditFormValues(
         active: user.active,
         instance_admin: user.instance_admin,
         locale: user.locale as Locale,
-        names: nameSlugs(user).map((slug) => {
-            const names = user.names[slug];
+        names: nameScopes(user).map((workspace) => {
+            const names = user.names[workspace];
             return {
                 first_name: names?.first_name ?? '',
                 last_name: names?.last_name ?? '',
                 middle_name: names?.middle_name ?? '',
                 nickname: names?.nickname ?? '',
-                slug,
                 title: names?.title ?? '',
+                workspace,
             };
         }),
         password: '',
@@ -163,30 +163,33 @@ export function toUserPatchInput(
 /** An update request of the user's names in a scope. */
 export interface IUserNamesPatch {
     input: UsersPatchNamesByIDInput;
-    slug: string;
+    /** The workspace's id; '' for the instance. */
+    workspace: string;
 }
 
 /**
  * The update requests of the user's names: one per scope with a change,
- * holding only what changed, null to clear a name.
+ * holding only what changed, an empty text to clear a name (the server
+ * reads null as no change).
  */
 export function toUserNamesPatchInputs(
     values: UserEditFormValues,
     user: UsersUserDetailsOutput,
-    /** Which names each workspace uses (by slug): the others not sent. */
-    namingOf: (slug: string) => IMemberNaming = () => DEFAULT_MEMBER_NAMING,
+    /** Which names each workspace uses (by id): the others not sent. */
+    namingOf: (workspace: string) => IMemberNaming = () =>
+        DEFAULT_MEMBER_NAMING,
 ): IUserNamesPatch[] {
     const patches: IUserNamesPatch[] = [];
     for (const names of values.names) {
         const input: UsersPatchNamesByIDInput = {};
         for (const field of NAME_FIELDS) {
-            if (names[field] !== (user.names[names.slug]?.[field] ?? '')) {
-                input[field] = names[field] || null;
+            if (names[field] !== (user.names[names.workspace]?.[field] ?? '')) {
+                input[field] = names[field];
             }
         }
-        const sent = withoutUnusedNames(input, namingOf(names.slug));
+        const sent = withoutUnusedNames(input, namingOf(names.workspace));
         if (Object.keys(sent).length > 0) {
-            patches.push({ input: sent, slug: names.slug });
+            patches.push({ input: sent, workspace: names.workspace });
         }
     }
     return patches;

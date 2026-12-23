@@ -24,9 +24,12 @@ const user = {
     kind: 'person',
     locale: 'en_US',
     mfa_enabled: false,
-    names: { '': { first_name: 'Ada', last_name: 'Lovelace' } },
+    names: {
+        '': { first_name: 'Ada', last_name: 'Lovelace' },
+        [BETA]: { nickname: 'Countess' },
+    },
     password: false,
-    workspaces: { acme: 'acme', beta: 'beta' },
+    workspaces: { [ACME]: 'acme-slug', [BETA]: 'beta-slug' },
 };
 
 /** The API the panel calls, with a server that answers `link` or emails. */
@@ -39,6 +42,8 @@ function fakeApi(link?: string) {
             Promise.resolve({ data: { activation_link: link } }),
         ),
         join: vi.fn(),
+        names: vi.fn(() => Promise.resolve({ data: {} })),
+        namesIn: vi.fn(() => Promise.resolve({ data: {} })),
         patch: vi.fn(),
     };
     const value = {
@@ -46,13 +51,15 @@ function fakeApi(link?: string) {
         users: {
             usersPost: calls.create,
             usersUserIdGet: () => Promise.resolve({ data: user }),
+            usersUserIdNamesPatch: calls.names,
+            usersUserIdNamesWorkspacePatch: calls.namesIn,
             usersUserIdPatch: calls.patch,
             usersUserIdWorkspacesGet: () =>
                 Promise.resolve({
                     data: {
                         memberships: [
-                            { id: ACME, is_admin: false, slug: 'acme' },
-                            { id: BETA, is_admin: false, slug: 'beta' },
+                            { id: ACME, is_admin: false, slug: 'acme-slug' },
+                            { id: BETA, is_admin: false, slug: 'beta-slug' },
                         ],
                     },
                 }),
@@ -64,8 +71,8 @@ function fakeApi(link?: string) {
                 Promise.resolve({
                     data: {
                         list: [
-                            { id: ACME, name: 'Acme', slug: 'acme' },
-                            { id: BETA, name: 'Beta', slug: 'beta' },
+                            { id: ACME, name: 'Acme', slug: 'acme-slug' },
+                            { id: BETA, name: 'Beta', slug: 'beta-slug' },
                         ],
                     },
                     status: 200,
@@ -186,5 +193,46 @@ describe('UserInspector', () => {
             .element(page.getByRole('textbox', { name: 'Invitation link' }))
             .toHaveValue(LINK);
         expect(api.invite).toHaveBeenCalledExactlyOnceWith(ACME, 'u1');
+    });
+
+    it('changes the names in the instance, then in a workspace', async () => {
+        const api = fakeApi();
+        render(api.value, 'u1');
+        await expect
+            .element(page.getByText('Names — In workspace "Beta"'))
+            .toBeVisible();
+        // The instance, Acme, then Beta.
+        await page
+            .getByRole('textbox', { name: 'First name' })
+            .nth(0)
+            .fill('Augusta');
+        await page.getByRole('textbox', { name: 'Nickname' }).nth(2).fill('');
+        await page.getByRole('button', { exact: true, name: 'Save' }).click();
+        await vi.waitFor(() =>
+            expect(api.namesIn).toHaveBeenCalledExactlyOnceWith('u1', BETA, {
+                nickname: '',
+            }),
+        );
+        expect(api.names).toHaveBeenCalledExactlyOnceWith('u1', {
+            first_name: 'Augusta',
+        });
+        expect(api.patch).not.toHaveBeenCalled();
+    });
+
+    it('says why the server refuses to lock oneself out', async () => {
+        const reason = 'You cannot disable your own account';
+        const api = fakeApi();
+        api.patch.mockRejectedValue(
+            Object.assign(new Error('409'), {
+                response: {
+                    data: { message: reason, type: 'SelfDeactivation' },
+                    status: 409,
+                },
+            }),
+        );
+        render(api.value, 'u1');
+        await page.getByRole('switch', { name: 'Active' }).click();
+        await page.getByRole('button', { exact: true, name: 'Save' }).click();
+        await expect.element(page.getByText(reason)).toBeVisible();
     });
 });

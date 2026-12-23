@@ -80,7 +80,7 @@ describe.concurrent('@busypeople/app/pages/admin/users/schema', () => {
         'lists the names of the instance, then of each workspace',
         ({ expect }) => {
             const values = userEditFormValues(user);
-            expect(values.names.map((n) => n.slug)).toEqual([
+            expect(values.names.map((n) => n.workspace)).toEqual([
                 '',
                 'acme',
                 'beta',
@@ -119,14 +119,14 @@ describe.concurrent('@busypeople/app/pages/admin/users/schema', () => {
     });
 
     it.concurrent(
-        'sends the changed names per scope, null to clear one',
+        'sends the changed names per scope, an empty text to clear one',
         ({ expect }) => {
             const values = userEditFormValues(user);
             values.names[0]!.last_name = '';
             values.names[2]!.first_name = 'Augusta';
             expect(toUserNamesPatchInputs(values, user)).toEqual([
-                { input: { last_name: null }, slug: '' },
-                { input: { first_name: 'Augusta' }, slug: 'beta' },
+                { input: { last_name: '' }, workspace: '' },
+                { input: { first_name: 'Augusta' }, workspace: 'beta' },
             ]);
         },
     );
