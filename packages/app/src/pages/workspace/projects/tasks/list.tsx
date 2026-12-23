@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
+import { completingIds } from '@busypeople/app/pages/workspace/projects/kanban/rules';
 import { useProjectLabelCounts } from '@busypeople/app/pages/workspace/projects/labels/use-counts';
 import { useProjectMilestones } from '@busypeople/app/pages/workspace/projects/milestones/context';
 import { useCurrentProject } from '@busypeople/app/pages/workspace/projects/project-context';
@@ -153,8 +154,11 @@ const ProjectTasksList = () => {
     const { getLogger } = useLogger();
     const [searchParams, setSearchParams] = useSearchParams();
     const offerCompleteParent = useOfferCompleteParent();
-    const { askMany: askCompleteParents, dialog: completeParentDialog } =
-        useAskCompleteParent();
+    const {
+        ask: askCompleteParent,
+        askMany: askCompleteParents,
+        dialog: completeParentDialog,
+    } = useAskCompleteParent();
 
     /** Snapshot of the URL params on first render. Subsequent URL writes are
      *  driven by state so we don't keep re-reading them. */
@@ -1348,11 +1352,29 @@ const ProjectTasksList = () => {
         [workspace, id, projectsApi, putSubTask],
     );
 
-    // A card's status menu (null: back to Todo).
+    // A card's status menu (null: back to Todo). A status that completes
+    // asks about open subtasks first, as completing does.
+    const completing = [...completingIds(statuses)].join(',');
     const setTaskStatus = React.useCallback(
         async (task: Task, status: null | string) => {
             if (!workspace || !id) return;
+            const completes =
+                !!status &&
+                !task.completed_at &&
+                completing.split(',').includes(status);
+            const withSubTasks = completes
+                ? await askCompleteParent(task)
+                : false;
+            if (withSubTasks === null) return;
             try {
+                if (withSubTasks) {
+                    await projectsApi.projectsIdTasksTaskIdCompletedPut(
+                        workspace.id,
+                        id,
+                        task.id,
+                        { completed: true, with_sub_tasks: true },
+                    );
+                }
                 const res = await projectsApi.projectsIdTasksTaskIdPatch(
                     workspace.id,
                     id,
@@ -1360,6 +1382,12 @@ const ProjectTasksList = () => {
                     { status },
                 );
                 putFresh(res.data);
+                // A subtask's last open one: "Complete #120 too?".
+                if (completes) {
+                    offerCompleteParent(res.data, {
+                        onParentCompleted: putFresh,
+                    });
+                }
             } catch (err) {
                 getLogger(
                     '@busypeople/app/pages/workspace/projects/tasks/list:setTaskStatus',
@@ -1371,7 +1399,17 @@ const ProjectTasksList = () => {
                 toast.error(__('The status could not be changed.'));
             }
         },
-        [workspace, id, projectsApi, putFresh, getLogger, __],
+        [
+            workspace,
+            id,
+            completing,
+            askCompleteParent,
+            projectsApi,
+            putFresh,
+            offerCompleteParent,
+            getLogger,
+            __,
+        ],
     );
 
     const cards = useMediaQuery(CARDS_QUERY);

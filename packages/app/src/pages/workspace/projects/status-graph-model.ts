@@ -10,6 +10,8 @@ const ARCHIVED_NODE_ID = '__archived__';
 
 interface IStatusNodeData extends Record<string, unknown> {
     color: string;
+    /** Completes the tasks that reach it. */
+    completes: boolean;
     name: string;
 }
 
@@ -108,7 +110,11 @@ function buildInitialNodes(statuses: Status[]): GraphNode[] {
     const statusNodes: StatusNode[] = statuses.map((s, i) => {
         const fallback = fallbackStatusPosition(i);
         return {
-            data: { color: s.color ?? '', name: s.name },
+            data: {
+                color: s.color ?? '',
+                completes: s.completes,
+                name: s.name,
+            },
             id: s.id,
             position: {
                 x: s.visual_editor_x ?? fallback.x,

@@ -10110,12 +10110,12 @@ msgid "No activity matches the current filters."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/activities.tsx:229
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1590
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1588
 msgid "More recent"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/activities.tsx:237
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1598
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1596
 msgid "Older"
 msgstr ""
 
@@ -10699,7 +10699,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/create.tsx:160
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:96
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1127
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1125
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:91
 #: packages/app/src/pages/workspace/project-groups/create.tsx:62
 msgid "No workspace selected."
@@ -10787,7 +10787,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/create.tsx:460
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:379
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1295
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1293
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:201
 #: packages/app/src/pages/workspace/project-groups/create.tsx:176
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:460
@@ -10928,21 +10928,21 @@ msgstr ""
 msgid "Add a board"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:450
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:481
 msgid "Failed to move task."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:458
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:489
 msgid "Dragging is off on touch screens"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:461
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:492
 msgid ""
 "A swipe scrolls the board. To move a task, tap its card and change its "
 "status."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/kanban/column.tsx:242
+#: packages/app/src/pages/workspace/projects/kanban/column.tsx:250
 #: packages/app/src/pages/workspace/docs/tree.tsx:864
 msgid "Show more"
 msgstr ""
@@ -11194,7 +11194,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/milestones/select.tsx:76
 #: packages/app/src/pages/workspace/projects/milestones/select.tsx:470
-#: packages/app/src/pages/workspace/projects/kanban/card.tsx:107
+#: packages/app/src/pages/workspace/projects/kanban/card.tsx:136
 msgid "%s (completed)"
 msgstr ""
 
@@ -11333,7 +11333,7 @@ msgid ""
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/project-statuses-card.tsx:146
-#: packages/app/src/pages/workspace/projects/kanban/view.tsx:75
+#: packages/app/src/pages/workspace/projects/kanban/view.tsx:76
 #: packages/app/src/pages/workspace/projects/boards/form-sheet.tsx:329
 #: packages/app/src/pages/workspace/project-groups/statuses.tsx:76
 msgid "Failed to load task statuses."
@@ -11519,228 +11519,242 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
+#: packages/app/src/pages/workspace/projects/status-completes.tsx:13
+msgid "Tasks moved here are completed"
+msgstr ""
+
 #. name of new nodes in statuses visual editor
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:246
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:249
 msgid "New status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:336
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:339
 msgid "Every status needs a name."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:338
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:341
 msgid "Status names must be unique."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:340
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:343
 msgid ""
 "Every status must be reachable — connect it from Todo or another status."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:627
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:634
 msgid ""
 "Conflict while saving — a name is taken or a status is still referenced."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:632
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:639
 msgid "Failed to save status graph."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:662
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:669
 msgid "Snap to grid"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:666
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:673
 msgid "Auto layout"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:730
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:737
 msgid "Leave without saving?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:733
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:740
 msgid ""
 "You have unsaved changes to the status graph. If you leave this page, those "
 "changes will be lost."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:746
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:753
 #: packages/app/src/pages/workspace/docs/unsent-dialog.tsx:55
 msgid "Stay on page"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:783
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:790
 msgid "Another status has the same name."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:812
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:819
 msgid "Palette"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:835
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:842
 msgid "Drag to add status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:847
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:854
 msgid "Selected status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:875
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:882
 #: packages/app/src/pages/workspace/labels/settings.tsx:698
 #: packages/app/src/pages/workspace/labels/settings.tsx:868
 msgid "Color"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:897
-msgid "Click a status node to edit it."
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:905
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:298
+msgid "Completes the task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:913
-msgid "Tips"
-msgstr ""
-
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:923
-msgid "Drag a handle to connect statuses."
-msgstr ""
-
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:925
-msgid "Connect from Todo to allow new tasks to start there."
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:914
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:307
+msgid "A task moved here is completed, and reopened when it leaves."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:930
+msgid "Click a status node to edit it."
+msgstr ""
+
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:946
+msgid "Tips"
+msgstr ""
+
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:956
+msgid "Drag a handle to connect statuses."
+msgstr ""
+
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:958
+msgid "Connect from Todo to allow new tasks to start there."
+msgstr ""
+
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:963
 msgid "Statuses with no outgoing link are auto-linked to Archived/Closed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:935
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:968
 msgid "Press Delete or Backspace to remove an edge."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:1030
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:1064
 msgid "Archived/Closed"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:174
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:176
 #: packages/app/src/pages/workspace/project-groups/overview.tsx:139
 #: packages/app/src/pages/workspace/project-groups/statuses.tsx:60
 #: packages/app/src/pages/workspace/project-groups/statuses.tsx:64
 msgid "Task statuses"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:180
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:182
 msgid "Graph view"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:224
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:226
 msgid "No task statuses defined yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:320
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:558
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:367
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:610
 msgid "A status with this name already exists."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:325
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:372
 msgid "Failed to save status."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:359
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:406
 msgid "Status name"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:406
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:630
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:453
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:682
 msgid "From todo"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:415
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:462
 msgid "Allow tasks with no status to transition into this one."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:431
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:644
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:483
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:698
 msgid "Reachable from"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:435
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:487
 msgid "No other statuses to pick from yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:464
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:679
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:516
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:733
 msgid ""
 "This status would be unreachable. Either allow it from todo or pick at least "
 "one preceding status."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:563
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:615
 msgid "Failed to create status."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:591
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:594
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:643
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:646
 msgid "New status name"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:615
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:667
 msgid "Add status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:648
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:702
 msgid "Toggle \"From todo\" — there are no other statuses to pick from yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:767
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:821
 msgid ""
 "This status is still in use; reassign tasks or referencing statuses before "
 "deleting."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:770
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:824
 msgid ""
 "This status is still in use, by a task of a project of the group or by "
 "another status: move those tasks or change those statuses before deleting it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:775
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:829
 msgid "Failed to delete status."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:785
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:839
 msgid "Delete status"
 msgstr ""
 
 #. %s is the status name
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:799
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:853
 msgid "Delete \"%s\"?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:804
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:827
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:858
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:881
 msgid "%1$d status references it"
 msgid_plural "%1$d statuses reference it"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:811
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:865
 msgid "Failed to load task count."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:813
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:867
 msgid "Counting affected tasks…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:816
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:870
 msgid "%1$d task uses this status"
 msgid_plural "%1$d tasks use this status"
 msgstr[0] ""
 msgstr[1] ""
 
 #. %s is a count followed by '+'
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:823
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:877
 msgid "%s+ tasks use this status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:856
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:910
 msgid "Deleting…"
 msgstr ""
 
@@ -11751,7 +11765,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:142
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1162
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1160
 #: packages/app/src/pages/workspace/projects/tasks/task-name-form.tsx:77
 msgid "A task with this name already exists."
 msgstr ""
@@ -11784,16 +11798,16 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:215
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:745
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1216
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1214
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:183
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:427
-#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:410
+#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:408
 msgid "Add some details…"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:225
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1225
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:254
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1223
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:259
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:163
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:383
 msgid "Clear due date"
@@ -11804,11 +11818,11 @@ msgid "Optional deadline for the task."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:229
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1228
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:240
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1226
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:245
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:169
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:386
-#: packages/app/src/pages/workspace/projects/kanban/card.tsx:175
+#: packages/app/src/pages/workspace/projects/kanban/card.tsx:204
 msgid "Due date"
 msgstr ""
 
@@ -11817,8 +11831,8 @@ msgid "Optional milestone this task belongs to."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:239
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:278
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:318
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:283
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:323
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:106
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:458
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:154
@@ -11831,8 +11845,8 @@ msgid "Sprint this task is planned in. New tasks go to the next sprint."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:259
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:295
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:319
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:300
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:324
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:116
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:478
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:413
@@ -11845,8 +11859,8 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:301
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:313
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1233
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:204
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1231
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:209
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:98
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:383
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:104
@@ -11865,153 +11879,153 @@ msgstr ""
 msgid "Optional. Search by name among project members."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:139
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:138
 msgid "made this a task of its own"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:141
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:140
 msgid "moved this task under #%1$d %2$s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:146
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:145
 msgid "moved this task under a deleted task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:151
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:150
 msgid "created this subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:155
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:154
 msgid "updated this subtask's description"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:158
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:157
 msgid "moved this subtask from %1$s to %2$s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:163
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:162
 msgid "updated this subtask's status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:165
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:164
 msgid "updated this subtask's due date"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:167
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:166
 msgid "updated this subtask's assignee"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:169
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:168
 msgid "updated this subtask's labels"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:173
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:172
 msgid "took this subtask out of the milestone %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:177
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:176
 msgid "took this subtask out of its milestone"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:180
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:179
 msgid "took this subtask out of sprint %d"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:184
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:183
 msgid "took this subtask out of its sprint"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:186
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:185
 msgid "updated this subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:189
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:188
 msgid "unarchived this subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:190
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:189
 msgid "archived this subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:192
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:191
 msgid "commented on this subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:195
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:200
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:194
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:199
 msgid "reopened this subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:196
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:195
 msgid "completed this subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:201
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:200
 msgid "closed this subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:207
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:206
 msgid "created this task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:211
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:210
 msgid "updated this task's description"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:214
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:213
 msgid "moved this task from %1$s to %2$s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:219
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:218
 msgid "updated this task's status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:221
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:220
 msgid "updated this task's due date"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:223
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:222
 msgid "updated this task's assignee"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:225
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:224
 msgid "updated this task's milestone"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:227
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:226
 msgid "updated this task's sprint"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:229
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:228
 msgid "updated this task's labels"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:231
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:230
 msgid "updated this task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:234
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:233
 msgid "unarchived this task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:235
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:234
 msgid "archived this task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:237
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:236
 msgid "commented on this task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:240
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:244
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:239
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:243
 msgid "reopened this task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:241
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:240
 msgid "completed this task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:245
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:244
 msgid "closed this task"
 msgstr ""
 
@@ -12034,7 +12048,7 @@ msgid "Make it a task of its own"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:532
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1675
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1673
 #: packages/app/src/pages/workspace/projects/tasks/goto.tsx:79
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:352
 msgid "Failed to load task."
@@ -12072,12 +12086,12 @@ msgstr[1] ""
 
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:767
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:442
-#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:431
+#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:429
 msgid "No description."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:802
-#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:477
+#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:475
 #: packages/app/src/pages/workspace/docs/page.tsx:636
 #: packages/app/src/pages/workspace/docs/page.tsx:838
 #: packages/app/src/pages/workspace/docs/page.tsx:991
@@ -12088,66 +12102,66 @@ msgstr ""
 msgid "Task properties"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:981
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:979
 msgid "Add subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:996
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:994
 msgid "No subtasks yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1295
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1293
 msgid "Create subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1406
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1404
 msgid "History"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1415
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1413
 msgid "Hide the history"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1415
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1413
 msgid "Show the history"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1424
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1422
 msgid "Failed to load history."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1430
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1428
 msgid "No history yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1537
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1535
 msgid "See the comment"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1319
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1323
 #: packages/app/src/pages/workspace/projects/kanban/use-sub-tasks.ts:128
 msgid "The subtask could not be updated."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1371
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1399
 msgid "The status could not be changed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1474
-#: packages/app/src/pages/workspace/projects/kanban/column.tsx:186
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1512
+#: packages/app/src/pages/workspace/projects/kanban/column.tsx:194
 msgid "Failed to load tasks."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1482
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1520
 msgid "Failed to update the selected tasks. Some of them may not have changed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1620
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1713
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1658
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1751
 msgid "No tasks match the current filters."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1793
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1831
 msgid "Move #%d under another task?"
 msgstr ""
 
@@ -12222,38 +12236,38 @@ msgstr ""
 msgid "Pick an action..."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:150
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:151
 #: packages/app/src/pages/workspace/projects/tasks/list/row.tsx:378
 msgid "Select task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:193
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:194
 #: packages/app/src/pages/workspace/projects/tasks/list/row.tsx:485
 msgid "Doesn’t match"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:319
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:320
 msgid "Overdue since %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:323
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:324
 msgctxt "task-due"
 msgid "Due %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:344
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:345
 msgid "Created %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:353
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:354
 msgid "Archived %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:357
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:358
 msgid "Completed %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:465
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:466
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:95
 msgid "Status: %s"
 msgstr ""
@@ -12593,13 +12607,13 @@ msgstr ""
 msgid "This project is archived: its comments can be read, not written."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:145
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:149
 #: packages/app/src/pages/workspace/projects/sprints/select.tsx:138
 msgid "No sprint"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:149
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:156
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:153
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:160
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:108
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:159
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:164
@@ -12608,34 +12622,34 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:186
-#: packages/app/src/pages/workspace/projects/kanban/column.tsx:168
-#: packages/app/src/pages/workspace/projects/kanban/column.tsx:177
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:190
+#: packages/app/src/pages/workspace/projects/kanban/column.tsx:173
+#: packages/app/src/pages/workspace/projects/kanban/column.tsx:182
 msgid "A status of the group"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:219
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:224
 msgid "Unassign"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:233
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:238
 #: packages/app/src/pages/workspace/projects/boards/form-sheet.tsx:356
 msgid "Search project members…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:272
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:277
 msgid "No due date."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:316
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:321
 msgid "Milestone and sprint"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:335
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:340
 msgid "A sub-task follows its parent task: change them there."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:376
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:381
 msgid "No labels"
 msgstr ""
 
@@ -12671,93 +12685,93 @@ msgstr ""
 msgid "The task could not be completed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-edits.ts:83
+#: packages/app/src/pages/workspace/projects/tasks/use-task-edits.ts:91
 msgid "Failed to save task."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-edits.ts:195
+#: packages/app/src/pages/workspace/projects/tasks/use-task-edits.ts:203
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:133
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:127
 msgid "A label no longer exists. The labels were reloaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:119
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:118
 #: packages/app/src/layouts/palette/use-palette-host.tsx:596
 msgid "Current"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:125
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:124
 msgid "Change the status…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:133
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:132
 msgid "Assign to me"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:149
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:148
 msgid "Tomorrow"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:158
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:157
 msgid "In a week"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:169
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1091
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:168
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1089
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:302
 #: packages/app/src/pages/workspace/projects/milestones/list.tsx:110
 msgid "No due date"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:178
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:177
 msgid "Set the due date…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:213
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:212
 msgid "Add a label…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:220
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:876
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:219
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:874
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:145
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:448
-#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:398
+#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:396
 msgid "Reopen"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:220
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:876
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:219
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:874
 msgid "Complete"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:236
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:888
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:233
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:886
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:143
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:445
-#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:399
+#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:397
 msgctxt "task"
 msgid "Close"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:243
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:898
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:240
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:896
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:252
 msgid "Unarchive"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:243
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:898
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:240
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:896
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:129
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:413
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:252
 msgid "Archive"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:262
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:259
 msgid "Copy the link"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:266
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:263
 #: packages/app/src/pages/workspace/docs/actions.tsx:162
 msgid "Link copied."
 msgstr ""
@@ -12803,6 +12817,13 @@ msgstr ""
 #: packages/app/src/pages/workspace/calendar/shared.tsx:59
 msgid "Home"
 msgstr ""
+
+#. %1$d is a number of tasks, %2$s a status name
+#: packages/app/src/pages/workspace/projects/use-tell-open-tasks.ts:21
+msgid "%1$d task already in \"%2$s\" stays open."
+msgid_plural "%1$d tasks already in \"%2$s\" stay open."
+msgstr[0] ""
+msgstr[1] ""
 
 #: packages/app/src/pages/workspace/pulse/activity.tsx:89
 msgid "%s created %s"
@@ -13908,9 +13929,9 @@ msgstr ""
 #: packages/app/src/pages/workspace/settings/inspector.tsx:574
 #: packages/app/src/pages/workspace/settings/inspector.tsx:608
 #: packages/app/src/pages/workspace/settings/work-hours.tsx:220
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:842
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1304
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1803
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:896
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1302
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1841
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:526
 #: packages/app/src/pages/workspace/projects/sprints/current-card.tsx:268
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:323
@@ -14317,8 +14338,8 @@ msgstr ""
 #: packages/ui/src/components/ui/chat-message.tsx:930
 #: packages/ui/src/components/ui/chat-message.tsx:938
 #: packages/ui/src/components/ui/label-delete-dialog.tsx:155
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:892
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:856
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:925
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:910
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:271
 #: packages/app/src/pages/workspace/labels/settings.tsx:386
 #: packages/app/src/pages/workspace/emoji/index.tsx:218
@@ -14736,7 +14757,7 @@ msgid "End for everyone"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-panel.tsx:919
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:760
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:767
 #: packages/app/src/pages/workspace/docs/unsent-dialog.tsx:68
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:267
 msgid "Leave"
@@ -15283,8 +15304,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/settings/inspector.tsx:585
 #: packages/app/src/pages/workspace/settings/work-hours.tsx:213
 #: packages/app/src/pages/workspace/projects/admin.tsx:418
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:673
-#: packages/app/src/pages/workspace/projects/statuses-card.tsx:383
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:680
+#: packages/app/src/pages/workspace/projects/statuses-card.tsx:430
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:396
 #: packages/app/src/pages/workspace/projects/boards/form-sheet.tsx:544
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:232
@@ -15591,7 +15612,7 @@ msgid "Close the poll"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-timeline.tsx:134
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:143
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:142
 #: packages/app/src/pages/workspace/home/blocks.tsx:357
 #: packages/app/src/pages/workspace/home/today-card.tsx:397
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:510
@@ -15652,7 +15673,7 @@ msgstr ""
 #: packages/ui/src/components/ui/label-value-picker.tsx:292
 #: packages/app/src/pages/workspace/projects/create.tsx:83
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:326
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1240
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1238
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:582
 msgid "Remove %s"
 msgstr ""
@@ -16219,7 +16240,7 @@ msgid ""
 msgstr ""
 
 #: packages/ui/src/components/ui/document.tsx:148
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:673
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:680
 msgid "Saving…"
 msgstr ""
 
@@ -16259,22 +16280,22 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/members.tsx:331
 #: packages/app/src/pages/workspace/projects/project-route.tsx:241
 #: packages/app/src/pages/workspace/projects/project-statuses-card.tsx:144
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:647
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:654
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:530
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:843
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:988
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1287
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1422
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1673
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:986
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1285
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1420
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1671
 #: packages/app/src/pages/workspace/projects/tasks/goto.tsx:77
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1472
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1480
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1510
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1518
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:168
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:346
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:448
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:479
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:350
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:358
-#: packages/app/src/pages/workspace/projects/kanban/view.tsx:73
+#: packages/app/src/pages/workspace/projects/kanban/view.tsx:74
 #: packages/app/src/pages/workspace/projects/boards/index.tsx:191
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:251
 #: packages/app/src/pages/workspace/project-groups/group-route.tsx:222
@@ -16765,7 +16786,7 @@ msgid "Will you come?"
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-event.tsx:365
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:249
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:246
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:162
 msgid "Comment"
 msgstr ""
@@ -17253,9 +17274,9 @@ msgstr ""
 #: packages/app/src/pages/workspace/settings/index.tsx:171
 #: packages/app/src/pages/workspace/projects/admin.tsx:280
 #: packages/app/src/pages/workspace/projects/create.tsx:276
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:856
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:863
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:191
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1193
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1191
 #: packages/app/src/pages/workspace/projects/tasks/task-name-form.tsx:101
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:112
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:142
@@ -17551,7 +17572,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:94
 #: packages/ui/src/components/ui/move-under-dialog.tsx:268
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1814
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1852
 #: packages/app/src/pages/workspace/docs/actions.tsx:310
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:93
 msgid "Move"
@@ -17603,7 +17624,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/admin.tsx:472
 #: packages/app/src/pages/workspace/projects/home.tsx:167
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:278
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:342
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:347
 #: packages/app/src/pages/workspace/projects/labels/page.tsx:23
 #: packages/app/src/pages/workspace/projects/labels/page.tsx:25
 #: packages/app/src/pages/workspace/projects/boards/form-sheet.tsx:466
@@ -18261,7 +18282,7 @@ msgid "a deleted task"
 msgstr ""
 
 #: packages/ui/src/components/ui/notification-item.tsx:68
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:276
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:273
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:500
 msgid "#%1$d %2$s"
 msgstr ""
@@ -19605,10 +19626,10 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/admin.tsx:335
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:210
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:739
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1211
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1209
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:178
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:421
-#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:404
+#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:402
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:206
 #: packages/app/src/pages/workspace/project-groups/create.tsx:146
 #: packages/app/src/pages/workspace/labels/settings.tsx:690
@@ -20530,14 +20551,14 @@ msgid "Subtasks done"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:497
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1077
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:214
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1075
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:219
 #: packages/app/src/pages/workspace/projects/tasks/list/row.tsx:538
 msgid "Unassigned"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:499
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:143
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:147
 #: packages/app/src/pages/workspace/projects/milestones/select.tsx:74
 msgid "No milestone"
 msgstr ""
@@ -20561,7 +20582,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:520
 #: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:727
-#: packages/app/src/pages/workspace/projects/kanban/column.tsx:191
+#: packages/app/src/pages/workspace/projects/kanban/column.tsx:199
 msgid "No tasks."
 msgstr ""
 
@@ -20571,7 +20592,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/pulse/pulse.tsx:173
 #: packages/app/src/pages/workspace/projects/activity-item.tsx:345
 #: packages/app/src/pages/workspace/projects/sprints/labels.ts:30
-#: packages/app/src/pages/workspace/projects/kanban/card.tsx:127
+#: packages/app/src/pages/workspace/projects/kanban/card.tsx:156
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:412
 msgid "Sprint %d"
 msgstr ""
@@ -20584,11 +20605,11 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:723
 #: packages/ui/src/components/ui/sub-task-checklist.tsx:101
 #: packages/app/src/pages/workspace/projects/activities.tsx:133
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:972
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:970
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:109
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:127
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:318
-#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:439
+#: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:437
 msgid "Subtasks"
 msgstr ""
 
@@ -20759,7 +20780,7 @@ msgid "Show the toolbar"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor.tsx:1288
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:467
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:498
 #: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:111
 #: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:114
 msgid "Dismiss"
@@ -21122,7 +21143,7 @@ msgid "All its tasks are done."
 msgstr ""
 
 #: packages/ui/src/components/ui/sub-task-checklist.tsx:106
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:990
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:988
 msgid "Failed to load subtasks."
 msgstr ""
 
@@ -21140,9 +21161,9 @@ msgstr ""
 #: packages/ui/src/components/ui/sub-task-checklist.tsx:165
 #: packages/ui/src/components/ui/task-popover.tsx:95
 #: packages/ui/src/components/ui/task.tsx:190
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:104
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:135
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:180
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:103
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:136
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:181
 #: packages/app/src/pages/workspace/projects/tasks/list/row.tsx:470
 #: packages/app/src/layouts/palette/use-palette-host.tsx:669
 msgctxt "task-state"
@@ -21152,14 +21173,14 @@ msgstr ""
 #: packages/ui/src/components/ui/sub-task-checklist.tsx:176
 #: packages/ui/src/components/ui/task-popover.tsx:129
 #: packages/ui/src/components/ui/task.tsx:210
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:88
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:87
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:508
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:509
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:650
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1062
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:164
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1060
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:165
 #: packages/app/src/pages/workspace/projects/tasks/list/row.tsx:444
-#: packages/app/src/pages/workspace/projects/kanban/card.tsx:163
+#: packages/app/src/pages/workspace/projects/kanban/card.tsx:192
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:322
 msgid "#%d"
 msgstr ""
@@ -21179,17 +21200,17 @@ msgid "%d/%d"
 msgstr ""
 
 #: packages/ui/src/components/ui/sub-tasks.tsx:114
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:252
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:253
 msgid "Fold the subtasks of #%d"
 msgstr ""
 
 #: packages/ui/src/components/ui/sub-tasks.tsx:115
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:253
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:254
 msgid "Unfold the subtasks of #%d"
 msgstr ""
 
 #: packages/ui/src/components/ui/sub-tasks.tsx:228
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1168
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1166
 msgid "Failed to create subtask."
 msgstr ""
 
@@ -21198,7 +21219,7 @@ msgid "Add a subtask"
 msgstr ""
 
 #: packages/ui/src/components/ui/sub-tasks.tsx:271
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1204
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1202
 msgid "Subtask name"
 msgstr ""
 
@@ -21214,7 +21235,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: packages/ui/src/components/ui/sub-tasks.tsx:442
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:398
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:399
 msgid "%d other subtask doesn’t match: show it"
 msgid_plural "%d other subtasks don’t match: show them"
 msgstr[0] ""
@@ -21256,14 +21277,14 @@ msgstr ""
 
 #: packages/ui/src/components/ui/task-popover.tsx:98
 #: packages/app/src/pages/workspace/projects/activity-statuses.ts:20
-#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:1001
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:100
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:1035
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:99
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:68
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:131
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:425
-#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:476
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:132
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:426
+#: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:477
 #: packages/app/src/pages/workspace/projects/tasks/list/row.tsx:575
-#: packages/app/src/pages/workspace/projects/kanban/view.tsx:86
+#: packages/app/src/pages/workspace/projects/kanban/view.tsx:87
 msgid "Todo"
 msgstr ""
 
@@ -21301,14 +21322,15 @@ msgid "Unknown task"
 msgstr ""
 
 #: packages/ui/src/components/ui/task.tsx:192
-#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:102
-#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:133
+#: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:101
+#: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:134
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:100
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:423
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:310
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:403
 #: packages/app/src/pages/workspace/projects/milestones/list.tsx:116
-#: packages/app/src/pages/workspace/projects/kanban/view.tsx:94
+#: packages/app/src/pages/workspace/projects/kanban/card.tsx:106
+#: packages/app/src/pages/workspace/projects/kanban/view.tsx:96
 msgid "Completed"
 msgstr ""
 

@@ -38,6 +38,7 @@ const PROJECT = {
 const STATUS = {
     after_statuses: [OTHER_ID],
     color: '#ff0000',
+    completes: false,
     from_todo: false,
     id: '9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d',
     name: 'Doing',
@@ -154,6 +155,7 @@ describe.concurrent(
         it.concurrent('validates a task status', ({ expect }) => {
             const values = taskStatusFormValues();
             expect(values.from_todo).toBe(true);
+            expect(values.completes).toBe(false);
             expect(
                 taskStatusSchema.safeParse({ ...values, name: 'Todo' }).success,
             ).toBe(true);
@@ -202,19 +204,28 @@ describe.concurrent(
             expect(
                 isTaskStatusDirty({ ...values, after_statuses: [] }, STATUS),
             ).toBe(true);
+            expect(
+                isTaskStatusDirty({ ...values, completes: true }, STATUS),
+            ).toBe(true);
         });
 
         it.concurrent('builds the status requests', ({ expect }) => {
-            const values = { ...taskStatusFormValues(STATUS), color: '' };
+            const values = {
+                ...taskStatusFormValues(STATUS),
+                color: '',
+                completes: true,
+            };
             expect(toTaskStatusPatchInput(values)).toEqual({
                 after_statuses: [OTHER_ID],
                 color: null,
+                completes: true,
                 from_todo: false,
                 name: 'Doing',
             });
             expect(toTaskStatusPostInput(values)).toEqual({
                 after_statuses: [OTHER_ID],
                 color: undefined,
+                completes: true,
                 from_todo: false,
                 name: 'Doing',
             });

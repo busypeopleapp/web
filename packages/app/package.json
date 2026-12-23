@@ -190,6 +190,7 @@
         "./pages/workspace/projects/use-project-admin": "./src/pages/workspace/projects/use-project-admin.ts",
         "./pages/workspace/projects/use-project-folder": "./src/pages/workspace/projects/use-project-folder.ts",
         "./pages/workspace/projects/use-project-page": "./src/pages/workspace/projects/use-project-page.ts",
+        "./pages/workspace/projects/use-tell-open-tasks": "./src/pages/workspace/projects/use-tell-open-tasks.ts",
         "./pages/workspace/reminders": "./src/pages/workspace/reminders/index.tsx",
         "./pages/workspace/reminders/new-reminder-schema": "./src/pages/workspace/reminders/new-reminder-schema.ts",
         "./pages/workspace/reminders/use-reminder-kind": "./src/pages/workspace/reminders/use-reminder-kind.ts",

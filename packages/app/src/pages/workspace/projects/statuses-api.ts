@@ -27,10 +27,11 @@ export interface IStatusesApi {
     /** Whose statuses they are, for the logs. */
     owner: { group?: string; project?: string };
     remove: (statusId: string) => Promise<unknown>;
+    /** `open_tasks` in the answer: see `useTellOpenTasks`. */
     update: (
         statusId: string,
         body: StatusesrestStatusPatchBody,
-    ) => Promise<unknown>;
+    ) => Promise<{ data: Status }>;
 }
 
 const COUNT_PAGE = 50;

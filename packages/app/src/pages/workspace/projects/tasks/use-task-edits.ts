@@ -1,6 +1,11 @@
 import { useRef, useState } from 'react';
 
-import { statusChange } from '@busypeople/app/pages/workspace/projects/kanban/task-panel-rules';
+import type { Status } from '@busypeople/app/pages/workspace/projects/kanban/rules';
+import {
+    completesTask,
+    type IStatusChange,
+    statusChange,
+} from '@busypeople/app/pages/workspace/projects/kanban/task-panel-rules';
 import { useProjectLabels } from '@busypeople/app/pages/workspace/projects/labels/context';
 import { useProjectSprints } from '@busypeople/app/pages/workspace/projects/sprints/context';
 import {
@@ -31,6 +36,8 @@ interface IUseTaskEditsOptions {
     /** The task's parent is completed: not offered again. */
     parentDone?: boolean;
     projectId: string;
+    /** Every status of the project: some complete their tasks. */
+    statuses: Status[];
     /** The task changed; null while it loads. */
     task: null | Task;
     workspaceId: string;
@@ -46,6 +53,7 @@ export function useTaskEdits({
     onParentCompleted,
     parentDone = false,
     projectId,
+    statuses,
     task,
     workspaceId,
 }: IUseTaskEditsOptions) {
@@ -209,18 +217,15 @@ export function useTaskEdits({
         setLabelsDraft(null);
     };
 
-    /**
-     * Moves the task to a board column (a status, Todo or Completed), as
-     * drag and drop does, or closes it (Closed). An archived task is
-     * unarchived first.
-     */
-    const saveStatus = async (to: string) => {
+    // Sends a change of the task's state. An archived task is unarchived
+    // first.
+    const saveState = async (change: IStatusChange) => {
         if (!task) return;
-        const change = statusChange(task, to);
+        const completes = completesTask(task, change, statuses);
         // Open subtasks: "Only #120" or "Complete all 3" ("Close all 3"),
         // asked first.
         let withSubTasks = false;
-        if (change.completed === true || change.closed === true) {
+        if (completes || change.completed || change.closed) {
             const answer = await askCompleteParent(
                 task,
                 change.closed ? 'close' : 'complete',
@@ -238,20 +243,19 @@ export function useTaskEdits({
                     { archived: false },
                 );
             }
-            if (change.completed !== undefined) {
+            // With its subtasks, even when its new status completes it: a
+            // status completes the task alone.
+            const completed =
+                change.completed ?? ((completes && withSubTasks) || undefined);
+            if (completed !== undefined) {
                 res = await api.projectsIdTasksTaskIdCompletedPut(
                     workspaceId,
                     projectId,
                     task.id,
                     withSubTasks
                         ? { completed: true, with_sub_tasks: true }
-                        : { completed: change.completed },
+                        : { completed },
                 );
-                // A subtask's last open one: "Complete #120 too?".
-                offerCompleteParent(res.data, {
-                    onParentCompleted: onParentCompleted ?? onChanged,
-                    parentDone,
-                });
             }
             if (change.closed !== undefined) {
                 res = await api.projectsIdTasksTaskIdClosedPut(
@@ -271,10 +275,35 @@ export function useTaskEdits({
                     { status: change.status },
                 );
             }
+            // A subtask's last open one: "Complete #120 too?".
+            if (completes) {
+                offerCompleteParent(res.data, {
+                    onParentCompleted: onParentCompleted ?? onChanged,
+                    parentDone,
+                });
+            }
             keepChange(res.data);
             return res;
         });
     };
+
+    /**
+     * Moves the task to a board column (a status, Todo or Completed), as
+     * drag and drop does, or closes it (Closed).
+     */
+    const saveStatus = (to: string) =>
+        task ? saveState(statusChange(task, to, statuses)) : Promise.resolve();
+
+    /**
+     * Reopens a completed or closed task, which keeps its status, even one
+     * that completes its tasks.
+     */
+    const reopen = () =>
+        task?.closed
+            ? saveState({ closed: false })
+            : task?.completed_at
+              ? saveState({ completed: false })
+              : Promise.resolve();
 
     /** Archives the task, or brings it back. */
     const setArchived = (archived: boolean) => {
@@ -306,6 +335,7 @@ export function useTaskEdits({
         /** The dialog asking about open subtasks, to render. */
         dialog,
         error,
+        reopen,
         run,
         saveAssignee,
         saveDueDate,

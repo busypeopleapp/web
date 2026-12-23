@@ -9,7 +9,6 @@ import { useStatusesActivityTexts } from '@busypeople/app/pages/workspace/projec
 import {
     CLOSED_COLUMN,
     COMPLETED_COLUMN,
-    statusColumnOf,
 } from '@busypeople/app/pages/workspace/projects/kanban/rules';
 import { useProjectLabels } from '@busypeople/app/pages/workspace/projects/labels/context';
 import { useProjectMilestones } from '@busypeople/app/pages/workspace/projects/milestones/context';
@@ -361,6 +360,7 @@ const TaskDetails = ({ taskId }: { taskId: string }) => {
         onParentCompleted: setParentTask,
         parentDone: !!parentTask?.completed_at,
         projectId: id ?? '',
+        statuses,
         task: task ?? null,
         workspaceId,
     });
@@ -865,11 +865,9 @@ const TaskDetails = ({ taskId }: { taskId: string }) => {
                                 disabled={edits.saving}
                                 variant={completed ? 'outline' : 'default'}
                                 onClick={() =>
-                                    void edits.saveStatus(
-                                        completed
-                                            ? statusColumnOf(task)
-                                            : COMPLETED_COLUMN,
-                                    )
+                                    void (completed
+                                        ? edits.reopen()
+                                        : edits.saveStatus(COMPLETED_COLUMN))
                                 }
                             >
                                 {completed ? <RotateCcw /> : <Check />}
