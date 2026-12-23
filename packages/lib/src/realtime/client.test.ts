@@ -1,4 +1,5 @@
 import {
+    type IRealtimeConnection,
     type IRealtimeFrame,
     type IWebSocketLike,
     RealtimeClient,
@@ -6,6 +7,7 @@ import {
     RealtimeUnavailableError,
     realtimeSocketURL,
 } from '@busypeople/lib/realtime/client';
+import { RealtimeCursor } from '@busypeople/lib/realtime/cursor';
 
 import { afterEach, beforeEach, describe, it, vi } from 'vitest';
 
@@ -35,11 +37,12 @@ class FakeSocket implements IWebSocketLike {
     }
 }
 
-function setup(getTicket?: () => Promise<string>) {
+function setup(getTicket?: () => Promise<string>, cursor?: RealtimeCursor) {
     const sockets: FakeSocket[] = [];
     const frames: IRealtimeFrame[] = [];
     const statuses: RealtimeStatus[] = [];
     const connected: boolean[] = [];
+    const connections: IRealtimeConnection[] = [];
     const calls = { ended: 0, reasons: [] as string[], workspaces: 0 };
     let tickets = 0;
     const client = new RealtimeClient({
@@ -48,8 +51,12 @@ function setup(getTicket?: () => Promise<string>) {
             sockets.push(socket);
             return socket;
         },
+        cursor,
         getTicket: getTicket ?? (() => Promise.resolve(`t${++tickets}`)),
-        onConnected: ({ reconnected }) => connected.push(reconnected),
+        onConnected: (info) => {
+            connected.push(info.reconnected);
+            connections.push(info);
+        },
         onFrame: (frame) => frames.push(frame),
         onSessionEnded: (reason) => {
             calls.ended++;
@@ -58,7 +65,8 @@ function setup(getTicket?: () => Promise<string>) {
         onStatus: (status) => statuses.push(status),
         onWorkspacesChanged: () => calls.workspaces++,
         random: () => 0,
-        socketURL: (ticket) => `wss://api/realtime?ticket=${ticket}`,
+        socketURL: (ticket, lastEventId) =>
+            realtimeSocketURL('https://api', ticket, lastEventId),
     });
     // Opens the latest socket once the ticket promise settled.
     const open = async () => {
@@ -66,7 +74,16 @@ function setup(getTicket?: () => Promise<string>) {
         sockets.at(-1)!.onopen?.({});
         return sockets.at(-1)!;
     };
-    return { calls, client, connected, frames, open, sockets, statuses };
+    return {
+        calls,
+        client,
+        connected,
+        connections,
+        frames,
+        open,
+        sockets,
+        statuses,
+    };
 }
 
 // Fake timers are global: these tests run one after the other.
@@ -533,6 +550,263 @@ describe('@busypeople/lib/realtime/client', () => {
     });
 });
 
+/** The id of the nth change: later ones sort after. */
+const id = (n: number) =>
+    `019b0000-0000-7000-8000-${n.toString(16).padStart(12, '0')}`;
+const change = (n: number): IRealtimeFrame => ({
+    id: id(n),
+    type: 'project.event',
+});
+const ready = (n: number): IRealtimeFrame => ({
+    data: { last_event_id: id(n), replayed: 0 },
+    type: 'realtime.ready',
+});
+const gap: IRealtimeFrame = {
+    data: { last_event_id: id(1) },
+    type: 'realtime.gap',
+};
+const askedFrom = (socket: FakeSocket) =>
+    new URL(socket.url).searchParams.get('last_event_id');
+
+// Fake timers are global: these tests run one after the other.
+describe('@busypeople/lib/realtime/client catch-up', () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+    });
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    /** Connected once with the cursor 10, then cut: waiting to reconnect. */
+    const cut = async (cursor = new RealtimeCursor()) => {
+        const env = setup(undefined, cursor);
+        env.client.start();
+        const socket = await env.open();
+        socket.receive(ready(10));
+        socket.serverClose(1006);
+        env.connections.length = 0;
+        const reopen = async (wait = 1_000) => {
+            await vi.advanceTimersByTimeAsync(wait);
+            return env.open();
+        };
+        return { ...env, cursor, reopen };
+    };
+
+    it('connects first without a cursor, then follows the changes', async ({
+        expect,
+    }) => {
+        const cursor = new RealtimeCursor();
+        const { client, connections, frames, open } = setup(undefined, cursor);
+        client.start();
+        const socket = await open();
+        expect(askedFrom(socket)).toBeNull();
+        expect(connections).toEqual([{ missed: false, reconnected: false }]);
+        socket.receive(ready(10));
+        expect(cursor.value).toBe(id(10));
+        socket.receive(change(12));
+        socket.receive(change(11));
+        socket.receive({ type: 'presence' });
+        // Never backwards.
+        expect(cursor.value).toBe(id(12));
+        expect(frames).toHaveLength(3);
+        expect(connections).toHaveLength(1);
+    });
+
+    it('hands the missed changes over at once, before saying it', async ({
+        expect,
+    }) => {
+        const { connections, cursor, frames, reopen } = await cut();
+        const socket = await reopen();
+        expect(askedFrom(socket)).toBe(id(10));
+        // One already handled, sent again.
+        socket.receive(change(9));
+        socket.receive(change(11));
+        expect(frames).toEqual([]);
+        expect(connections).toEqual([]);
+        expect(cursor.value).toBe(id(10));
+        socket.receive(ready(20));
+        expect(frames).toEqual([change(9), change(11)]);
+        expect(connections).toEqual([{ missed: false, reconnected: true }]);
+        expect(cursor.value).toBe(id(20));
+        // Live again.
+        socket.receive(change(21));
+        expect(frames).toHaveLength(3);
+        expect(cursor.value).toBe(id(21));
+    });
+
+    it('says changes were missed after a gap', async ({ expect }) => {
+        const { connections, cursor, reopen } = await cut();
+        const socket = await reopen();
+        socket.receive(gap);
+        // Older than the cursor, which was not one of this server's.
+        socket.receive(ready(5));
+        expect(connections).toEqual([{ missed: true, reconnected: true }]);
+        expect(cursor.value).toBe(id(5));
+        // Once only.
+        socket.serverClose(1006);
+        (await reopen()).receive(ready(6));
+        expect(connections[1]).toEqual({ missed: false, reconnected: true });
+    });
+
+    it('tries a failed catch-up again, further and further apart', async ({
+        expect,
+    }) => {
+        const { connections, frames, reopen, sockets } = await cut();
+        const first = await reopen();
+        first.receive(change(11));
+        first.serverClose(1011);
+        expect(frames).toEqual([]);
+        await vi.advanceTimersByTimeAsync(1_999);
+        expect(sockets).toHaveLength(2);
+        const second = await reopen(1);
+        expect(askedFrom(second)).toBe(id(10));
+        second.receive(change(11));
+        second.receive(ready(20));
+        expect(frames).toEqual([change(11)]);
+        expect(connections).toEqual([{ missed: false, reconnected: true }]);
+        // Caught up: the next cut starts from the shortest delay.
+        second.serverClose(1006);
+        await vi.advanceTimersByTimeAsync(1_000);
+        expect(sockets).toHaveLength(4);
+    });
+
+    it('drops a cursor the server keeps refusing', async ({ expect }) => {
+        const { connections, cursor, reopen, sockets } = await cut();
+        for (const wait of [1_000, 2_000, 4_000]) {
+            await vi.advanceTimersByTimeAsync(wait);
+            expect(askedFrom(sockets.at(-1)!)).toBe(id(10));
+            sockets.at(-1)!.serverClose(1006);
+        }
+        expect(cursor.value).toBeNull();
+        const socket = await reopen(8_000);
+        expect(askedFrom(socket)).toBeNull();
+        expect(connections).toEqual([{ missed: true, reconnected: true }]);
+    });
+
+    it('misses changes on each reconnect to an older server', async ({
+        expect,
+    }) => {
+        const { client, connections, open } = setup();
+        client.start();
+        (await open()).serverClose(1006);
+        await vi.advanceTimersByTimeAsync(1_000);
+        (await open()).serverClose(1006);
+        await vi.advanceTimersByTimeAsync(1_000);
+        await open();
+        expect(connections).toEqual([
+            { missed: false, reconnected: false },
+            { missed: true, reconnected: true },
+            { missed: true, reconnected: true },
+        ]);
+    });
+
+    it('gives up waiting for a server gone back to an older one', async ({
+        expect,
+    }) => {
+        const { connections, cursor, frames, reopen } = await cut();
+        const socket = await reopen();
+        socket.receive({ type: 'chat.event' });
+        await vi.advanceTimersByTimeAsync(19_999);
+        expect(connections).toEqual([]);
+        await vi.advanceTimersByTimeAsync(1);
+        expect(frames).toEqual([{ type: 'chat.event' }]);
+        expect(connections).toEqual([{ missed: true, reconnected: true }]);
+        expect(cursor.value).toBeNull();
+        socket.receive({ type: 'chat.event' });
+        expect(frames).toHaveLength(2);
+    });
+
+    it('goes on from the same cursor with a new client', async ({ expect }) => {
+        const { client, cursor } = await cut();
+        client.stop();
+        const next = setup(undefined, cursor);
+        next.client.start();
+        const socket = await next.open();
+        expect(askedFrom(socket)).toBe(id(10));
+        socket.receive(change(11));
+        socket.receive(ready(20));
+        expect(next.frames).toEqual([change(11)]);
+        expect(next.connections).toEqual([
+            { missed: false, reconnected: true },
+        ]);
+    });
+
+    it('goes past a frame a listener fails on', async ({ expect }) => {
+        const cursor = new RealtimeCursor();
+        cursor.reset(id(10));
+        const handled: unknown[] = [];
+        const socket = new FakeSocket('wss://api');
+        const connected = vi.fn();
+        const client = new RealtimeClient({
+            createSocket: () => socket,
+            cursor,
+            getTicket: () => Promise.resolve('t'),
+            onConnected: connected,
+            onFrame: (frame) => {
+                handled.push(frame.id);
+                if (frame.id === id(11)) throw new Error('broken');
+            },
+            socketURL: () => 'wss://api',
+        });
+        client.start();
+        await vi.advanceTimersByTimeAsync(0);
+        socket.onopen?.({});
+        socket.receive(change(11));
+        socket.receive(change(12));
+        socket.receive(ready(20));
+        expect(handled).toEqual([id(11), id(12)]);
+        expect(connected).toHaveBeenCalledOnce();
+        client.stop();
+    });
+
+    it('stops handing over once stopped by a listener', async ({ expect }) => {
+        const cursor = new RealtimeCursor();
+        cursor.reset(id(10));
+        const handled: unknown[] = [];
+        const socket = new FakeSocket('wss://api');
+        const connected = vi.fn();
+        const client = new RealtimeClient({
+            createSocket: () => socket,
+            cursor,
+            getTicket: () => Promise.resolve('t'),
+            onConnected: connected,
+            onFrame: (frame) => {
+                handled.push(frame.id);
+                client.stop();
+            },
+            socketURL: () => 'wss://api',
+        });
+        client.start();
+        await vi.advanceTimersByTimeAsync(0);
+        socket.onopen?.({});
+        socket.receive(change(11));
+        socket.receive(change(12));
+        socket.receive(ready(20));
+        expect(handled).toEqual([id(11)]);
+        expect(connected).not.toHaveBeenCalled();
+        expect(cursor.value).toBe(id(10));
+    });
+
+    it('waits for a stored cursor', async ({ expect }) => {
+        const cursor = new RealtimeCursor('key', {
+            load: () =>
+                new Promise((resolve) => {
+                    setTimeout(() => resolve(id(7)), 50);
+                }),
+            save: () => undefined,
+        });
+        const { client, connections, open, sockets } = setup(undefined, cursor);
+        client.start();
+        await vi.advanceTimersByTimeAsync(49);
+        expect(sockets).toHaveLength(0);
+        await vi.advanceTimersByTimeAsync(1);
+        const socket = await open();
+        expect(askedFrom(socket)).toBe(id(7));
+        socket.receive(ready(20));
+        expect(connections).toEqual([{ missed: false, reconnected: false }]);
+    });
+});
+
 describe.concurrent('realtimeSocketURL()', () => {
     it.concurrent('swaps the scheme and adds the ticket', ({ expect }) => {
         expect(realtimeSocketURL('https://api.example.com/', 'a b')).toBe(
@@ -540,6 +814,12 @@ describe.concurrent('realtimeSocketURL()', () => {
         );
         expect(realtimeSocketURL('http://localhost:8080/v1', 't')).toBe(
             'ws://localhost:8080/v1/realtime?ticket=t',
+        );
+    });
+
+    it.concurrent('adds the cursor to catch up from', ({ expect }) => {
+        expect(realtimeSocketURL('https://api.example.com', 't', 'id')).toBe(
+            'wss://api.example.com/realtime?ticket=t&last_event_id=id',
         );
     });
 });

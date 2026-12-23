@@ -6,13 +6,14 @@ import { Meta, Source } from '@storybook/addon-docs/blocks';
 
 The realtime socket of the logged-in user: chat events, typing and presence for all their workspaces.
 
-`RealtimeProvider` gets a ticket (`POST /realtime/tickets`), opens the socket, pings it and reconnects with backoff. It logs out when the server ends the session (close code `4401`). Delivery is at most once: after a reconnect, catch up through REST.
+`RealtimeProvider` gets a ticket (`POST /realtime/tickets`), opens the socket, pings it and reconnects with backoff. It logs out when the server ends the session (close code `4401`). After a cut, it catches up (see below).
 
 ## Import
 
 <Source
     code={`import RealtimeProvider from '@busypeople/ui/hooks/realtime/provider';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import usePresence from '@busypeople/ui/hooks/realtime/use-presence';`}
     language="tsx"
 />
@@ -46,6 +47,35 @@ return <span>{presence[user]?.status}</span>;
 }`}
 language="tsx"
 />
+
+## After a cut
+
+The frames that tell of a stored change (projects, pages, calendars, notifications, members…) carry an `id`. The client keeps the last one it handled, the cursor, and gives it to its next socket (`last_event_id`): the server sends the changes missed again, then `realtime.ready`. They are handed to `subscribe` in one go, so a screen that bumps a state on each frame reads again once. The cursor is kept by server and user, across tokens and workspaces.
+
+A change may come twice: handling it again must be harmless.
+
+`onConnected` is called once caught up, with:
+
+- `reconnected`: the socket was open before. Read again what the server never sends again: chat events, presence, typing, co-editing.
+- `missed`: changes may be missing for good, because the user was away for too long (`realtime.gap`) or the server is an older one, without catch-up. Read again everything shown.
+
+What only follows stored changes needs `missed` alone:
+
+<Source
+    code={`const [round, setRound] = React.useState(0);
+const reload = () => setRound((r) => r + 1);
+React.useEffect(
+    () =>
+        subscribe((frame) => {
+            if (frame.type === 'project.event') reload();
+        }),
+    [subscribe],
+);
+useMissedChanges(reload);`}
+    language="tsx"
+/>
+
+The cursor is kept in memory: a page that loads reads everything anyway. A platform that also keeps what it showed between two runs (the mobile apps) gives `realtimeCursors` in its `ITransport`, an `IRealtimeCursorStore` (`@busypeople/lib/realtime/cursor`).
 
 ## Following a chat without being a member
 

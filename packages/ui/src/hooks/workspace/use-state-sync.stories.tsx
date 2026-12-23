@@ -1,6 +1,9 @@
 import * as React from 'react';
 
-import type { IRealtimeFrame } from '@busypeople/lib/realtime/client';
+import type {
+    IRealtimeConnection,
+    IRealtimeFrame,
+} from '@busypeople/lib/realtime/client';
 import type { WorkspaceState } from '@busypeople/lib/workspaces/state';
 import RealtimeContext from '@busypeople/ui/hooks/realtime/context';
 import realtimeDefault from '@busypeople/ui/hooks/realtime/default';
@@ -17,7 +20,7 @@ const WORKSPACE = 'w1';
 
 // The socket's listeners, for the stories to play frames and reconnects.
 const frames = new Set<(frame: IRealtimeFrame) => void>();
-const connects = new Set<(info: { reconnected: boolean }) => void>();
+const connects = new Set<(info: IRealtimeConnection) => void>();
 const refresh = fn();
 
 const Harness = () => {
@@ -140,9 +143,11 @@ export const IgnoresOthers: Story = {
 /** After a reconnect (frames may be lost), the state is read again. */
 export const ReadsAgainOnReconnect: Story = {
     play: async () => {
-        for (const listener of connects) listener({ reconnected: false });
+        for (const listener of connects)
+            listener({ missed: false, reconnected: false });
         await expect(refresh).not.toHaveBeenCalled();
-        for (const listener of connects) listener({ reconnected: true });
+        for (const listener of connects)
+            listener({ missed: true, reconnected: true });
         await expect(refresh).toHaveBeenCalledTimes(1);
     },
 };

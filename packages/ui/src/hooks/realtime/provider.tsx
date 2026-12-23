@@ -3,6 +3,7 @@ import React from 'react';
 import { shownEndReason } from '@busypeople/lib/auth/session-end';
 import { getServiceError } from '@busypeople/lib/error/service.error';
 import {
+    type IRealtimeConnection,
     type IRealtimeFrame,
     type IWebSocketLike,
     RealtimeClient,
@@ -10,6 +11,7 @@ import {
     RealtimeUnavailableError,
     realtimeSocketURL,
 } from '@busypeople/lib/realtime/client';
+import { RealtimeCursor } from '@busypeople/lib/realtime/cursor';
 import { watchIdle } from '@busypeople/lib/realtime/idle';
 import {
     type IPresence,
@@ -63,6 +65,7 @@ export default function RealtimeProvider({
     const {
         createSocket: openSocket,
         idleWhenHidden,
+        realtimeCursors,
         reportsIdle,
     } = useTransport();
     const { appState } = useAppState();
@@ -82,7 +85,7 @@ export default function RealtimeProvider({
         () => new Set<(frame: IRealtimeFrame) => void>(),
     );
     const [connectListeners] = React.useState(
-        () => new Set<(info: { reconnected: boolean }) => void>(),
+        () => new Set<(info: IRealtimeConnection) => void>(),
     );
     // The chats followed without being a member (previews), by
     // `workspace chat`, with how many places follow each: watched again
@@ -94,6 +97,10 @@ export default function RealtimeProvider({
                 { chat: string; count: number; workspace: string }
             >(),
     );
+    // How far each user followed each server's changes, kept across the
+    // clients: a new token opens a new socket, which catches up. Not by
+    // workspace: the socket is for all of the user's.
+    const [cursors] = React.useState(() => new Map<string, RealtimeCursor>());
     // The latest way to end the session, without restarting the socket
     // when it changes.
     const expireRef = React.useRef(expire);
@@ -104,6 +111,7 @@ export default function RealtimeProvider({
         undefined,
     );
     const workspaceId = workspace?.id;
+    const userId = user?.id ?? '';
     const instanceAdmin = !!user?.instance_admin;
     React.useEffect(() => {
         isMemberRef.current =
@@ -132,8 +140,13 @@ export default function RealtimeProvider({
             setStatus('unavailable');
             return;
         }
+        const key = `${serverURL}|${userId}`;
+        const cursor =
+            cursors.get(key) ?? new RealtimeCursor(key, realtimeCursors);
+        cursors.set(key, cursor);
         const next = new RealtimeClient({
             createSocket: createSocket ?? openSocket,
+            cursor,
             getTicket:
                 getTicket ??
                 (() =>
@@ -180,7 +193,8 @@ export default function RealtimeProvider({
             // one, the app leaves it.
             onWorkspacesChanged: () =>
                 recheckRef.current?.(isMemberRef.current),
-            socketURL: (ticket) => realtimeSocketURL(serverURL, ticket),
+            socketURL: (ticket, lastEventId) =>
+                realtimeSocketURL(serverURL, ticket, lastEventId),
         });
         setClient(next);
         // Idle in this tab (no input for a while): said to the server,
@@ -214,6 +228,7 @@ export default function RealtimeProvider({
         appState,
         connectListeners,
         createSocket,
+        cursors,
         frameListeners,
         getTicket,
         idleAfter,
@@ -222,10 +237,12 @@ export default function RealtimeProvider({
         openSocket,
         presence,
         ready,
+        realtimeCursors,
         realtimeEnabled,
         reportsIdle,
         serverURL,
         connection,
+        userId,
         watched,
     ]);
 

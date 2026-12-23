@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type {
+    IRealtimeConnection,
     IRealtimeFrame,
     RealtimeStatus,
 } from '@busypeople/lib/realtime/client';
@@ -9,13 +10,14 @@ import defaultValue from '@busypeople/ui/hooks/realtime/default';
 
 export interface IRealtimeValue {
     /**
-     * Calls the listener each time the socket opens. `reconnected` when it
-     * was open before: catch up what was missed through REST. Returns the
+     * Calls the listener each time the socket opens, once caught up: the
+     * changes missed came as frames just before. `reconnected` when it was
+     * open before: read again what the server doesn't send again (chat
+     * events, presence, co-editing). `missed` when changes may be missing:
+     * read again everything shown (`useMissedChanges`). Returns the
      * function that stops listening.
      */
-    onConnected: (
-        listener: (info: { reconnected: boolean }) => void,
-    ) => () => void;
+    onConnected: (listener: (info: IRealtimeConnection) => void) => () => void;
     /** Presence of the people shown; read it with `usePresence`. */
     presence: PresenceStore;
     /**
@@ -35,8 +37,9 @@ export interface IRealtimeValue {
     status: RealtimeStatus;
     /**
      * Calls the listener with every frame from the server (all
-     * workspaces: check `frame.workspace`). Returns the function that
-     * stops listening.
+     * workspaces: check `frame.workspace`). A change may come twice, and
+     * many at once after a cut: read again once per burst. Returns the
+     * function that stops listening.
      */
     subscribe: (listener: (frame: IRealtimeFrame) => void) => () => void;
     /**

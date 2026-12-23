@@ -3,6 +3,7 @@ import React from 'react';
 import type { ISecretsBackend } from '@busypeople/lib/e2ee/secrets';
 import type { HTTPAdapter } from '@busypeople/lib/http/logged-axios';
 import type { IWebSocketLike } from '@busypeople/lib/realtime/client';
+import type { IRealtimeCursorStore } from '@busypeople/lib/realtime/cursor';
 import type {
     SessionsPostOutputSession as Session,
     SessionsPostOutputUser as User,
@@ -155,6 +156,13 @@ export interface ITransport {
      * input: the user may be in another window.
      */
     idleWhenHidden?: boolean;
+    /**
+     * Keeps how far the live changes were followed between two runs of the
+     * app, for one that also keeps what it showed (the mobile apps): it
+     * then catches up from there. In memory by default: a page that loads
+     * reads everything anyway. Given once, for the app's life.
+     */
+    realtimeCursors?: IRealtimeCursorStore;
     /**
      * The platform tells the server itself when the user is idle (the
      * desktop app, from the system, on the sockets it holds): the page
