@@ -7172,35 +7172,31 @@ msgstr ""
 msgid "This shortcode belonged to a deleted emoji: it can’t be used again."
 msgstr ""
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:225
-msgid "This BusyPeople instance has no storage for files."
-msgstr ""
-
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:231
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:229
 msgid "You aren’t allowed to add custom emoji in this workspace."
 msgstr ""
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:239
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:237
 msgid "The emoji could not be added."
 msgstr ""
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:251
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:249
 msgid "A square image, 32 to 512 pixels, 256 KB at most. Its shortcode can’t be changed later."
 msgstr ""
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:322
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:320
 msgid "Another image"
 msgstr ""
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:323
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:321
 msgid "Pick an image"
 msgstr ""
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:331
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:329
 msgid "Typed between colons in messages, like :party_parrot:"
 msgstr ""
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:334
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:332
 msgid "Shortcode"
 msgstr ""
 
@@ -9316,7 +9312,7 @@ msgid "The workspace’s storage is full: ask an admin."
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/use-member-picture.ts:40
-msgid "This BusyPeople instance has no storage for pictures."
+msgid "This workspace has no storage for pictures."
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/use-member-picture.ts:42
@@ -14502,7 +14498,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/chat-composer.tsx:666
 #: packages/ui/src/components/ui/chat-composer.tsx:668
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:249
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:247
 #: packages/app/src/pages/workspace/emoji/index.tsx:67
 #: packages/app/src/pages/workspace/emoji/index.tsx:145
 msgid "Add an emoji"
@@ -14926,7 +14922,7 @@ msgstr ""
 #: packages/ui/src/components/ui/identity-providers.tsx:1582
 #: packages/ui/src/components/ui/verified-domains.tsx:193
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:325
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:339
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:337
 #: packages/app/src/pages/workspace/calendar/member-calendar-dialog.tsx:179
 msgid "Add"
 msgstr ""
@@ -15038,22 +15034,27 @@ msgid "This type of file isn’t allowed."
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-uploads.tsx:43
-msgid "The workspace reached its plan’s storage limit."
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:225
+msgid "This workspace has no storage for files."
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-uploads.tsx:45
+msgid "The workspace reached its plan’s storage limit."
+msgstr ""
+
+#: packages/ui/src/components/ui/chat-uploads.tsx:47
 msgid "The upload failed."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-uploads.tsx:51
+#: packages/ui/src/components/ui/chat-uploads.tsx:53
 msgid "Files to send"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-uploads.tsx:120
+#: packages/ui/src/components/ui/chat-uploads.tsx:122
 msgid "Uploading… %d%%"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-uploads.tsx:128
+#: packages/ui/src/components/ui/chat-uploads.tsx:130
 #: packages/ui/src/components/ui/domains-input.tsx:107
 #: packages/ui/src/components/ui/external-attendees.tsx:208
 #: packages/ui/src/components/ui/label-value-picker.tsx:292
@@ -15064,7 +15065,7 @@ msgstr ""
 msgid "Remove %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-uploads.tsx:131
+#: packages/ui/src/components/ui/chat-uploads.tsx:133
 #: packages/ui/src/components/ui/external-attendees.tsx:210
 #: packages/ui/src/components/ui/identity-providers.tsx:814
 #: packages/ui/src/components/ui/reference-chip.tsx:191
@@ -16937,7 +16938,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: packages/ui/src/components/ui/label-chip.tsx:256
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:285
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:283
 msgid "Preview"
 msgstr ""
 
@@ -19153,7 +19154,7 @@ msgid "A page you can't open."
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:129
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:264
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:262
 msgid "Image"
 msgstr ""
 

@@ -1,4 +1,7 @@
-import { getServiceErrorCode } from '@busypeople/lib/error/service.error';
+import {
+    getServiceErrorCode,
+    isNoStorageError,
+} from '@busypeople/lib/error/service.error';
 
 /** How a file shows in a message. */
 export type FileKind = 'audio' | 'file' | 'image' | 'video';
@@ -34,9 +37,11 @@ const VOICE_TYPES = [
  * - `too-large`: past the workspace's upload size;
  * - `type`: a type the workspace refuses;
  * - `quota`: the workspace's storage is full;
+ * - `no-storage`: the workspace has no storage;
  * - `failed`: anything else (the network…).
  */
-export type UploadFailure = 'failed' | 'quota' | 'too-large' | 'type';
+export type UploadFailure =
+    'failed' | 'no-storage' | 'quota' | 'too-large' | 'type';
 
 /** How a file of this media type shows in a message. */
 export function fileKind(mimeType: string): FileKind {
@@ -89,6 +94,7 @@ export function uploadFailure(error: unknown): UploadFailure {
     if (status === 403 && getServiceErrorCode(error) === 'PlanQuota') {
         return 'quota';
     }
+    if (isNoStorageError(error)) return 'no-storage';
     return 'failed';
 }
 

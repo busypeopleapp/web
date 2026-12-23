@@ -37,7 +37,7 @@ export function useMemberPicture(target: 'me' | string) {
             (code === 'PlanQuota'
                 ? __('The workspace’s storage is full: ask an admin.')
                 : code === 'NoStorage'
-                  ? __('This BusyPeople instance has no storage for pictures.')
+                  ? __('This workspace has no storage for pictures.')
                   : status === 403
                     ? __('Pictures are turned off in this workspace.')
                     : fallback);

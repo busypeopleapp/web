@@ -8189,21 +8189,17 @@ msgid "This shortcode belonged to a deleted emoji: it can’t be used again."
 msgstr ""
 "Ce code était celui d’un emoji supprimé : il ne peut plus être utilisé."
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:225
-msgid "This BusyPeople instance has no storage for files."
-msgstr "Cette instance BusyPeople n’a pas de stockage pour les fichiers."
-
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:231
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:229
 msgid "You aren’t allowed to add custom emoji in this workspace."
 msgstr ""
 "Vous n’êtes pas autorisé à ajouter des emoji personnalisés dans cet espace "
 "de travail."
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:239
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:237
 msgid "The emoji could not be added."
 msgstr "L’emoji n’a pas pu être ajouté."
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:251
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:249
 msgid ""
 "A square image, 32 to 512 pixels, 256 KB at most. Its shortcode can’t be "
 "changed later."
@@ -8211,19 +8207,19 @@ msgstr ""
 "Une image carrée, de 32 à 512 pixels, de 256 Ko au plus. Son code ne pourra "
 "pas être modifié ensuite."
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:322
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:320
 msgid "Another image"
 msgstr "Une autre image"
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:323
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:321
 msgid "Pick an image"
 msgstr "Choisir une image"
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:331
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:329
 msgid "Typed between colons in messages, like :party_parrot:"
 msgstr "Saisi entre deux-points dans les messages, comme :party_parrot:"
 
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:334
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:332
 msgid "Shortcode"
 msgstr "Code"
 
@@ -10552,9 +10548,8 @@ msgstr ""
 "L’espace de stockage de l’espace de travail est plein : demandez à un admin."
 
 #: packages/app/src/pages/workspace/members/use-member-picture.ts:40
-msgid "This BusyPeople instance has no storage for pictures."
-msgstr ""
-"Cette instance BusyPeople n’a pas d’espace de stockage pour les photos."
+msgid "This workspace has no storage for pictures."
+msgstr "Cet espace de travail n’a pas de stockage pour les photos."
 
 #: packages/app/src/pages/workspace/members/use-member-picture.ts:42
 msgid "Pictures are turned off in this workspace."
@@ -16095,7 +16090,7 @@ msgstr "Le message vocal n’a pas pu être envoyé."
 
 #: packages/ui/src/components/ui/chat-composer.tsx:666
 #: packages/ui/src/components/ui/chat-composer.tsx:668
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:249
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:247
 #: packages/app/src/pages/workspace/emoji/index.tsx:67
 #: packages/app/src/pages/workspace/emoji/index.tsx:145
 msgid "Add an emoji"
@@ -16524,7 +16519,7 @@ msgstr "Autre option"
 #: packages/ui/src/components/ui/identity-providers.tsx:1582
 #: packages/ui/src/components/ui/verified-domains.tsx:193
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:325
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:339
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:337
 #: packages/app/src/pages/workspace/calendar/member-calendar-dialog.tsx:179
 msgid "Add"
 msgstr "Ajouter"
@@ -16636,22 +16631,27 @@ msgid "This type of file isn’t allowed."
 msgstr "Ce type de fichier n’est pas autorisé."
 
 #: packages/ui/src/components/ui/chat-uploads.tsx:43
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:225
+msgid "This workspace has no storage for files."
+msgstr "Cet espace de travail n’a pas de stockage pour les fichiers."
+
+#: packages/ui/src/components/ui/chat-uploads.tsx:45
 msgid "The workspace reached its plan’s storage limit."
 msgstr "L’espace de travail a atteint la limite de stockage de son forfait."
 
-#: packages/ui/src/components/ui/chat-uploads.tsx:45
+#: packages/ui/src/components/ui/chat-uploads.tsx:47
 msgid "The upload failed."
 msgstr "L’envoi a échoué."
 
-#: packages/ui/src/components/ui/chat-uploads.tsx:51
+#: packages/ui/src/components/ui/chat-uploads.tsx:53
 msgid "Files to send"
 msgstr "Fichiers à envoyer"
 
-#: packages/ui/src/components/ui/chat-uploads.tsx:120
+#: packages/ui/src/components/ui/chat-uploads.tsx:122
 msgid "Uploading… %d%%"
 msgstr "Envoi… %d %%"
 
-#: packages/ui/src/components/ui/chat-uploads.tsx:128
+#: packages/ui/src/components/ui/chat-uploads.tsx:130
 #: packages/ui/src/components/ui/domains-input.tsx:107
 #: packages/ui/src/components/ui/external-attendees.tsx:208
 #: packages/ui/src/components/ui/label-value-picker.tsx:292
@@ -16662,7 +16662,7 @@ msgstr "Envoi… %d %%"
 msgid "Remove %s"
 msgstr "Retirer %s"
 
-#: packages/ui/src/components/ui/chat-uploads.tsx:131
+#: packages/ui/src/components/ui/chat-uploads.tsx:133
 #: packages/ui/src/components/ui/external-attendees.tsx:210
 #: packages/ui/src/components/ui/identity-providers.tsx:814
 #: packages/ui/src/components/ui/reference-chip.tsx:191
@@ -18769,7 +18769,7 @@ msgstr[0] "%d étiquette de plus"
 msgstr[1] "%d étiquettes de plus"
 
 #: packages/ui/src/components/ui/label-chip.tsx:256
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:285
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:283
 msgid "Preview"
 msgstr "Aperçu"
 
@@ -21158,7 +21158,7 @@ msgid "A page you can't open."
 msgstr "Une page que vous ne pouvez pas ouvrir."
 
 #: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:129
-#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:264
+#: packages/app/src/pages/workspace/emoji/add-dialog.tsx:262
 msgid "Image"
 msgstr "Image"
 
@@ -23066,6 +23066,13 @@ msgstr "En dehors des heures de travail : les appels sont indisponibles."
 #: packages/ui/src/lib/rich-text-files.ts:104
 msgid "The file exceeds the maximum upload size of %s."
 msgstr "Le fichier dépasse la taille maximale d’envoi de %s."
+
+#~ msgid "This BusyPeople instance has no storage for files."
+#~ msgstr "Cette instance BusyPeople n’a pas de stockage pour les fichiers."
+
+#~ msgid "This BusyPeople instance has no storage for pictures."
+#~ msgstr ""
+#~ "Cette instance BusyPeople n’a pas d’espace de stockage pour les photos."
 
 #~ msgid ""
 #~ "Defaults to the instance default (\"%s\"). Pick another storage or "

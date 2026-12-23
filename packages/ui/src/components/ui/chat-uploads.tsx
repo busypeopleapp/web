@@ -39,6 +39,8 @@ function ChatUploads({
                     : __('Too large.');
             case 'type':
                 return __('This type of file isn’t allowed.');
+            case 'no-storage':
+                return __('This workspace has no storage for files.');
             case 'quota':
                 return __('The workspace reached its plan’s storage limit.');
             default:
