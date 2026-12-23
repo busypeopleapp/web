@@ -1,3 +1,5 @@
+import type { SettingsSettingOutput } from '@busypeople/server/client/api';
+
 /** A credential of a provider: an instance setting of the `auth` category. */
 export interface ICredential {
     /** Its field in the provider's form, and the end of its setting key. */
@@ -47,6 +49,36 @@ export function credentialKey(provider: string, field: string): string {
  */
 export function methodKey(provider: string): string {
     return `auth.methods.${provider}`;
+}
+
+/**
+ * Whether a provider's credential is saved. The server masks a sensitive
+ * one whether it is set or not, so it's told by the rest: they are all set
+ * when the provider is configured; when it isn't and the others are, this
+ * one is missing; otherwise, it is set once edited.
+ *
+ * @param provider   - The provider's id.
+ * @param credential - The credential.
+ * @param configured - Whether the server has all of the provider's.
+ * @param settings   - The instance's settings, by key.
+ */
+export function isCredentialSet(
+    provider: string,
+    credential: ICredential,
+    configured: boolean,
+    settings: ReadonlyMap<
+        string,
+        Pick<SettingsSettingOutput, 'last_edited' | 'value'>
+    >,
+): boolean {
+    const setting = (c: ICredential) =>
+        settings.get(credentialKey(provider, c.field));
+    if (!credential.sensitive) return !!setting(credential)?.value;
+    if (configured) return true;
+    const othersSet = providerCredentials(provider)
+        .filter((c) => !c.sensitive)
+        .every((c) => !!setting(c)?.value);
+    return !othersSet && !!setting(credential)?.last_edited;
 }
 
 /** Where each provider's credentials are made. */

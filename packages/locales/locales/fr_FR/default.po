@@ -16,85 +16,70 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:47
+#: packages/app/src/layouts/admin-dashboard.tsx:45
 #: packages/app/src/layouts/dashboard.tsx:529
 msgctxt "navigation"
 msgid "Settings"
 msgstr "Paramètres"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:54
+#: packages/app/src/layouts/admin-dashboard.tsx:52
 #: packages/app/src/layouts/dashboard.tsx:536
 msgctxt "navigation-utilities"
 msgid "Preferences"
 msgstr "Préférences"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:67
+#: packages/app/src/layouts/admin-dashboard.tsx:65
 #: packages/app/src/layouts/dashboard.tsx:570
 msgctxt "navigation-settings"
 msgid "Account"
 msgstr "Compte"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:86
+#: packages/app/src/layouts/admin-dashboard.tsx:84
 msgctxt "navigation"
 msgid "Instance"
 msgstr "Instance"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:93
+#: packages/app/src/layouts/admin-dashboard.tsx:91
 msgctxt "navigation-instance"
 msgid "Settings"
 msgstr "Paramètres"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:98
+#: packages/app/src/layouts/admin-dashboard.tsx:96
 msgctxt "navigation-instance"
 msgid "Plans"
 msgstr "Forfaits"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:103
+#: packages/app/src/layouts/admin-dashboard.tsx:101
 msgctxt "navigation-instance"
 msgid "Sign-in"
 msgstr "Connexion"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:106
+#: packages/app/src/layouts/admin-dashboard.tsx:104
 msgctxt "navigation-instance"
 msgid "General"
 msgstr "Général"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:113
+#: packages/app/src/layouts/admin-dashboard.tsx:111
 msgctxt "navigation-instance"
 msgid "Storages"
 msgstr "Stockages"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:118
-msgctxt "navigation-instance"
-msgid "Backup"
-msgstr "Sauvegardes"
-
-#: packages/app/src/layouts/admin-dashboard.tsx:121
+#: packages/app/src/layouts/admin-dashboard.tsx:114
 msgctxt "navigation-instance"
 msgid "Data"
 msgstr "Données"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:128
-msgctxt "navigation-instance"
-msgid "Plugins"
-msgstr "Plugins"
-
-#: packages/app/src/layouts/admin-dashboard.tsx:131
-msgctxt "navigation-instance"
-msgid "Extend"
-msgstr "Extensions"
-
-#: packages/app/src/layouts/admin-dashboard.tsx:138
+#: packages/app/src/layouts/admin-dashboard.tsx:121
 msgctxt "navigation"
 msgid "Tenants"
 msgstr "Annuaire"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:146
+#: packages/app/src/layouts/admin-dashboard.tsx:129
 msgctxt "navigation-instance"
 msgid "Workspaces"
 msgstr "Espaces de travail"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:152
+#: packages/app/src/layouts/admin-dashboard.tsx:135
 msgctxt "navigation-instance"
 msgid "Users"
 msgstr "Utilisateurs"
@@ -415,7 +400,7 @@ msgid "Your workspaces"
 msgstr "Vos espaces de travail"
 
 #: packages/app/src/pages/account/index.tsx:176
-#: packages/app/src/layouts/admin-dashboard.tsx:59
+#: packages/app/src/layouts/admin-dashboard.tsx:57
 #: packages/app/src/layouts/dashboard.tsx:541
 msgctxt "navigation-settings"
 msgid "Security"
@@ -775,7 +760,7 @@ msgstr "Visible par"
 msgid "Instance admins"
 msgstr "Les administrateurs de l’instance"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:85
+#: packages/app/src/pages/admin/sign-in/index.tsx:86
 msgid ""
 "Let members sign in with an account they already have at Google, Apple, "
 "Microsoft, LinkedIn or GitHub."
@@ -783,31 +768,31 @@ msgstr ""
 "Permettez aux membres de se connecter avec un compte qu’ils ont déjà chez "
 "Google, Apple, Microsoft, LinkedIn ou GitHub."
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:88
+#: packages/app/src/pages/admin/sign-in/index.tsx:89
 msgid "Sign-in providers"
 msgstr "Fournisseurs de connexion"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:107
+#: packages/app/src/pages/admin/sign-in/index.tsx:108
 msgid "The sign-in providers could not be loaded."
 msgstr "Les fournisseurs de connexion n’ont pas pu être chargés."
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:192
+#: packages/app/src/pages/admin/sign-in/index.tsx:193
 msgid "Credentials set"
 msgstr "Identifiants configurés"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:196
+#: packages/app/src/pages/admin/sign-in/index.tsx:197
 msgid "No credentials"
 msgstr "Aucun identifiant"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:202
+#: packages/app/src/pages/admin/sign-in/index.tsx:203
 msgid "Offer %s"
 msgstr "Proposer %s"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:226
+#: packages/app/src/pages/admin/sign-in/index.tsx:227
 msgid "Register this redirect URL at the provider."
 msgstr "Enregistrez cette URL de redirection chez le fournisseur."
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:265
+#: packages/app/src/pages/admin/sign-in/index.tsx:267
 msgid ""
 "In the Google Cloud console, create an OAuth client ID of type Web "
 "application, with the redirect URL under Authorized redirect URIs."
@@ -815,11 +800,11 @@ msgstr ""
 "Dans la console Google Cloud, créez un ID client OAuth de type Application "
 "Web, avec l’URL de redirection dans URI de redirection autorisés."
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:268
+#: packages/app/src/pages/admin/sign-in/index.tsx:270
 msgid "Open the Google Cloud console"
 msgstr "Ouvrir la console Google Cloud"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:271
+#: packages/app/src/pages/admin/sign-in/index.tsx:273
 msgid ""
 "In your Apple Developer account, create a Services ID with Sign in with "
 "Apple, with the redirect URL under Return URLs; then a Sign in with Apple "
@@ -832,11 +817,11 @@ msgstr ""
 "est en haut à droite. Apple exige que l’API soit servie en HTTPS sur un "
 "domaine public."
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:274
+#: packages/app/src/pages/admin/sign-in/index.tsx:276
 msgid "Open Apple Developer"
 msgstr "Ouvrir Apple Developer"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:277
+#: packages/app/src/pages/admin/sign-in/index.tsx:279
 msgid ""
 "In the Microsoft Entra admin center, register an app for accounts in any "
 "organizational directory and personal Microsoft accounts, with the redirect "
@@ -848,11 +833,11 @@ msgstr ""
 "personnels, avec l’URL de redirection (plateforme Web). Ajoutez un secret "
 "client, et les revendications facultatives du jeton d’ID email et xms_edov."
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:280
+#: packages/app/src/pages/admin/sign-in/index.tsx:282
 msgid "Open the Microsoft Entra admin center"
 msgstr "Ouvrir le centre d’administration Microsoft Entra"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:283
+#: packages/app/src/pages/admin/sign-in/index.tsx:285
 msgid ""
 "In LinkedIn Developers, create an app, request the product Sign In with "
 "LinkedIn using OpenID Connect, and add the redirect URL under Authorized "
@@ -862,11 +847,11 @@ msgstr ""
 "with LinkedIn using OpenID Connect, et ajoutez l’URL de redirection dans "
 "Authorized redirect URLs."
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:286
+#: packages/app/src/pages/admin/sign-in/index.tsx:288
 msgid "Open LinkedIn Developers"
 msgstr "Ouvrir LinkedIn Developers"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:289
+#: packages/app/src/pages/admin/sign-in/index.tsx:291
 msgid ""
 "In GitHub, under Settings, Developer settings, OAuth Apps, create an OAuth "
 "App with the redirect URL as its authorization callback URL, then generate a "
@@ -876,36 +861,36 @@ msgstr ""
 "App avec l’URL de redirection comme Authorization callback URL, puis générez "
 "un secret client."
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:292
+#: packages/app/src/pages/admin/sign-in/index.tsx:294
 msgid "Open GitHub OAuth Apps"
 msgstr "Ouvrir les OAuth Apps de GitHub"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:363
+#: packages/app/src/pages/admin/sign-in/index.tsx:368
 msgid "Services ID"
 msgstr "Services ID"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:368
+#: packages/app/src/pages/admin/sign-in/index.tsx:373
 msgid "Team ID"
 msgstr "Team ID"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:370
+#: packages/app/src/pages/admin/sign-in/index.tsx:375
 msgid "Key ID"
 msgstr "Key ID"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:372
+#: packages/app/src/pages/admin/sign-in/index.tsx:377
 msgid "Private key (.p8)"
 msgstr "Clé privée (.p8)"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:420
+#: packages/app/src/pages/admin/sign-in/index.tsx:424
 msgid "Saved: type a new one to replace it"
 msgstr "Enregistré : saisissez-en un nouveau pour le remplacer"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:421
+#: packages/app/src/pages/admin/sign-in/index.tsx:425
 #: packages/app/src/pages/admin/settings/inspector.tsx:257
 msgid "Not set"
 msgstr "Non défini"
 
-#: packages/app/src/pages/admin/sign-in/index.tsx:448
+#: packages/app/src/pages/admin/sign-in/index.tsx:452
 msgid "Save the credentials"
 msgstr "Enregistrer les identifiants"
 
@@ -1454,7 +1439,7 @@ msgstr ""
 "l’action est inscrite au journal d’administration."
 
 #: packages/app/src/pages/admin/users/erase-data-dialog.tsx:85
-#: packages/app/src/pages/admin/users/inspector.tsx:1395
+#: packages/app/src/pages/admin/users/inspector.tsx:1396
 msgid "Erase data"
 msgstr "Effacer les données"
 
@@ -1480,7 +1465,7 @@ msgstr ""
 "autres."
 
 #: packages/app/src/pages/admin/users/export-data-dialog.tsx:61
-#: packages/app/src/pages/admin/users/inspector.tsx:1385
+#: packages/app/src/pages/admin/users/inspector.tsx:1386
 msgid "Export data"
 msgstr "Exporter les données"
 
@@ -1565,12 +1550,12 @@ msgstr[0] "%s utilisateur"
 msgstr[1] "%s utilisateurs"
 
 #: packages/app/src/pages/admin/users/index.tsx:492
-#: packages/app/src/pages/admin/users/inspector.tsx:1033
+#: packages/app/src/pages/admin/users/inspector.tsx:1034
 msgid "Active"
 msgstr "Actif"
 
 #: packages/app/src/pages/admin/users/index.tsx:493
-#: packages/app/src/pages/admin/users/inspector.tsx:988
+#: packages/app/src/pages/admin/users/inspector.tsx:989
 msgid "Inactive"
 msgstr "Inactif"
 
@@ -1595,14 +1580,14 @@ msgid "Email address for the new user."
 msgstr "Adresse email du nouvel utilisateur."
 
 #: packages/app/src/pages/admin/users/inspector.tsx:307
-#: packages/app/src/pages/admin/users/inspector.tsx:1065
+#: packages/app/src/pages/admin/users/inspector.tsx:1066
 msgid "Administrators can manage all instance settings and users."
 msgstr ""
 "Les administrateurs peuvent gérer tous les paramètres et utilisateurs de "
 "l’instance."
 
 #: packages/app/src/pages/admin/users/inspector.tsx:310
-#: packages/app/src/pages/admin/users/inspector.tsx:1068
+#: packages/app/src/pages/admin/users/inspector.tsx:1069
 msgid "Administrator"
 msgstr "Administrateur"
 
@@ -1638,39 +1623,39 @@ msgstr "Filtrer les espaces de travail"
 msgid "Filter by name…"
 msgstr "Filtrer par nom…"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:615
+#: packages/app/src/pages/admin/users/inspector.tsx:616
 msgid "Their second factors could not be reset."
 msgstr "Ses seconds facteurs n’ont pas pu être réinitialisés."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:678
+#: packages/app/src/pages/admin/users/inspector.tsx:679
 msgid "Failed to load user."
 msgstr "Impossible de charger l’utilisateur."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:730
+#: packages/app/src/pages/admin/users/inspector.tsx:731
 msgid "Failed to add user to workspace."
 msgstr "Impossible d’ajouter l’utilisateur à l’espace de travail."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:755
+#: packages/app/src/pages/admin/users/inspector.tsx:756
 msgid "Failed to remove user from workspace."
 msgstr "Impossible de retirer l’utilisateur de l’espace de travail."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:772
+#: packages/app/src/pages/admin/users/inspector.tsx:773
 msgid "The archive is being prepared"
 msgstr "L’archive est en préparation"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:777
+#: packages/app/src/pages/admin/users/inspector.tsx:778
 msgid "It will be in your My exports once ready, and you’ll get an email."
 msgstr "Elle sera dans vos exports une fois prête, et vous recevrez un e-mail."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:789
+#: packages/app/src/pages/admin/users/inspector.tsx:790
 msgid "This member’s data was exported less than an hour ago."
 msgstr "Les données de ce membre ont été exportées il y a moins d’une heure."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:798
+#: packages/app/src/pages/admin/users/inspector.tsx:799
 msgid "Failed to export the member’s data."
 msgstr "Impossible d’exporter les données du membre."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:826
+#: packages/app/src/pages/admin/users/inspector.tsx:827
 msgid ""
 "This member is the last admin of the workspace. Make another member an admin "
 "first."
@@ -1678,17 +1663,17 @@ msgstr ""
 "Ce membre est le dernier administrateur de l’espace de travail. Nommez "
 "d’abord un autre membre administrateur."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:835
+#: packages/app/src/pages/admin/users/inspector.tsx:836
 msgid "Failed to erase the member’s data."
 msgstr "Impossible d’effacer les données du membre."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:864
+#: packages/app/src/pages/admin/users/inspector.tsx:865
 msgid "Failed to update workspace admin status."
 msgstr ""
 "Impossible de mettre à jour le statut d’administrateur de l’espace de "
 "travail."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:963
+#: packages/app/src/pages/admin/users/inspector.tsx:964
 msgid ""
 "This is the bot of an integration added to a workspace. Its integration "
 "manages it: it has no password, can’t be an administrator and can’t be "
@@ -1699,12 +1684,12 @@ msgstr ""
 "administrateur ni être désactivé. Retirez l’intégration de son espace de "
 "travail pour le supprimer."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:998
-#: packages/app/src/pages/admin/users/inspector.tsx:1009
+#: packages/app/src/pages/admin/users/inspector.tsx:999
+#: packages/app/src/pages/admin/users/inspector.tsx:1010
 msgid "User created"
 msgstr "Utilisateur créé"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1000
+#: packages/app/src/pages/admin/users/inspector.tsx:1001
 msgid ""
 "The user was created, but could not be added to: %s. Add them from "
 "Workspaces below."
@@ -1712,7 +1697,7 @@ msgstr ""
 "L’utilisateur a été créé, mais n’a pas pu être ajouté à : %s. Ajoutez-le "
 "depuis Espaces de travail ci-dessous."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1011
+#: packages/app/src/pages/admin/users/inspector.tsx:1012
 msgid ""
 "The user was created, but could not be made an administrator. Turn on "
 "Administrator below to try again."
@@ -1720,83 +1705,83 @@ msgstr ""
 "L’utilisateur a été créé, mais n’a pas pu être nommé administrateur. Activez "
 "Administrateur ci-dessous pour réessayer."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1024
+#: packages/app/src/pages/admin/users/inspector.tsx:1025
 msgid "Manage account status, role, and locale."
 msgstr "Gérez le statut du compte, le rôle et les paramètres régionaux."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1030
+#: packages/app/src/pages/admin/users/inspector.tsx:1031
 msgid "Deactivated users cannot sign in, and their sessions end."
 msgstr ""
 "Les utilisateurs désactivés ne peuvent pas se connecter, et leurs sessions "
 "sont fermées."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1054
+#: packages/app/src/pages/admin/users/inspector.tsx:1055
 msgid "You cannot deactivate your own account."
 msgstr "Vous ne pouvez pas désactiver votre propre compte."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1079
+#: packages/app/src/pages/admin/users/inspector.tsx:1080
 msgid "You cannot revoke your own admin privileges."
 msgstr "Vous ne pouvez pas révoquer vos propres privilèges d’administrateur."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1088
+#: packages/app/src/pages/admin/users/inspector.tsx:1089
 msgid "This user will no longer be able to manage instance settings and users."
 msgstr ""
 "Cet utilisateur ne pourra plus gérer les paramètres et utilisateurs de "
 "l’instance."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1091
+#: packages/app/src/pages/admin/users/inspector.tsx:1092
 msgid "This user will be able to manage all instance settings and users."
 msgstr ""
 "Cet utilisateur pourra gérer tous les paramètres et utilisateurs de "
 "l’instance."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1095
+#: packages/app/src/pages/admin/users/inspector.tsx:1096
 msgid "Revoke instance admin privilege?"
 msgstr "Révoquer les privilèges d’administrateur d’instance ?"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1098
+#: packages/app/src/pages/admin/users/inspector.tsx:1099
 msgid "Grant instance admin privilege?"
 msgstr "Accorder les privilèges d’administrateur d’instance ?"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1115
-#: packages/app/src/pages/admin/users/inspector.tsx:1375
+#: packages/app/src/pages/admin/users/inspector.tsx:1116
+#: packages/app/src/pages/admin/users/inspector.tsx:1376
 msgid "Grant admin"
 msgstr "Accorder admin"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1123
+#: packages/app/src/pages/admin/users/inspector.tsx:1124
 msgid "Preferred language for this user."
 msgstr "Langue préférée de cet utilisateur."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1126
+#: packages/app/src/pages/admin/users/inspector.tsx:1127
 msgid "Locale"
 msgstr "Paramètres régionaux"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1137
+#: packages/app/src/pages/admin/users/inspector.tsx:1138
 msgid "Leave empty to keep the current password."
 msgstr "Laissez vide pour conserver le mot de passe actuel."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1155
+#: packages/app/src/pages/admin/users/inspector.tsx:1156
 msgid "Instance"
 msgstr "Instance"
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1157
+#: packages/app/src/pages/admin/users/inspector.tsx:1158
 msgid "In workspace \"%s\""
 msgstr "Dans l’espace de travail « %s »"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1163
+#: packages/app/src/pages/admin/users/inspector.tsx:1164
 msgid "User display name for this scope."
 msgstr "Nom d’affichage de l’utilisateur pour ce contexte."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1167
+#: packages/app/src/pages/admin/users/inspector.tsx:1168
 msgid "Names"
 msgstr "Noms"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1175
+#: packages/app/src/pages/admin/users/inspector.tsx:1176
 msgid "e.g. Mr., Dr."
 msgstr "ex. M., Dr."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1218
+#: packages/app/src/pages/admin/users/inspector.tsx:1219
 msgid ""
 "An authenticator app or a security key the user confirms it is them with "
 "when signing in."
@@ -1804,11 +1789,11 @@ msgstr ""
 "Une application d’authentification ou une clé de sécurité avec laquelle la "
 "personne confirme son identité à la connexion."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1233
+#: packages/app/src/pages/admin/users/inspector.tsx:1234
 msgid "None set up"
 msgstr "Aucun configuré"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1238
+#: packages/app/src/pages/admin/users/inspector.tsx:1239
 msgid ""
 "Their second factors, recovery codes and trusted browsers are removed: they "
 "sign in with their password alone, then add a second factor again. Do it "
@@ -1819,15 +1804,15 @@ msgstr ""
 "à nouveau un second facteur. Ne le faites que pour quelqu’un qui a perdu les "
 "siens, une fois certain que c’est bien elle."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1241
+#: packages/app/src/pages/admin/users/inspector.tsx:1242
 msgid "Reset their second factors?"
 msgstr "Réinitialiser ses seconds facteurs ?"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1249
+#: packages/app/src/pages/admin/users/inspector.tsx:1250
 msgid "Reset second factors"
 msgstr "Réinitialiser les seconds facteurs"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1263
+#: packages/app/src/pages/admin/users/inspector.tsx:1264
 msgid ""
 "Sign out every device, in every workspace and outside any. This session "
 "stays."
@@ -1835,7 +1820,7 @@ msgstr ""
 "Déconnecter tous les appareils, dans tous les espaces de travail et en "
 "dehors. Cette session reste ouverte."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1266
+#: packages/app/src/pages/admin/users/inspector.tsx:1267
 msgid ""
 "Sign out every device, in every workspace and outside any. The user gets a "
 "mail."
@@ -1843,84 +1828,84 @@ msgstr ""
 "Déconnecter tous les appareils, dans tous les espaces de travail et en "
 "dehors. L’utilisateur reçoit un e-mail."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1276
+#: packages/app/src/pages/admin/users/inspector.tsx:1277
 msgid "Your other devices will have to sign in again."
 msgstr "Vos autres appareils devront se reconnecter."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1279
+#: packages/app/src/pages/admin/users/inspector.tsx:1280
 msgid "Every device of this user will have to sign in again."
 msgstr "Tous les appareils de cet utilisateur devront se reconnecter."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1282
+#: packages/app/src/pages/admin/users/inspector.tsx:1283
 msgid "Sign out everywhere?"
 msgstr "Déconnecter partout ?"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1290
+#: packages/app/src/pages/admin/users/inspector.tsx:1291
 msgid "Sign out everywhere"
 msgstr "Déconnecter partout"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1301
+#: packages/app/src/pages/admin/users/inspector.tsx:1302
 msgid "Manage workspace memberships for this user."
 msgstr "Gérez les appartenances aux espaces de travail pour cet utilisateur."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1322
+#: packages/app/src/pages/admin/users/inspector.tsx:1323
 msgid "Not a member of any workspace."
 msgstr "Membre d’aucun espace de travail."
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1353
+#: packages/app/src/pages/admin/users/inspector.tsx:1354
 msgid "This user will no longer be an administrator of \"%s\"."
 msgstr "Cet utilisateur ne sera plus administrateur de « %s »."
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1358
+#: packages/app/src/pages/admin/users/inspector.tsx:1359
 msgid "This user will become an administrator of \"%s\"."
 msgstr "Cet utilisateur deviendra administrateur de « %s »."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1363
+#: packages/app/src/pages/admin/users/inspector.tsx:1364
 msgid "Revoke admin privilege?"
 msgstr "Révoquer les privilèges d’administrateur ?"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1364
+#: packages/app/src/pages/admin/users/inspector.tsx:1365
 msgid "Grant admin privilege?"
 msgstr "Accorder les privilèges d’administrateur ?"
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1402
+#: packages/app/src/pages/admin/users/inspector.tsx:1403
 msgid "This user will lose access to \"%s\"."
 msgstr "Cet utilisateur perdra l’accès à « %s »."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1406
+#: packages/app/src/pages/admin/users/inspector.tsx:1407
 msgid "Remove from workspace?"
 msgstr "Retirer de l’espace de travail ?"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1432
-#: packages/app/src/pages/admin/users/inspector.tsx:1487
+#: packages/app/src/pages/admin/users/inspector.tsx:1433
+#: packages/app/src/pages/admin/users/inspector.tsx:1488
 msgid "Add to workspace"
 msgstr "Ajouter à l’espace de travail"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1438
+#: packages/app/src/pages/admin/users/inspector.tsx:1439
 msgid "Select a workspace..."
 msgstr "Sélectionner un espace de travail…"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1465
+#: packages/app/src/pages/admin/users/inspector.tsx:1466
 msgid "Leave the names empty to use the ones of the instance."
 msgstr "Laissez les noms vides pour reprendre ceux de l’instance."
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1475
+#: packages/app/src/pages/admin/users/inspector.tsx:1476
 msgid "This user will be added as a member of \"%s\"."
 msgstr "Cet utilisateur sera ajouté comme membre de « %s »."
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1480
+#: packages/app/src/pages/admin/users/inspector.tsx:1481
 msgid "Add to workspace?"
 msgstr "Ajouter à l’espace de travail ?"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1538
+#: packages/app/src/pages/admin/users/inspector.tsx:1539
 msgid "Password set"
 msgstr "Mot de passe défini"
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1538
+#: packages/app/src/pages/admin/users/inspector.tsx:1539
 msgid "No password"
 msgstr "Sans mot de passe"
 
@@ -2002,7 +1987,7 @@ msgstr "Gérez les espaces de travail de cette instance."
 #: packages/app/src/pages/admin/workspaces/index.tsx:193
 #: packages/app/src/pages/admin/workspaces/index.tsx:366
 #: packages/app/src/pages/admin/users/inspector.tsx:338
-#: packages/app/src/pages/admin/users/inspector.tsx:1302
+#: packages/app/src/pages/admin/users/inspector.tsx:1303
 msgid "Workspaces"
 msgstr "Espaces de travail"
 
@@ -2121,7 +2106,7 @@ msgid "This slug is already in use."
 msgstr "Ce slug est déjà utilisé."
 
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:363
-#: packages/app/src/pages/admin/users/inspector.tsx:944
+#: packages/app/src/pages/admin/users/inspector.tsx:945
 #: packages/app/src/pages/admin/storages/code-view.tsx:214
 #: packages/app/src/pages/admin/storages/inspector.tsx:211
 #: packages/app/src/pages/admin/plans/inspector.tsx:137
@@ -3575,7 +3560,7 @@ msgstr[1] "Au moins %d caractères."
 
 #: packages/app/src/pages/common/password.tsx:171
 #: packages/app/src/pages/anonymous/login/recover-3.tsx:145
-#: packages/app/src/pages/admin/users/inspector.tsx:1143
+#: packages/app/src/pages/admin/users/inspector.tsx:1144
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
@@ -8926,7 +8911,7 @@ msgstr "Voyez et entendez comment les autres vous perçoivent en appel."
 
 #: packages/app/src/pages/workspace/home/welcome.tsx:148
 #: packages/app/src/pages/common/encryption/setup.tsx:82
-#: packages/app/src/pages/admin/users/inspector.tsx:1233
+#: packages/app/src/pages/admin/users/inspector.tsx:1234
 msgid "Set up"
 msgstr "Configurer"
 
@@ -10002,9 +9987,9 @@ msgstr "Supprimer mes données de cet espace de travail"
 #: packages/app/src/pages/common/exports/index.tsx:260
 #: packages/app/src/pages/common/exports/section.tsx:78
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:216
-#: packages/app/src/pages/admin/users/inspector.tsx:774
+#: packages/app/src/pages/admin/users/inspector.tsx:775
 #: packages/app/src/pages/account/index.tsx:163
-#: packages/app/src/layouts/admin-dashboard.tsx:64
+#: packages/app/src/layouts/admin-dashboard.tsx:62
 #: packages/app/src/layouts/dashboard.tsx:556
 msgctxt "navigation-settings"
 msgid "My exports"
@@ -10017,7 +10002,7 @@ msgstr "Aller sur BusyPeople"
 
 #: packages/app/src/pages/workspace/locked/locked.tsx:127
 #: packages/app/src/pages/account/index.tsx:185
-#: packages/app/src/layouts/admin-dashboard.tsx:73
+#: packages/app/src/layouts/admin-dashboard.tsx:71
 #: packages/app/src/layouts/dashboard.tsx:587
 #: packages/app/src/layouts/log-out-dialog.tsx:46
 msgid "Log out"
@@ -10342,14 +10327,14 @@ msgid "The admin rights could not be changed."
 msgstr "Les droits d’administrateur n’ont pas pu être modifiés."
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:211
-#: packages/app/src/pages/admin/users/inspector.tsx:633
+#: packages/app/src/pages/admin/users/inspector.tsx:634
 msgid "%d session ended."
 msgid_plural "%d sessions ended."
 msgstr[0] "%d session fermée."
 msgstr[1] "%d sessions fermées."
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:220
-#: packages/app/src/pages/admin/users/inspector.tsx:645
+#: packages/app/src/pages/admin/users/inspector.tsx:646
 msgid "Their sessions could not be ended."
 msgstr "Ses sessions n’ont pas pu être fermées."
 
@@ -10491,8 +10476,8 @@ msgid "No members yet."
 msgstr "Aucun membre pour le moment."
 
 #: packages/app/src/pages/workspace/members/members-card.tsx:242
-#: packages/app/src/pages/admin/users/inspector.tsx:1114
-#: packages/app/src/pages/admin/users/inspector.tsx:1374
+#: packages/app/src/pages/admin/users/inspector.tsx:1115
+#: packages/app/src/pages/admin/users/inspector.tsx:1375
 msgid "Revoke admin"
 msgstr "Révoquer admin"
 
@@ -10502,25 +10487,25 @@ msgstr "Retirer le membre ?"
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:34
 #: packages/app/src/pages/admin/users/inspector.tsx:344
-#: packages/app/src/pages/admin/users/inspector.tsx:1180
-#: packages/app/src/pages/admin/users/inspector.tsx:1444
+#: packages/app/src/pages/admin/users/inspector.tsx:1181
+#: packages/app/src/pages/admin/users/inspector.tsx:1445
 msgid "First name"
 msgstr "Prénom"
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:41
 #: packages/app/src/pages/admin/users/inspector.tsx:350
-#: packages/app/src/pages/admin/users/inspector.tsx:1190
-#: packages/app/src/pages/admin/users/inspector.tsx:1451
+#: packages/app/src/pages/admin/users/inspector.tsx:1191
+#: packages/app/src/pages/admin/users/inspector.tsx:1452
 msgid "Last name"
 msgstr "Nom"
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:48
-#: packages/app/src/pages/admin/users/inspector.tsx:1185
+#: packages/app/src/pages/admin/users/inspector.tsx:1186
 msgid "Middle name"
 msgstr "Deuxième prénom"
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:55
-#: packages/app/src/pages/admin/users/inspector.tsx:1173
+#: packages/app/src/pages/admin/users/inspector.tsx:1174
 msgid "Title"
 msgstr "Civilité"
 
@@ -10534,7 +10519,7 @@ msgid "Shown instead of their name when set."
 msgstr "Affiché à la place de son nom s’il est renseigné."
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:66
-#: packages/app/src/pages/admin/users/inspector.tsx:1196
+#: packages/app/src/pages/admin/users/inspector.tsx:1197
 msgid "Nickname"
 msgstr "Surnom"
 
@@ -11203,7 +11188,7 @@ msgstr "Administration du projet"
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:173
 #: packages/app/src/pages/workspace/project-groups/create.tsx:125
 #: packages/app/src/pages/admin/workspaces/form.tsx:65
-#: packages/app/src/pages/admin/users/inspector.tsx:1025
+#: packages/app/src/pages/admin/users/inspector.tsx:1026
 #: packages/app/src/pages/admin/storages/inspector.tsx:295
 msgid "Properties"
 msgstr "Propriétés"
@@ -11280,7 +11265,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/admin.tsx:417
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:232
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:459
-#: packages/app/src/pages/admin/users/inspector.tsx:1211
+#: packages/app/src/pages/admin/users/inspector.tsx:1212
 #: packages/app/src/pages/admin/storages/inspector.tsx:283
 #: packages/app/src/pages/admin/plans/inspector.tsx:221
 msgid "Saving..."
@@ -11349,11 +11334,12 @@ msgstr "Suppression"
 #: packages/app/src/pages/workspace/projects/admin.tsx:552
 msgid ""
 "Deleting the project removes it for everyone, with its tasks, boards, "
-"milestones, sprints, labels and documents. It cannot be undone."
+"milestones, sprints and labels. It cannot be undone. The pages in its folder "
+"go to the trash."
 msgstr ""
 "Supprimer le projet le retire pour tout le monde, avec ses tâches, ses "
-"tableaux, ses jalons, ses sprints, ses étiquettes et ses documents. C’est "
-"irréversible."
+"tableaux, ses jalons, ses sprints et ses étiquettes. C’est irréversible. Les "
+"pages de son dossier vont dans la corbeille."
 
 #: packages/app/src/pages/workspace/projects/admin.tsx:565
 msgid "Delete project"
@@ -12936,7 +12922,7 @@ msgstr "Créée par"
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:191
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:314
 #: packages/app/src/pages/workspace/integrations/deliveries.tsx:138
-#: packages/app/src/pages/admin/users/inspector.tsx:1540
+#: packages/app/src/pages/admin/users/inspector.tsx:1541
 #: packages/app/src/pages/admin/storages/inspector.tsx:457
 #: packages/app/src/pages/admin/plans/inspector.tsx:246
 msgid "Created"
@@ -14224,7 +14210,7 @@ msgstr "Méthodes de connexion"
 
 #: packages/app/src/pages/workspace/settings/index.tsx:295
 #: packages/app/src/pages/workspace/settings/inspector.tsx:278
-#: packages/app/src/pages/admin/sign-in/index.tsx:208
+#: packages/app/src/pages/admin/sign-in/index.tsx:209
 #: packages/app/src/pages/admin/settings/display.ts:24
 #: packages/app/src/pages/admin/settings/setting-value.tsx:97
 msgid "On"
@@ -14232,7 +14218,7 @@ msgstr "Activé"
 
 #: packages/app/src/pages/workspace/settings/index.tsx:295
 #: packages/app/src/pages/workspace/settings/inspector.tsx:278
-#: packages/app/src/pages/admin/sign-in/index.tsx:208
+#: packages/app/src/pages/admin/sign-in/index.tsx:209
 #: packages/app/src/pages/admin/settings/display.ts:24
 #: packages/app/src/pages/admin/settings/setting-value.tsx:97
 msgid "Off"
@@ -14348,8 +14334,8 @@ msgid "This change would lock you out of the workspace."
 msgstr "Ce changement vous empêcherait d’accéder à l’espace de travail."
 
 #: packages/app/src/pages/workspace/settings/inspector.tsx:224
-#: packages/app/src/pages/admin/sign-in/index.tsx:165
-#: packages/app/src/pages/admin/sign-in/index.tsx:400
+#: packages/app/src/pages/admin/sign-in/index.tsx:166
+#: packages/app/src/pages/admin/sign-in/index.tsx:405
 #: packages/app/src/pages/admin/settings/code-view.tsx:160
 #: packages/app/src/pages/admin/settings/inspector.tsx:142
 msgid "An error occurred while saving the setting."
@@ -14439,7 +14425,7 @@ msgid "Default"
 msgstr "Par défaut"
 
 #: packages/app/src/pages/workspace/settings/inspector.tsx:656
-#: packages/app/src/pages/admin/users/inspector.tsx:1548
+#: packages/app/src/pages/admin/users/inspector.tsx:1549
 #: packages/app/src/pages/admin/storages/inspector.tsx:467
 #: packages/app/src/pages/admin/settings/inspector.tsx:344
 #: packages/app/src/pages/admin/plans/inspector.tsx:256
@@ -14840,7 +14826,7 @@ msgstr "Application d’authentification"
 #: packages/ui/src/components/ui/move-under-dialog.tsx:260
 #: packages/ui/src/components/ui/oauth-consent.tsx:339
 #: packages/ui/src/components/ui/picture-cropper.tsx:309
-#: packages/ui/src/components/ui/project-delete-dialog.tsx:116
+#: packages/ui/src/components/ui/project-delete-dialog.tsx:117
 #: packages/ui/src/components/ui/project-move-dialog.tsx:416
 #: packages/ui/src/components/ui/project-statuses-change.tsx:217
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:88
@@ -16287,7 +16273,7 @@ msgstr "Modifier le message"
 #: packages/app/src/pages/common/preferences/identity.tsx:171
 #: packages/app/src/pages/common/preferences/position.tsx:118
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:462
-#: packages/app/src/pages/admin/users/inspector.tsx:1212
+#: packages/app/src/pages/admin/users/inspector.tsx:1213
 #: packages/app/src/pages/admin/storages/inspector.tsx:282
 #: packages/app/src/pages/admin/settings/inspector.tsx:272
 #: packages/app/src/pages/admin/plans/inspector.tsx:220
@@ -16656,7 +16642,7 @@ msgstr "Retirer %s"
 #: packages/app/src/pages/workspace/chats/member-picks.tsx:63
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:104
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:106
-#: packages/app/src/pages/admin/users/inspector.tsx:1398
+#: packages/app/src/pages/admin/users/inspector.tsx:1399
 msgid "Remove"
 msgstr "Retirer"
 
@@ -17304,7 +17290,7 @@ msgstr ""
 #: packages/app/src/pages/admin/settings.tsx:100
 #: packages/app/src/pages/admin/workspaces/index.tsx:556
 #: packages/app/src/pages/admin/users/index.tsx:524
-#: packages/app/src/pages/admin/users/inspector.tsx:676
+#: packages/app/src/pages/admin/users/inspector.tsx:677
 #: packages/app/src/pages/admin/storages/index.tsx:176
 #: packages/app/src/pages/admin/storages/inspector.tsx:395
 #: packages/app/src/pages/admin/plans/index.tsx:130
@@ -18089,7 +18075,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/identity-providers.tsx:646
 #: packages/ui/src/components/ui/identity-providers.tsx:649
-#: packages/app/src/pages/admin/sign-in/index.tsx:223
+#: packages/app/src/pages/admin/sign-in/index.tsx:224
 msgid "Redirect URL"
 msgstr "URL de redirection"
 
@@ -18165,13 +18151,13 @@ msgstr "Automatique"
 
 #: packages/ui/src/components/ui/identity-providers.tsx:764
 #: packages/ui/src/components/ui/identity-providers.tsx:1439
-#: packages/app/src/pages/admin/sign-in/index.tsx:364
+#: packages/app/src/pages/admin/sign-in/index.tsx:369
 msgid "Client ID"
 msgstr "ID client"
 
 #: packages/ui/src/components/ui/identity-providers.tsx:770
 #: packages/ui/src/components/ui/identity-providers.tsx:1454
-#: packages/app/src/pages/admin/sign-in/index.tsx:366
+#: packages/app/src/pages/admin/sign-in/index.tsx:371
 msgid "Client secret"
 msgstr "Secret client"
 
@@ -20181,32 +20167,33 @@ msgstr "Ne pas déranger"
 msgid "Online"
 msgstr "En ligne"
 
-#: packages/ui/src/components/ui/project-delete-dialog.tsx:91
+#: packages/ui/src/components/ui/project-delete-dialog.tsx:92
 msgid "Delete the project %s?"
 msgstr "Supprimer le projet %s ?"
 
-#: packages/ui/src/components/ui/project-delete-dialog.tsx:94
+#: packages/ui/src/components/ui/project-delete-dialog.tsx:95
 msgid ""
-"Its tasks, boards, milestones, sprints, labels and documents are deleted "
-"with it, for everyone. This cannot be undone: to keep them read-only, "
-"archive the project instead."
+"Its tasks, boards, milestones, sprints and labels are deleted with it, for "
+"everyone. This cannot be undone: to keep them read-only, archive the project "
+"instead. The pages in its folder go to the trash, where they can be restored."
 msgstr ""
-"Ses tâches, tableaux, jalons, sprints, étiquettes et documents sont "
+"Ses tâches, ses tableaux, ses jalons, ses sprints et ses étiquettes sont "
 "supprimés avec lui, pour tout le monde. C’est irréversible : pour les garder "
-"en lecture seule, archivez plutôt le projet."
+"en lecture seule, archivez plutôt le projet. Les pages de son dossier vont "
+"dans la corbeille, où elles peuvent être restaurées."
 
 #. %s is the workspace's slug
-#: packages/ui/src/components/ui/project-delete-dialog.tsx:103
+#: packages/ui/src/components/ui/project-delete-dialog.tsx:104
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:258
 #: packages/app/src/pages/admin/workspaces/delete-dialog.tsx:159
 msgid "Type %s to confirm"
 msgstr "Saisissez %s pour confirmer"
 
-#: packages/ui/src/components/ui/project-delete-dialog.tsx:111
+#: packages/ui/src/components/ui/project-delete-dialog.tsx:112
 msgid "The project could not be deleted."
 msgstr "Impossible de supprimer le projet."
 
-#: packages/ui/src/components/ui/project-delete-dialog.tsx:124
+#: packages/ui/src/components/ui/project-delete-dialog.tsx:125
 msgid "Delete the project"
 msgstr "Supprimer le projet"
 
@@ -20215,7 +20202,7 @@ msgstr "Supprimer le projet"
 #: packages/app/src/pages/workspace/members/account.tsx:45
 #: packages/app/src/pages/workspace/chats/details/members-tab.tsx:181
 #: packages/app/src/pages/admin/users/index.tsx:473
-#: packages/app/src/pages/admin/users/inspector.tsx:983
+#: packages/app/src/pages/admin/users/inspector.tsx:984
 msgid "Admin"
 msgstr "Admin"
 
@@ -20608,8 +20595,8 @@ msgstr "Votre mot de passe d’annuaire"
 #: packages/app/src/pages/common/password.tsx:171
 #: packages/app/src/pages/anonymous/login/activate.tsx:142
 #: packages/app/src/pages/anonymous/login/login.tsx:334
-#: packages/app/src/pages/admin/users/inspector.tsx:1141
-#: packages/app/src/pages/admin/users/inspector.tsx:1535
+#: packages/app/src/pages/admin/users/inspector.tsx:1142
+#: packages/app/src/pages/admin/users/inspector.tsx:1536
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -22021,7 +22008,7 @@ msgstr "Les seconds facteurs sont désactivés sur cette instance."
 
 #: packages/ui/src/components/ui/second-factors.tsx:265
 #: packages/ui/src/components/ui/second-factors.tsx:275
-#: packages/app/src/pages/admin/users/inspector.tsx:1221
+#: packages/app/src/pages/admin/users/inspector.tsx:1222
 msgid "Second factors"
 msgstr "Seconds facteurs"
 
@@ -22145,7 +22132,7 @@ msgstr "Appareil inconnu"
 
 #: packages/ui/src/components/ui/sessions-list.tsx:229
 #: packages/app/src/pages/common/security.tsx:105
-#: packages/app/src/pages/admin/users/inspector.tsx:1270
+#: packages/app/src/pages/admin/users/inspector.tsx:1271
 msgid "Sessions"
 msgstr "Sessions"
 
@@ -23020,6 +23007,35 @@ msgstr "En dehors des heures de travail : les appels sont indisponibles."
 #: packages/ui/src/lib/rich-text-files.ts:104
 msgid "The file exceeds the maximum upload size of %s."
 msgstr "Le fichier dépasse la taille maximale d’envoi de %s."
+
+#~ msgctxt "navigation-instance"
+#~ msgid "Backup"
+#~ msgstr "Sauvegardes"
+
+#~ msgctxt "navigation-instance"
+#~ msgid "Plugins"
+#~ msgstr "Plugins"
+
+#~ msgctxt "navigation-instance"
+#~ msgid "Extend"
+#~ msgstr "Extensions"
+
+#~ msgid ""
+#~ "Deleting the project removes it for everyone, with its tasks, boards, "
+#~ "milestones, sprints, labels and documents. It cannot be undone."
+#~ msgstr ""
+#~ "Supprimer le projet le retire pour tout le monde, avec ses tâches, ses "
+#~ "tableaux, ses jalons, ses sprints, ses étiquettes et ses documents. C’est "
+#~ "irréversible."
+
+#~ msgid ""
+#~ "Its tasks, boards, milestones, sprints, labels and documents are deleted "
+#~ "with it, for everyone. This cannot be undone: to keep them read-only, "
+#~ "archive the project instead."
+#~ msgstr ""
+#~ "Ses tâches, tableaux, jalons, sprints, étiquettes et documents sont "
+#~ "supprimés avec lui, pour tout le monde. C’est irréversible : pour les "
+#~ "garder en lecture seule, archivez plutôt le projet."
 
 #~ msgid "%s workspace is on this plan. This can’t be undone."
 #~ msgid_plural "%s workspaces are on this plan. This can’t be undone."

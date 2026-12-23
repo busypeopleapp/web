@@ -45,6 +45,10 @@ export const Deletes: Story = {
     play: async ({ args, canvas }) => {
         const dialog = await openDialog(canvas);
         await expect(dialog).toHaveTextContent('Delete the project Website?');
+        // The server doesn't delete the pages with the rest.
+        await expect(dialog).toHaveTextContent(
+            'The pages in its folder go to the trash',
+        );
         const confirm = screen.getByRole('button', {
             name: 'Delete the project',
         });
