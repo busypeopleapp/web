@@ -550,7 +550,7 @@ const ProjectAdmin = () => {
                         </CardTitle>
                         <CardDescription>
                             {__(
-                                'Deleting the project removes it for everyone, with its tasks, boards, milestones, sprints, labels and documents. It cannot be undone.',
+                                'Deleting the project removes it for everyone, with its tasks, boards, milestones, sprints and labels. It cannot be undone. The pages in its folder go to the trash.',
                             )}
                         </CardDescription>
                     </CardHeader>

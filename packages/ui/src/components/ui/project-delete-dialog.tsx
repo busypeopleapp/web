@@ -33,7 +33,8 @@ interface IProjectDeleteDialogProps {
 
 /**
  * Confirms deleting a project for good: its tasks, boards, milestones,
- * sprints, labels and documents go with it. The project's name is typed
+ * sprints and labels go with it, and the pages in its folder to the
+ * trash. The project's name is typed
  * to confirm (spaces around it ignored). Stays open while deleting; a
  * failure is said here.
  */
@@ -92,7 +93,7 @@ function ProjectDeleteDialog({
                         </AlertDialogTitle>
                         <AlertDialogDescription>
                             {__(
-                                'Its tasks, boards, milestones, sprints, labels and documents are deleted with it, for everyone. This cannot be undone: to keep them read-only, archive the project instead.',
+                                'Its tasks, boards, milestones, sprints and labels are deleted with it, for everyone. This cannot be undone: to keep them read-only, archive the project instead. The pages in its folder go to the trash, where they can be restored.',
                             )}
                         </AlertDialogDescription>
                     </AlertDialogHeader>

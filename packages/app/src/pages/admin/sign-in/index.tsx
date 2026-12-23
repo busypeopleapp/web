@@ -5,6 +5,7 @@ import { useCompactPage } from '@busypeople/app/layouts/use-compact-page';
 import {
     credentialKey,
     type ICredential,
+    isCredentialSet,
     methodKey,
     PROVIDER_CONSOLES,
     providerCredentials,
@@ -243,6 +244,7 @@ function ProviderCard({
                     </div>
                 </div>
                 <CredentialsForm
+                    configured={provider.configured}
                     key={round}
                     provider={id}
                     settings={settings}
@@ -321,6 +323,8 @@ function ProviderSetup({ id }: { id: string }) {
 }
 
 interface ICredentialsFormProps {
+    /** The server has all of the provider's credentials. */
+    configured: boolean;
     onSaved: () => void;
     provider: string;
     settings: ReadonlyMap<string, SettingsSettingOutput>;
@@ -332,6 +336,7 @@ interface ICredentialsFormProps {
  * kept).
  */
 function CredentialsForm({
+    configured,
     onSaved,
     provider,
     settings,
@@ -414,9 +419,8 @@ function CredentialsForm({
         >
             <FormRootError />
             {credentials.map((c) => {
-                const set = !!setting(c)?.value;
                 const placeholder = c.sensitive
-                    ? set
+                    ? isCredentialSet(provider, c, configured, settings)
                         ? __('Saved: type a new one to replace it')
                         : __('Not set')
                     : undefined;

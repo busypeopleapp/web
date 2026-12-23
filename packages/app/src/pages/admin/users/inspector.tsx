@@ -197,9 +197,9 @@ function NewUser({
         resolver: zodResolver(userCreateFormSchema),
     });
     const picked = useWatch({ control: form.control, name: 'workspaces' });
-    // Every workspace, to pick some; narrowed by a filter.
+    // Every workspace in use, to pick some; narrowed by a filter.
     const { items: workspaces } = useAPIQueryAll(
-        (range) => wsApi.workspacesGet(range),
+        (range) => wsApi.workspacesGet(range, undefined, undefined, false),
         [wsApi],
         '@busypeople/app/pages/admin/users/inspector:new-workspaces',
     );
@@ -554,12 +554,13 @@ function ExistingUser({
         Record<string, IMemberNaming>
     >({});
     const nameRefused = useNameRefusal();
+    // Those in use: nobody can be added to a deleted one.
     const {
         error: allWsError,
         items: allWorkspacesList,
         loading: allWsLoading,
     } = useAPIQueryAll(
-        (range) => wsApi.workspacesGet(range),
+        (range) => wsApi.workspacesGet(range, undefined, undefined, false),
         [wsApi],
         '@busypeople/app/pages/admin/users/inspector:workspaces',
     );

@@ -16,8 +16,6 @@ import { LogOutDialog } from '@busypeople/app/layouts/log-out-dialog';
 import { useUpdateNotice } from '@busypeople/app/layouts/use-update-notice';
 
 import {
-    Archive,
-    Blocks,
     Building2,
     CreditCard,
     Database,
@@ -112,23 +110,8 @@ const AdminDashboardLayoutRoute = () => {
                             icon: Database,
                             label: __p('navigation-instance', 'Storages'),
                         },
-                        {
-                            href: '/instance/backup',
-                            icon: Archive,
-                            label: __p('navigation-instance', 'Backup'),
-                        },
                     ],
                     title: __p('navigation-instance', 'Data'),
-                },
-                {
-                    items: [
-                        {
-                            href: '/instance/storage',
-                            icon: Blocks,
-                            label: __p('navigation-instance', 'Plugins'),
-                        },
-                    ],
-                    title: __p('navigation-instance', 'Extend'),
                 },
             ],
         },
