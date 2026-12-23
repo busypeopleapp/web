@@ -24,6 +24,7 @@ import {
     readDeviceCredential,
 } from '@busypeople/lib/e2ee/identity';
 import {
+    changedUsers,
     type IWantedDevice,
     pickKeyPackages,
     planMembership,
@@ -60,7 +61,8 @@ const MEMBERS_PAGE = 100;
 /**
  * How long a member's identity is reused: the chats checked in one pass
  * (often all of them, on load) share a member's identity instead of each
- * asking for it; a device added later is seen on the next pass.
+ * asking for it; a device added later is seen on the next pass. Never what a
+ * device is removed on: read again first.
  */
 const IDENTITY_TTL_MS = 10_000;
 /** The most users the identities route reads at once. */
@@ -262,7 +264,9 @@ export default function PrivateChatsProvider({
         [bump, queueBackup, save],
     );
 
-    // Applies the commits made since the entry's epoch.
+    // Applies the commits made since the entry's epoch. Whose devices they
+    // change is read again: known from before, a device just added would be
+    // removed, and one removed by mistake not added again.
     const catchUp = React.useCallback(
         async (chatId: string, entry: IGroupEntry) => {
             if (!workspaceId) return;
@@ -289,11 +293,22 @@ export default function PrivateChatsProvider({
                     }
                     if (commit.epoch !== groupEpoch(entry.state)) continue;
                     try {
-                        await advance(
-                            chatId,
-                            entry,
-                            await applyCommit(entry.state, commit.commit),
+                        const next = await applyCommit(
+                            entry.state,
+                            commit.commit,
                         );
+                        const changed = changedUsers(
+                            groupMembers(entry.state),
+                            groupMembers(next),
+                        );
+                        if (changed.size) {
+                            for (const id of changed) {
+                                identities.current.delete(id);
+                            }
+                            // Maybe not matching the chat any more.
+                            entry.devices = undefined;
+                        }
+                        await advance(chatId, entry, next);
                     } catch (err) {
                         // Removed from the group, or out of step: wait to be
                         // added again.
@@ -421,10 +436,18 @@ export default function PrivateChatsProvider({
             if (!workspaceId || !deviceId) return false;
             for (let attempt = 0; attempt < COMMIT_TRIES; attempt++) {
                 if (!entry.state) return false;
-                const plan = planMembership(
-                    groupMembers(entry.state),
-                    await wantedDevices(chatId),
-                );
+                const members = groupMembers(entry.state);
+                let plan = planMembership(members, await wantedDevices(chatId));
+                if (plan.remove.length) {
+                    // Maybe devices added since their owner's identity was
+                    // read: nothing is removed without reading it again.
+                    for (const m of members) {
+                        if (plan.remove.includes(m.leaf)) {
+                            identities.current.delete(m.userId);
+                        }
+                    }
+                    plan = planMembership(members, await wantedDevices(chatId));
+                }
                 const claimed = plan.add.length
                     ? (
                           await e2eeAPI.e2eeKeyPackagesClaimPost({

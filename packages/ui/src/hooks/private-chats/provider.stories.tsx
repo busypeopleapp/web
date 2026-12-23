@@ -46,6 +46,8 @@ function createServer(others = 0) {
     const reads = { commits: 0, identities: 0, welcomes: 0 };
     /** Whose identity can't be read: the route fails when asked for it. */
     const failing: { identity: null | string } = { identity: null };
+    /** Devices the identities leave out, as read before they were added. */
+    const unknown = new Set<string>();
     const members = [
         { pending: false, user: ALICE },
         ...Array.from({ length: others }, (_, i) => ({
@@ -148,7 +150,9 @@ function createServer(others = 0) {
                                 ? [
                                       {
                                           ...identity,
-                                          devices: [...identity.devices],
+                                          devices: identity.devices.filter(
+                                              (d) => !unknown.has(d.id),
+                                          ),
                                       },
                                   ]
                                 : [];
@@ -210,10 +214,13 @@ function createServer(others = 0) {
     const Browser = ({
         children,
         lists,
+        name,
         user,
     }: React.PropsWithChildren<{
         /** The chats and their counts, as the list has them now. */
         lists?: Partial<React.ContextType<typeof ChatsContext>>;
+        /** Where it keeps its secrets: another one for another browser. */
+        name?: string;
         user: string;
     }>) => {
         // One for the browser's life: another one reads everything again.
@@ -232,7 +239,7 @@ function createServer(others = 0) {
                     ...apiDefault,
                     chats,
                     e2ee: e2eeAPI,
-                    serverURL: `https://private-story-${user}`,
+                    serverURL: `https://private-story-${name ?? user}`,
                 }}
             >
                 <AuthContext.Provider
@@ -271,8 +278,12 @@ function createServer(others = 0) {
         Browser,
         /** How many commits changed the group. */
         commitCount: () => commits.length,
+        /** The devices of a user, as registered. */
+        devicesOf: (user: string) =>
+            (identities.get(user)?.devices ?? []).map((d) => d.id),
         failing,
         reads,
+        unknown,
         /** The welcomes waiting for a device. */
         welcomeCount: () => welcomes.length,
     };
@@ -281,7 +292,19 @@ function createServer(others = 0) {
 /** Sends the sealed message from one browser to the other. */
 let sealed: { ciphertext: string; epoch: number } | null = null;
 
-function Panel({ label, user }: { label: string; user: string }) {
+function Panel({
+    active = false,
+    epoch = 0,
+    label,
+    user,
+}: {
+    /** An active member of the chat, whoever it is. */
+    active?: boolean;
+    /** The epoch of the chat's group when opened: 0, not founded yet. */
+    epoch?: number;
+    label: string;
+    user: string;
+}) {
     const e2ee = useE2EE();
     const privateChats = usePrivateChats();
     const [read, setRead] = React.useState('');
@@ -298,8 +321,8 @@ function Panel({ label, user }: { label: string; user: string }) {
                     privateChats.watch({
                         created_by: ALICE,
                         id: CHAT,
-                        membership: { pending: user === BOB },
-                        mls_epoch: 0,
+                        membership: { pending: user === BOB && !active },
+                        mls_epoch: epoch,
                         visibility: 'private',
                     } as Chat)
                 }
@@ -630,4 +653,204 @@ export const CatchesUpAfterACut: Story = {
         await expect(reads).toMatchObject({ commits, welcomes });
     },
     render: () => <Away />,
+};
+
+/** Alice's identity, for her second browser (as her first one links it). */
+let linked: { secretKey: Uint8Array; version: number } | null = null;
+
+/** Links Alice's second browser with her first one's identity. */
+function LinkPanel() {
+    const e2ee = useE2EE();
+    return (
+        <button
+            type="button"
+            onClick={() => void e2ee.adopt(linked!, 'Alice 2')}
+        >
+            link
+        </button>
+    );
+}
+
+/** Gives Alice's identity to her second browser. */
+function SharePanel() {
+    const e2ee = useE2EE();
+    return (
+        <button
+            type="button"
+            onClick={() =>
+                void e2ee.getSecrets().then((s) => {
+                    linked = s?.identity ?? null;
+                })
+            }
+        >
+            share
+        </button>
+    );
+}
+
+/** The list and its counts, with the devices digest of the chat. */
+const digestLists = (devices: string) => {
+    const { chats, unread } = readLists();
+    return {
+        chats,
+        unread: new Map([[CHAT, { ...unread.get(CHAT)!, devices }]]),
+    };
+};
+
+/** Alice's two browsers and Bob's, all in the group. */
+function createDevicesStory() {
+    const server = createServer();
+    const Devices = () => {
+        // Alice's first browser, opened again with a button.
+        const [round, setRound] = React.useState(0);
+        const lists = React.useMemo(() => digestLists('two devices'), []);
+        return (
+            <>
+                <button type="button" onClick={() => setRound((r) => r + 1)}>
+                    reload Alice
+                </button>
+                <server.Browser
+                    key={round}
+                    lists={round > 0 ? lists : undefined}
+                    name="devices-a1"
+                    user={ALICE}
+                >
+                    <Panel active label="Alice" user={ALICE} />
+                    <SharePanel />
+                </server.Browser>
+                <server.Browser name="devices-a2" user={ALICE}>
+                    <Panel active epoch={1} label="Alice 2" user={ALICE} />
+                    <LinkPanel />
+                </server.Browser>
+                <server.Browser name="devices-b" user={BOB}>
+                    <Panel active label="Bob" user={BOB} />
+                </server.Browser>
+            </>
+        );
+    };
+
+    /**
+     * Alice and Bob in the group, then Alice's second browser linked and
+     * added by her first one, while Bob's knows her identity from before.
+     */
+    const start = async (canvas: ReturnType<typeof within>) => {
+        const panel = (name: string) =>
+            within(canvas.getByRole('region', { name }));
+        const click = (p: typeof canvas, name: string) =>
+            userEvent.click(p.getByRole('button', { name }));
+        const shows = (name: string, id: string, text: string) =>
+            waitFor(
+                () =>
+                    expect(panel(name).getByTestId(id)).toHaveTextContent(text),
+                TIMEOUT,
+            );
+        const commits = (count: number) =>
+            waitFor(() => expect(server.commitCount()).toBe(count), TIMEOUT);
+        const settle = () => new Promise((resolve) => setTimeout(resolve, 500));
+
+        for (const name of ['Alice', 'Bob']) {
+            await shows(name, 'e2ee', 'none');
+            await click(panel(name), 'set up');
+            await shows(name, 'e2ee', 'ready');
+        }
+        await click(panel('Alice'), 'open chat');
+        await waitFor(() => expect(server.welcomeCount()).toBe(1), TIMEOUT);
+        await click(panel('Bob'), 'open chat');
+        await shows('Bob', 'chat', 'ready');
+        await settle();
+        await commits(1);
+
+        linked = null;
+        await click(canvas, 'share');
+        await waitFor(() => expect(linked).not.toBeNull(), TIMEOUT);
+        await click(canvas, 'link');
+        await shows('Alice 2', 'e2ee', 'ready');
+        await later(async () => {
+            await click(panel('Alice'), 'open chat');
+            await commits(2);
+            await settle();
+        });
+        await click(panel('Alice 2'), 'open chat');
+        await shows('Alice 2', 'chat', 'ready');
+        return { click, commits, panel, settle, shows };
+    };
+    return { Devices, server, start };
+}
+
+/**
+ * Runs something a minute later: the identities read before are too old to
+ * be used. By hand: the interactions recorder reads the clock too, and never
+ * ends with a spy on it.
+ */
+async function later(task: () => Promise<void>) {
+    const clock = Date.now;
+    Date.now = () => clock() + 60_000;
+    try {
+        await task();
+    } finally {
+        Date.now = clock;
+    }
+}
+
+const added = createDevicesStory();
+
+/**
+ * A device is added by another app while Bob's browser still has its
+ * owner's identity from before: his browser doesn't take it out.
+ */
+export const KeepsADeviceJustAdded: Story = {
+    play: async ({ canvas }) => {
+        const { click, commits, panel, settle, shows } =
+            await added.start(canvas);
+        await click(panel('Bob'), 'open chat');
+        await settle();
+        await commits(2);
+        // Still in the group: it reads what Bob sends.
+        sealed = null;
+        await click(panel('Bob'), 'send');
+        await waitFor(() => expect(sealed).not.toBeNull(), TIMEOUT);
+        await click(panel('Alice 2'), 'open chat');
+        await shows('Alice 2', 'chat', 'ready');
+        await click(panel('Alice 2'), 'read');
+        await expect(panel('Alice 2').getByTestId('read')).toHaveTextContent(
+            'hello from Bob',
+        );
+    },
+    render: () => <added.Devices />,
+};
+
+const removed = createDevicesStory();
+
+/**
+ * A device taken out by an app that didn't know it (an older version) gets
+ * back in once another browser of the chat opens, though the chat's devices
+ * are the same as when it last checked them.
+ */
+export const LetsARemovedDeviceBackIn: Story = {
+    play: async ({ canvas }) => {
+        const { click, commits, panel, settle, shows } =
+            await removed.start(canvas);
+        // Alice's browser opens again: the group matches these devices.
+        await click(canvas, 'reload Alice');
+        await shows('Alice', 'chat', 'ready');
+        await settle();
+        await commits(2);
+
+        const [, second] = removed.server.devicesOf(ALICE);
+        removed.server.unknown.add(second);
+        await later(async () => {
+            await click(panel('Bob'), 'open chat');
+            await commits(3);
+            await settle();
+        });
+        removed.server.unknown.clear();
+        await click(panel('Alice 2'), 'open chat');
+        await shows('Alice 2', 'chat', 'waiting');
+
+        await click(canvas, 'reload Alice');
+        await commits(4);
+        await click(panel('Alice 2'), 'open chat');
+        await shows('Alice 2', 'chat', 'ready');
+    },
+    render: () => <removed.Devices />,
 };
