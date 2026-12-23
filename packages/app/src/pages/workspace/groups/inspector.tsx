@@ -222,7 +222,7 @@ export function GroupInspector({
                 </h2>
                 <p className={hint}>
                     {__(
-                        'Groups give access to documents to several members at once, and can be mentioned.',
+                        'Groups give access to documents to several members at once.',
                     )}
                 </p>
             </div>

@@ -8337,12 +8337,9 @@ msgid "The group could not be deleted."
 msgstr "Le groupe n’a pas pu être supprimé."
 
 #: packages/app/src/pages/workspace/groups/inspector.tsx:224
-msgid ""
-"Groups give access to documents to several members at once, and can be "
-"mentioned."
+msgid "Groups give access to documents to several members at once."
 msgstr ""
-"Les groupes donnent accès aux documents à plusieurs membres en une fois, et "
-"peuvent être mentionnés."
+"Les groupes donnent accès aux documents à plusieurs membres en une fois."
 
 #: packages/app/src/pages/workspace/groups/inspector.tsx:247
 msgid "What the group is for. Optional."
@@ -22889,6 +22886,13 @@ msgstr "En dehors des heures de travail : les appels sont indisponibles."
 #: packages/ui/src/lib/rich-text-files.ts:104
 msgid "The file exceeds the maximum upload size of %s."
 msgstr "Le fichier dépasse la taille maximale d’envoi de %s."
+
+#~ msgid ""
+#~ "Groups give access to documents to several members at once, and can be "
+#~ "mentioned."
+#~ msgstr ""
+#~ "Les groupes donnent accès aux documents à plusieurs membres en une fois, "
+#~ "et peuvent être mentionnés."
 
 #~ msgid ""
 #~ "What you missed in this workspace, sent to you by email. Never while "
