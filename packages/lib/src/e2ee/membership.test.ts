@@ -1,6 +1,7 @@
 import { newKeyPackages } from '@busypeople/lib/e2ee/device';
 import { newSigningKeyPair } from '@busypeople/lib/e2ee/identity';
 import {
+    changedUsers,
     pickKeyPackages,
     planMembership,
 } from '@busypeople/lib/e2ee/membership';
@@ -29,6 +30,24 @@ describe('membership plans', () => {
         );
         expect(plan.remove).toEqual([1, 2]);
         expect(plan.add.map((d) => d.deviceId)).toEqual(['d2']);
+    });
+
+    it('tells whose devices changed, whatever their leaves', ({ expect }) => {
+        const [a, b, c] = [1, 2, 3].map(() => newSigningKeyPair().publicKey);
+        const before = [
+            { deviceKey: a, leaf: 0, userId: ALICE },
+            { deviceKey: b, leaf: 1, userId: BOB },
+        ];
+        expect(
+            changedUsers(before, [
+                { deviceKey: b, leaf: 0, userId: BOB },
+                { deviceKey: a, leaf: 3, userId: ALICE },
+            ]).size,
+        ).toBe(0);
+        // One added, then one removed.
+        const added = [...before, { deviceKey: c, leaf: 2, userId: ALICE }];
+        expect([...changedUsers(before, added)]).toEqual([ALICE]);
+        expect([...changedUsers(added, before)]).toEqual([ALICE]);
     });
 
     it('only takes key packages signed by the device', async ({ expect }) => {

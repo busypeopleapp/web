@@ -202,7 +202,10 @@ export async function commitMembers(
     };
 }
 
-/** Applies a commit someone else made; throws if it doesn't fit. */
+/**
+ * Applies a commit someone else made; throws if it doesn't fit, or if it
+ * removes this device: there is no group for it any more.
+ */
 export async function applyCommit(
     state: ClientState,
     commit: string,
@@ -223,6 +226,10 @@ export async function applyCommit(
         cs,
     );
     if (result.kind !== 'newState') throw new Error('not a commit');
+    // The library doesn't throw: it gives a state nothing can be done with.
+    if (result.newState.groupActiveState.kind === 'removedFromGroup') {
+        throw new Error('removed from the group');
+    }
     return result.newState;
 }
 

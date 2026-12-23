@@ -43,6 +43,27 @@ export function planMembership(
     };
 }
 
+/** The users whose devices in the group changed from one state to another. */
+export function changedUsers(
+    before: IGroupMember[],
+    after: IGroupMember[],
+): Set<string> {
+    const missing = (from: IGroupMember[], to: IGroupMember[]) =>
+        from.filter(
+            (a) =>
+                !to.some(
+                    (b) =>
+                        a.userId === b.userId &&
+                        equalBytes(a.deviceKey, b.deviceKey),
+                ),
+        );
+    return new Set(
+        [...missing(before, after), ...missing(after, before)].map(
+            (m) => m.userId,
+        ),
+    );
+}
+
 /**
  * The claimed key packages to use: one per device to add, each signed by
  * that very device (the server could otherwise hand out a package of a

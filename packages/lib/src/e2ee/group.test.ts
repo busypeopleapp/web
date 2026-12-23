@@ -59,8 +59,9 @@ describe('chat groups', () => {
         const joinedBob = await joinFromWelcome(added.welcome!, bob.packages);
         expect(joinedBob.used.encoded).toBe(bob.packages[2].encoded);
         let bobState = joinedBob.state;
-        let phoneState = (await joinFromWelcome(added.welcome!, phone.packages))
-            .state;
+        const phoneState = (
+            await joinFromWelcome(added.welcome!, phone.packages)
+        ).state;
 
         const aliceEpoch = await currentEpoch(alice);
         const bobEpoch = await currentEpoch(bobState);
@@ -118,8 +119,8 @@ describe('chat groups', () => {
             ),
         ).toBe(true);
         expect(groupMembers(alice)).toHaveLength(2);
-        phoneState = await applyCommit(phoneState, removal.commit).catch(
-            () => phoneState,
+        await expect(applyCommit(phoneState, removal.commit)).rejects.toThrow(
+            'removed from the group',
         );
         expect(
             equalBytes(
