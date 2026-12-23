@@ -977,6 +977,7 @@ function StatusNodeComponent({ data, selected }: NodeProps<StatusNode>) {
 }
 
 function TodoNodeComponent({ selected }: NodeProps<TodoNode>) {
+    const { __ } = useI18N();
     return (
         <div
             className={cn(
@@ -997,13 +998,14 @@ function TodoNodeComponent({ selected }: NodeProps<TodoNode>) {
             )}
             data-slot="status-graph-todo"
         >
-            <span className={cn('font-medium')}>{'Todo'}</span>
+            <span className={cn('font-medium')}>{__('Todo')}</span>
             <Handle id="out" position={Position.Right} type="source" />
         </div>
     );
 }
 
 function ArchivedNodeComponent({ selected }: NodeProps<ArchivedNode>) {
+    const { __ } = useI18N();
     return (
         <div
             className={cn(
@@ -1025,7 +1027,7 @@ function ArchivedNodeComponent({ selected }: NodeProps<ArchivedNode>) {
             data-slot="status-graph-archived"
         >
             <Handle id="in" position={Position.Left} type="target" />
-            <span className={cn('font-medium')}>{'Archived/Closed'}</span>
+            <span className={cn('font-medium')}>{__('Archived/Closed')}</span>
         </div>
     );
 }

@@ -1,3 +1,5 @@
+import * as React from 'react';
+
 import {
     Sidebar,
     SidebarContent,
@@ -19,6 +21,8 @@ import {
     SidebarSeparator,
     SidebarTrigger,
 } from '@busypeople/ui/components/sidebar';
+import I18NProvider from '@busypeople/ui/hooks/i18n/provider';
+import useI18N from '@busypeople/ui/hooks/i18n/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -219,6 +223,36 @@ export const ToggleViaTrigger: Story = {
         // Click to expand again
         await userEvent.click(trigger);
         await expect(sidebar).toHaveAttribute('data-state', 'expanded');
+    },
+    render: () => <SidebarDemo />,
+};
+
+/** Turns the interface to French. */
+function InFrench({ children }: React.PropsWithChildren) {
+    const { setLocale } = useI18N();
+    React.useEffect(() => {
+        setLocale('fr_FR');
+    }, [setLocale]);
+    return children;
+}
+
+/** In French, the trigger's name, read by screen readers, is too. */
+export const TriggerInFrench: Story = {
+    decorators: [
+        (Story) => (
+            <I18NProvider>
+                <InFrench>
+                    <Story />
+                </InFrench>
+            </I18NProvider>
+        ),
+    ],
+    play: async ({ canvas }) => {
+        await expect(
+            await canvas.findByRole('button', {
+                name: 'Afficher ou masquer la barre latérale',
+            }),
+        ).toBeInTheDocument();
     },
     render: () => <SidebarDemo />,
 };
