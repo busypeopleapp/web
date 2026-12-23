@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+    type Control,
     Controller,
     type FieldErrors,
     useForm,
@@ -24,6 +25,7 @@ import {
     type GraphNode,
 } from '@busypeople/app/pages/workspace/projects/status-graph-model';
 import type { IStatusesApi } from '@busypeople/app/pages/workspace/projects/statuses-api';
+import { useTellOpenTasks } from '@busypeople/app/pages/workspace/projects/use-tell-open-tasks';
 import { describeError } from '@busypeople/lib/error/describe';
 import { isConflictError } from '@busypeople/lib/error/service.error';
 import { setServiceErrors } from '@busypeople/lib/form/set-service-errors';
@@ -272,9 +274,50 @@ function statusFormError(
     );
 }
 
+/** The switch of a status that completes the tasks reaching it. */
+function CompletesField({
+    control,
+    id,
+}: {
+    control: Control<TaskStatusFormValues>;
+    id: string;
+}) {
+    const { __ } = useI18N();
+    return (
+        <Controller
+            control={control}
+            name="completes"
+            render={({ field }) => (
+                <div className={cn('flex', 'gap-2', 'items-center')}>
+                    <Switch
+                        checked={field.value}
+                        id={id}
+                        onCheckedChange={field.onChange}
+                    />
+                    <Label className={cn('shrink-0')} htmlFor={id}>
+                        {__('Completes the task')}
+                    </Label>
+                    <span
+                        className={cn(
+                            'ml-1',
+                            'text-muted-foreground',
+                            'text-xs',
+                        )}
+                    >
+                        {__(
+                            'A task moved here is completed, and reopened when it leaves.',
+                        )}
+                    </span>
+                </div>
+            )}
+        />
+    );
+}
+
 function StatusRow({ allStatuses, api, onChanged, status }: IStatusRowProps) {
     const { __ } = useI18N();
     const { getLogger } = useLogger();
+    const tellOpenTasks = useTellOpenTasks();
 
     const form = useForm<TaskStatusFormValues>({
         defaultValues: taskStatusFormValues(status),
@@ -297,7 +340,11 @@ function StatusRow({ allStatuses, api, onChanged, status }: IStatusRowProps) {
             return;
         }
         try {
-            await api.update(status.id, toTaskStatusPatchInput(submitted));
+            const res = await api.update(
+                status.id,
+                toTaskStatusPatchInput(submitted),
+            );
+            tellOpenTasks(res.data);
             getLogger(
                 '@busypeople/app/pages/workspace/projects/statuses-card:StatusRow.save',
             ).debug('status updated', {
@@ -418,6 +465,11 @@ function StatusRow({ allStatuses, api, onChanged, status }: IStatusRowProps) {
                             </span>
                         </div>
                     )}
+                />
+
+                <CompletesField
+                    control={form.control}
+                    id={`status-${status.id}-completes`}
                 />
 
                 <div className={cn('flex', 'flex-col', 'gap-1')}>
@@ -632,6 +684,8 @@ function NewStatusForm({ allStatuses, api, onCreated }: INewStatusFormProps) {
                     </div>
                 )}
             />
+
+            <CompletesField control={form.control} id="new-status-completes" />
 
             <div className={cn('flex', 'flex-col', 'gap-1')}>
                 <p

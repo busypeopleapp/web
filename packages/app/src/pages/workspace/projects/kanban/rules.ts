@@ -16,9 +16,11 @@ export const COLUMN_PAGE_SIZE = 20;
 export const TODO_COLUMN = 'todo';
 
 /**
- * Column id of the Completed column: completed tasks of any status, most
- * recently completed first. Completion is a flag, not a status: a completed
- * task keeps its status, and is hidden from the other columns.
+ * Column id of the Completed column: completed tasks, most recently
+ * completed first. Completion is a flag, not a status: a completed task
+ * keeps its status, and is hidden from the other columns, except the column
+ * of a status that completes its tasks (see `completingIds`), which keeps
+ * its own.
  */
 export const COMPLETED_COLUMN = 'completed';
 
@@ -36,6 +38,9 @@ export const CLOSED_COLUMN = 'closed';
  * does not allow.
  */
 export type DropState = 'allowed' | 'forbidden' | 'idle' | 'source';
+
+/** What tells the state of a task: its status, completed, closed. */
+export type TaskState = Pick<Task, 'closed' | 'completed_at' | 'status'>;
 
 /** Data attached to a draggable card. */
 export interface IDragData {
@@ -117,8 +122,38 @@ export function canMove(
 }
 
 /** Column of a task's status: its status id, or TODO_COLUMN. */
-export function statusColumnOf(task: Task): string {
+export function statusColumnOf(task: Pick<Task, 'status'>): string {
     return task.status ?? TODO_COLUMN;
+}
+
+/** Completed, and not closed. */
+export function isCompleted(task: TaskState): boolean {
+    return !!task.completed_at && !task.closed;
+}
+
+/**
+ * The ids of the statuses that complete the tasks reaching them. Their
+ * column keeps its completed tasks, which are not in Completed.
+ */
+export function completingIds(statuses: Status[]): Set<string> {
+    return new Set(statuses.filter((s) => s.completes).map((s) => s.id));
+}
+
+/**
+ * The column of a task: Closed (never on a board), Completed, its status,
+ * or Todo.
+ *
+ * @param completing - The completing statuses that have a column: their
+ *   completed tasks are there. On a board, only the ones it shows; the
+ *   others leave their tasks in Completed.
+ */
+export function boardColumnOf(
+    task: TaskState,
+    completing: ReadonlySet<string>,
+): string {
+    if (task.closed) return CLOSED_COLUMN;
+    const own = statusColumnOf(task);
+    return task.completed_at && !completing.has(own) ? COMPLETED_COLUMN : own;
 }
 
 /**
@@ -141,6 +176,10 @@ export function dropStateOf(
     }
     if (column === dragging.from) {
         return 'source';
+    }
+    // Already completed, in the column of a status that completes.
+    if (column === COMPLETED_COLUMN && isCompleted(dragging.task)) {
+        return 'forbidden';
     }
     return canMove(
         dragging.from,
@@ -213,8 +252,9 @@ export interface IPositionRequest {
  * (never on an index: completed, archived and not yet loaded tasks are not
  * shown), or null when it was dropped at the top.
  *
- * A task dragged out of Completed is reopened, and always gets the target
- * column's status (it may be its own status).
+ * A task dragged out of Completed is reopened, unless the target status
+ * completes its tasks, and always gets the target column's status (it may
+ * be its own status).
  *
  * @param from - Column the task was dragged from.
  * @param to - Column the task was dropped in (not COMPLETED_COLUMN, see
@@ -222,16 +262,18 @@ export interface IPositionRequest {
  * @param target - Tasks of the target column after the drop, including the
  *   moved task at its new place.
  * @param taskId - The moved task.
+ * @param completes - The target status completes its tasks.
  */
 export function buildPositionRequest(
     from: string,
     to: string,
     target: Task[],
     taskId: string,
+    completes = false,
 ): IPositionRequest {
     const index = target.findIndex((t) => t.id === taskId);
     const after = index > 0 ? target[index - 1].id : null;
-    if (from === COMPLETED_COLUMN) {
+    if (from === COMPLETED_COLUMN && !completes) {
         return { after, reopen: true, status: statusOfColumn(to) };
     }
     return from === to ? { after } : { after, status: statusOfColumn(to) };

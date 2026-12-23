@@ -129,6 +129,7 @@ export const taskStatusSchema = z
     .object({
         after_statuses: zStatusesrestStatusBody.shape.after_statuses.unwrap(),
         color: zStatusesrestStatusBody.shape.color.unwrap(),
+        completes: z.boolean(),
         from_todo: z.boolean(),
         name: zStatusesrestStatusBody.shape.name,
     })
@@ -152,6 +153,7 @@ export function taskStatusFormValues(
     return {
         after_statuses: status?.after_statuses ?? [],
         color: status?.color ?? '',
+        completes: status?.completes ?? false,
         from_todo: status?.from_todo ?? true,
         name: status?.name ?? '',
     };
@@ -185,6 +187,7 @@ export function isTaskStatusDirty(
     return (
         values.name !== status.name ||
         values.color !== (status.color ?? '') ||
+        values.completes !== status.completes ||
         values.from_todo !== status.from_todo ||
         !sameSet(values.after_statuses, status.after_statuses)
     );
@@ -197,6 +200,7 @@ export function toTaskStatusPostInput(
     return {
         after_statuses: values.after_statuses,
         color: values.color.trim() || undefined,
+        completes: values.completes,
         from_todo: values.from_todo,
         name: values.name,
     };
@@ -209,6 +213,7 @@ export function toTaskStatusPatchInput(
     return {
         after_statuses: values.after_statuses,
         color: values.color || null,
+        completes: values.completes,
         from_todo: values.from_todo,
         name: values.name,
     };

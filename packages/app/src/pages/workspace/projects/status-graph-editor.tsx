@@ -7,6 +7,7 @@ import React, {
 } from 'react';
 import { useBlocker } from 'react-router';
 
+import { CompletingStatusIcon } from '@busypeople/app/pages/workspace/projects/status-completes';
 import {
     ARCHIVED_NODE_ID,
     type ArchivedNode,
@@ -22,6 +23,7 @@ import {
 import { statusGraphIssues } from '@busypeople/app/pages/workspace/projects/status-graph-schema';
 import type { IStatusGraphIssue } from '@busypeople/app/pages/workspace/projects/status-graph-schema';
 import type { IStatusesApi } from '@busypeople/app/pages/workspace/projects/statuses-api';
+import { useTellOpenTasks } from '@busypeople/app/pages/workspace/projects/use-tell-open-tasks';
 import { describeError } from '@busypeople/lib/error/describe';
 import { isConflictError } from '@busypeople/lib/error/service.error';
 import {
@@ -115,6 +117,7 @@ function StatusGraphEditorInner({
 }: IStatusGraphEditorProps) {
     const { __ } = useI18N();
     const { getLogger } = useLogger();
+    const tellOpenTasks = useTellOpenTasks();
     const store = useStorage();
     const { theme } = useTheme();
     const { fitView, screenToFlowPosition } = useReactFlow();
@@ -246,7 +249,7 @@ function StatusGraphEditorInner({
                     __('New status'),
                 );
                 const newNode: StatusNode = {
-                    data: { color: '', name },
+                    data: { color: '', completes: false, name },
                     id,
                     position,
                     type: 'status',
@@ -528,6 +531,7 @@ function StatusGraphEditorInner({
                 const res = await api.create({
                     after_statuses: [],
                     color: node.data.color.trim() || undefined,
+                    completes: node.data.completes,
                     from_todo: true,
                     name: node.data.name.trim(),
                     visual_editor_x: Math.round(node.position.x),
@@ -557,6 +561,7 @@ function StatusGraphEditorInner({
                     original &&
                     original.name === node.data.name.trim() &&
                     (original.color ?? '') === node.data.color.trim() &&
+                    original.completes === node.data.completes &&
                     original.from_todo === fromTodo &&
                     sameSet(original.after_statuses, afterStatuses) &&
                     originalPos &&
@@ -565,14 +570,16 @@ function StatusGraphEditorInner({
                 ) {
                     continue;
                 }
-                await api.update(realId, {
+                const res = await api.update(realId, {
                     after_statuses: afterStatuses,
                     color: node.data.color.trim() || null,
+                    completes: node.data.completes,
                     from_todo: fromTodo,
                     name: node.data.name.trim(),
                     visual_editor_x: x,
                     visual_editor_y: y,
                 });
+                tellOpenTasks(res.data);
                 updatedCount++;
             }
 
@@ -883,6 +890,32 @@ function Sidebar({ issues, onDelete, onUpdate, selectedNode }: ISidebarProps) {
                                 />
                             )}
                         </Field>
+                        <div className={cn('flex', 'flex-col', 'gap-1')}>
+                            <div
+                                className={cn('flex', 'gap-2', 'items-center')}
+                            >
+                                <Switch
+                                    checked={selectedNode.data.completes}
+                                    id="graph-status-completes"
+                                    onCheckedChange={(completes) =>
+                                        onUpdate({ completes })
+                                    }
+                                />
+                                <Label htmlFor="graph-status-completes">
+                                    {__('Completes the task')}
+                                </Label>
+                            </div>
+                            <p
+                                className={cn(
+                                    'text-muted-foreground',
+                                    'text-xs',
+                                )}
+                            >
+                                {__(
+                                    'A task moved here is completed, and reopened when it leaves.',
+                                )}
+                            </p>
+                        </div>
                         <Button
                             size="sm"
                             variant="destructive"
@@ -971,6 +1004,7 @@ function StatusNodeComponent({ data, selected }: NodeProps<StatusNode>) {
             <span className={cn('truncate')}>
                 {data.name || <span className={cn('italic')}>—</span>}
             </span>
+            {data.completes && <CompletingStatusIcon />}
             <Handle position={Position.Right} type="source" />
         </div>
     );
@@ -1079,6 +1113,9 @@ function computeDirty(
             return true;
         }
         if ((original.color ?? '') !== node.data.color.trim()) {
+            return true;
+        }
+        if (original.completes !== node.data.completes) {
             return true;
         }
         const afterStatuses = edges

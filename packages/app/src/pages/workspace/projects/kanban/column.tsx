@@ -7,6 +7,7 @@ import {
     type Task,
 } from '@busypeople/app/pages/workspace/projects/kanban/rules';
 import type { IColumnLoad } from '@busypeople/app/pages/workspace/projects/kanban/use-columns';
+import { CompletingStatusIcon } from '@busypeople/app/pages/workspace/projects/status-completes';
 import { Button } from '@busypeople/ui/components/button';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import { cn } from '@busypeople/ui/lib/utils';
@@ -46,6 +47,8 @@ interface IKanbanColumnProps {
     color?: string;
     /** Column id: the status id, or TODO_COLUMN. */
     column: string;
+    /** The status completes the tasks that reach it. */
+    completes?: boolean;
     /** How the column reacts to the card being dragged. */
     dropState: DropState;
     /** A status of the project's group, which the project uses. */
@@ -68,7 +71,8 @@ interface IKanbanColumnProps {
 
 /**
  * A board column: the open top-level tasks of one status (or of Todo), in
- * manual order, with "Show more" for long columns.
+ * manual order, with "Show more" for long columns. A status that completes
+ * its tasks is ticked, and shows its completed tasks too.
  *
  * Cards can be dragged to another place in the column, or to another column.
  * While a card is dragged, the column is highlighted when it is a possible
@@ -79,6 +83,7 @@ interface IKanbanColumnProps {
 export const KanbanColumn = ({
     color,
     column,
+    completes = false,
     dropState,
     fromGroup = false,
     load,
@@ -176,6 +181,9 @@ export const KanbanColumn = ({
                     >
                         <title>{__('A status of the group')}</title>
                     </FolderTree>
+                )}
+                {completes && (
+                    <CompletingStatusIcon data-slot="column-completes" />
                 )}
                 <span className={cn('ml-auto', 'text-muted-foreground')}>
                     {load && !load.loading ? count : ''}

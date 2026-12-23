@@ -8,7 +8,7 @@ import {
     TODO_COLUMN,
 } from '@busypeople/app/pages/workspace/projects/kanban/rules';
 import {
-    boardColumnOf,
+    pickedColumnOf,
     statusChoices,
 } from '@busypeople/app/pages/workspace/projects/kanban/task-panel-rules';
 import { useProjectLabels } from '@busypeople/app/pages/workspace/projects/labels/context';
@@ -20,6 +20,7 @@ import { projectPath } from '@busypeople/app/pages/workspace/projects/project-ta
 import { useProjectSprints } from '@busypeople/app/pages/workspace/projects/sprints/context';
 import { useSprintLabels } from '@busypeople/app/pages/workspace/projects/sprints/labels';
 import { SprintSelect } from '@busypeople/app/pages/workspace/projects/sprints/select';
+import { CompletingStatusIcon } from '@busypeople/app/pages/workspace/projects/status-completes';
 import type { TaskEdits } from '@busypeople/app/pages/workspace/projects/tasks/use-task-edits';
 import { DateTime } from '@busypeople/lib/time/types';
 import type { ProjectsTaskOutput } from '@busypeople/server/client/api';
@@ -139,6 +140,9 @@ export function TaskProperties({
     // A status of the project's group, which the project uses.
     const fromGroup = (column: string) =>
         statuses.find((s) => s.id === column)?.scope === 'group';
+    // A status that completes the tasks reaching it.
+    const completes = (column: string) =>
+        !!statuses.find((s) => s.id === column)?.completes;
     const milestoneName = (id: null | string | undefined) =>
         milestones.find((m) => m.id === id)?.name ?? __('No milestone');
     const sprintName = (sprint: null | number | undefined) =>
@@ -149,7 +153,7 @@ export function TaskProperties({
             <Property label={__('Status')}>
                 <Select
                     disabled={!canEdit || saving}
-                    value={boardColumnOf(task)}
+                    value={pickedColumnOf(task, statuses)}
                     onValueChange={(to) => void edits.saveStatus(to)}
                 >
                     <SelectTrigger
@@ -194,6 +198,7 @@ export function TaskProperties({
                                             role="img"
                                         />
                                     )}
+                                    {completes(c) && <CompletingStatusIcon />}
                                 </span>
                             </SelectItem>
                         ))}

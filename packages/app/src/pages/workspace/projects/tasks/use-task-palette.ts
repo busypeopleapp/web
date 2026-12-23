@@ -7,11 +7,10 @@ import {
     CLOSED_COLUMN,
     COMPLETED_COLUMN,
     type Status,
-    statusColumnOf,
     TODO_COLUMN,
 } from '@busypeople/app/pages/workspace/projects/kanban/rules';
 import {
-    boardColumnOf,
+    pickedColumnOf,
     statusChoices,
 } from '@busypeople/app/pages/workspace/projects/kanban/task-panel-rules';
 import {
@@ -94,7 +93,7 @@ export function useTaskPalette({
     if (task) {
         const completed = !!task.completed_at;
         const archived = !!task.archived_at;
-        const current = boardColumnOf(task);
+        const current = pickedColumnOf(task, statuses);
         const statusName = (column: string) =>
             column === TODO_COLUMN
                 ? __('Todo')
@@ -219,11 +218,9 @@ export function useTaskPalette({
                       id: 'complete',
                       label: completed ? __('Reopen') : __('Complete'),
                       run: () =>
-                          void edits.saveStatus(
-                              completed
-                                  ? statusColumnOf(task)
-                                  : COMPLETED_COLUMN,
-                          ),
+                          void (completed
+                              ? edits.reopen()
+                              : edits.saveStatus(COMPLETED_COLUMN)),
                   },
                   // Closing: done without being completed; a closed task
                   // is reopened by the action above.

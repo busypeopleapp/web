@@ -5,6 +5,7 @@ import { useProjectMilestones } from '@busypeople/app/pages/workspace/projects/m
 import { useCurrentProject } from '@busypeople/app/pages/workspace/projects/project-context';
 import { taskPath } from '@busypeople/app/pages/workspace/projects/project-tab';
 import { useSprintLabels } from '@busypeople/app/pages/workspace/projects/sprints/labels';
+import { CompletingStatusIcon } from '@busypeople/app/pages/workspace/projects/status-completes';
 import { CommentCount } from '@busypeople/app/pages/workspace/projects/tasks/comment-count';
 import type {
     ColumnVisibility,
@@ -493,6 +494,7 @@ const StatusPill = ({ done, onPick, status, statuses }: IStatusPillProps) => {
                             }}
                         />
                         {s.name}
+                        {s.completes && <CompletingStatusIcon />}
                     </DropdownMenuItem>
                 ))}
             </DropdownMenuContent>

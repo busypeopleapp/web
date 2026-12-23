@@ -39,7 +39,8 @@ interface IKanbanViewProps {
 
 /**
  * A kanban board of the project: a Todo column for tasks without a status,
- * one column per active status, then a Completed column. Used by the
+ * one column per active status, then a Completed column (without the tasks
+ * completed by the status of a column, which stay there). Used by the
  * general board and by custom boards, which only differ by their columns
  * and filters.
  *
@@ -87,6 +88,7 @@ export const KanbanView = ({
         ...shown.map((s) => ({
             color: s.color,
             column: s.id,
+            completes: s.completes,
             fromGroup: s.scope === 'group',
             name: s.name,
         })),

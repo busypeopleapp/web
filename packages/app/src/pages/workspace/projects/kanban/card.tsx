@@ -24,7 +24,13 @@ import { cn } from '@busypeople/ui/lib/utils';
 
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { CalendarClock, Flag, IterationCw, SquareCheck } from 'lucide-react';
+import {
+    CalendarClock,
+    CircleCheck,
+    Flag,
+    IterationCw,
+    SquareCheck,
+} from 'lucide-react';
 
 const cardClasses = [
     'bg-card',
@@ -53,7 +59,7 @@ interface IKanbanCardBodyProps {
     workspaceId: string;
 }
 
-// What a card shows, GitLab-style: the name, its labels (the first three,
+// What a card shows, GitLab-style: the name (ticked once completed), its labels (the first three,
 // the rest behind "+n"), then the milestone and the sprint badges (when the
 // project uses them), then a footer with the task number,
 // the due date (red when overdue, unless the task is completed or
@@ -78,13 +84,36 @@ const KanbanCardBody = ({
     // late once over.
     const overdue =
         !task.completed_at && !task.archived_at && isPastDue(task.due_date);
+    // Ticked: a status that completes shows its completed tasks beside the
+    // open ones.
+    const completed = !!task.completed_at;
     const subTasks = task.sub_tasks_count ?? 0;
     const { enabled: sprintsEnabled } = useProjectSprints();
     const sprint = sprintsEnabled ? task.sprint : undefined;
 
     return (
         <>
-            <span className={cn('font-medium', 'leading-snug')}>
+            <span
+                className={cn(
+                    'font-medium',
+                    'leading-snug',
+
+                    completed && 'text-muted-foreground',
+                )}
+            >
+                {completed && (
+                    <CircleCheck
+                        aria-label={__('Completed')}
+                        className={cn(
+                            'align-text-bottom',
+                            'inline',
+                            'mr-1.5',
+                            'size-4',
+                        )}
+                        data-slot="kanban-card-completed"
+                        role="img"
+                    />
+                )}
                 {task.name}
             </span>
             {/* The "more" toggle stops its events, so it neither opens the

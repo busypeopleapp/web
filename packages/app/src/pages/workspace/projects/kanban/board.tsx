@@ -9,22 +9,22 @@ import {
 } from '@busypeople/app/pages/workspace/projects/kanban/drag';
 import {
     acceptsDrop,
+    boardColumnOf,
     buildPositionRequest,
-    canMove,
     columnOf,
     COMPLETED_COLUMN,
+    completingIds,
     type ColumnTasks,
     dropStateOf,
     type IBoardFilters,
     type IDragData,
+    isCompleted,
     moveTask,
     orderStatuses,
     type Status,
-    statusColumnOf,
     type Task,
 } from '@busypeople/app/pages/workspace/projects/kanban/rules';
 import { TaskPanel } from '@busypeople/app/pages/workspace/projects/kanban/task-panel';
-import { boardColumnOf } from '@busypeople/app/pages/workspace/projects/kanban/task-panel-rules';
 import { useColumns } from '@busypeople/app/pages/workspace/projects/kanban/use-columns';
 import { useFillHeight } from '@busypeople/app/pages/workspace/projects/kanban/use-fill-height';
 import { useCurrentProject } from '@busypeople/app/pages/workspace/projects/project-context';
@@ -71,6 +71,8 @@ export interface IBoardColumn {
     color?: string;
     /** Column id: the status id, or TODO_COLUMN. */
     column: string;
+    /** The status completes the tasks that reach it. */
+    completes?: boolean;
     /** A status of the project's group, which the project uses. */
     fromGroup?: boolean;
     name: string;
@@ -97,7 +99,8 @@ interface IKanbanBoardProps {
  *   where it will land.
  * - On drop, the board keeps the new place and sends
  *   `PUT /projects/{id}/tasks/{task_id}/position` (see `buildPositionRequest`),
- *   which also reopens a task dragged out of Completed. A drop in Completed
+ *   which also reopens a task dragged out of Completed, and completes or
+ *   reopens it with a status that completes its tasks. A drop in Completed
  *   sends `PUT /projects/{id}/tasks/{task_id}/completed` instead, and puts
  *   the card on top.
  *   A failure rolls back; a 422 (the column changed meanwhile) reloads the
@@ -118,12 +121,18 @@ export const KanbanBoard = ({
         useAskCompleteParent();
 
     const columnIds = columns.map((c) => c.column);
+    // The columns that keep their completed tasks.
+    const completing = completingIds(
+        columnIds.flatMap((id) => statusById.get(id) ?? []),
+    );
     const { loads, reload, setTasks, showMore, tasks } = useColumns(
         projectsApi,
         workspaceId,
         projectId,
         columnIds,
         filters,
+        completing,
+        [...statusById.keys()],
     );
     const scrollerRef = useRef<HTMLDivElement>(null);
     const boardHeight = useFillHeight(scrollerRef);
@@ -151,7 +160,7 @@ export const KanbanBoard = ({
     const onTaskChanged = (updated: Task) => {
         const current = tasksRef.current;
         const from = columnOf(current, updated.id);
-        const to = boardColumnOf(updated);
+        const to = boardColumnOf(updated, completing);
         const old = from
             ? current[from].find((t) => t.id === updated.id)
             : undefined;
@@ -336,7 +345,7 @@ export const KanbanBoard = ({
         }
         if (
             to !== drag.from &&
-            !canMove(drag.from, to, statusById, statusColumnOf(drag.task))
+            !acceptsDrop(dropStateOf(to, drag, statusById))
         ) {
             setTasks(before);
             return;
@@ -360,17 +369,31 @@ export const KanbanBoard = ({
 
         setTasks(after);
         setMovingTaskId(taskId);
+        // Completed with its subtasks, before the move itself.
+        let completedFirst = false;
         try {
-            // Into Completed with open subtasks: "Only #120" or "Complete
-            // all 3", asked first. Closed without an answer, the card goes
-            // back.
+            // Completed by the drop, with open subtasks: "Only #120" or
+            // "Complete all 3", asked first. Closed without an answer, the
+            // card goes back.
+            const completes = completing.has(to);
             const withSubTasks =
-                to === COMPLETED_COLUMN
+                to === COMPLETED_COLUMN ||
+                (completes && to !== drag.from && !isCompleted(drag.task))
                     ? await askCompleteParent(drag.task)
                     : false;
             if (withSubTasks === null) {
                 setTasks(before);
                 return;
+            }
+            // A status completes the task alone: its subtasks first.
+            if (withSubTasks && to !== COMPLETED_COLUMN) {
+                await projectsApi.projectsIdTasksTaskIdCompletedPut(
+                    workspaceId,
+                    projectId,
+                    taskId,
+                    { completed: true, with_sub_tasks: true },
+                );
+                completedFirst = true;
             }
             const res =
                 to === COMPLETED_COLUMN
@@ -391,6 +414,7 @@ export const KanbanBoard = ({
                               to,
                               after[to],
                               taskId,
+                              completes,
                           ),
                       );
             // Keep the task as the server returns it (new status, position,
@@ -402,6 +426,12 @@ export const KanbanBoard = ({
                     t.id === taskId ? res.data : t,
                 ),
             }));
+            // Not where the server says it is (an open task of a status that
+            // completes, dropped in Completed, stays in its column).
+            const shown = boardColumnOf(res.data, completing);
+            if (shown !== to) {
+                reload([to, shown].filter((c) => columnIds.includes(c)));
+            }
             getLogger(
                 '@busypeople/app/pages/workspace/projects/kanban/board:onDragEnd',
             ).debug('task card moved', {
@@ -435,6 +465,7 @@ export const KanbanBoard = ({
                     to,
                 });
                 setMoveError(true);
+                if (completedFirst) reload([drag.from, to]);
             }
         } finally {
             setMovingTaskId(null);
@@ -502,6 +533,7 @@ export const KanbanBoard = ({
                             <KanbanColumn
                                 color={c.color}
                                 column={c.column}
+                                completes={c.completes}
                                 dropState={dropStateOf(
                                     c.column,
                                     dragging,

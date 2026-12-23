@@ -31398,6 +31398,16 @@ components:
                     format: double
                     description: Y coordinate of the status node in the visual editor; absent when unset
                     nullable: true
+                completes:
+                    type: boolean
+                    description: True when a task reaching this status is completed, and reopened when it leaves it for one that does not complete
+                open_tasks:
+                    type: integer
+                    maximum: 9223372036854776000
+                    minimum: -9223372036854776000
+                    format: int64
+                    description: 'Only in the answer to a PATCH that turned completes on: how many tasks in this status are open, and stay so (in every project using it, for a group''s)'
+                    nullable: true
                 created_at:
                     type: string
                     format: date-time
@@ -31410,6 +31420,7 @@ components:
                 - name
                 - from_todo
                 - after_statuses
+                - completes
                 - created_at
                 - updated_at
         statusesrestTaskStatusesOutput:
@@ -31452,6 +31463,9 @@ components:
                     format: double
                     description: Optional Y coordinate of the status node in the visual editor
                     nullable: true
+                completes:
+                    type: boolean
+                    description: True to complete the tasks that reach this status, and reopen those that leave it for one that does not complete
             required:
                 - name
         statusesrestStatusPatchBody:
@@ -31487,6 +31501,10 @@ components:
                     type: number
                     format: double
                     description: New Y coordinate of the status node in the visual editor
+                    nullable: true
+                completes:
+                    type: boolean
+                    description: 'Whether the status completes the tasks that reach it. The tasks already in it stay as they are: turning it on returns how many are open (open_tasks)'
                     nullable: true
         projectgroupsPatchIDInput:
             type: object
@@ -32928,7 +32946,7 @@ components:
                 status:
                     type: string
                     format: uuid
-                    description: Optional status id (must belong to the same project)
+                    description: Optional status id (must belong to the same project); one that completes tasks completes the new task
                     nullable: true
                 due_date:
                     type: string
@@ -32996,7 +33014,7 @@ components:
                 status:
                     type: string
                     format: uuid
-                    description: Target status; null moves the task to the todo column; omit to keep its status
+                    description: Target status; null moves the task to the todo column; omit to keep its status. A status that completes tasks completes it; leaving one for a status that does not reopens it
                     nullable: true
                 after:
                     type: string
@@ -33005,7 +33023,7 @@ components:
                     nullable: true
                 reopen:
                     type: boolean
-                    description: Also reopen the task if it is completed (same transaction, same events as PUT .../completed with false)
+                    description: 'Also reopen the task if it is completed (same transaction, same events as PUT .../completed with false); a target status that completes tasks wins: the task ends up completed'
         projectsTaskThreadOutput:
             type: object
             properties:
@@ -33134,7 +33152,7 @@ components:
                 status:
                     type: string
                     format: uuid
-                    description: New status; null puts the task back to todo
+                    description: New status; null puts the task back to todo. A status that completes tasks completes it; leaving one for a status that does not reopens it
                     nullable: true
                 milestone:
                     type: string

@@ -5,7 +5,6 @@ import { useOpenTopic } from '@busypeople/app/pages/workspace/chats/use-open-top
 import {
     CLOSED_COLUMN,
     type Status,
-    statusColumnOf,
 } from '@busypeople/app/pages/workspace/projects/kanban/rules';
 import { useSubTasks } from '@busypeople/app/pages/workspace/projects/kanban/use-sub-tasks';
 import { useCurrentProject } from '@busypeople/app/pages/workspace/projects/project-context';
@@ -161,6 +160,7 @@ export const TaskPanel = ({
         // The parent is another card: the board updates it.
         onParentCompleted: onTaskChanged,
         projectId,
+        statuses,
         task,
         workspaceId,
     });
@@ -382,11 +382,9 @@ export const TaskPanel = ({
                                     size="sm"
                                     variant="outline"
                                     onClick={() =>
-                                        void edits.saveStatus(
-                                            task.closed
-                                                ? statusColumnOf(task)
-                                                : CLOSED_COLUMN,
-                                        )
+                                        void (task.closed
+                                            ? edits.reopen()
+                                            : edits.saveStatus(CLOSED_COLUMN))
                                     }
                                 >
                                     {task.closed ? (

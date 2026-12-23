@@ -1,10 +1,13 @@
 import {
+    boardColumnOf,
     boardStatuses,
     buildPositionRequest,
     canMove,
+    CLOSED_COLUMN,
     COMPLETED_COLUMN,
     type ColumnTasks,
     columnOf,
+    completingIds,
     dropStateOf,
     filtersKey,
     moveTask,
@@ -22,8 +25,10 @@ const status = (
     id: string,
     fromTodo: boolean,
     afterStatuses: string[] = [],
+    completes = false,
 ): Status => ({
     after_statuses: afterStatuses,
+    completes,
     created_at: '2026-01-01T00:00:00Z',
     from_todo: fromTodo,
     id,
@@ -328,5 +333,55 @@ describe('Completed column', () => {
         expect(
             buildPositionRequest(COMPLETED_COLUMN, TODO_COLUMN, target, 'a'),
         ).toEqual({ after: null, reopen: true, status: null });
+    });
+});
+
+describe('statuses that complete', () => {
+    const doing = status('doing', true);
+    const done = status('done', false, ['doing'], true);
+    const byId = new Map([doing, done].map((s) => [s.id, s]));
+    const completing = completingIds([doing, done]);
+    const at = '2026-02-01T00:00:00Z';
+    const completed = (statusId: string): Task => ({
+        ...task('t'),
+        completed_at: at,
+        status: statusId,
+    });
+
+    it('keep their completed tasks in their column', () => {
+        expect([...completing]).toEqual(['done']);
+        expect(boardColumnOf(completed('done'), completing)).toBe('done');
+        expect(boardColumnOf(completed('doing'), completing)).toBe(
+            COMPLETED_COLUMN,
+        );
+        expect(
+            boardColumnOf({ ...completed('done'), closed: true }, completing),
+        ).toBe(CLOSED_COLUMN);
+    });
+
+    it('leave them in Completed when not on the board', () => {
+        expect(boardColumnOf(completed('done'), new Set())).toBe(
+            COMPLETED_COLUMN,
+        );
+    });
+
+    it('refuse Completed to a task they completed, not to an open one', () => {
+        const drag = { from: 'done', task: completed('done') };
+        expect(dropStateOf(COMPLETED_COLUMN, drag, byId)).toBe('forbidden');
+        expect(dropStateOf(TODO_COLUMN, drag, byId)).toBe('allowed');
+        expect(
+            dropStateOf(
+                COMPLETED_COLUMN,
+                { from: 'done', task: { ...task('t'), status: 'done' } },
+                byId,
+            ),
+        ).toBe('allowed');
+    });
+
+    it('do not reopen a task dragged from Completed', () => {
+        const target = [{ id: 't' }] as Task[];
+        expect(
+            buildPositionRequest(COMPLETED_COLUMN, 'done', target, 't', true),
+        ).toEqual({ after: null, status: 'done' });
     });
 });
