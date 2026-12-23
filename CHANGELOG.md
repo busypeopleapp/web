@@ -60,6 +60,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 
 #### lib
+- keep a device just added by another app in its private chats (#52) ([739b52d](https://github.com/busypeopleapp/web/commit/739b52d6a21e2ec0f4836f5b56a01dde239c234a))
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 - show due dates on their own day in every time zone (#45) ([2083e6c](https://github.com/busypeopleapp/web/commit/2083e6c9698af67e4c6dfcb400f36365c98c595f))
 - show the booking conflict message, next to Save (#44) ([a9d1ecc](https://github.com/busypeopleapp/web/commit/a9d1ecccebec729f4a099b84b24edd2533c051c1))
@@ -77,6 +78,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- keep a device just added by another app in its private chats (#52) ([739b52d](https://github.com/busypeopleapp/web/commit/739b52d6a21e2ec0f4836f5b56a01dde239c234a))
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 - keep members' devices in a private chat when identities can't be read (#48) ([892a65c](https://github.com/busypeopleapp/web/commit/892a65cac267e4870f3e4ae15974b7714ffd2e61))
 - show quoted messages as they read in the chat (#47) ([06e7eae](https://github.com/busypeopleapp/web/commit/06e7eaee36a588ae7a067f7a779b7459265e4abc))
