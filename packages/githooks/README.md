@@ -112,7 +112,8 @@ of its package only: no tsconfig `paths` or Vite alias helps there.
   license file.
 - **`pnpm licenses:save`** (run by `pnpm build`) writes
   `apps/web/dist/THIRD_PARTY_LICENSES.md` with each package's license, source
-  and license or `NOTICE` files.
+  and license or `NOTICE` files, and those of the data copied in the sources
+  (`BUNDLED_DATA`: add an entry, with its license file, for any new one).
 
 A package's `devDependencies` are not shipped: keep test and build tools out
 of `dependencies`, or they are checked and listed as shipped code.

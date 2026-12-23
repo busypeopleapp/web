@@ -17,6 +17,7 @@ import {
     unwrapBackupKey,
     wrapBackupKey,
 } from '@busypeople/lib/e2ee/backup';
+import { isCommonPassword } from '@busypeople/lib/e2ee/common-passwords/check';
 import type { IEpoch } from '@busypeople/lib/e2ee/group';
 import type { SecretsStore } from '@busypeople/lib/e2ee/secrets';
 import { describeError } from '@busypeople/lib/error/describe';
@@ -65,7 +66,7 @@ function status404(err: unknown): boolean {
  * it holds the backup key.
  */
 export default function BackupProvider({ children }: React.PropsWithChildren) {
-    const { e2ee: api, serverURL, validations } = useAPI();
+    const { e2ee: api, serverURL } = useAPI();
     const { user } = useAuth();
     const { adopt, deviceId, getSecrets, status: e2ee } = useE2EE();
     const { chats } = useChats();
@@ -288,27 +289,27 @@ export default function BackupProvider({ children }: React.PropsWithChildren) {
         queued.current.add(chatId);
     }, []);
 
+    // Checked here only: the server keeps the backup key wrapped with this
+    // password, and could open the backup if it ever saw it.
     const checkPassword = React.useCallback(
         async (password: string) => {
             const policy = (await api.e2eeBackupPolicyGet()).data;
-            if (passwordEntropyBits(password) < policy.min_entropy_bits) {
+            if (
+                !password ||
+                passwordEntropyBits(password) < policy.min_entropy_bits
+            ) {
                 return __(
                     'Too weak for a master password: make it longer, or mix in capitals, digits and symbols.',
                 );
             }
-            // Common passwords, and the login rules, as the server checks.
-            const checked = (
-                await validations.validationsPasswordPost({ password })
-            ).data;
-            if (!checked.valid) {
-                return (
-                    checked.messages?.join(', ') ??
-                    __('This password can not be used.')
+            if (await isCommonPassword(password)) {
+                return __(
+                    'Too common for a master password: choose one that is harder to guess.',
                 );
             }
             return null;
         },
-        [__, api, validations],
+        [__, api],
     );
 
     // Opens the backup's key with the master password or the recovery key.

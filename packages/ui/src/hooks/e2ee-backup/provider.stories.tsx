@@ -20,6 +20,9 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 const ME = '01900000-0000-7000-8000-0000000000a1';
 const PASSWORD = 'Correct-Horse-Battery-Staple-42!';
+const CHANGED = 'Another-Horse-Battery-Staple-43!';
+/** Strong enough for the policy (75 bits), but a common one. */
+const COMMON = 'MailCreated5240';
 
 const notFound = () => Promise.reject({ response: { status: 404 } });
 
@@ -29,11 +32,22 @@ function createServer() {
     let backup: E2eeBackupOutput | null = null;
     const chunks: { chunk: string; id: string; version: number }[] = [];
     let restored = 0;
+    /** What the browsers sent, every argument of every call. */
+    const sent: string[] = [];
+    const recorded = <T extends object>(name: string, api: object) =>
+        new Proxy(api as Record<string, (...args: unknown[]) => unknown>, {
+            get:
+                (target, route: string) =>
+                (...args: unknown[]) => {
+                    sent.push(`${name}.${route} ${JSON.stringify(args)}`);
+                    return target[route]?.(...args) ?? notFound();
+                },
+        }) as unknown as T;
     let next = 0;
     const uuid = () =>
         `01900000-0000-7000-8000-${String(++next).padStart(12, '0')}`;
 
-    const e2ee = {
+    const e2ee = recorded<E2eeApi>('e2ee', {
         e2eeBackupChunksGet: () =>
             Promise.resolve({
                 data: {
@@ -53,6 +67,13 @@ function createServer() {
         },
         e2eeBackupGet: () =>
             backup ? Promise.resolve({ data: { ...backup } }) : notFound(),
+        e2eeBackupPatch: (input: {
+            password_params: string;
+            password_wrap: string;
+        }) => {
+            backup = { ...backup!, ...input };
+            return Promise.resolve({ data: backup });
+        },
         e2eeBackupPolicyGet: () =>
             Promise.resolve({
                 data: { allow_common: false, min_entropy_bits: 75 },
@@ -112,12 +133,10 @@ function createServer() {
             };
             return Promise.resolve({ data: identity });
         },
-    } as unknown as E2eeApi;
+    });
 
-    const validations = {
-        validationsPasswordPost: () =>
-            Promise.resolve({ data: { score: 1, valid: true } }),
-    } as unknown as ValidationsApi;
+    // The login passwords' check: never asked about this one.
+    const validations = recorded<ValidationsApi>('validations', {});
 
     // One browser: its own server URL keeps its secrets apart.
     const Browser = ({
@@ -150,6 +169,7 @@ function createServer() {
         Browser,
         chunks: () => chunks.length,
         restored: () => restored,
+        sent,
     };
 }
 
@@ -159,6 +179,16 @@ function Panel({ label }: { label: string }) {
     const e2ee = useE2EE();
     const backup = useBackup();
     const [weak, setWeak] = React.useState('');
+    const [changed, setChanged] = React.useState(false);
+    // As the form does: used once checked.
+    const choose = async (
+        password: string,
+        use: (password: string) => Promise<void>,
+    ) => {
+        const problem = await backup.checkPassword(password);
+        setWeak(problem ?? '');
+        if (!problem) await use(password);
+    };
     return (
         <section aria-label={label}>
             <p data-testid="e2ee">{e2ee.status}</p>
@@ -183,13 +213,31 @@ function Panel({ label }: { label: string }) {
             <button
                 type="button"
                 onClick={() =>
-                    void backup.setUp(PASSWORD).then((text) => {
-                        recoveryKey = text;
+                    void choose(PASSWORD, async (password) => {
+                        recoveryKey = await backup.setUp(password);
                     })
                 }
             >
                 set up backup
             </button>
+            <button
+                type="button"
+                onClick={() => void choose(COMMON, backup.changePassword)}
+            >
+                change to a common password
+            </button>
+            <button
+                type="button"
+                onClick={() => {
+                    setChanged(false);
+                    void choose(CHANGED, backup.changePassword).then(() =>
+                        setChanged(true),
+                    );
+                }}
+            >
+                change password
+            </button>
+            {changed && <p>password changed</p>}
             <button
                 type="button"
                 onClick={() =>
@@ -291,5 +339,48 @@ export const SetUpAndRestore: Story = {
                 <Panel label="Phone" />
             </server.Browser>
         </>
+    ),
+};
+
+const secretServer = createServer();
+
+/**
+ * A master password is checked in the browser, a common one refused, and
+ * goes in no request: neither when it is chosen, nor when it is changed.
+ */
+export const PasswordStaysHere: Story = {
+    play: async ({ canvas }) => {
+        const click = (name: string) =>
+            userEvent.click(canvas.getByRole('button', { name }));
+        const shows = (id: string, text: RegExp | string) =>
+            waitFor(
+                () => expect(canvas.getByTestId(id)).toHaveTextContent(text),
+                TIMEOUT,
+            );
+        await shows('e2ee', 'none');
+        await click('set up encryption');
+        await shows('backup', 'none');
+        await click('set up backup');
+        await shows('backup', 'ready');
+        await click('change to a common password');
+        await shows('weak', /too common/i);
+        await click('change password');
+        await canvas.findByText('password changed', {}, TIMEOUT);
+        await expect(canvas.getByTestId('weak')).toBeEmptyDOMElement();
+
+        const { sent } = secretServer;
+        const count = (route: string) =>
+            sent.filter((s) => s.startsWith(`e2ee.${route} `)).length;
+        await expect(count('e2eeBackupPut')).toBe(1);
+        await expect(count('e2eeBackupPatch')).toBe(1);
+        await expect(sent.join('\n')).not.toContain('validations.');
+        for (const password of [PASSWORD, CHANGED, COMMON]) {
+            await expect(sent.join('\n')).not.toContain(password);
+        }
+    },
+    render: () => (
+        <secretServer.Browser name="secret">
+            <Panel label="Laptop" />
+        </secretServer.Browser>
     ),
 };
