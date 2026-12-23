@@ -44,7 +44,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fix
 
+#### app
+- translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
+
+#### translations
+- translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
+
 #### ui
+- translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 - keep linked to-dos readable on narrow screens (#37) ([daa46a1](https://github.com/busypeopleapp/web/commit/daa46a193294f24af348ce1446e28906de72d8fe))
 
 ### Test
