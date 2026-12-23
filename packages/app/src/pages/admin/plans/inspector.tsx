@@ -274,8 +274,8 @@ export function PlanInspector({
                         <AlertDialogDescription>
                             {plan?.workspaces
                                 ? __n(
-                                      '%s workspace is on this plan. This can’t be undone.',
-                                      '%s workspaces are on this plan. This can’t be undone.',
+                                      '%s workspace is on this plan. It will have no plan: every feature, and no limits. This can’t be undone.',
+                                      '%s workspaces are on this plan. They will have no plan: every feature, and no limits. This can’t be undone.',
                                       plan.workspaces,
                                       plan.workspaces.toLocaleString(
                                           locale.luxonCode,
