@@ -78,5 +78,13 @@ describe('@busypeople/githooks/licenses', () => {
             expect(notice).toContain('## b 1.0.0\n\nLicense: ISC');
             expect(notice).toContain('ships no license file');
         });
+
+        it.concurrent('has the license of the bundled data', ({ expect }) => {
+            const notice = thirdPartyNotice([]);
+            expect(notice).toContain(
+                '## SecLists (the most common passwords)\n\nLicense: MIT',
+            );
+            expect(notice).toContain('Copyright (c) 2018 Daniel Miessler');
+        });
     });
 });

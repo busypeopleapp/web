@@ -20701,12 +20701,12 @@ msgstr ""
 msgid "The document was changed elsewhere: some of your latest changes could not be kept."
 msgstr ""
 
-#: packages/ui/src/hooks/e2ee-backup/provider.tsx:295
+#: packages/ui/src/hooks/e2ee-backup/provider.tsx:301
 msgid "Too weak for a master password: make it longer, or mix in capitals, digits and symbols."
 msgstr ""
 
 #: packages/ui/src/hooks/e2ee-backup/provider.tsx:306
-msgid "This password can not be used."
+msgid "Too common for a master password: choose one that is harder to guess."
 msgstr ""
 
 #: packages/ui/src/hooks/i18n/use-rate-limit-message.tsx:17

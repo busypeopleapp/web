@@ -30,7 +30,8 @@ export interface IBackupValue {
     changePassword: (password: string) => Promise<void>;
     /**
      * Why a master password can't be used (too weak for the workspaces'
-     * policy, or refused by the server's check); `null` if it can.
+     * policy, or too common); `null` if it can. Checked here: the server
+     * never sees it.
      */
     checkPassword: (password: string) => Promise<null | string>;
     /** Notes a chat whose read keys changed, to back them up soon. */

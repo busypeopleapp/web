@@ -22771,7 +22771,7 @@ msgstr ""
 "Le document a été modifié ailleurs : certaines de vos dernières "
 "modifications n’ont pas pu être conservées."
 
-#: packages/ui/src/hooks/e2ee-backup/provider.tsx:295
+#: packages/ui/src/hooks/e2ee-backup/provider.tsx:301
 msgid ""
 "Too weak for a master password: make it longer, or mix in capitals, digits "
 "and symbols."
@@ -22780,8 +22780,10 @@ msgstr ""
 "majuscules, chiffres et symboles."
 
 #: packages/ui/src/hooks/e2ee-backup/provider.tsx:306
-msgid "This password can not be used."
-msgstr "Ce mot de passe ne peut pas être utilisé."
+msgid "Too common for a master password: choose one that is harder to guess."
+msgstr ""
+"Trop courant pour un mot de passe maître : choisissez-en un plus difficile à "
+"deviner."
 
 #: packages/ui/src/hooks/i18n/use-rate-limit-message.tsx:17
 msgid "Too many attempts. Wait a minute, then try again."
@@ -22886,6 +22888,9 @@ msgstr "En dehors des heures de travail : les appels sont indisponibles."
 #: packages/ui/src/lib/rich-text-files.ts:104
 msgid "The file exceeds the maximum upload size of %s."
 msgstr "Le fichier dépasse la taille maximale d’envoi de %s."
+
+#~ msgid "This password can not be used."
+#~ msgstr "Ce mot de passe ne peut pas être utilisé."
 
 #~ msgid ""
 #~ "Groups give access to documents to several members at once, and can be "

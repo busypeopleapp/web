@@ -187,14 +187,54 @@ function packageSection(pkg: IPackageLicense): string {
     return lines.join('\n');
 }
 
+/** Third-party data copied in the sources: no package brings its license. */
+interface IBundledData {
+    license: string;
+    /** Its license file, from the repository root. */
+    licenseFile: string;
+    name: string;
+    source: string;
+}
+
+/** The third-party data the web app ships. */
+export const BUNDLED_DATA: IBundledData[] = [
+    {
+        license: 'MIT',
+        licenseFile: 'packages/lib/src/e2ee/common-passwords/LICENSE',
+        name: 'SecLists (the most common passwords)',
+        source: 'https://github.com/danielmiessler/SecLists',
+    },
+];
+
+function dataSection(data: IBundledData): string {
+    return [
+        `## ${data.name}`,
+        '',
+        `License: ${data.license}`,
+        `Source: ${data.source}`,
+        '',
+        '```',
+        readFileSync(
+            join(repositoryRoot(), data.licenseFile),
+            'utf-8',
+        ).trimEnd(),
+        '```',
+        '',
+    ].join('\n');
+}
+
 /** The third-party notice shipped with the web app. */
-export function thirdPartyNotice(packages: IPackageLicense[]): string {
+export function thirdPartyNotice(
+    packages: IPackageLicense[],
+    data: IBundledData[] = BUNDLED_DATA,
+): string {
     return [
         '# Third-party licenses',
         '',
-        'The BusyPeople web app bundles the following packages. Each keeps its own license.',
+        'The BusyPeople web app bundles the following packages and data. Each keeps its own license.',
         '',
         ...packages.map(packageSection),
+        ...data.map(dataSection),
     ].join('\n');
 }
 
