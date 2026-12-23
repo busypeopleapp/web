@@ -117,11 +117,17 @@ export function TodayCard() {
                 ? compareStarts(a.o, b.o)
                 : 0,
         );
-    const today = day.toISODate();
     const allDay: Item[] = [
         ...occurrences.filter((i) => i.kind === 'event' && i.o.all_day),
         ...(tasks.data?.list ?? [])
-            .filter((t) => t.due_date?.slice(0, 10) === today)
+            // Its day in the user's zone, not the one written in UTC.
+            .filter(
+                (t) =>
+                    !!t.due_date &&
+                    DateTime.fromISO(t.due_date)
+                        .setZone(zone)
+                        .hasSame(day, 'day'),
+            )
             .map((t): Item => ({
                 kind: 'task',
                 number: t.number,

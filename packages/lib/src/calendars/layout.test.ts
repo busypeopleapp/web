@@ -2,6 +2,7 @@ import {
     allDayDates,
     allDaySpans,
     layoutDay,
+    wholeDay,
 } from '@busypeople/lib/calendars/layout';
 
 import { DateTime } from 'luxon';
@@ -34,6 +35,29 @@ describe.concurrent('@busypeople/lib/calendars/layout', () => {
             first: '2026-11-27',
             last: '2026-11-29',
         });
+    });
+
+    it.concurrent.for([
+        // Midnight of January 13 in each zone, as a due date is saved.
+        ['Europe/Paris', '2027-01-12T23:00:00Z'],
+        ['Pacific/Kiritimati', '2027-01-12T10:00:00Z'],
+        ['UTC', '2027-01-13T00:00:00Z'],
+        ['America/New_York', '2027-01-13T05:00:00Z'],
+    ])('puts a due date on its own day in %s', ([tz, due], { expect }) => {
+        const times = wholeDay(due, tz);
+        expect(times).toEqual({
+            end: '2027-01-14T00:00:00.000Z',
+            start: '2027-01-13T00:00:00.000Z',
+        });
+        expect(allDayDates({ all_day: true, ...times })).toEqual({
+            first: '2027-01-13',
+            last: '2027-01-13',
+        });
+        const month = Array.from({ length: 31 }, (_, i) =>
+            DateTime.fromISO('2027-01-01', { zone: tz }).plus({ days: i }),
+        );
+        const [bar] = allDaySpans([{ all_day: true, ...times }], month);
+        expect([bar.start, bar.span]).toEqual([12, 1]);
     });
 
     it.concurrent(

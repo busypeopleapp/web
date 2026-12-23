@@ -23,6 +23,21 @@ export function allDayDates(o: IOccurrenceTimes): {
     return { first: start.toISODate()!, last: last.toISODate()! };
 }
 
+/**
+ * The whole day of a moment (a due date), in the reader's time zone, as an
+ * all-day occurrence's times: its dates at midnight UTC, as
+ * {@link allDayDates} reads them.
+ */
+export function wholeDay(
+    moment: string,
+    zone?: DateTime['zone'] | string,
+): { end: string; start: string } {
+    const day = DateTime.fromISO(moment, zone ? { zone } : {})
+        .setZone('utc', { keepLocalTime: true })
+        .startOf('day');
+    return { end: day.plus({ days: 1 }).toISO()!, start: day.toISO()! };
+}
+
 /** A bar of all-day occurrence across some of the days shown. */
 export interface IDaySpan<T> {
     /** Whether it goes on before the first day shown, or after the last. */

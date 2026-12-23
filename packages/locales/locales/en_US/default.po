@@ -3889,45 +3889,45 @@ msgstr ""
 msgid "Apps using this password will be disconnected."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:308
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:309
 msgid "See"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:510
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:512
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:514
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:516
 msgctxt "calendar-period"
 msgid "Previous"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:522
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:524
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:526
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:528
 msgctxt "calendar-period"
 msgid "Next"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:550
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:554
 msgid "Show declined invitations"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:559
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:563
 msgctxt "calendar-toolbar"
 msgid "Declined"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:591
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:593
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:595
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:597
 msgid "Fit the working hours"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:620
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:624
 msgid "Day"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:621
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:625
 msgid "Week"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:623
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:627
 msgid "Month"
 msgstr ""
 
@@ -4783,8 +4783,8 @@ msgid "Your calendar app link still works; revoke it to stop it."
 msgstr ""
 
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:45
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:226
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:280
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:227
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:281
 msgid "Busy"
 msgstr ""
 
@@ -7826,14 +7826,14 @@ msgid "Nothing in your calendar this week."
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/blocks.tsx:354
-#: packages/app/src/pages/workspace/home/today-card.tsx:410
+#: packages/app/src/pages/workspace/home/today-card.tsx:416
 msgid "Nothing in your calendar today."
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/blocks.tsx:384
-#: packages/app/src/pages/workspace/home/today-card.tsx:241
+#: packages/app/src/pages/workspace/home/today-card.tsx:247
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:47
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:228
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:229
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:764
 msgid "Private event"
 msgstr ""
@@ -7857,7 +7857,7 @@ msgid "My tasks"
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/blocks.tsx:448
-#: packages/app/src/pages/workspace/home/today-card.tsx:234
+#: packages/app/src/pages/workspace/home/today-card.tsx:240
 msgid "Due today"
 msgstr ""
 
@@ -8154,13 +8154,13 @@ msgstr ""
 msgid "It works"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:165
+#: packages/app/src/pages/workspace/home/today-card.tsx:171
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:80
 #: packages/app/src/pages/workspace/calendar/invitations-card.tsx:131
 msgid "The answer could not be sent."
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:184
+#: packages/app/src/pages/workspace/home/today-card.tsx:190
 #: packages/app/src/pages/workspace/chats/details/notifications-tab.tsx:185
 #: packages/app/src/pages/workspace/calendar/period-stats-card.tsx:130
 msgid "%d hour"
@@ -8168,36 +8168,36 @@ msgid_plural "%d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:186
+#: packages/app/src/pages/workspace/home/today-card.tsx:192
 msgid "%d h %d min"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:198
+#: packages/app/src/pages/workspace/home/today-card.tsx:204
 msgctxt "today-card"
 msgid "all day"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:300
+#: packages/app/src/pages/workspace/home/today-card.tsx:306
 msgid "Invited by %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:305
+#: packages/app/src/pages/workspace/home/today-card.tsx:311
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:124
 #: packages/app/src/pages/workspace/calendar/invitations-card.tsx:196
 msgid "Accept"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:342
+#: packages/app/src/pages/workspace/home/today-card.tsx:348
 msgid "Videoconference"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:398
+#: packages/app/src/pages/workspace/home/today-card.tsx:404
 msgid "%d event"
 msgid_plural "%d events"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:434
+#: packages/app/src/pages/workspace/home/today-card.tsx:440
 msgid "Now"
 msgstr ""
 
@@ -8211,7 +8211,7 @@ msgid "Restart setup"
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/today.tsx:89
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:641
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:645
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:762
 msgid "New event"
 msgstr ""
@@ -11830,7 +11830,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:319
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:116
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:478
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:409
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:413
 msgid "Sprint"
 msgstr ""
 
@@ -14247,7 +14247,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/emoji/index.tsx:218
 #: packages/app/src/pages/workspace/emoji/index.tsx:252
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:282
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:314
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:315
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:246
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1290
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:426
@@ -15326,7 +15326,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/labels/settings.tsx:368
 #: packages/app/src/pages/workspace/home/welcome.tsx:171
 #: packages/app/src/pages/workspace/chats/reminders.tsx:257
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:311
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:312
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:432
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:414
 msgid "Edit"
@@ -15419,7 +15419,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:310
 #: packages/app/src/pages/workspace/projects/milestones/list.tsx:116
 #: packages/app/src/pages/workspace/home/step-dialogs.tsx:149
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:324
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:325
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:435
 msgid "Open"
 msgstr ""
@@ -15514,8 +15514,8 @@ msgstr ""
 #: packages/ui/src/components/ui/chat-timeline.tsx:134
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:143
 #: packages/app/src/pages/workspace/home/blocks.tsx:357
-#: packages/app/src/pages/workspace/home/today-card.tsx:391
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:506
+#: packages/app/src/pages/workspace/home/today-card.tsx:397
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:510
 msgid "Today"
 msgstr ""
 
@@ -16325,7 +16325,7 @@ msgid "No answer yet"
 msgstr ""
 
 #: packages/ui/src/components/ui/external-attendees.tsx:70
-#: packages/app/src/pages/workspace/home/today-card.tsx:306
+#: packages/app/src/pages/workspace/home/today-card.tsx:312
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:125
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:48
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:193
@@ -17398,13 +17398,13 @@ msgid "Answer with video"
 msgstr ""
 
 #: packages/ui/src/components/ui/incoming-call.tsx:181
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:323
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:324
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:434
 msgid "Answer"
 msgstr ""
 
 #: packages/ui/src/components/ui/incoming-call.tsx:191
-#: packages/app/src/pages/workspace/home/today-card.tsx:307
+#: packages/app/src/pages/workspace/home/today-card.tsx:313
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:126
 #: packages/app/src/pages/workspace/calendar/invitations-card.tsx:202
 msgid "Decline"
@@ -17969,7 +17969,7 @@ msgid "MCP server URL"
 msgstr ""
 
 #: packages/ui/src/components/ui/member-availability.tsx:46
-#: packages/app/src/pages/workspace/home/today-card.tsx:182
+#: packages/app/src/pages/workspace/home/today-card.tsx:188
 msgid "%d min"
 msgstr ""
 
@@ -18391,9 +18391,9 @@ msgstr ""
 
 #: packages/ui/src/components/ui/notification-item.tsx:859
 #: packages/app/src/pages/workspace/home/blocks.tsx:385
-#: packages/app/src/pages/workspace/home/today-card.tsx:242
+#: packages/app/src/pages/workspace/home/today-card.tsx:248
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:48
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:229
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:230
 msgid "(No title)"
 msgstr ""
 
@@ -19686,8 +19686,8 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:254
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:306
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:309
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:568
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:571
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:572
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:575
 msgid "Zoom out"
 msgstr ""
 
@@ -19698,8 +19698,8 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:273
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:338
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:341
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:579
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:582
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:583
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:586
 msgid "Zoom in"
 msgstr ""
 
@@ -20465,7 +20465,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/activity-item.tsx:345
 #: packages/app/src/pages/workspace/projects/sprints/labels.ts:30
 #: packages/app/src/pages/workspace/projects/kanban/card.tsx:127
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:408
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:412
 msgid "Sprint %d"
 msgstr ""
 
