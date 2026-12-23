@@ -297,11 +297,15 @@ export function TaskItemView({
             <NodeViewContent as="div" />
             {task ? (
                 <span
-                    className={cn('shrink-0')}
+                    className={cn('max-w-full', 'min-w-0')}
                     contentEditable={false}
                     data-slot="rich-text-editor-todo-task"
                 >
-                    <ReferenceChip id={task} kind="task" />
+                    <ReferenceChip
+                        className={cn('min-w-0')}
+                        id={task}
+                        kind="task"
+                    />
                     {removable && (
                         <button
                             aria-label={removeLabel}
@@ -314,6 +318,7 @@ export function TaskItemView({
                                 'opacity-0',
                                 'p-0.5',
                                 'rounded-sm',
+                                'shrink-0',
                                 'text-muted-foreground',
                             )}
                             title={removeLabel}

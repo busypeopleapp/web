@@ -25,6 +25,17 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 const TASKS: Record<string, DocumentsResolvedTask> = {
     t1: { completed: true, name: 'Write the specs', number: 12 },
     t2: { name: 'Tag the build', number: 122, project: 'p1' },
+    t3: {
+        completed: true,
+        name: 'Plans and prices per environment, on every store',
+        number: 48,
+        project: 'p1',
+    },
+    t4: {
+        name: 'Plans and prices per environment, on every store',
+        number: 49,
+        project: 'p1',
+    },
 };
 
 const projectsMyGet = fn(async () => ({
@@ -90,7 +101,11 @@ export default meta;
 type Story = StoryObj<typeof RichTextEditor>;
 
 /** A to-do list of one item, linked to a task or not. */
-const todos = (task: null | string, checked = false): RichTextEditorValue => ({
+const todos = (
+    task: null | string,
+    checked = false,
+    text = 'Write the specs',
+): RichTextEditorValue => ({
     content: [
         {
             content: [
@@ -98,9 +113,7 @@ const todos = (task: null | string, checked = false): RichTextEditorValue => ({
                     attrs: { checked, task },
                     content: [
                         {
-                            content: [
-                                { text: 'Write the specs', type: 'text' },
-                            ],
+                            content: [{ text, type: 'text' }],
                             type: 'paragraph',
                         },
                     ],
@@ -531,4 +544,106 @@ export const LinkNotToItself: Story = {
         await expect(dialog.queryByRole('option')).toBeNull();
     },
     render: (args) => <Harness {...args} initialValue={todos(null)} />,
+};
+
+const LONG_TEXT =
+    'The plans and their prices are set for each environment, then checked in the store';
+
+/**
+ * A long linked to-do in a narrow place: its text takes the whole width
+ * after the box, its task below, cut to fit.
+ */
+const expectTaskBelowText = async (canvasElement: HTMLElement) => {
+    const chip = await waitFor(() => {
+        const found = canvasElement.querySelector(
+            '[data-slot="rich-text-editor-todo-task"]',
+        );
+        expect(found).toHaveTextContent('Plans and prices');
+        return found!;
+    });
+    const item = chip.closest('[data-type="taskItem"]')!;
+    const itemBox = item.getBoundingClientRect();
+    const box = item.querySelector('input')!.getBoundingClientRect();
+    const text = item.querySelector('p')!.getBoundingClientRect();
+    const task = chip.getBoundingClientRect();
+    await expect(text.width).toBeGreaterThan(itemBox.width - 40);
+    // The box stays on the first line, before the text.
+    await expect(box.right).toBeLessThanOrEqual(text.left);
+    await expect(box.bottom).toBeLessThan(text.top + 28);
+    await expect(task.top).toBeGreaterThanOrEqual(text.bottom - 1);
+    await expect(Math.abs(task.left - text.left)).toBeLessThan(2);
+    for (const el of [chip, ...chip.querySelectorAll('*')])
+        await expect(el.getBoundingClientRect().right).toBeLessThanOrEqual(
+            itemBox.right + 1,
+        );
+    await expect(item.scrollWidth).toBeLessThanOrEqual(item.clientWidth);
+};
+
+/** On a phone, while editing. */
+export const LinkedOnAPhone: Story = {
+    play: async ({ canvasElement }) => expectTaskBelowText(canvasElement),
+    render: (args) => (
+        <div className={cn('w-80')}>
+            <Harness {...args} initialValue={todos('t4', false, LONG_TEXT)} />
+        </div>
+    ),
+};
+
+/** On a phone, read-only, done. */
+export const LinkedOnAPhoneReadOnly: Story = {
+    play: async ({ canvasElement }) => expectTaskBelowText(canvasElement),
+    render: (args) => (
+        <div className={cn('w-80')}>
+            <Harness
+                {...args}
+                initialValue={todos('t3', true, LONG_TEXT)}
+                readOnly
+            />
+        </div>
+    ),
+};
+
+/** A narrow column of a wide editor. */
+export const LinkedInANarrowColumn: Story = {
+    play: async ({ canvasElement }) => expectTaskBelowText(canvasElement),
+    render: (args) => (
+        <Harness
+            {...args}
+            initialValue={{
+                content: [
+                    {
+                        content: [0, 1, 2].map((i) => ({
+                            content:
+                                i === 0
+                                    ? todos('t4', false, LONG_TEXT).content
+                                    : [{ type: 'paragraph' }],
+                            type: 'column',
+                        })),
+                        type: 'columns',
+                    },
+                ],
+                type: 'doc',
+            }}
+        />
+    ),
+};
+
+/** Where both fit, the task stays right after the text, on its line. */
+export const LinkedTaskNextToText: Story = {
+    play: async ({ canvasElement }) => {
+        const chip = await waitFor(() => {
+            const found = canvasElement.querySelector(
+                '[data-slot="rich-text-editor-todo-task"]',
+            );
+            expect(found).toHaveTextContent('#122 Tag the build');
+            return found!.getBoundingClientRect();
+        });
+        const text = canvasElement
+            .querySelector('[data-type="taskItem"] p')!
+            .getBoundingClientRect();
+        await expect(chip.left - text.right).toBeGreaterThanOrEqual(0);
+        await expect(chip.left - text.right).toBeLessThan(24);
+        await expect(chip.top).toBeLessThan(text.bottom);
+    },
+    render: (args) => <Harness {...args} initialValue={todos('t2')} />,
 };
