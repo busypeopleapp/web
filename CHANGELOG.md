@@ -45,6 +45,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fix
 
 #### app
+- show quoted messages as they read in the chat (#47) ([06e7eae](https://github.com/busypeopleapp/web/commit/06e7eaee36a588ae7a067f7a779b7459265e4abc))
 - stop saying that groups can be mentioned (#46) ([59544cb](https://github.com/busypeopleapp/web/commit/59544cbbdae767b60289d67b803de426b397bb26))
 - show due dates on their own day in every time zone (#45) ([2083e6c](https://github.com/busypeopleapp/web/commit/2083e6c9698af67e4c6dfcb400f36365c98c595f))
 - show the booking conflict message, next to Save (#44) ([a9d1ecc](https://github.com/busypeopleapp/web/commit/a9d1ecccebec729f4a099b84b24edd2533c051c1))
@@ -56,6 +57,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - show the booking conflict message, next to Save (#44) ([a9d1ecc](https://github.com/busypeopleapp/web/commit/a9d1ecccebec729f4a099b84b24edd2533c051c1))
 
 #### translations
+- show quoted messages as they read in the chat (#47) ([06e7eae](https://github.com/busypeopleapp/web/commit/06e7eaee36a588ae7a067f7a779b7459265e4abc))
 - stop saying that groups can be mentioned (#46) ([59544cb](https://github.com/busypeopleapp/web/commit/59544cbbdae767b60289d67b803de426b397bb26))
 - show due dates on their own day in every time zone (#45) ([2083e6c](https://github.com/busypeopleapp/web/commit/2083e6c9698af67e4c6dfcb400f36365c98c595f))
 - show the booking conflict message, next to Save (#44) ([a9d1ecc](https://github.com/busypeopleapp/web/commit/a9d1ecccebec729f4a099b84b24edd2533c051c1))
@@ -63,6 +65,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- show quoted messages as they read in the chat (#47) ([06e7eae](https://github.com/busypeopleapp/web/commit/06e7eaee36a588ae7a067f7a779b7459265e4abc))
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 - keep linked to-dos readable on narrow screens (#37) ([daa46a1](https://github.com/busypeopleapp/web/commit/daa46a193294f24af348ce1446e28906de72d8fe))
 
