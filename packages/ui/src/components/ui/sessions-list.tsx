@@ -24,6 +24,7 @@ import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import {
@@ -123,6 +124,7 @@ function SessionsList() {
             }),
         [refresh, subscribe],
     );
+    useMissedChanges(refresh);
 
     const when = (iso: string) =>
         DateTime.fromISO(iso)

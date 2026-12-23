@@ -21,6 +21,7 @@ import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import { cn } from '@busypeople/ui/lib/utils';
@@ -67,6 +68,7 @@ const Integrations = () => {
         },
         onUpdated: () => setRound((r) => r + 1),
     });
+    useMissedChanges(() => setRound((r) => r + 1));
 
     const full = !!data && data.count >= data.max;
     useCompactPage({

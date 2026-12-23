@@ -416,7 +416,7 @@ const ChatPage = () => {
           })
         : null;
     // A preview: the channel's events come live, as for members.
-    const { watchChat } = useRealtime();
+    const { onConnected, watchChat } = useRealtime();
     const previewing = can?.preview ? chat?.id : undefined;
     React.useEffect(
         () => (previewing ? watchChat(previewing) : undefined),
@@ -466,6 +466,14 @@ const ChatPage = () => {
     React.useEffect(() => {
         if (chatId) refreshCall(chatId);
     }, [chatId, refreshCall]);
+    // One may have started while away: its events never come again.
+    React.useEffect(
+        () =>
+            onConnected(({ reconnected }) => {
+                if (reconnected && chatId) refreshCall(chatId);
+            }),
+        [chatId, onConnected, refreshCall],
+    );
     const startCall = (kind: 'audio' | 'video') => {
         if (!chat) return;
         setJoinError(null);

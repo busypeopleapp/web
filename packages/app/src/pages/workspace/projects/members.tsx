@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
 import { MembersCard } from '@busypeople/app/pages/workspace/members/members-card';
@@ -28,6 +28,8 @@ import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -86,8 +88,8 @@ const ProjectMembers = () => {
     // sends `member.*`; a group deleted sends `project.updated`; a move,
     // `project.moved`): the list and
     // the counts read again.
-    const refreshRef = useRef(refresh);
-    refreshRef.current = refresh;
+    const changed = useBurst(refresh);
+    useMissedChanges(refresh);
     const { subscribe } = useRealtime();
     const workspaceId = workspace?.id;
     useEffect(() => {
@@ -105,10 +107,10 @@ const ProjectMembers = () => {
                     data.type === 'project.updated' ||
                     data.type === 'project.moved')
             ) {
-                refreshRef.current();
+                changed();
             }
         });
-    }, [id, subscribe, workspaceId]);
+    }, [changed, id, subscribe, workspaceId]);
 
     const {
         done,

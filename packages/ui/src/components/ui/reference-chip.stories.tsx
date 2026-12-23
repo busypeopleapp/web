@@ -1,6 +1,9 @@
 import type * as React from 'react';
 
-import type { IRealtimeFrame } from '@busypeople/lib/realtime/client';
+import type {
+    IRealtimeConnection,
+    IRealtimeFrame,
+} from '@busypeople/lib/realtime/client';
 import type {
     DocumentsApi,
     DocumentsResolveInput,
@@ -101,6 +104,17 @@ const Link = ({
     </a>
 );
 
+const connects = new Set<(info: IRealtimeConnection) => void>();
+const onConnected = (listener: (info: IRealtimeConnection) => void) => {
+    connects.add(listener);
+    return () => connects.delete(listener);
+};
+/** Back after a cut, some changes missed for good or none. */
+const reconnect = (missed: boolean) => {
+    for (const listener of [...connects]) {
+        listener({ missed, reconnected: true });
+    }
+};
 /** Listeners of the realtime socket, to push frames from a story. */
 const listeners = new Set<(frame: IRealtimeFrame) => void>();
 
@@ -123,6 +137,7 @@ const withReferences = (Story: React.ComponentType) => {
                 <RealtimeContext.Provider
                     value={{
                         ...realtimeDefault,
+                        onConnected,
                         subscribe: (listener) => {
                             listeners.add(listener);
                             return () => listeners.delete(listener);
@@ -323,4 +338,36 @@ export const RefreshesOnReferenceChanged: Story = {
             <ReferenceChip id="p1" kind="project" />
         </div>
     ),
+};
+
+/**
+ * Many project changes at once (after a cut) resolve what is shown once;
+ * changes missed for good, too.
+ */
+export const ResolvesOncePerBurst: Story = {
+    args: { id: 't1', kind: 'task' },
+    play: async ({ canvasElement }) => {
+        await waitFor(() =>
+            expect(chip(canvasElement, 'task')).toHaveTextContent(
+                '#12 Write the specs',
+            ),
+        );
+        resolve.mockClear();
+        for (let i = 0; i < 50; i++) {
+            for (const listener of listeners) {
+                listener({
+                    data: { project: 'p1', type: 'task.updated' },
+                    type: 'project.event',
+                    workspace: 'w1',
+                });
+            }
+        }
+        await waitFor(() => expect(resolve).toHaveBeenCalled());
+        await new Promise((r) => setTimeout(r, 400));
+        await expect(resolve).toHaveBeenCalledTimes(1);
+        reconnect(false);
+        await expect(resolve).toHaveBeenCalledTimes(1);
+        reconnect(true);
+        await waitFor(() => expect(resolve).toHaveBeenCalledTimes(2));
+    },
 };

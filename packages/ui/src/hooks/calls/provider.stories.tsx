@@ -1,6 +1,9 @@
 import * as React from 'react';
 
-import type { IRealtimeFrame } from '@busypeople/lib/realtime/client';
+import type {
+    IRealtimeConnection,
+    IRealtimeFrame,
+} from '@busypeople/lib/realtime/client';
 import type {
     CalendarsApi,
     ChatsApi,
@@ -105,6 +108,17 @@ const calendarsAPI = {
     calendarsEventsIdCallPost: startEvent,
 } as unknown as CalendarsApi;
 const frames = new Set<(frame: IRealtimeFrame) => void>();
+const connects = new Set<(info: IRealtimeConnection) => void>();
+const onConnected = (listener: (info: IRealtimeConnection) => void) => {
+    connects.add(listener);
+    return () => connects.delete(listener);
+};
+/** Back after a cut, some changes missed for good or none. */
+const reconnect = (missed: boolean) => {
+    for (const listener of [...connects]) {
+        listener({ missed, reconnected: true });
+    }
+};
 const subscribe = (listener: (frame: IRealtimeFrame) => void) => {
     frames.add(listener);
     return () => frames.delete(listener);
@@ -222,6 +236,7 @@ const meta: Meta<typeof Harness> = {
                         <RealtimeContext.Provider
                             value={{
                                 ...realtimeDefault,
+                                onConnected,
                                 status: 'open',
                                 subscribe,
                             }}
@@ -1093,4 +1108,60 @@ export const RingingWithoutAnswerInReadOnlyWorkspace: Story = {
             <RingingPage />
         </WorkspaceContext.Provider>
     ),
+};
+
+/** The calls going on and ringing, as the provider has them. */
+const KnownCalls = () => {
+    const { incoming, ongoing } = useCalls();
+    return (
+        <div>
+            <span data-testid="ongoing">{[...ongoing.keys()].join(',')}</span>
+            <span data-testid="incoming">{incoming?.id ?? 'none'}</span>
+        </div>
+    );
+};
+
+/**
+ * A call that ended while the socket was cut: its end never comes, so it is
+ * read again, and rings no more. A failed read leaves it as it is.
+ */
+export const EndedWhileAway: Story = {
+    play: async ({ canvas }) => {
+        for (const listener of frames) {
+            listener({
+                chat: 'direct',
+                data: {
+                    data: {
+                        ...call,
+                        chat: 'direct',
+                        id: 'call-away',
+                        ring: true,
+                        started_by: 'someone',
+                    },
+                    type: 'call.started',
+                },
+                type: 'chat.event',
+                workspace: 'w1',
+            });
+        }
+        await waitFor(() =>
+            expect(canvas.getByTestId('ongoing')).toHaveTextContent('direct'),
+        );
+        await expect(canvas.getByTestId('incoming')).toHaveTextContent(
+            'call-away',
+        );
+        readCurrent.mockClear();
+        reconnect(false);
+        await waitFor(() => expect(readCurrent).toHaveBeenCalledTimes(1));
+        await expect(canvas.getByTestId('ongoing')).toHaveTextContent('direct');
+        readCurrent.mockResolvedValueOnce({ data: null, status: 204 });
+        reconnect(false);
+        await waitFor(() =>
+            expect(canvas.getByTestId('ongoing').textContent).toBe(''),
+        );
+        await waitFor(() =>
+            expect(canvas.getByTestId('incoming')).toHaveTextContent('none'),
+        );
+    },
+    render: () => <KnownCalls />,
 };

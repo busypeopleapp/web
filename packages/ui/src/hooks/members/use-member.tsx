@@ -39,9 +39,16 @@ const MAX_BATCH_SIZE = 50;
  *
  * Entries live for the lifetime of the page; there's no TTL because workspace
  * membership rarely changes during a session and a stale name is preferable
- * to a flicker.
+ * to a flicker. The live changes keep them current; when some were missed,
+ * they are {@link staleMembers}.
  */
 const memberCache = new Map<string, WorkspacesWorkspaceMemberOutput>();
+
+/**
+ * Cached members whose changes may have been missed, keyed like
+ * {@link memberCache}: still shown, and read again when shown.
+ */
+const staleMembers = new Set<string>();
 
 /**
  * Former members, keyed like {@link memberCache}: ids a batch answered
@@ -88,6 +95,12 @@ function getCachedMember(
     return memberCache.get(cacheKey(workspaceId, userId)) ?? null;
 }
 
+/** Whether a member must be asked for: not known, or maybe changed since. */
+function needsLookup(workspaceId: string, userId: string): boolean {
+    const key = cacheKey(workspaceId, userId);
+    return !memberCache.has(key) || staleMembers.has(key);
+}
+
 function isFormerMember(workspaceId: string, userId: string): boolean {
     return formerMembers.has(cacheKey(workspaceId, userId));
 }
@@ -105,6 +118,7 @@ const erasedListeners = new Set<ErasedListener>();
 export function eraseMember(workspaceId: string, userId: string): void {
     const key = cacheKey(workspaceId, userId);
     memberCache.delete(key);
+    staleMembers.delete(key);
     formerMembers.add(key);
     for (const listener of erasedListeners) listener(workspaceId, userId);
 }
@@ -178,6 +192,11 @@ export function useUpdatedMembers(
     const [updates, setUpdates] = React.useState<
         ReadonlyMap<string, IWorkspaceMemberUpdated>
     >(() => new Map());
+    // Read again by the page, when some were missed: nothing older on top.
+    const round = useMembersRound(workspaceId);
+    React.useEffect(() => {
+        setUpdates((current) => (current.size ? new Map() : current));
+    }, [/* effect dep */ round]);
     // And without the names the workspace doesn't use.
     const shown = useShownMember();
     useMemberUpdates((workspace, update) => {
@@ -188,6 +207,35 @@ export function useUpdatedMembers(
         const update = updates.get(member.user_id);
         return shown(update ? applyMemberUpdate(member, update) : member);
     };
+}
+
+/** Those showing members, told when they must be read again. */
+const refreshListeners = new Set<(workspaceId: string) => void>();
+
+/**
+ * Changes of a workspace's members were missed: those shown are read again
+ * now, the others when next shown. Until then, they stay as they were.
+ */
+export function refreshMembers(workspaceId: string): void {
+    for (const key of memberCache.keys()) {
+        if (key.startsWith(`${workspaceId}|`)) staleMembers.add(key);
+    }
+    for (const listener of refreshListeners) listener(workspaceId);
+}
+
+/** A number that grows each time the workspace's members are read again. */
+function useMembersRound(workspaceId: string | undefined): number {
+    const [round, setRound] = React.useState(0);
+    React.useEffect(() => {
+        const listener = (workspace: string) => {
+            if (workspace === workspaceId) setRound((r) => r + 1);
+        };
+        refreshListeners.add(listener);
+        return () => {
+            refreshListeners.delete(listener);
+        };
+    }, [workspaceId]);
+    return round;
 }
 
 function hasPendingWork(): boolean {
@@ -238,12 +286,19 @@ function flushPending(): void {
                 for (const m of res.data.list) {
                     byId.set(m.user_id, m);
                     memberCache.set(cacheKey(workspaceId, m.user_id), m);
+                    staleMembers.delete(cacheKey(workspaceId, m.user_id));
                 }
                 for (const [uid, resolvers] of batch.entries()) {
                     const member = byId.get(uid) ?? null;
                     // Left out of the answer: a former member (a removed
                     // one still comes back, marked removed).
-                    if (!member) formerMembers.add(cacheKey(workspaceId, uid));
+                    if (!member) {
+                        // Known until now: whoever shows them is told.
+                        if (getCachedMember(workspaceId, uid)) {
+                            eraseMember(workspaceId, uid);
+                        }
+                        formerMembers.add(cacheKey(workspaceId, uid));
+                    }
                     for (const resolver of resolvers) {
                         resolver(member, !member);
                     }
@@ -398,6 +453,7 @@ export function useMember(
         () => !id || isFormerMember(workspaceId, id),
     );
     const { getLogger } = useLogger();
+    const round = useMembersRound(workspaceId);
     // Changed elsewhere: the cache has it.
     useMemberUpdates((workspace, update) => {
         if (workspace !== workspaceId || update.user !== id) return;
@@ -420,13 +476,9 @@ export function useMember(
         }
         setFormer(false);
         const cached = getCachedMember(workspaceId, id);
-        if (cached) {
-            setMember(cached);
-            setError(false);
-            return;
-        }
-        setMember(null);
+        setMember(cached);
         setError(false);
+        if (!needsLookup(workspaceId, id)) return;
         const cancel = queueMember(
             api,
             workspaceId,
@@ -436,14 +488,14 @@ export function useMember(
                     setMember(resolved);
                 } else if (isFormer) {
                     setFormer(true);
-                } else {
+                } else if (!cached) {
                     setError(true);
                 }
             },
             getLogger('@busypeople/ui/hooks/members:flushPending'),
         );
         return cancel;
-    }, [api, id, workspaceId, getLogger]);
+    }, [api, id, workspaceId, getLogger, /* effect dep */ round]);
 
     const shown = useShownMember();
     return { error, former, member: member && shown(member) };
@@ -478,6 +530,7 @@ export function useMembers(
         () => new Set(),
     );
     const [, setVersion] = React.useState(0);
+    const round = useMembersRound(workspaceId);
     // Changed elsewhere: read the cache again.
     useMemberUpdates((workspace, update) => {
         if (workspace === workspaceId && key.split(',').includes(update.user)) {
@@ -497,7 +550,7 @@ export function useMembers(
             .split(',')
             .filter(
                 (id) =>
-                    !getCachedMember(workspaceId, id) &&
+                    needsLookup(workspaceId, id) &&
                     !isFormerMember(workspaceId, id),
             )
             .map((id) =>
@@ -518,7 +571,7 @@ export function useMembers(
         return () => {
             for (const cancel of cancels) cancel();
         };
-    }, [api, getLogger, key, workspaceId]);
+    }, [api, getLogger, key, workspaceId, /* effect dep */ round]);
 
     const shown = useShownMember();
     if (!workspaceId || !key) return {};

@@ -9,6 +9,7 @@ import type { TaskThread } from '@busypeople/app/pages/workspace/projects/tasks/
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import { useMemberErased } from '@busypeople/ui/hooks/members/use-member';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 
 interface IUseTaskThreadsOptions {
     projectId: string;
@@ -39,6 +40,7 @@ export function useTaskThreads({
     useTaskCommentEvents(projectId, (event) => {
         if (event.task === taskId) batcher.add(event.thread);
     });
+    useMissedChanges(() => setRound((r) => r + 1));
     useMemberErased((workspace) => {
         if (workspace === workspaceId) setRound((r) => r + 1);
     });

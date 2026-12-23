@@ -37,6 +37,7 @@ import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import { useUpdatedMembers } from '@busypeople/ui/hooks/members/use-member';
 import { useMemberDisplayName } from '@busypeople/ui/hooks/members/use-member';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -56,12 +57,14 @@ export function MeetTeamCard() {
     const { home: api } = useAPI();
     const { workspace } = useWorkspace();
     const [open, setOpen] = React.useState(false);
+    const [round, setRound] = React.useState(0);
+    useMissedChanges(() => setRound((r) => r + 1));
     const { data: read } = useAPIQuery(
         () =>
             workspace
                 ? api.homeTeamGet(workspace.id)
                 : Promise.resolve({ data: null }),
-        [api, workspace],
+        [api, workspace, /* effect dep */ round],
         '@busypeople/app/pages/workspace/home:meet-team',
     );
     // Names and positions changed since read: as they are now.

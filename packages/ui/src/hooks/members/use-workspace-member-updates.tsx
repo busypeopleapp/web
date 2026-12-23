@@ -9,16 +9,19 @@ import {
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import {
     eraseMember,
+    refreshMembers,
     updateMember,
 } from '@busypeople/ui/hooks/members/use-member';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /**
  * Follows the members changed anywhere, into the member cache and what
  * shows members: names and positions (the `workspace.member.updated`
  * realtime frame, by an admin or the member), and members whose data was
- * erased (`workspace.member_erased`: a former member from now on). The
+ * erased (`workspace.member_erased`: a former member from now on). When
+ * some were missed, the members shown are read again. The
  * user's own erasure (another tab, an instance admin) leaves the
  * workspace. Call it once, under a `RealtimeProvider`.
  */
@@ -51,4 +54,7 @@ export default function useWorkspaceMemberUpdates() {
             }),
         [leave, me, subscribe, workspaceId],
     );
+    useMissedChanges(() => {
+        if (workspaceId) refreshMembers(workspaceId);
+    });
 }

@@ -26,6 +26,8 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 import { toast } from 'sonner';
@@ -127,9 +129,13 @@ const GroupRoute = () => {
                     notFound: isNotFoundError(err),
                 });
                 // Made private, and the user is not a member any more.
-                if (isNotFoundError(err)) setError('not-found');
+                // Not when just deleted: said already.
+                if (isNotFoundError(err)) setError((e) => e ?? 'not-found');
             });
     }, [getLogger, groupId, groupsApi, workspace]);
+
+    const changed = useBurst(reload);
+    useMissedChanges(reload);
 
     useGroupEvents((event) => {
         if (event.group !== groupId) return;
@@ -140,7 +146,7 @@ const GroupRoute = () => {
         // Its labels and statuses: read again by their own pages only.
         if (event.type === 'labels.changed') return;
         if (event.type === 'statuses.changed') return;
-        reload();
+        changed();
     });
 
     // A project moved into or out of this group, or maybe created in it (the
@@ -153,14 +159,14 @@ const GroupRoute = () => {
         return subscribe((frame) => {
             const move = parseProjectMoved(frame, workspaceId);
             if (move && (move.from === groupId || move.to === groupId)) {
-                reload();
+                changed();
                 return;
             }
             if (
                 (parseProjectsAccessChanged(frame, workspaceId)?.gained
                     .length ?? 0) > 0
             ) {
-                reload();
+                changed();
                 return;
             }
             const type = (frame.data as undefined | { type?: string })?.type;
@@ -169,10 +175,10 @@ const GroupRoute = () => {
                 frame.workspace === workspaceId &&
                 type === 'project.created'
             ) {
-                reload();
+                changed();
             }
         });
-    }, [groupId, reload, subscribe, workspaceId]);
+    }, [changed, groupId, subscribe, workspaceId]);
 
     const current = useMemo<ICurrentGroup | null>(
         () =>

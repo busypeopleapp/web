@@ -5,6 +5,7 @@ import type { CalendarsProjectItemOutput as ProjectItem } from '@busypeople/serv
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /**
@@ -57,6 +58,15 @@ export default function useProjectEvents(
         // The ids as a key.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [projectIds.join(','), subscribe, workspaceId]);
+
+    useMissedChanges(() =>
+        setVersions(
+            (current) =>
+                new Map(
+                    projectIds.map((id) => [id, (current.get(id) ?? 0) + 1]),
+                ),
+        ),
+    );
 
     React.useEffect(() => {
         if (!workspaceId) return;

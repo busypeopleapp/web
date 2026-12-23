@@ -33,6 +33,7 @@ import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -114,6 +115,7 @@ const ProjectsList = () => {
             }
         });
     }, [subscribe, workspaceId]);
+    useMissedChanges(() => setRound((r) => r + 1));
 
     const {
         done,

@@ -31,6 +31,7 @@ import { useCurrentProject } from '@busypeople/app/pages/workspace/projects/proj
 import {
     createBatcher,
     LIVE_BATCH_MS,
+    LIVE_READS_MAX,
     useTaskCommentEvents,
     useTaskEvents,
 } from '@busypeople/app/pages/workspace/projects/task-events';
@@ -47,6 +48,7 @@ import { Button } from '@busypeople/ui/components/button';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -187,6 +189,10 @@ export const KanbanBoard = ({
     const onBatch = useRef<(ids: Set<string>) => void>(() => {});
     onBatch.current = (ids) => {
         if (busyRef.current) return;
+        if (ids.size > LIVE_READS_MAX) {
+            reload(columnIds);
+            return;
+        }
         for (const taskId of ids) {
             projectsApi
                 .projectsIdTasksTaskIdGet(workspaceId, projectId, taskId)
@@ -209,6 +215,16 @@ export const KanbanBoard = ({
         [],
     );
     useEffect(() => () => batcher.cancel(), [batcher]);
+    // Changes missed for good: every column again, once no card is dragged
+    // or saved.
+    const [stale, setStale] = useState(false);
+    useMissedChanges(() => setStale(true));
+    const busy = !!dragging || !!movingTaskId;
+    useEffect(() => {
+        if (!stale || busy) return;
+        setStale(false);
+        reload(columnIds);
+    }, [busy, columnIds, reload, stale]);
     useTaskEvents(projectId, (event) => {
         // Subtasks have no card: their parent's own event follows.
         if (event.parentTask || busyRef.current) return;

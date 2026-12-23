@@ -21,6 +21,7 @@ import { Icon } from '@busypeople/ui/components/icon';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import { cn } from '@busypeople/ui/lib/utils';
@@ -49,6 +50,7 @@ const GroupsList = () => {
         if (event.type === 'statuses.changed') return;
         setRound((r) => r + 1);
     });
+    useMissedChanges(() => setRound((r) => r + 1));
 
     const {
         done,

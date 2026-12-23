@@ -47,8 +47,8 @@ function makeRealtime() {
     const listeners = new Set<(frame: IRealtimeFrame) => void>();
     const connected = new Set<(info: IRealtimeConnection) => void>();
     return {
-        connect: (reconnected: boolean) =>
-            connected.forEach((l) => l({ missed: reconnected, reconnected })),
+        connect: (missed: boolean) =>
+            connected.forEach((l) => l({ missed, reconnected: true })),
         send: (frame: IRealtimeFrame) => listeners.forEach((l) => l(frame)),
         value: {
             ...realtimeDefault,
@@ -148,14 +148,14 @@ export const FollowsTheFrames: Story = {
     },
 };
 
-/** Frames sent while away are lost: read again after a reconnection. */
-export const ReadsAgainAfterAReconnection: Story = {
+/** Changes missed for good: read again. Not after a shorter cut. */
+export const ReadsAgainWhenMissed: Story = {
     play: async ({ canvas }) => {
         await waitFor(() =>
             expect(canvas.getByTestId('list')).toHaveTextContent('parrot'),
         );
         await expect(workspacesEmojiGet).toHaveBeenCalledTimes(1);
-        // The first connection: nothing missed.
+        // A short cut: nothing missed.
         realtime.connect(false);
         workspacesEmojiGet.mockResolvedValue({ data: { list: [] } });
         realtime.connect(true);

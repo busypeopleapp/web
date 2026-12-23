@@ -13,6 +13,8 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import { useMemberErased } from '@busypeople/ui/hooks/members/use-member';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import ReferencesContext, {
     type IReferencesValue,
     type IResolvedByKind,
@@ -186,6 +188,18 @@ const ReferencesProvider = ({
         return appState.on('focus', refresh);
     }, [appState, refresh]);
 
+    // Projects changed: the tasks and projects shown, resolved again, once
+    // for a burst.
+    const projectsChanged = useBurst(
+        () =>
+            void resolve(
+                [...asked.current.values()].filter(
+                    (ref) => ref.kind === 'task' || ref.kind === 'project',
+                ),
+            ),
+    );
+    useMissedChanges(refresh);
+
     // A project changed: its tasks and itself, resolved again. Something
     // referenced changed (`reference.changed`): that item, if shown, by
     // bursts.
@@ -202,11 +216,7 @@ const ReferencesProvider = ({
         const unsubscribe = subscribe((frame) => {
             if (frame.workspace !== workspaceId) return;
             if (frame.type === 'project.event') {
-                void resolve(
-                    [...asked.current.values()].filter(
-                        (ref) => ref.kind === 'task' || ref.kind === 'project',
-                    ),
-                );
+                projectsChanged();
                 return;
             }
             const event = frame.data as
@@ -235,7 +245,7 @@ const ReferencesProvider = ({
             unsubscribe();
             if (timer) clearTimeout(timer);
         };
-    }, [resolve, subscribe, workspaceId]);
+    }, [projectsChanged, resolve, subscribe, workspaceId]);
 
     const value = React.useMemo<IReferencesValue>(
         () => ({

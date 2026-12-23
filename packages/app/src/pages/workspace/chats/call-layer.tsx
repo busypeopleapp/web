@@ -46,7 +46,7 @@ import { cn } from '@busypeople/ui/lib/utils';
 function useThreadReplies(chatId?: string, messageId?: null | string) {
     const { chats: api } = useAPI();
     const { workspace } = useWorkspace();
-    const { subscribe } = useRealtime();
+    const { onConnected, subscribe } = useRealtime();
     const workspaceId = workspace?.id;
     const [count, setCount] = React.useState(0);
     React.useEffect(() => {
@@ -89,11 +89,16 @@ function useThreadReplies(chatId?: string, messageId?: null | string) {
                 void read();
             }
         });
+        // Missed while away: they never come again.
+        const offConnected = onConnected(({ reconnected }) => {
+            if (reconnected) void read();
+        });
         return () => {
             cancelled = true;
             off();
+            offConnected();
         };
-    }, [api, chatId, messageId, subscribe, workspaceId]);
+    }, [api, chatId, messageId, onConnected, subscribe, workspaceId]);
     return count;
 }
 

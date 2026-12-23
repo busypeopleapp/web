@@ -30,6 +30,8 @@ import {
 import useNotifications from '@busypeople/ui/hooks/notifications/use';
 import usePrivateChats from '@busypeople/ui/hooks/private-chats/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkHours from '@busypeople/ui/hooks/work-hours/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
@@ -148,6 +150,9 @@ export function SystemNotifications({
     }, [chatCount, setBadge, signedIn, unread]);
     useEffect(() => () => setBadge(0), [setBadge]);
 
+    // Asked once for a burst: many may come at once after a cut.
+    const checkRef = useRef<(() => void) | null>(null);
+    const check = useBurst(() => checkRef.current?.());
     useEffect(() => {
         if (!workspaceId || !signedIn) return;
         let active = true;
@@ -161,11 +166,9 @@ export function SystemNotifications({
             .catch((err: unknown) =>
                 log.debug('notifications not read', describeError(err)),
             );
-        const stop = subscribe((frame) => {
-            if (frame.type !== 'notification') return;
-            if (frame.workspace && frame.workspace !== workspaceId) return;
+        // The frames say only their kind: the newest ones say the rest.
+        checkRef.current = () => {
             if (focus.current()) return;
-            // The frame says only its kind: the newest ones say the rest.
             api.notificationsGet(workspaceId, NEWEST, true)
                 .then(({ data }) => {
                     if (!active) return;
@@ -184,12 +187,19 @@ export function SystemNotifications({
                 .catch((err: unknown) =>
                     log.debug('notifications not read', describeError(err)),
                 );
+        };
+        const stop = subscribe((frame) => {
+            if (frame.type !== 'notification') return;
+            if (frame.workspace && frame.workspace !== workspaceId) return;
+            check();
         });
         return () => {
             active = false;
+            checkRef.current = null;
             stop();
         };
-    }, [api, getLogger, signedIn, subscribe, userId, workspaceId]);
+    }, [api, check, getLogger, signedIn, subscribe, userId, workspaceId]);
+    useMissedChanges(check);
 
     // New chat messages: gathered by chat for a few seconds, then worded.
     useEffect(() => {
