@@ -9,7 +9,7 @@ import {
     UserInvitation,
 } from '@busypeople/app/pages/admin/users/invitation';
 import {
-    nameSlugs,
+    nameScopes,
     toUserNamesPatchInputs,
     toUserPatchInput,
     toUserPostInput,
@@ -514,7 +514,7 @@ function ExistingUser({
     // workspace's settings can't be read from the instance's pages (the
     // session isn't one of that workspace): both shown, until the server
     // refuses one the workspace doesn't use, then hidden.
-    const [namingBySlug, setNamingBySlug] = useState<
+    const [namingByWorkspace, setNamingByWorkspace] = useState<
         Record<string, IMemberNaming>
     >({});
     const nameRefused = useNameRefusal();
@@ -653,11 +653,15 @@ function ExistingUser({
     const invited =
         memberships.find((m) => m.id === invitation?.workspaceId) ??
         memberships[0];
+    // A deleted workspace isn't in the list: its slug then.
+    const workspaceName = (wsId: string) =>
+        allWorkspacesList.find((ws) => ws.id === wsId)?.name ??
+        memberships.find((m) => m.id === wsId)?.slug ??
+        data.workspaces[wsId] ??
+        wsId;
     const invitedTo = invited && {
         id: invited.id,
-        name:
-            allWorkspacesList.find((ws) => ws.id === invited.id)?.name ??
-            invited.slug,
+        name: workspaceName(invited.id),
     };
     const availableWorkspaces = allWorkspacesList.filter(
         (ws) => !memberWsIds.has(ws.id),
@@ -848,23 +852,27 @@ function ExistingUser({
         const namesInputs = toUserNamesPatchInputs(
             values,
             data,
-            (slug) => (slug && namingBySlug[slug]) || DEFAULT_MEMBER_NAMING,
+            (ws) => (ws && namingByWorkspace[ws]) || DEFAULT_MEMBER_NAMING,
         );
         try {
             if (Object.keys(input).length > 0) {
                 await usersApi.usersUserIdPatch(id, input);
             }
             // One workspace at a time: a refusal says which.
-            for (const { input: namesInput, slug } of namesInputs) {
+            for (const { input: namesInput, workspace } of namesInputs) {
                 try {
-                    await usersApi.usersUserIdNamesWorkspacePatch(
-                        id,
-                        slug,
-                        namesInput,
-                    );
+                    if (workspace) {
+                        await usersApi.usersUserIdNamesWorkspacePatch(
+                            id,
+                            workspace,
+                            namesInput,
+                        );
+                    } else {
+                        await usersApi.usersUserIdNamesPatch(id, namesInput);
+                    }
                 } catch (err) {
                     const index = values.names.findIndex(
-                        (n) => n.slug === slug,
+                        (n) => n.workspace === workspace,
                     );
                     if (
                         nameRefused(form, err, {
@@ -873,12 +881,13 @@ function ExistingUser({
                                 const refused = refusedNameFields(
                                     getServiceError(err)?.fields,
                                 );
-                                setNamingBySlug((current) => {
+                                setNamingByWorkspace((current) => {
                                     const naming =
-                                        current[slug] ?? DEFAULT_MEMBER_NAMING;
+                                        current[workspace] ??
+                                        DEFAULT_MEMBER_NAMING;
                                     return {
                                         ...current,
-                                        [slug]: {
+                                        [workspace]: {
                                             civility:
                                                 naming.civility &&
                                                 !refused.includes('title'),
@@ -1124,28 +1133,25 @@ function ExistingUser({
                     </FieldGroup>
                 </Section>
 
-                {nameSlugs(data).map((slug, index) => {
+                {nameScopes(data).map((workspace, index) => {
                     // The instance's names: all of them.
                     const naming = (s: string) =>
-                        (s && namingBySlug[s]) || DEFAULT_MEMBER_NAMING;
+                        (s && namingByWorkspace[s]) || DEFAULT_MEMBER_NAMING;
                     const scope =
-                        slug === ''
+                        workspace === ''
                             ? __('Instance')
                             : // @gettext: %s is the workspace name
-                              __(
-                                  'In workspace "%s"',
-                                  data.workspaces[slug] ?? slug,
-                              );
+                              __('In workspace "%s"', workspaceName(workspace));
                     return (
                         <Section
                             description={__(
                                 'User display name for this scope.',
                             )}
-                            key={slug}
+                            key={workspace}
                             title={`${__('Names')} — ${scope}`}
                         >
                             <FieldGroup>
-                                {naming(slug).civility && (
+                                {naming(workspace).civility && (
                                     <FormInput
                                         control={form.control}
                                         label={__('Title')}
@@ -1168,7 +1174,7 @@ function ExistingUser({
                                     label={__('Last name')}
                                     name={`names.${index}.last_name`}
                                 />
-                                {naming(slug).nicknames && (
+                                {naming(workspace).nicknames && (
                                     <FormInput
                                         control={form.control}
                                         label={__('Nickname')}
@@ -1301,7 +1307,7 @@ function ExistingUser({
                         </div>
                     )}
                     {memberships.map((m) => {
-                        const wsName = data.workspaces[m.slug] ?? m.slug;
+                        const wsName = workspaceName(m.id);
                         return (
                             <div
                                 className={cn(
