@@ -64,6 +64,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 
 #### lib
+- read the earlier private messages in a browser added by link (#58) ([3a784c4](https://github.com/busypeopleapp/web/commit/3a784c4231c783962eb39425eab50b1ced9f8186))
 - say when an invitation can be sent again (#50) ([a4a1a7c](https://github.com/busypeopleapp/web/commit/a4a1a7ce1da4ef86557b2e11079950d591db908d))
 - keep a device just added by another app in its private chats (#52) ([739b52d](https://github.com/busypeopleapp/web/commit/739b52d6a21e2ec0f4836f5b56a01dde239c234a))
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
@@ -86,6 +87,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- read the earlier private messages in a browser added by link (#58) ([3a784c4](https://github.com/busypeopleapp/web/commit/3a784c4231c783962eb39425eab50b1ced9f8186))
 - show the sign-in page in a browser without WebGL (#56) ([13b5ef2](https://github.com/busypeopleapp/web/commit/13b5ef230b8497e47395f5ebb695a6ba1da73d69))
 - fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
 - ask before leaving a page with changes not sent (#54) ([9629d3c](https://github.com/busypeopleapp/web/commit/9629d3cddee09b1daa287be0476bb0a6965aadb8))
