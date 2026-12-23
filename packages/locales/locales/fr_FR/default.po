@@ -3706,50 +3706,54 @@ msgstr "E-mails de notification enregistrés."
 msgid "The settings could not be saved."
 msgstr "Les réglages n'ont pas pu être enregistrés."
 
-#: packages/app/src/pages/common/preferences/emails.tsx:127
+#: packages/app/src/pages/common/preferences/emails.tsx:121
 msgid ""
-"What you missed in this workspace, sent to you by email. Never while you’re "
-"online."
+"All the notifications you haven’t read, in one email a day. It is sent at "
+"its time, even if you’re online."
 msgstr ""
-"Ce que vous avez manqué dans cet espace de travail, envoyé par e-mail. "
-"Jamais pendant que vous êtes en ligne."
+"Toutes les notifications que vous n’avez pas lues, dans un seul e-mail par "
+"jour. Il part à son heure, même si vous êtes en ligne."
 
-#: packages/app/src/pages/common/preferences/emails.tsx:131
+#: packages/app/src/pages/common/preferences/emails.tsx:125
+msgid ""
+"A notification is emailed once it has stayed unread for 15 minutes, and "
+"never while you’re online."
+msgstr ""
+"Une notification est envoyée par e-mail quand elle est restée non lue "
+"pendant 15 minutes, et jamais pendant que vous êtes en ligne."
+
+#: packages/app/src/pages/common/preferences/emails.tsx:140
+msgid "What you missed in this workspace, sent to you by email."
+msgstr "Ce que vous avez manqué dans cet espace de travail, envoyé par e-mail."
+
+#: packages/app/src/pages/common/preferences/emails.tsx:144
 #: packages/app/src/pages/common/preferences/index.tsx:60
 msgid "Notification emails"
 msgstr "E-mails de notification"
 
-#: packages/app/src/pages/common/preferences/emails.tsx:150
-msgid ""
-"A notification is emailed once it has stayed unread for 15 minutes. One you "
-"already read is never sent."
-msgstr ""
-"Une notification est envoyée par e-mail une fois restée non lue 15 minutes. "
-"Une notification déjà lue n'est jamais envoyée."
-
-#: packages/app/src/pages/common/preferences/emails.tsx:173
+#: packages/app/src/pages/common/preferences/emails.tsx:180
 msgctxt "email-mode"
 msgid "Once a day"
 msgstr "Une fois par jour"
 
-#: packages/app/src/pages/common/preferences/emails.tsx:179
+#: packages/app/src/pages/common/preferences/emails.tsx:186
 msgctxt "email-mode"
 msgid "A few times a day"
 msgstr "Quelques fois par jour"
 
-#: packages/app/src/pages/common/preferences/emails.tsx:201
+#: packages/app/src/pages/common/preferences/emails.tsx:208
 msgid "In your time zone: %s."
 msgstr "Dans votre fuseau horaire : %s."
 
-#: packages/app/src/pages/common/preferences/emails.tsx:205
+#: packages/app/src/pages/common/preferences/emails.tsx:212
 msgid "Daily email at"
 msgstr "E-mail quotidien à"
 
-#: packages/app/src/pages/common/preferences/emails.tsx:217
+#: packages/app/src/pages/common/preferences/emails.tsx:224
 msgid "Spread over the day, 1 to 24."
 msgstr "Réparties sur la journée, de 1 à 24."
 
-#: packages/app/src/pages/common/preferences/emails.tsx:220
+#: packages/app/src/pages/common/preferences/emails.tsx:227
 msgid "Emails a day, at most"
 msgstr "E-mails par jour, au maximum"
 
@@ -5343,26 +5347,29 @@ msgid "One digest a day"
 msgstr "Un résumé par jour"
 
 #: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:85
-#: packages/app/src/pages/common/preferences/emails.tsx:188
+#: packages/app/src/pages/common/preferences/emails.tsx:195
 msgctxt "email-mode"
 msgid "Never"
 msgstr "Jamais"
 
 #: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:90
-#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:103
+#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:107
 msgid "Chat messages"
 msgstr "Messages des discussions"
 
 #: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:92
 msgid ""
 "Emails about the messages you didn’t read in this workspace’s channels: "
-"mentions and threads you follow. Never while you’re online."
+"mentions and threads you follow."
 msgstr ""
 "Des e-mails sur les messages que vous n’avez pas lus dans les canaux de cet "
-"espace de travail : mentions et fils que vous suivez. Jamais pendant que "
-"vous êtes en ligne."
+"espace de travail : mentions et fils que vous suivez."
 
-#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:95
+#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:97
+msgid "Never while you’re online."
+msgstr "Jamais pendant que vous êtes en ligne."
+
+#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:99
 msgid ""
 "Direct messages, groups and private channels are end-to-end encrypted: they "
 "are never in emails."
@@ -19272,8 +19279,8 @@ msgstr[1] "%s notifications non lues"
 #: packages/ui/src/components/ui/notification-bell.tsx:134
 #: packages/app/src/pages/workspace/chats/details/index.tsx:101
 #: packages/app/src/pages/common/preferences/device-notifications.tsx:20
-#: packages/app/src/pages/common/preferences/emails.tsx:154
-#: packages/app/src/pages/common/preferences/emails.tsx:159
+#: packages/app/src/pages/common/preferences/emails.tsx:161
+#: packages/app/src/pages/common/preferences/emails.tsx:166
 #: packages/app/src/pages/common/preferences/index.tsx:58
 msgid "Notifications"
 msgstr "Notifications"
@@ -22881,6 +22888,28 @@ msgstr "En dehors des heures de travail : les appels sont indisponibles."
 #: packages/ui/src/lib/rich-text-files.ts:104
 msgid "The file exceeds the maximum upload size of %s."
 msgstr "Le fichier dépasse la taille maximale d’envoi de %s."
+
+#~ msgid ""
+#~ "What you missed in this workspace, sent to you by email. Never while "
+#~ "you’re online."
+#~ msgstr ""
+#~ "Ce que vous avez manqué dans cet espace de travail, envoyé par e-mail. "
+#~ "Jamais pendant que vous êtes en ligne."
+
+#~ msgid ""
+#~ "A notification is emailed once it has stayed unread for 15 minutes. One "
+#~ "you already read is never sent."
+#~ msgstr ""
+#~ "Une notification est envoyée par e-mail une fois restée non lue 15 "
+#~ "minutes. Une notification déjà lue n'est jamais envoyée."
+
+#~ msgid ""
+#~ "Emails about the messages you didn’t read in this workspace’s channels: "
+#~ "mentions and threads you follow. Never while you’re online."
+#~ msgstr ""
+#~ "Des e-mails sur les messages que vous n’avez pas lus dans les canaux de "
+#~ "cet espace de travail : mentions et fils que vous suivez. Jamais pendant "
+#~ "que vous êtes en ligne."
 
 #~ msgid "Start signing in again from the BusyPeople app."
 #~ msgstr "Recommencez la connexion depuis l’application BusyPeople."

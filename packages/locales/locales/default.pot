@@ -3115,42 +3115,46 @@ msgstr ""
 msgid "The settings could not be saved."
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/emails.tsx:127
-msgid "What you missed in this workspace, sent to you by email. Never while you’re online."
+#: packages/app/src/pages/common/preferences/emails.tsx:121
+msgid "All the notifications you haven’t read, in one email a day. It is sent at its time, even if you’re online."
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/emails.tsx:131
+#: packages/app/src/pages/common/preferences/emails.tsx:125
+msgid "A notification is emailed once it has stayed unread for 15 minutes, and never while you’re online."
+msgstr ""
+
+#: packages/app/src/pages/common/preferences/emails.tsx:140
+msgid "What you missed in this workspace, sent to you by email."
+msgstr ""
+
+#: packages/app/src/pages/common/preferences/emails.tsx:144
 #: packages/app/src/pages/common/preferences/index.tsx:60
 msgid "Notification emails"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/emails.tsx:150
-msgid "A notification is emailed once it has stayed unread for 15 minutes. One you already read is never sent."
-msgstr ""
-
-#: packages/app/src/pages/common/preferences/emails.tsx:173
+#: packages/app/src/pages/common/preferences/emails.tsx:180
 msgctxt "email-mode"
 msgid "Once a day"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/emails.tsx:179
+#: packages/app/src/pages/common/preferences/emails.tsx:186
 msgctxt "email-mode"
 msgid "A few times a day"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/emails.tsx:201
+#: packages/app/src/pages/common/preferences/emails.tsx:208
 msgid "In your time zone: %s."
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/emails.tsx:205
+#: packages/app/src/pages/common/preferences/emails.tsx:212
 msgid "Daily email at"
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/emails.tsx:217
+#: packages/app/src/pages/common/preferences/emails.tsx:224
 msgid "Spread over the day, 1 to 24."
 msgstr ""
 
-#: packages/app/src/pages/common/preferences/emails.tsx:220
+#: packages/app/src/pages/common/preferences/emails.tsx:227
 msgid "Emails a day, at most"
 msgstr ""
 
@@ -4575,21 +4579,25 @@ msgid "One digest a day"
 msgstr ""
 
 #: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:85
-#: packages/app/src/pages/common/preferences/emails.tsx:188
+#: packages/app/src/pages/common/preferences/emails.tsx:195
 msgctxt "email-mode"
 msgid "Never"
 msgstr ""
 
 #: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:90
-#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:103
+#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:107
 msgid "Chat messages"
 msgstr ""
 
 #: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:92
-msgid "Emails about the messages you didn’t read in this workspace’s channels: mentions and threads you follow. Never while you’re online."
+msgid "Emails about the messages you didn’t read in this workspace’s channels: mentions and threads you follow."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:95
+#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:97
+msgid "Never while you’re online."
+msgstr ""
+
+#: packages/app/src/pages/workspace/chats/chat-emails-field.tsx:99
 msgid "Direct messages, groups and private channels are end-to-end encrypted: they are never in emails."
 msgstr ""
 
@@ -17435,8 +17443,8 @@ msgstr[1] ""
 #: packages/ui/src/components/ui/notification-bell.tsx:134
 #: packages/app/src/pages/workspace/chats/details/index.tsx:101
 #: packages/app/src/pages/common/preferences/device-notifications.tsx:20
-#: packages/app/src/pages/common/preferences/emails.tsx:154
-#: packages/app/src/pages/common/preferences/emails.tsx:159
+#: packages/app/src/pages/common/preferences/emails.tsx:161
+#: packages/app/src/pages/common/preferences/emails.tsx:166
 #: packages/app/src/pages/common/preferences/index.tsx:58
 msgid "Notifications"
 msgstr ""
