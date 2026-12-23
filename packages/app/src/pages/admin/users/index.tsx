@@ -2,10 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { useCompactPage } from '@busypeople/app/layouts/use-compact-page';
-import {
-    type IUserCreation,
-    UserInspector,
-} from '@busypeople/app/pages/admin/users/inspector';
+import { UserInspector } from '@busypeople/app/pages/admin/users/inspector';
+import type { IUserInvitation } from '@busypeople/app/pages/admin/users/invitation';
 import type { UsersGetOrderEnum } from '@busypeople/server/client/api';
 import {
     Alert,
@@ -89,10 +87,10 @@ const Users = () => {
     const [bots, setBots] = useState(false);
     // Opened from a link to one (or to a new one): shown, even when narrow.
     const [popup, setPopup] = useState(() => !!params.get('id'));
-    // A user just created, and what couldn't be done then.
+    // A user just created, and their invitation.
     const [created, setCreated] = useState<{
-        creation: IUserCreation;
         id: string;
+        invitation: IUserInvitation;
     } | null>(null);
     // Read again after a change.
     const [round, setRound] = useState(0);
@@ -164,16 +162,16 @@ const Users = () => {
             detail={({ close }) =>
                 selected && (
                     <UserInspector
-                        creation={
-                            created?.id === selected
-                                ? created.creation
-                                : undefined
-                        }
                         highlight={search}
                         id={selected === NEW ? null : selected}
+                        invitation={
+                            created?.id === selected
+                                ? created.invitation
+                                : undefined
+                        }
                         key={selected}
-                        onCreated={(id, creation) => {
-                            setCreated({ creation, id });
+                        onCreated={(id, invitation) => {
+                            setCreated({ id, invitation });
                             setRound((r) => r + 1);
                             select(id);
                         }}
@@ -483,14 +481,20 @@ const Users = () => {
                                     >
                                         <Badge
                                             variant={
-                                                u.active
+                                                u.active || !u.password
                                                     ? 'outline'
                                                     : 'destructive'
                                             }
                                         >
                                             {u.active
                                                 ? __('Active')
-                                                : __('Inactive')}
+                                                : u.password
+                                                  ? __('Inactive')
+                                                  : // Invited, no password chosen yet.
+                                                    __p(
+                                                        'user-account',
+                                                        'Pending',
+                                                    )}
                                         </Badge>
                                     </span>
                                 </div>

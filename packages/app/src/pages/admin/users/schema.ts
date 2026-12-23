@@ -13,41 +13,25 @@ import {
     zUsersPatchByIdInput,
     zUsersPatchNamesByIdInput,
     zUsersPostInput,
-    zWorkspacesPostMemberInput,
 } from '@busypeople/server/zod/zod.gen';
 
 import * as z from 'zod';
 
+const input = zUsersPostInput.shape;
+
 /**
- * The create form: the user's email, whether to make it an admin, and the
- * workspaces to add it to, with its names there.
+ * The create form: the user's email, their names, whether to make them an
+ * administrator, and the workspaces they join (at least one: they are
+ * invited to the first).
  */
-export const userCreateFormSchema = z
-    .object({
-        email: zUsersPostInput.shape.email,
-        /** Their first name in the workspaces picked. */
-        first_name: zWorkspacesPostMemberInput.shape.first_name,
-        instance_admin: z.boolean(),
-        /** Their last name in the workspaces picked. */
-        last_name: zWorkspacesPostMemberInput.shape.last_name,
-        /** The workspaces to add them to (ids). */
-        workspaces: z.array(z.string()),
-    })
-    .superRefine((values, ctx) => {
-        // Names are needed only to join workspaces: reported as missing
-        // values, the error map translates them.
-        if (!values.workspaces.length) return;
-        for (const field of ['first_name', 'last_name'] as const) {
-            if (!values[field].trim()) {
-                ctx.addIssue({
-                    code: 'invalid_type',
-                    expected: 'string',
-                    input: undefined,
-                    path: [field],
-                });
-            }
-        }
-    });
+export const userCreateFormSchema = z.object({
+    email: input.email,
+    first_name: input.first_name.trim().min(1),
+    instance_admin: z.boolean(),
+    last_name: input.last_name.trim().min(1),
+    /** The workspaces they join (ids), in the order picked. */
+    workspaces: input.workspaces,
+});
 
 export type UserCreateFormValues = z.infer<typeof userCreateFormSchema>;
 
@@ -64,7 +48,13 @@ export function userCreateFormValues(): UserCreateFormValues {
 
 /** The create request for the create form values. */
 export function toUserPostInput(values: UserCreateFormValues): UsersPostInput {
-    return { email: values.email };
+    return {
+        email: values.email,
+        first_name: values.first_name,
+        instance_admin: values.instance_admin,
+        last_name: values.last_name,
+        workspaces: values.workspaces,
+    };
 }
 
 /** The names of a user, in the order the form shows them. */

@@ -5,6 +5,10 @@ import { useNavigate } from 'react-router';
 import { EraseDataDialog } from '@busypeople/app/pages/admin/users/erase-data-dialog';
 import { ExportDataDialog } from '@busypeople/app/pages/admin/users/export-data-dialog';
 import {
+    type IUserInvitation,
+    UserInvitation,
+} from '@busypeople/app/pages/admin/users/invitation';
+import {
     nameSlugs,
     toUserNamesPatchInputs,
     toUserPatchInput,
@@ -16,6 +20,7 @@ import {
     type UserEditFormValues,
     userEditFormValues,
 } from '@busypeople/app/pages/admin/users/schema';
+import { AccountBadge } from '@busypeople/app/pages/workspace/members/account';
 import { useNameRefusal } from '@busypeople/app/pages/workspace/members/use-name-refusal';
 import { describeError } from '@busypeople/lib/error/describe';
 import {
@@ -107,23 +112,15 @@ function Section({
     );
 }
 
-/** What a creation couldn't do, once the user existed. */
-export interface IUserCreation {
-    /** Not made an administrator. */
-    adminFailed: boolean;
-    /** The workspaces it couldn't be added to (names). */
-    workspacesFailed: string[];
-}
-
 interface IUserInspectorProps {
-    /** Just created: what couldn't be done then. */
-    creation?: IUserCreation;
     /** What the list was searched for: marked here too. */
     highlight?: string;
     /** The user to change; none: a new one. */
     id: null | string;
-    /** Created: its id, and what couldn't be done then. */
-    onCreated: (id: string, creation: IUserCreation) => void;
+    /** Just created: the invitation made then. */
+    invitation?: IUserInvitation;
+    /** Created: its id, and its invitation. */
+    onCreated: (id: string, invitation: IUserInvitation) => void;
     /** Saved: the list reads it again. */
     onSaved: () => void;
 }
@@ -134,9 +131,9 @@ interface IUserInspectorProps {
  * workspace memberships.
  */
 export function UserInspector({
-    creation,
     highlight = '',
     id,
+    invitation,
     onCreated,
     onSaved,
 }: IUserInspectorProps) {
@@ -144,9 +141,9 @@ export function UserInspector({
         <NewUser onCreated={onCreated} />
     ) : (
         <ExistingUser
-            creation={creation}
             highlight={highlight}
             id={id}
+            invitation={invitation}
             onSaved={onSaved}
         />
     );
@@ -183,11 +180,14 @@ function Heading({
     );
 }
 
-/** A new user: its email, and whether to make it an administrator. */
+/**
+ * A new user: their email and names, whether to make them an administrator,
+ * and the workspaces they join. Created and invited in one request.
+ */
 function NewUser({
     onCreated,
 }: {
-    onCreated: (id: string, creation: IUserCreation) => void;
+    onCreated: (id: string, invitation: IUserInvitation) => void;
 }) {
     const { __, __n } = useI18N();
     const { users: usersApi, workspaces: wsApi } = useAPI();
@@ -213,11 +213,17 @@ function NewUser({
         const logger = getLogger(
             '@busypeople/app/pages/admin/users/inspector:create',
         );
-        let userId: string;
         try {
             const res = await usersApi.usersPost(toUserPostInput(values));
-            userId = res.data.id;
-            logger.info('user created', { id: userId });
+            logger.info('user created', {
+                id: res.data.id,
+                instanceAdmin: values.instance_admin,
+                workspaces: values.workspaces,
+            });
+            onCreated(res.data.id, {
+                link: res.data.activation_link,
+                workspaceId: values.workspaces[0],
+            });
         } catch (err) {
             logger.debug('failed to create user', describeError(err));
             const handled = setServiceErrors(form, err, {
@@ -231,55 +237,7 @@ function NewUser({
                     message: __('Failed to create user.'),
                 });
             }
-            return;
         }
-        // The user exists: what fails now is said once it's open, rather
-        // than reported as a failed creation.
-        const creation: IUserCreation = {
-            adminFailed: false,
-            workspacesFailed: [],
-        };
-        if (values.instance_admin) {
-            try {
-                await usersApi.usersUserIdPatch(userId, {
-                    instance_admin: true,
-                });
-                logger.info('user granted instance admin', { id: userId });
-            } catch (err) {
-                logger.debug(
-                    'user created but granting instance admin failed',
-                    { id: userId, ...describeError(err) },
-                );
-                creation.adminFailed = true;
-            }
-        }
-        for (const workspaceId of values.workspaces) {
-            try {
-                await wsApi.workspacesAdminIdMembersUserIdPut(
-                    workspaceId,
-                    userId,
-                    {
-                        first_name: values.first_name.trim(),
-                        last_name: values.last_name.trim(),
-                    },
-                );
-                logger.info('new user added to workspace', {
-                    userId,
-                    workspaceId,
-                });
-            } catch (err) {
-                logger.debug('user created but adding to a workspace failed', {
-                    userId,
-                    workspaceId,
-                    ...describeError(err),
-                });
-                creation.workspacesFailed.push(
-                    workspaces.find((w) => w.id === workspaceId)?.name ??
-                        workspaceId,
-                );
-            }
-        }
-        onCreated(userId, creation);
     };
 
     return (
@@ -333,7 +291,7 @@ function NewUser({
                 </FieldGroup>
                 <Section
                     description={__(
-                        'Add the new user to workspaces, with the name they’ll have there.',
+                        'They join at least one workspace, with these names, and are invited to choose a password.',
                     )}
                     title={__('Workspaces')}
                 >
@@ -343,29 +301,34 @@ function NewUser({
                                 control={form.control}
                                 label={__('First name')}
                                 name="first_name"
-                                required={picked.length > 0}
+                                required
                             />
                             <FormInput
                                 control={form.control}
                                 label={__('Last name')}
                                 name="last_name"
-                                required={picked.length > 0}
+                                required
                             />
                         </div>
                         <FormField
                             control={form.control}
                             description={
-                                picked.length
-                                    ? __n(
-                                          '%d workspace picked.',
-                                          '%d workspaces picked.',
+                                picked.length > 1
+                                    ? // @gettext: %1$d is how many, %2$s the first workspace's name
+                                      __n(
+                                          '%1$d workspace picked. The invitation is for the first one, "%2$s".',
+                                          '%1$d workspaces picked. The invitation is for the first one, "%2$s".',
                                           picked.length,
                                           picked.length,
+                                          workspaces.find(
+                                              (w) => w.id === picked[0],
+                                          )?.name ?? '',
                                       )
-                                    : __('None picked: the user joins none.')
+                                    : __('Pick one or more.')
                             }
                             label={__('Workspaces to join')}
                             name="workspaces"
+                            required
                         >
                             {({ field }) => (
                                 <div
@@ -508,14 +471,15 @@ type AddValues = z.infer<ReturnType<typeof addSchemaFor>>;
 
 /** An existing user: its account, names and memberships. */
 function ExistingUser({
-    creation,
     highlight,
     id,
+    invitation,
     onSaved,
 }: {
-    creation?: IUserCreation;
     highlight: string;
     id: string;
+    /** Just created: the invitation made then. */
+    invitation?: IUserInvitation;
     onSaved: () => void;
 }) {
     const { __, __n, __p, locale, locales } = useI18N();
@@ -573,10 +537,6 @@ function ExistingUser({
     useEffect(() => {
         if (data) form.reset(userEditFormValues(data));
     }, [data, form]);
-    const currentAdmin = useWatch({
-        control: form.control,
-        name: 'instance_admin',
-    });
 
     // The user's names on the instance: theirs in a workspace, unless set.
     const instanceFirst = data?.names['']?.first_name ?? '';
@@ -685,6 +645,20 @@ function ExistingUser({
 
     const memberships = membershipsData?.memberships ?? [];
     const memberWsIds = new Set(memberships.map((m) => m.id));
+    // Invited, no password chosen yet. Their account stays inactive until
+    // then: an active one without a password signs in another way.
+    const pending = !data.password && !data.active;
+    // Where their invitation is for: the workspace it was made for when
+    // they were just created, else any of theirs.
+    const invited =
+        memberships.find((m) => m.id === invitation?.workspaceId) ??
+        memberships[0];
+    const invitedTo = invited && {
+        id: invited.id,
+        name:
+            allWorkspacesList.find((ws) => ws.id === invited.id)?.name ??
+            invited.slug,
+    };
     const availableWorkspaces = allWorkspacesList.filter(
         (ws) => !memberWsIds.has(ws.id),
     );
@@ -984,36 +958,39 @@ function ExistingUser({
                                 {__('Admin')}
                             </Badge>
                         )}
-                        {!data.active && (
-                            <Badge variant="destructive">
-                                {__('Inactive')}
-                            </Badge>
+                        {pending ? (
+                            <AccountBadge account="pending" />
+                        ) : (
+                            !data.active && (
+                                <Badge variant="destructive">
+                                    {__('Inactive')}
+                                </Badge>
+                            )
                         )}
                     </>
                 }
                 title={<Highlight query={highlight} text={data.email} />}
             />
 
-            {!!creation?.workspacesFailed.length && (
-                <Alert variant="warning">
-                    <AlertTitle>{__('User created')}</AlertTitle>
-                    <AlertDescription>
-                        {__(
-                            'The user was created, but could not be added to: %s. Add them from Workspaces below.',
-                            creation.workspacesFailed.join(', '),
-                        )}
-                    </AlertDescription>
-                </Alert>
-            )}
-            {creation?.adminFailed && !currentAdmin && (
-                <Alert variant="warning">
-                    <AlertTitle>{__('User created')}</AlertTitle>
-                    <AlertDescription>
-                        {__(
-                            'The user was created, but could not be made an administrator. Turn on Administrator below to try again.',
-                        )}
-                    </AlertDescription>
-                </Alert>
+            {pending && invitedTo && (
+                <Section
+                    description={
+                        // @gettext: %s is the workspace name
+                        __(
+                            'They haven’t chosen a password yet. Their invitation is for "%s".',
+                            invitedTo.name,
+                        )
+                    }
+                    title={invitation ? __('User created') : __('Invitation')}
+                >
+                    <UserInvitation
+                        created={invitation}
+                        email={data.email}
+                        userId={id}
+                        workspace={invitedTo}
+                        onAccepted={() => setVersion((v) => v + 1)}
+                    />
+                </Section>
             )}
 
             <Form
