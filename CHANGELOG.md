@@ -65,6 +65,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- keep members' devices in a private chat when identities can't be read (#48) ([892a65c](https://github.com/busypeopleapp/web/commit/892a65cac267e4870f3e4ae15974b7714ffd2e61))
 - show quoted messages as they read in the chat (#47) ([06e7eae](https://github.com/busypeopleapp/web/commit/06e7eaee36a588ae7a067f7a779b7459265e4abc))
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 - keep linked to-dos readable on narrow screens (#37) ([daa46a1](https://github.com/busypeopleapp/web/commit/daa46a193294f24af348ce1446e28906de72d8fe))
