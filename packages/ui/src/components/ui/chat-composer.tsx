@@ -165,7 +165,7 @@ interface IChatComposerProps {
     onVoice?: (recording: IVoiceRecording) => Promise<void>;
     placeholder?: string;
     /** The message quoted by this one: shown above the box. */
-    quote?: { author: React.ReactNode; text: string };
+    quote?: { author: React.ReactNode; text: React.ReactNode };
     /** The send button's accessible name. */
     submitLabel: string;
     /** More buttons next to the emoji one (a poll…). */

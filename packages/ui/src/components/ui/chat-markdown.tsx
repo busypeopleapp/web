@@ -107,12 +107,90 @@ function remarkMentions() {
 
 const REMARK_PLUGINS = [remarkGfm, remarkMentions];
 
+interface IHastNode {
+    children?: IHastNode[];
+    properties?: Record<string, unknown>;
+    tagName?: string;
+    type: string;
+    value?: string;
+}
+
+// The text of a node, in order: its text, and the spans of its mentions
+// and emoji. An image gives its text, or its address.
+function inlineNodes(node: IHastNode): IHastNode[] {
+    if (node.type === 'text' || node.type === 'raw') {
+        return [{ type: 'text', value: node.value ?? '' }];
+    }
+    if (node.tagName === 'img') {
+        const { alt, src } = node.properties ?? {};
+        return [{ type: 'text', value: String(alt || src || '') }];
+    }
+    if (node.properties?.dataMention || node.properties?.dataEmoji) {
+        return [node];
+    }
+    return (node.children ?? []).flatMap(inlineNodes);
+}
+
+// Leaves only the text of a message: no formatting, no empty line.
+function rehypeText() {
+    return (tree: IHastNode) => {
+        const nodes: IHastNode[] = [];
+        for (const node of inlineNodes(tree)) {
+            const last = nodes.at(-1);
+            if (node.type === 'text' && last?.type === 'text') {
+                last.value = `${last.value}${node.value}`;
+            } else {
+                nodes.push(node);
+            }
+        }
+        for (const [i, node] of nodes.entries()) {
+            if (node.type !== 'text') continue;
+            node.value = node.value!.replace(/\s*\n\s*/g, '\n');
+            if (i === 0) node.value = node.value.trimStart();
+            if (i === nodes.length - 1) node.value = node.value.trimEnd();
+        }
+        tree.children = nodes;
+    };
+}
+
+const REHYPE_TEXT_PLUGINS = [rehypeText];
+
 function Paragraph({ children }: { children?: React.ReactNode }) {
     return (
         <p className={cn('wrap-break-word', 'whitespace-pre-wrap')}>
             {children}
         </p>
     );
+}
+
+/** Draws the `span` of a mention or an emoji (see `splitMentions`). */
+function tokenSpan({
+    emoji,
+    mention,
+}: Pick<IChatMarkdownProps, 'emoji' | 'mention'>): Components['span'] {
+    return function TokenSpan(props) {
+        const shortcode = (props as Record<string, unknown>)['data-emoji'];
+        if (typeof shortcode === 'string') {
+            return (
+                <React.Fragment>
+                    {emoji?.(shortcode) ?? `:${shortcode}:`}
+                </React.Fragment>
+            );
+        }
+        const target = (props as Record<string, unknown>)['data-mention'];
+        if (typeof target !== 'string') {
+            return <span>{props.children}</span>;
+        }
+        return (
+            <React.Fragment>
+                {mention(
+                    target === 'channel' || target === 'here'
+                        ? { everyone: target }
+                        : { id: target },
+                )}
+            </React.Fragment>
+        );
+    };
 }
 
 /**
@@ -197,33 +275,7 @@ function ChatMarkdown({ body, className, emoji, mention }: IChatMarkdownProps) {
                     {children}
                 </pre>
             ),
-            span: (props) => {
-                const shortcode = (props as Record<string, unknown>)[
-                    'data-emoji'
-                ];
-                if (typeof shortcode === 'string') {
-                    return (
-                        <React.Fragment>
-                            {emoji?.(shortcode) ?? `:${shortcode}:`}
-                        </React.Fragment>
-                    );
-                }
-                const target = (props as Record<string, unknown>)[
-                    'data-mention'
-                ];
-                if (typeof target !== 'string') {
-                    return <span>{props.children}</span>;
-                }
-                return (
-                    <React.Fragment>
-                        {mention(
-                            target === 'channel' || target === 'here'
-                                ? { everyone: target }
-                                : { id: target },
-                        )}
-                    </React.Fragment>
-                );
-            },
+            span: tokenSpan({ emoji, mention }),
             ul: ({ children }) => (
                 <ul className={cn('list-disc', 'pl-5')}>{children}</ul>
             ),
@@ -255,4 +307,29 @@ function ChatMarkdown({ body, className, emoji, mention }: IChatMarkdownProps) {
     );
 }
 
-export { ChatMarkdown };
+/**
+ * A chat message's text without its formatting: the words of its
+ * Markdown, with its mentions and emoji drawn as {@link ChatMarkdown}
+ * does. Inline, its lines separated by line breaks.
+ */
+function ChatMarkdownText({
+    body,
+    emoji,
+    mention,
+}: Omit<IChatMarkdownProps, 'className'>) {
+    const components = React.useMemo<Components>(
+        () => ({ span: tokenSpan({ emoji, mention }) }),
+        [emoji, mention],
+    );
+    return (
+        <Markdown
+            components={components}
+            rehypePlugins={REHYPE_TEXT_PLUGINS}
+            remarkPlugins={REMARK_PLUGINS}
+        >
+            {body}
+        </Markdown>
+    );
+}
+
+export { ChatMarkdown, ChatMarkdownText };
