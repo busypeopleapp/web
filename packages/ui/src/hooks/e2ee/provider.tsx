@@ -1,6 +1,10 @@
 import React from 'react';
 
 import type { IBackupRecord } from '@busypeople/lib/e2ee/backup';
+import {
+    BACKUP_RECORD,
+    importBackup,
+} from '@busypeople/lib/e2ee/backup-import';
 import { equalBytes, fromBase64, toBase64 } from '@busypeople/lib/e2ee/bytes';
 import {
     KEY_PACKAGES_LOW,
@@ -183,6 +187,40 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
         [api, logger, store],
     );
 
+    // The backup's read keys, once per device and page: a browser linked
+    // from another device has the backup's key, not what is in it yet.
+    // Failed, it's for the next time the page loads: by then the private
+    // chats hold their groups in memory.
+    const imported = React.useRef<{
+        device: string;
+        done: Promise<void>;
+    } | null>(null);
+    const readBackup = React.useCallback(
+        (userId: string, device: string) => {
+            if (imported.current?.device === device) {
+                return imported.current.done;
+            }
+            const done = (async () => {
+                try {
+                    const chats = await importBackup(
+                        api,
+                        await store(),
+                        userId,
+                    );
+                    if (chats !== null) logger.info('backup read', { chats });
+                } catch (err) {
+                    logger.warn(
+                        'could not read the backup',
+                        describeError(err),
+                    );
+                }
+            })();
+            imported.current = { device, done };
+            return done;
+        },
+        [api, logger, store],
+    );
+
     // Where this browser stands.
     const load = React.useCallback(async () => {
         if (!me) return;
@@ -219,6 +257,8 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
             const active = secrets.device
                 ? server.devices.some((d) => d.id === secrets.device!.id)
                 : false;
+            // Before the private chats start, which `ready` does.
+            if (active) await readBackup(me, secrets.device!.id);
             setDeviceId(active ? secrets.device!.id : undefined);
             if (!active) {
                 setStatus('revoked');
@@ -236,7 +276,7 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
             );
             setStatus('error');
         }
-    }, [api, logger, me, secrets, store, topUp]);
+    }, [api, logger, me, readBackup, secrets, store, topUp]);
 
     React.useEffect(() => {
         setStatus('loading');
@@ -379,20 +419,24 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
                     ) {
                         throw new Error('the key sent is not your identity');
                     }
-                    await register(
-                        me,
-                        { ...pair, version: server.version },
-                        name,
-                    );
-                    // The backup key comes along: this device backs up too.
+                    // The backup key comes along: this device backs up too,
+                    // and reads the backup as it loads. Kept first: another
+                    // tab may load as soon as the device is registered.
                     if (payload.backup) {
                         const record: IBackupRecord = {
                             key: fromBase64(payload.backup.key),
                             uploaded: { chats: {} },
                             version: payload.backup.version,
                         };
-                        await (await store()).saveRecord(me, 'backup', record);
+                        await (
+                            await store()
+                        ).saveRecord(me, BACKUP_RECORD, record);
                     }
+                    await register(
+                        me,
+                        { ...pair, version: server.version },
+                        name,
+                    );
                     refresh();
                     return;
                 }
@@ -419,7 +463,7 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
             if (!secrets) throw new Error('no identity on this device');
             const backup = await (
                 await store()
-            ).loadRecord<IBackupRecord>(me, 'backup');
+            ).loadRecord<IBackupRecord>(me, BACKUP_RECORD);
             const link = (await api.e2eeLinksIdGet(read.linkId)).data;
             // The key the server relays must be the one the new device shows.
             if (!equalBytes(fromBase64(link.public_key), read.publicKey)) {

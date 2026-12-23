@@ -324,6 +324,11 @@ export function openChunk(backupKey: Uint8Array, chunk: string): BackupEntry[] {
  */
 export interface IBackupRecord {
     key: Uint8Array;
+    /**
+     * Whether the read keys in the backup were added to this device: not
+     * yet when the backup key just came from another device.
+     */
+    read?: boolean;
     uploaded: {
         /**
          * Read keys uploaded, by chat (see `epochKey`; numbers: epochs of

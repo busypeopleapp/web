@@ -5,11 +5,9 @@ import {
     decodePasswordParams,
     encodePasswordParams,
     type IBackupRecord,
-    mergeEntries,
     newBackupKey,
     newPasswordParams,
     newRecoveryKey,
-    openChunk,
     passwordEntropyBits,
     passwordKey,
     readRecoveryKey,
@@ -17,8 +15,12 @@ import {
     unwrapBackupKey,
     wrapBackupKey,
 } from '@busypeople/lib/e2ee/backup';
+import {
+    BACKUP_RECORD,
+    type IStoredGroup,
+    readBackupChunks,
+} from '@busypeople/lib/e2ee/backup-import';
 import { isCommonPassword } from '@busypeople/lib/e2ee/common-passwords/check';
-import type { IEpoch } from '@busypeople/lib/e2ee/group';
 import type { SecretsStore } from '@busypeople/lib/e2ee/secrets';
 import { describeError } from '@busypeople/lib/error/describe';
 import type { E2eeBackupOutput } from '@busypeople/server/client/api';
@@ -41,14 +43,6 @@ import { openSecretsStore } from '@busypeople/ui/lib/e2ee-store';
 
 /** Read keys are gathered and uploaded at most this often. */
 const UPLOAD_EVERY_MS = 60_000;
-const CHUNKS_PAGE = 100;
-const RECORD = 'backup';
-
-/** A chat's stored group (see the private chats engine): its epochs. */
-interface IStoredGroup {
-    epochs: Record<string, IEpoch>;
-    state: null | Uint8Array;
-}
 
 function status404(err: unknown): boolean {
     return (
@@ -98,13 +92,13 @@ export default function BackupProvider({ children }: React.PropsWithChildren) {
 
     const record = React.useCallback(async () => {
         if (!me) return undefined;
-        return (await store()).loadRecord<IBackupRecord>(me, RECORD);
+        return (await store()).loadRecord<IBackupRecord>(me, BACKUP_RECORD);
     }, [me, store]);
 
     const saveRecord = React.useCallback(
         async (value: IBackupRecord) => {
             if (!me) return;
-            await (await store()).saveRecord(me, RECORD, value);
+            await (await store()).saveRecord(me, BACKUP_RECORD, value);
         },
         [me, store],
     );
@@ -345,6 +339,7 @@ export default function BackupProvider({ children }: React.PropsWithChildren) {
             });
             await saveRecord({
                 key: backupKey,
+                read: true,
                 uploaded: { chats: {} },
                 version: res.data.version,
             });
@@ -388,7 +383,7 @@ export default function BackupProvider({ children }: React.PropsWithChildren) {
 
     const remove = React.useCallback(async () => {
         await api.e2eeBackupDelete();
-        if (me) await (await store()).removeRecord(me, RECORD);
+        if (me) await (await store()).removeRecord(me, BACKUP_RECORD);
         refresh();
     }, [api, me, refresh, store]);
 
@@ -397,23 +392,11 @@ export default function BackupProvider({ children }: React.PropsWithChildren) {
             if (!me) throw new Error('signed out');
             const backup = (await api.e2eeBackupGet()).data;
             const key = await openKey(backup, secret);
-            const entries: BackupEntry[] = [];
-            let withheld: string[] = [];
-            for (let after: string | undefined; ;) {
-                const page = (await api.e2eeBackupChunksGet(after, CHUNKS_PAGE))
-                    .data;
-                withheld = page.withheld ?? withheld;
-                for (const chunk of page.list) {
-                    try {
-                        entries.push(...openChunk(key, chunk.chunk));
-                    } catch {
-                        // A chunk of an older backup key: skipped.
-                    }
-                }
-                if (page.list.length < CHUNKS_PAGE) break;
-                after = page.list.at(-1)!.id;
-            }
-            const { chats: restored, identity } = mergeEntries(entries);
+            const {
+                chats: restored,
+                identity,
+                withheld,
+            } = await readBackupChunks(api, key);
             if (!identity) throw new Error('the backup holds no identity');
             const device = await adopt(identity, deviceName);
             // The read keys: history readable, this device waits to be
@@ -424,6 +407,7 @@ export default function BackupProvider({ children }: React.PropsWithChildren) {
             }
             await saveRecord({
                 key,
+                read: true,
                 uploaded: {
                     chats: Object.fromEntries(
                         [...restored].map(([chat, epochs]) => [

@@ -5,6 +5,7 @@ import type {
     ChatsApi,
     ChatsChatOutput as Chat,
     E2eeApi,
+    E2eeBackupOutput,
     E2eeIdentityOutput,
 } from '@busypeople/server/client/api';
 import APIContext from '@busypeople/ui/hooks/api/context';
@@ -13,6 +14,8 @@ import AuthContext, { type User } from '@busypeople/ui/hooks/auth/context';
 import authDefault from '@busypeople/ui/hooks/auth/default';
 import ChatsContext from '@busypeople/ui/hooks/chats/context';
 import chatsDefault from '@busypeople/ui/hooks/chats/default';
+import BackupProvider from '@busypeople/ui/hooks/e2ee-backup/provider';
+import useBackup from '@busypeople/ui/hooks/e2ee-backup/use';
 import E2EEProvider from '@busypeople/ui/hooks/e2ee/provider';
 import useE2EE from '@busypeople/ui/hooks/e2ee/use';
 import PrivateChatsProvider from '@busypeople/ui/hooks/private-chats/provider';
@@ -63,12 +66,42 @@ function createServer(others = 0) {
     >();
     const commits: { commit: string; epoch: number }[] = [];
     const welcomes: { device: string; id: string; welcome: string }[] = [];
+    /** Each user's key backup, and the links between their devices. */
+    const backups = new Map<
+        string,
+        { backup: E2eeBackupOutput; chunks: { chunk: string; id: string }[] }
+    >();
+    const backupReads = { count: 0, failing: false };
+    const links = new Map<string, { payload?: string; public_key: string }>();
     let next = 0;
     const uuid = () =>
         `01900000-0000-7000-8000-${String(++next).padStart(12, '0')}`;
 
     const e2ee = (me: string) =>
         ({
+            e2eeBackupChunksGet: () => {
+                backupReads.count++;
+                return backupReads.failing
+                    ? unavailable()
+                    : Promise.resolve({
+                          data: { list: [...(backups.get(me)?.chunks ?? [])] },
+                      });
+            },
+            e2eeBackupChunksPost: (input: { chunk: string }) => {
+                backups.get(me)!.chunks.push({ ...input, id: uuid() });
+                return Promise.resolve({ data: {} });
+            },
+            e2eeBackupGet: () => {
+                const kept = backups.get(me);
+                return kept
+                    ? Promise.resolve({ data: { ...kept.backup } })
+                    : notFound();
+            },
+            e2eeBackupPut: (input: object) => {
+                const backup = { ...input, version: 1 } as E2eeBackupOutput;
+                backups.set(me, { backup, chunks: [] });
+                return Promise.resolve({ data: backup });
+            },
             e2eeDevicesIdKeyPackagesGet: (id: string) =>
                 Promise.resolve({
                     data: { count: packages.get(id)?.oneTime.length ?? 0 },
@@ -135,6 +168,23 @@ function createServer(others = 0) {
                     });
                 }
                 return Promise.resolve({ data: { list } });
+            },
+            e2eeLinksIdConsumePost: (id: string) =>
+                Promise.resolve({ data: { payload: links.get(id)!.payload } }),
+            e2eeLinksIdGet: (id: string) => {
+                const { payload, public_key } = links.get(id)!;
+                return Promise.resolve({
+                    data: { answered: !!payload, id, public_key },
+                });
+            },
+            e2eeLinksIdPut: (id: string, input: { payload: string }) => {
+                links.get(id)!.payload = input.payload;
+                return Promise.resolve({});
+            },
+            e2eeLinksPost: (input: { public_key: string }) => {
+                const id = uuid();
+                links.set(id, input);
+                return Promise.resolve({ data: { id, ...input } });
             },
             // Those with an identity; the others left out.
             e2eeUsersIdentitiesGet: (users: string[]) => {
@@ -212,11 +262,14 @@ function createServer(others = 0) {
 
     // One person's browser, in the private group chat Alice created.
     const Browser = ({
+        backup = false,
         children,
         lists,
         name,
         user,
     }: React.PropsWithChildren<{
+        /** With the user's key backup. */
+        backup?: boolean;
         /** The chats and their counts, as the list has them now. */
         lists?: Partial<React.ContextType<typeof ChatsContext>>;
         /** Where it keeps its secrets: another one for another browser. */
@@ -225,6 +278,7 @@ function createServer(others = 0) {
     }>) => {
         // One for the browser's life: another one reads everything again.
         const e2eeAPI = React.useMemo(() => e2ee(user), [user]);
+        const Backup = backup ? BackupProvider : React.Fragment;
         const chat = {
             created_by: ALICE,
             id: CHAT,
@@ -263,9 +317,11 @@ function createServer(others = 0) {
                             }}
                         >
                             <E2EEProvider>
-                                <PrivateChatsProvider>
-                                    {children}
-                                </PrivateChatsProvider>
+                                <Backup>
+                                    <PrivateChatsProvider>
+                                        {children}
+                                    </PrivateChatsProvider>
+                                </Backup>
                             </E2EEProvider>
                         </ChatsContext.Provider>
                     </WorkspaceContext.Provider>
@@ -275,7 +331,10 @@ function createServer(others = 0) {
     };
 
     return {
+        backupReads,
         Browser,
+        /** The chunks of a user's backup. */
+        chunkCount: (user: string) => backups.get(user)?.chunks.length ?? 0,
         /** How many commits changed the group. */
         commitCount: () => commits.length,
         /** The devices of a user, as registered. */
@@ -853,4 +912,186 @@ export const LetsARemovedDeviceBackIn: Story = {
         await shows('Alice 2', 'chat', 'ready');
     },
     render: () => <removed.Devices />,
+};
+
+/** The link code shown by the new browser, read by the other. */
+let linkCode = '';
+
+/** Backs up a browser's keys, and links another one to it. */
+function BackupPanel({ label }: { label: string }) {
+    const e2ee = useE2EE();
+    const backup = useBackup();
+    return (
+        <section aria-label={`${label}, link`}>
+            <p data-testid="backup">{backup.status}</p>
+            <button
+                type="button"
+                onClick={() => void backup.setUp('A long master password')}
+            >
+                back up
+            </button>
+            <button type="button" onClick={e2ee.refresh}>
+                refresh
+            </button>
+            <button
+                type="button"
+                onClick={() =>
+                    void e2ee.startLink(label).then((s) => {
+                        linkCode = s.code;
+                    })
+                }
+            >
+                ask to link
+            </button>
+            <button
+                type="button"
+                onClick={() =>
+                    void e2ee.readLink(linkCode).then((r) => r.send())
+                }
+            >
+                accept the link
+            </button>
+        </section>
+    );
+}
+
+/** Alice's laptop and Bob's browser, then Alice's phone, which can reload. */
+function createLinked(name: string) {
+    const server = createServer();
+    function Browsers() {
+        const [loads, setLoads] = React.useState(0);
+        return (
+            <>
+                <server.Browser backup name={`${name}-laptop`} user={ALICE}>
+                    <Panel label="Laptop" user={ALICE} />
+                    <BackupPanel label="Laptop" />
+                </server.Browser>
+                <server.Browser name={`${name}-bob`} user={BOB}>
+                    <Panel label="Bob" user={BOB} />
+                </server.Browser>
+                <server.Browser
+                    backup
+                    key={loads}
+                    name={`${name}-phone`}
+                    user={ALICE}
+                >
+                    <Panel epoch={1} label="Phone" user={ALICE} />
+                    <BackupPanel label="Phone" />
+                </server.Browser>
+                <button type="button" onClick={() => setLoads((n) => n + 1)}>
+                    reload the phone
+                </button>
+            </>
+        );
+    }
+
+    const act = (canvasElement: HTMLElement) => {
+        const panel = (label: string) =>
+            within(
+                canvasElement.querySelector<HTMLElement>(
+                    `[aria-label="${label}"]`,
+                )!,
+            );
+        const click = (label: string, button: string) =>
+            userEvent.click(panel(label).getByRole('button', { name: button }));
+        const shows = (label: string, id: string, text: string) =>
+            waitFor(
+                () =>
+                    expect(panel(label).getByTestId(id)).toHaveTextContent(
+                        text,
+                    ),
+                TIMEOUT,
+            );
+        return { click, shows };
+    };
+
+    /**
+     * Bob writes to Alice's laptop, which backs up its keys; then Alice's
+     * phone is linked from it.
+     */
+    const link = async (canvasElement: HTMLElement) => {
+        const { click, shows } = act(canvasElement);
+        for (const label of ['Laptop', 'Bob']) {
+            await shows(label, 'e2ee', 'none');
+            await click(label, 'set up');
+            await shows(label, 'e2ee', 'ready');
+        }
+        await click('Laptop', 'open chat');
+        await shows('Laptop', 'chat', 'ready');
+        await waitFor(
+            () => expect(server.welcomeCount()).toBeGreaterThan(0),
+            TIMEOUT,
+        );
+        await click('Bob', 'open chat');
+        await shows('Bob', 'chat', 'ready');
+        sealed = null;
+        await click('Bob', 'send');
+        await waitFor(() => expect(sealed).not.toBeNull(), TIMEOUT);
+
+        await click('Laptop, link', 'back up');
+        await shows('Laptop, link', 'backup', 'ready');
+        // The identity, then the chat's read keys.
+        await waitFor(() => expect(server.chunkCount(ALICE)).toBe(2), TIMEOUT);
+
+        await click('Phone, link', 'refresh');
+        await shows('Phone', 'e2ee', 'link');
+        linkCode = '';
+        await click('Phone, link', 'ask to link');
+        await waitFor(() => expect(linkCode).not.toBe(''), TIMEOUT);
+        await click('Laptop, link', 'accept the link');
+        await shows('Phone', 'e2ee', 'ready');
+        await shows('Phone, link', 'backup', 'ready');
+    };
+
+    return { act, Browsers, link, server };
+}
+
+const history = createLinked('history');
+
+/**
+ * Alice's phone, linked from her laptop, which has a backup, reads what Bob
+ * sent before: it isn't in the chat's group yet, and asked for no password.
+ */
+export const LinkedReadsTheHistory: Story = {
+    play: async ({ canvasElement }) => {
+        await history.link(canvasElement);
+        const { click, shows } = history.act(canvasElement);
+        await click('Phone', 'open chat');
+        await shows('Phone', 'chat', 'waiting');
+        await click('Phone', 'read');
+        await shows('Phone', 'read', 'hello from Bob');
+        // Read once, and nothing sent back that the backup already has.
+        await expect(history.server.backupReads.count).toBe(1);
+        await expect(history.server.chunkCount(ALICE)).toBe(2);
+    },
+    render: () => <history.Browsers />,
+};
+
+const retried = createLinked('retried');
+
+/**
+ * The backup can't be read when the phone is linked: the link works all the
+ * same, and the history is read the next time the page loads.
+ */
+export const LinkedReadsTheHistoryLater: Story = {
+    play: async ({ canvas, canvasElement }) => {
+        const { backupReads } = retried.server;
+        backupReads.failing = true;
+        await retried.link(canvasElement);
+        const { click, shows } = retried.act(canvasElement);
+        await click('Phone', 'open chat');
+        await shows('Phone', 'chat', 'waiting');
+        await click('Phone', 'read');
+        await shows('Phone', 'read', 'missing-key');
+
+        backupReads.failing = false;
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'reload the phone' }),
+        );
+        await click('Phone', 'open chat');
+        await shows('Phone', 'chat', 'waiting');
+        await click('Phone', 'read');
+        await shows('Phone', 'read', 'hello from Bob');
+    },
+    render: () => <retried.Browsers />,
 };
