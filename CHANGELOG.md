@@ -63,7 +63,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fix
 
+#### api
+- clear a user's names and use the route of their names in the instance (#64) ([d7cedf0](https://github.com/busypeopleapp/web/commit/d7cedf038b49664a257fbe15cc15b6cc3a031d51))
+
 #### app
+- clear a user's names and use the route of their names in the instance (#64) ([d7cedf0](https://github.com/busypeopleapp/web/commit/d7cedf038b49664a257fbe15cc15b6cc3a031d51))
 - fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
 - say that deleting a plan leaves its workspaces without limits (#57) ([240cc2a](https://github.com/busypeopleapp/web/commit/240cc2a66574216b2d8337ee939e3ed7f0e15723))
 - fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
@@ -91,6 +95,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 
 #### translations
+- clear a user's names and use the route of their names in the instance (#64) ([d7cedf0](https://github.com/busypeopleapp/web/commit/d7cedf038b49664a257fbe15cc15b6cc3a031d51))
 - fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
 - say that deleting a plan leaves its workspaces without limits (#57) ([240cc2a](https://github.com/busypeopleapp/web/commit/240cc2a66574216b2d8337ee939e3ed7f0e15723))
 - fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
