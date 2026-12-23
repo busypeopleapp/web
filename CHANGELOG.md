@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fix
 
 #### app
+- say that deleting a plan leaves its workspaces without limits (#57) ([240cc2a](https://github.com/busypeopleapp/web/commit/240cc2a66574216b2d8337ee939e3ed7f0e15723))
 - fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
 - ask before leaving a page with changes not sent (#54) ([9629d3c](https://github.com/busypeopleapp/web/commit/9629d3cddee09b1daa287be0476bb0a6965aadb8))
 - say when an invitation can be sent again (#50) ([a4a1a7c](https://github.com/busypeopleapp/web/commit/a4a1a7ce1da4ef86557b2e11079950d591db908d))
@@ -73,6 +74,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 
 #### translations
+- say that deleting a plan leaves its workspaces without limits (#57) ([240cc2a](https://github.com/busypeopleapp/web/commit/240cc2a66574216b2d8337ee939e3ed7f0e15723))
 - fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
 - ask before leaving a page with changes not sent (#54) ([9629d3c](https://github.com/busypeopleapp/web/commit/9629d3cddee09b1daa287be0476bb0a6965aadb8))
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
