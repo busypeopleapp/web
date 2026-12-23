@@ -39,6 +39,13 @@ import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 /** The newest unread notifications read on a frame: a burst fits. */
 const NEWEST = 'items=0-4';
 
+/**
+ * A notification this much older than the newest one known isn't new: it
+ * only comes up among the newest unread once those are read. With a margin:
+ * of two made together, the older one may be listed last.
+ */
+const OLDER_MS = 60_000;
+
 /** Messages of one chat this close together make one notification. */
 const BURST_MS = 3000;
 
@@ -84,6 +91,9 @@ interface IChatBurst {
     messages: ChatMessage[];
 }
 
+/** A notification as it is now: refreshed, it has the same id, a new date. */
+const seenKey = (n: Notification) => `${n.id}|${n.created_at}`;
+
 const ownName = (chat: Chat) => chat.name ?? '';
 
 /**
@@ -119,8 +129,8 @@ export function SystemNotifications({
     // Notifications to word, then show.
     const [queue, setQueue] = useState<Notification[]>([]);
     const [bursts, setBursts] = useState<IChatBurst[]>([]);
-    // Those queued already, or unread before this started (the bell has
-    // them): never shown.
+    // Those queued already, unread before this started or come while the
+    // page had the focus (the bell has them): never shown.
     const seen = useRef(new Set<string>());
     const focus = useRef(hasFocus);
     useEffect(() => {
@@ -156,31 +166,40 @@ export function SystemNotifications({
     useEffect(() => {
         if (!workspaceId || !signedIn) return;
         let active = true;
+        // When the newest one known was made.
+        let newest = Number.NEGATIVE_INFINITY;
+        const know = (list: Notification[]) => {
+            for (const n of list) {
+                seen.current.add(seenKey(n));
+                newest = Math.max(newest, Date.parse(n.created_at));
+            }
+        };
         const log = getLogger(
             '@busypeople/ui/components/ui/system-notifications',
         );
         api.notificationsGet(workspaceId, NEWEST, true)
-            .then(({ data }) => {
-                for (const n of data.list) seen.current.add(n.id);
-            })
+            .then(({ data }) => know(data.list))
             .catch((err: unknown) =>
                 log.debug('notifications not read', describeError(err)),
             );
         // The frames say only their kind: the newest ones say the rest.
         checkRef.current = () => {
-            if (focus.current()) return;
+            // With the focus too: the bell says them, and they must not
+            // show as new once it's gone.
+            const focused = focus.current();
             api.notificationsGet(workspaceId, NEWEST, true)
                 .then(({ data }) => {
                     if (!active) return;
                     const fresh = data.list.filter(
                         (n) =>
-                            !seen.current.has(n.id) &&
+                            !seen.current.has(seenKey(n)) &&
+                            Date.parse(n.created_at) >= newest - OLDER_MS &&
                             !n.read_at &&
                             isKnownNotification(n.kind) &&
                             (!n.actor || n.actor !== userId),
                     );
-                    if (fresh.length === 0) return;
-                    for (const n of fresh) seen.current.add(n.id);
+                    know(data.list);
+                    if (focused || fresh.length === 0) return;
                     // Oldest first, as they came.
                     setQueue((q) => [...q, ...fresh.reverse()]);
                 })
