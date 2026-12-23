@@ -32,15 +32,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - catch up on the live changes missed after a cut (#38) ([2974217](https://github.com/busypeopleapp/web/commit/29742171cbf487469a4723763789c29549a3efcd))
 
 #### lib
+- show the activity of a connected app by page (#60) ([03d804b](https://github.com/busypeopleapp/web/commit/03d804b112a73d795aaeac84527add0d6d4b9414))
 - let admins set the working hours and exempt members (#51) ([6848e9b](https://github.com/busypeopleapp/web/commit/6848e9b25f20ee637573f6e519648c42cccbfc5b))
 - show the notification of tasks assigned to me (#40) ([83bad61](https://github.com/busypeopleapp/web/commit/83bad619b5a5f35e3a9982fa85f2d946cb10098b))
 - catch up on the live changes missed after a cut (#38) ([2974217](https://github.com/busypeopleapp/web/commit/29742171cbf487469a4723763789c29549a3efcd))
 
 #### translations
+- show the activity of a connected app by page (#60) ([03d804b](https://github.com/busypeopleapp/web/commit/03d804b112a73d795aaeac84527add0d6d4b9414))
 - let admins set the working hours and exempt members (#51) ([6848e9b](https://github.com/busypeopleapp/web/commit/6848e9b25f20ee637573f6e519648c42cccbfc5b))
 - show the notification of tasks assigned to me (#40) ([83bad61](https://github.com/busypeopleapp/web/commit/83bad619b5a5f35e3a9982fa85f2d946cb10098b))
 
 #### ui
+- show the activity of a connected app by page (#60) ([03d804b](https://github.com/busypeopleapp/web/commit/03d804b112a73d795aaeac84527add0d6d4b9414))
 - let admins set the working hours and exempt members (#51) ([6848e9b](https://github.com/busypeopleapp/web/commit/6848e9b25f20ee637573f6e519648c42cccbfc5b))
 - show the notification of tasks assigned to me (#40) ([83bad61](https://github.com/busypeopleapp/web/commit/83bad619b5a5f35e3a9982fa85f2d946cb10098b))
 - refresh every screen after a realtime cut (#39) ([e93c4b9](https://github.com/busypeopleapp/web/commit/e93c4b9f6b3b3f79ce115d2dec58e6c1d1a580d2))
