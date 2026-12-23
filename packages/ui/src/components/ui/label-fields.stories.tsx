@@ -141,6 +141,76 @@ export const SetsByCategory: Story = {
     },
 };
 
+/** A category and values too long for a narrow column (a task's panel). */
+const longCategories: ILabelCategoryValues[] = [false, true].map(
+    (multiple, i) => ({
+        color: '#7c3aed',
+        id: `long${i}`,
+        multiple,
+        name: multiple ? 'subject' : 'responsibility',
+        priority: i,
+        short: null,
+        values: [value(`long${i}v`, 'communication-and-marketing', 0)],
+    }),
+);
+
+const LongLabels = ({ canEdit }: { canEdit: boolean }) => (
+    <div data-testid="column" style={{ width: 154 }}>
+        <LabelFields
+            canEdit={canEdit}
+            categories={longCategories}
+            labels={longCategories.map((category) => ({
+                category,
+                id: category.values[0]!.id,
+                value: category.values[0]!,
+            }))}
+            onChange={fn()}
+        />
+    </div>
+);
+
+/** Every element shown stays within the column. */
+const expectInside = async (column: HTMLElement) => {
+    const { right } = column.getBoundingClientRect();
+    const chips = column.querySelectorAll('[data-slot="label-chip"]');
+    await expect(chips).toHaveLength(2);
+    for (const el of [...chips, ...column.querySelectorAll('button, svg')]) {
+        await expect(el.getBoundingClientRect().right).toBeLessThanOrEqual(
+            right,
+        );
+    }
+};
+
+/** Labels too long: cut inside their field, in full in a tooltip. */
+export const LongLabelsStayInside: Story = {
+    play: async ({ canvas }) => {
+        await expectInside(canvas.getByTestId('column'));
+        // Beside the arrow, not under it.
+        const field = canvas.getByRole('button', { name: 'subject' });
+        const chip = within(field).getByTitle(
+            'subject::communication-and-marketing',
+        );
+        await expect(chip.getBoundingClientRect().right).toBeLessThanOrEqual(
+            field.querySelector('svg')!.getBoundingClientRect().left,
+        );
+        await expect(
+            canvas.getByRole('combobox', { name: 'responsibility' }),
+        ).toHaveAttribute(
+            'title',
+            'responsibility::communication-and-marketing',
+        );
+    },
+    render: () => <LongLabels canEdit />,
+};
+
+/** The same, only shown. */
+export const LongLabelsReadOnly: Story = {
+    play: async ({ canvas }) => {
+        await expectInside(canvas.getByTestId('column'));
+    },
+    render: () => <LongLabels canEdit={false} />,
+};
+
 /** Only shown: the categories set, as chips. */
 export const ReadOnly: Story = {
     args: { canEdit: false, initial: ['api', 'web'] },

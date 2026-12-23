@@ -4041,142 +4041,142 @@ msgstr ""
 msgid "The event could not be saved."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:774
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:776
 msgid "This event is no longer available."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:798
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:800
 msgid "Only its time is shared with you."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:833
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1038
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:835
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1042
 msgid "Organised by %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:858
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1052
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1179
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:860
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1056
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1183
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:289
 msgid "Attendees"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:883
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:885
 msgctxt "calendar-event"
 msgid "Title"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:903
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:905
 msgctxt "calendar-event"
 msgid "From"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:909
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:911
 msgctxt "calendar-event"
 msgid "To"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:924
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:926
 msgid "Starts"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:930
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:943
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:932
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:945
 msgid "At"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:937
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:939
 #: packages/app/src/pages/workspace/calendar/repeat-dialog.tsx:210
 msgid "Ends"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:952
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:954
 msgid "Repeat"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:997
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1001
 msgid "Calendar"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1007
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1011
 msgid "Location"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1015
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1019
 msgid ""
 "The people invited join it from the event, from 15 minutes before it starts. "
 "Each event of the series has its own."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1018
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1022
 msgid ""
 "The people invited join it from the event, from 15 minutes before it starts."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1022
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1026
 msgid "Add a call"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1047
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1051
 msgid "Attendee changes apply to all the events of the series."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1070
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1074
 msgid "Invite a member"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1104
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1108
 msgid ""
 "People without an account. They answer from links in an email, which shows "
 "the title, time and place of the event, and your name."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1207
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1211
 msgid "Show as busy"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1217
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1221
 msgid "Others see only a busy slot, without its details."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1220
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1224
 msgid "Others don’t see it at all: it isn’t busy."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1234
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1238
 msgid "Confirmed"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1238
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1242
 msgid "Tentative"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1242
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1246
 msgid "Cancelled"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1253
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1257
 msgctxt "work-hours"
 msgid ""
 "This event is outside your workspace’s working hours and will be refused. "
 "Keep it inside one working range of its day, or make it an all-day event."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1274
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1278
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:84
 msgid "The event is deleted for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1277
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1281
 msgid "Delete this event?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1332
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1336
 #: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:157
 msgid "Change the time?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1335
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1339
 #: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:160
 msgid "Attendees will be asked to answer again."
 msgstr ""
@@ -7842,7 +7842,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/home/today-card.tsx:247
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:47
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:229
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:764
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:766
 msgid "Private event"
 msgstr ""
 
@@ -8220,7 +8220,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/home/today.tsx:89
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:645
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:762
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:764
 msgid "New event"
 msgstr ""
 
@@ -8613,7 +8613,7 @@ msgid "Dropped"
 msgstr ""
 
 #: packages/app/src/pages/workspace/integrations/deliveries.tsx:119
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:765
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:767
 msgid "Event"
 msgstr ""
 
@@ -10474,7 +10474,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/create.tsx:164
 #: packages/app/src/pages/workspace/project-groups/list.tsx:216
 #: packages/app/src/pages/workspace/project-groups/overview.tsx:280
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1224
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1228
 msgid "Private"
 msgstr ""
 
@@ -12608,7 +12608,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:159
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:164
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:317
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1230
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1234
 msgid "Status"
 msgstr ""
 
@@ -13933,8 +13933,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:450
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:219
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:239
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1307
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1339
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1311
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1343
 #: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:393
 #: packages/app/src/pages/workspace/calendar/repeat-dialog.tsx:244
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:448
@@ -14229,7 +14229,7 @@ msgstr[1] ""
 
 #: packages/ui/src/components/ui/calendar-week-view.tsx:769
 #: packages/app/src/pages/workspace/home/blocks.tsx:371
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:889
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:891
 #: packages/app/src/pages/workspace/calendar/next-events-list.tsx:46
 msgid "All day"
 msgstr ""
@@ -14330,7 +14330,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:282
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:315
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:246
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1290
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1294
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:426
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:196
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:463
@@ -14401,7 +14401,7 @@ msgid "Devices"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-guests.tsx:70
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1109
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1113
 msgid "Invite by email"
 msgstr ""
 
@@ -14604,20 +14604,20 @@ msgid "%s (external)"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-panel.tsx:204
-#: packages/ui/src/components/ui/call-panel.tsx:207
+#: packages/ui/src/components/ui/call-panel.tsx:209
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:97
 msgid "Full screen"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:387
+#: packages/ui/src/components/ui/call-panel.tsx:389
 msgid "This call has no audio or video: the media server is not set up."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:391
+#: packages/ui/src/components/ui/call-panel.tsx:393
 msgid "Audio and video could not connect. Leave the call and join it again."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:399
+#: packages/ui/src/components/ui/call-panel.tsx:401
 #: packages/ui/src/components/ui/chat-call.tsx:67
 #: packages/ui/src/components/ui/chat-message.tsx:565
 #: packages/ui/src/components/ui/event-call.tsx:72
@@ -14625,121 +14625,121 @@ msgstr ""
 msgid "Call"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:445
+#: packages/ui/src/components/ui/call-panel.tsx:447
 msgid "Open the call chat (%d message)"
 msgid_plural "Open the call chat (%d messages)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:451
-#: packages/ui/src/components/ui/call-panel.tsx:455
+#: packages/ui/src/components/ui/call-panel.tsx:453
+#: packages/ui/src/components/ui/call-panel.tsx:457
 msgid "Open the call chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:489
 #: packages/ui/src/components/ui/call-panel.tsx:491
+#: packages/ui/src/components/ui/call-panel.tsx:493
 msgid "Move to another corner"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:510
-#: packages/ui/src/components/ui/call-panel.tsx:515
+#: packages/ui/src/components/ui/call-panel.tsx:512
+#: packages/ui/src/components/ui/call-panel.tsx:517
 msgid "Hide the chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:510
-#: packages/ui/src/components/ui/call-panel.tsx:515
+#: packages/ui/src/components/ui/call-panel.tsx:512
+#: packages/ui/src/components/ui/call-panel.tsx:517
 msgid "Show the chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:528
-#: packages/ui/src/components/ui/call-panel.tsx:535
+#: packages/ui/src/components/ui/call-panel.tsx:530
+#: packages/ui/src/components/ui/call-panel.tsx:537
 msgid "Shrink the call"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:529
-#: packages/ui/src/components/ui/call-panel.tsx:536
+#: packages/ui/src/components/ui/call-panel.tsx:531
+#: packages/ui/src/components/ui/call-panel.tsx:538
 msgid "Expand the call"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:577
-#: packages/ui/src/components/ui/call-panel.tsx:585
-#: packages/ui/src/components/ui/call-panel.tsx:632
-#: packages/ui/src/components/ui/call-panel.tsx:646
+#: packages/ui/src/components/ui/call-panel.tsx:579
+#: packages/ui/src/components/ui/call-panel.tsx:587
+#: packages/ui/src/components/ui/call-panel.tsx:634
+#: packages/ui/src/components/ui/call-panel.tsx:648
 #: packages/app/src/pages/workspace/reminders/new-reminder-dialog.tsx:153
 #: packages/app/src/pages/workspace/members/index.tsx:526
 #: packages/app/src/pages/workspace/members/inspector.tsx:283
 msgid "You"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:690
+#: packages/ui/src/components/ui/call-panel.tsx:692
 msgid "Call chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:717
+#: packages/ui/src/components/ui/call-panel.tsx:719
 msgid "Chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:786
+#: packages/ui/src/components/ui/call-panel.tsx:788
 msgid "Your browser blocks the sound of the call."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:789
+#: packages/ui/src/components/ui/call-panel.tsx:791
 msgid "Turn on sound"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:796
+#: packages/ui/src/components/ui/call-panel.tsx:798
 msgid "You are sharing your screen."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:809
+#: packages/ui/src/components/ui/call-panel.tsx:811
 msgid "Reconnecting…"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:828
+#: packages/ui/src/components/ui/call-panel.tsx:830
 msgid ""
 "Calls are encrypted to the server, not end to end, unlike this chat’s "
 "messages."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:837
+#: packages/ui/src/components/ui/call-panel.tsx:839
 msgid "Mute the microphone"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:838
+#: packages/ui/src/components/ui/call-panel.tsx:840
 msgid "Unmute the microphone"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:856
+#: packages/ui/src/components/ui/call-panel.tsx:858
 msgid "Turn the camera off"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:857
+#: packages/ui/src/components/ui/call-panel.tsx:859
 msgid "Turn the camera on"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:877
-#: packages/ui/src/components/ui/call-panel.tsx:884
+#: packages/ui/src/components/ui/call-panel.tsx:879
+#: packages/ui/src/components/ui/call-panel.tsx:886
 msgid "Stop sharing your screen"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:878
-#: packages/ui/src/components/ui/call-panel.tsx:885
+#: packages/ui/src/components/ui/call-panel.tsx:880
+#: packages/ui/src/components/ui/call-panel.tsx:887
 msgid "Share your screen"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:898
+#: packages/ui/src/components/ui/call-panel.tsx:900
 msgid "Everyone leaves the call."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:899
+#: packages/ui/src/components/ui/call-panel.tsx:901
 msgid "End the call for everyone?"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:907
+#: packages/ui/src/components/ui/call-panel.tsx:909
 msgid "End for everyone"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:917
+#: packages/ui/src/components/ui/call-panel.tsx:919
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:760
 #: packages/app/src/pages/workspace/docs/unsent-dialog.tsx:68
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:267
@@ -15300,8 +15300,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:141
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:221
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:246
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1309
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1347
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1313
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1351
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:510
 #: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:174
 #: packages/app/src/pages/common/preferences/identity.tsx:171
@@ -15653,7 +15653,7 @@ msgstr ""
 #: packages/ui/src/components/ui/chat-uploads.tsx:128
 #: packages/ui/src/components/ui/domains-input.tsx:107
 #: packages/ui/src/components/ui/external-attendees.tsx:208
-#: packages/ui/src/components/ui/label-value-picker.tsx:289
+#: packages/ui/src/components/ui/label-value-picker.tsx:292
 #: packages/app/src/pages/workspace/projects/create.tsx:83
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:326
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:1240
@@ -17598,8 +17598,8 @@ msgstr ""
 msgid "Press ? anywhere to see them again."
 msgstr ""
 
-#: packages/ui/src/components/ui/label-chip.tsx:152
-#: packages/ui/src/components/ui/label-fields.tsx:68
+#: packages/ui/src/components/ui/label-chip.tsx:169
+#: packages/ui/src/components/ui/label-fields.tsx:69
 #: packages/ui/src/components/ui/label-picker.tsx:130
 #: packages/ui/src/components/ui/label-picker.tsx:171
 #: packages/ui/src/components/ui/task-popover.tsx:187
@@ -17622,18 +17622,18 @@ msgctxt "labels"
 msgid "Labels"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-chip.tsx:174
+#: packages/ui/src/components/ui/label-chip.tsx:195
 msgid "%d more label"
 msgid_plural "%d more labels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/label-chip.tsx:235
+#: packages/ui/src/components/ui/label-chip.tsx:256
 #: packages/app/src/pages/workspace/emoji/add-dialog.tsx:285
 msgid "Preview"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-chip.tsx:252
+#: packages/ui/src/components/ui/label-chip.tsx:273
 msgid "In tight places:"
 msgstr ""
 
@@ -17697,14 +17697,14 @@ msgctxt "label-facet"
 msgid "Not set"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-fields.tsx:124
+#: packages/ui/src/components/ui/label-fields.tsx:126
 msgctxt "label-value"
 msgid "None"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-fields.tsx:163
+#: packages/ui/src/components/ui/label-fields.tsx:166
 #: packages/ui/src/components/ui/label-picker.tsx:265
-#: packages/ui/src/components/ui/label-value-picker.tsx:391
+#: packages/ui/src/components/ui/label-value-picker.tsx:394
 msgid "An item holds at most 50 labels."
 msgstr ""
 
@@ -17881,29 +17881,29 @@ msgstr ""
 msgid "5 · lowest"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-value-picker.tsx:253
+#: packages/ui/src/components/ui/label-value-picker.tsx:255
 msgid "Choose values…"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-value-picker.tsx:254
+#: packages/ui/src/components/ui/label-value-picker.tsx:256
 msgid "Choose a value…"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-value-picker.tsx:271
+#: packages/ui/src/components/ui/label-value-picker.tsx:273
 msgctxt "label-values"
 msgid "Chosen"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-value-picker.tsx:317
+#: packages/ui/src/components/ui/label-value-picker.tsx:320
 msgid "Search values"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-value-picker.tsx:320
+#: packages/ui/src/components/ui/label-value-picker.tsx:323
 #: packages/app/src/pages/workspace/docs/tree.tsx:404
 msgid "Search…"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-value-picker.tsx:403
+#: packages/ui/src/components/ui/label-value-picker.tsx:406
 msgid "No value matches."
 msgstr ""
 
@@ -18101,7 +18101,7 @@ msgid "Slot length"
 msgstr ""
 
 #: packages/ui/src/components/ui/member-availability.tsx:259
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:988
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:992
 msgid "Custom…"
 msgstr ""
 
@@ -19594,7 +19594,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:147
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:107
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:166
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1028
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1032
 #: packages/app/src/pages/admin/workspaces/form.tsx:83
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:192
 #: packages/app/src/pages/admin/plans/form.tsx:140
@@ -21197,17 +21197,17 @@ msgid_plural "%d other subtasks don’t match: show them"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/system-notifications.tsx:463
+#: packages/ui/src/components/ui/system-notifications.tsx:482
 msgid "%d new message"
 msgid_plural "%d new messages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/system-notifications.tsx:470
+#: packages/ui/src/components/ui/system-notifications.tsx:489
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/system-notifications.tsx:471
+#: packages/ui/src/components/ui/system-notifications.tsx:490
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:372
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:176
 #: packages/app/src/pages/workspace/chats/with.tsx:73

@@ -298,6 +298,31 @@ const ownCamera = () => {
     return canvas.captureStream(5);
 };
 
+/**
+ * The big window, a shared screen in it: one's own camera, in a corner,
+ * leaves "Full screen" to click.
+ */
+export const FullScreenBesideOwnCamera: Story = {
+    args: { ...ScreenShared.args, camera: true, local: ownCamera() },
+    play: async ({ canvas }) => {
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Expand the call' }),
+        );
+        const button = canvas.getByRole('button', { name: 'Full screen' });
+        const own = canvas.getByRole('button', { name: 'You' });
+        const at = button.getBoundingClientRect();
+        // What a click there reaches.
+        const top = document.elementFromPoint(
+            at.left + at.width / 2,
+            at.top + at.height / 2,
+        );
+        await expect(button.contains(top)).toBe(true);
+        await expect(own.getBoundingClientRect().top).toBeGreaterThan(
+            at.bottom,
+        );
+    },
+};
+
 /** The big window: picking one's own camera pins it large. */
 export const PinsSelf: Story = {
     args: { camera: true, local: ownCamera(), onPin: fn(), problem: null },

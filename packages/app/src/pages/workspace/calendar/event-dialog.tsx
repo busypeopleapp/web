@@ -722,6 +722,8 @@ export function EventDialog({
     const custom =
         recurrence && !presetOptions.some((o) => o.value === recurrence);
     const CUSTOM = '__custom';
+    // No rule, in the select: it shows nothing for an empty value.
+    const NO_REPEAT = '__none';
 
     const when = (() => {
         if (!occurrence) return '';
@@ -954,11 +956,13 @@ export function EventDialog({
                             >
                                 {({ field, id }) => (
                                     <Select
-                                        value={field.value}
+                                        value={field.value || NO_REPEAT}
                                         onValueChange={(v) =>
                                             v === CUSTOM
                                                 ? setRepeatOpen(true)
-                                                : field.onChange(v)
+                                                : field.onChange(
+                                                      v === NO_REPEAT ? '' : v,
+                                                  )
                                         }
                                     >
                                         <SelectTrigger
@@ -970,8 +974,8 @@ export function EventDialog({
                                         <SelectContent>
                                             {presetOptions.map((o) => (
                                                 <SelectItem
-                                                    key={o.value || 'none'}
-                                                    value={o.value}
+                                                    key={o.value || NO_REPEAT}
+                                                    value={o.value || NO_REPEAT}
                                                 >
                                                     {o.label}
                                                 </SelectItem>
