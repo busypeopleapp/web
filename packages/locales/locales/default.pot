@@ -7317,7 +7317,7 @@ msgid "The group could not be deleted."
 msgstr ""
 
 #: packages/app/src/pages/workspace/groups/inspector.tsx:224
-msgid "Groups give access to documents to several members at once, and can be mentioned."
+msgid "Groups give access to documents to several members at once."
 msgstr ""
 
 #: packages/app/src/pages/workspace/groups/inspector.tsx:247
