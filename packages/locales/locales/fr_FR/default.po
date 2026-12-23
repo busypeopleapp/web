@@ -15463,11 +15463,15 @@ msgctxt "page-guests"
 msgid "Invite"
 msgstr "Inviter"
 
-#: packages/ui/src/components/ui/call-history.tsx:77
+#: packages/ui/src/components/ui/call-history.tsx:101
 msgid "No activity yet."
 msgstr "Aucune activité pour le moment."
 
-#: packages/ui/src/components/ui/call-history.tsx:84
+#: packages/ui/src/components/ui/call-history.tsx:112
+msgid "The activity couldn’t be loaded."
+msgstr "Impossible de charger l’activité."
+
+#: packages/ui/src/components/ui/call-history.tsx:117
 #: packages/app/src/pages/workspace/pulse/activity.tsx:151
 #: packages/app/src/pages/workspace/projects/activities.tsx:93
 #: packages/app/src/pages/workspace/projects/activities.tsx:95
@@ -15475,76 +15479,72 @@ msgstr "Aucune activité pour le moment."
 msgid "Activity"
 msgstr "Activité"
 
-#: packages/ui/src/components/ui/call-history.tsx:99
-msgid "The activity couldn’t be loaded."
-msgstr "Impossible de charger l’activité."
-
-#: packages/ui/src/components/ui/call-history.tsx:121
+#: packages/ui/src/components/ui/call-history.tsx:158
 msgctxt "mcp-call"
 msgid "Denied"
 msgstr "Refusé"
 
-#: packages/ui/src/components/ui/call-history.tsx:122
+#: packages/ui/src/components/ui/call-history.tsx:159
 msgctxt "mcp-call"
 msgid "Failed"
 msgstr "Échec"
 
-#: packages/ui/src/components/ui/call-history.tsx:123
+#: packages/ui/src/components/ui/call-history.tsx:160
 msgctxt "mcp-call"
 msgid "OK"
 msgstr "OK"
 
-#: packages/ui/src/components/ui/call-history.tsx:125
+#: packages/ui/src/components/ui/call-history.tsx:162
 msgctxt "mcp-call"
 msgid "Too many calls"
 msgstr "Trop d’appels"
 
-#: packages/ui/src/components/ui/call-history.tsx:181
+#: packages/ui/src/components/ui/call-history.tsx:218
 #: packages/app/src/pages/workspace/integrations/calls.tsx:205
 msgid "%d ms"
 msgstr "%d ms"
 
-#: packages/ui/src/components/ui/call-history.tsx:200
+#: packages/ui/src/components/ui/call-history.tsx:237
 msgctxt "mcp-target"
 msgid "Calendar"
 msgstr "Calendrier"
 
-#: packages/ui/src/components/ui/call-history.tsx:201
+#: packages/ui/src/components/ui/call-history.tsx:238
 msgctxt "mcp-target"
 msgid "Channel"
 msgstr "Canal"
 
-#: packages/ui/src/components/ui/call-history.tsx:202
+#: packages/ui/src/components/ui/call-history.tsx:239
 msgctxt "mcp-target"
 msgid "Document"
 msgstr "Document"
 
-#: packages/ui/src/components/ui/call-history.tsx:203
+#: packages/ui/src/components/ui/call-history.tsx:240
 msgctxt "mcp-target"
 msgid "Event"
 msgstr "Événement"
 
-#: packages/ui/src/components/ui/call-history.tsx:204
+#: packages/ui/src/components/ui/call-history.tsx:241
 msgctxt "mcp-target"
 msgid "Message"
 msgstr "Message"
 
-#: packages/ui/src/components/ui/call-history.tsx:207
+#: packages/ui/src/components/ui/call-history.tsx:244
 msgctxt "mcp-target"
 msgid "Notification"
 msgstr "Notification"
 
-#: packages/ui/src/components/ui/call-history.tsx:209
+#: packages/ui/src/components/ui/call-history.tsx:246
 msgctxt "mcp-target"
 msgid "Project"
 msgstr "Projet"
 
-#: packages/ui/src/components/ui/call-history.tsx:212
+#: packages/ui/src/components/ui/call-history.tsx:249
 msgctxt "mcp-target"
 msgid "Project group"
 msgstr "Groupe de projets"
 
-#: packages/ui/src/components/ui/call-history.tsx:214
+#: packages/ui/src/components/ui/call-history.tsx:251
 msgctxt "mcp-target"
 msgid "Task"
 msgstr "Tâche"
@@ -20080,6 +20080,33 @@ msgstr ""
 "Son lien cesse aussitôt de fonctionner. Vous pourrez inviter de nouveau "
 "cette personne plus tard."
 
+#: packages/ui/src/components/ui/pagination.tsx:26
+msgctxt "pagination"
+msgid "Pages"
+msgstr "Pages"
+
+#: packages/ui/src/components/ui/pagination.tsx:37
+msgid "Previous page"
+msgstr "Page précédente"
+
+#: packages/ui/src/components/ui/pagination.tsx:46
+msgctxt "pagination"
+msgid "Previous"
+msgstr "Précédente"
+
+#: packages/ui/src/components/ui/pagination.tsx:65
+msgid "Page %d"
+msgstr "Page %d"
+
+#: packages/ui/src/components/ui/pagination.tsx:80
+msgid "Next page"
+msgstr "Page suivante"
+
+#: packages/ui/src/components/ui/pagination.tsx:88
+msgctxt "pagination"
+msgid "Next"
+msgstr "Suivante"
+
 #: packages/ui/src/components/ui/picture-cropper.tsx:64
 msgid "Animated pictures aren’t taken: pick a still image."
 msgstr "Les images animées ne sont pas acceptées : choisissez une image fixe."
@@ -22890,7 +22917,7 @@ msgstr ""
 "Le document a été modifié ailleurs : certaines de vos dernières "
 "modifications n’ont pas pu être conservées."
 
-#: packages/ui/src/hooks/e2ee-backup/provider.tsx:301
+#: packages/ui/src/hooks/e2ee-backup/provider.tsx:295
 msgid ""
 "Too weak for a master password: make it longer, or mix in capitals, digits "
 "and symbols."
@@ -22898,7 +22925,7 @@ msgstr ""
 "Trop faible pour un mot de passe maître : allongez-le, ou mélangez "
 "majuscules, chiffres et symboles."
 
-#: packages/ui/src/hooks/e2ee-backup/provider.tsx:306
+#: packages/ui/src/hooks/e2ee-backup/provider.tsx:300
 msgid "Too common for a master password: choose one that is harder to guess."
 msgstr ""
 "Trop courant pour un mot de passe maître : choisissez-en un plus difficile à "
