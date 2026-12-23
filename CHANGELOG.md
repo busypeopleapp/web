@@ -45,14 +45,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fix
 
 #### app
+- show due dates on their own day in every time zone (#45) ([2083e6c](https://github.com/busypeopleapp/web/commit/2083e6c9698af67e4c6dfcb400f36365c98c595f))
 - show the booking conflict message, next to Save (#44) ([a9d1ecc](https://github.com/busypeopleapp/web/commit/a9d1ecccebec729f4a099b84b24edd2533c051c1))
 - say when each notification email is really sent (#43) ([571b533](https://github.com/busypeopleapp/web/commit/571b533bc7db6ffc3bec059c1593604f344fbe14))
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### lib
+- show due dates on their own day in every time zone (#45) ([2083e6c](https://github.com/busypeopleapp/web/commit/2083e6c9698af67e4c6dfcb400f36365c98c595f))
 - show the booking conflict message, next to Save (#44) ([a9d1ecc](https://github.com/busypeopleapp/web/commit/a9d1ecccebec729f4a099b84b24edd2533c051c1))
 
 #### translations
+- show due dates on their own day in every time zone (#45) ([2083e6c](https://github.com/busypeopleapp/web/commit/2083e6c9698af67e4c6dfcb400f36365c98c595f))
 - show the booking conflict message, next to Save (#44) ([a9d1ecc](https://github.com/busypeopleapp/web/commit/a9d1ecccebec729f4a099b84b24edd2533c051c1))
 - say when each notification email is really sent (#43) ([571b533](https://github.com/busypeopleapp/web/commit/571b533bc7db6ffc3bec059c1593604f344fbe14))
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
