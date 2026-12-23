@@ -90,8 +90,12 @@ export function ChatEmailsField() {
             <FieldTitle>{__('Chat messages')}</FieldTitle>
             <FieldDescription>
                 {__(
-                    'Emails about the messages you didn’t read in this workspace’s channels: mentions and threads you follow. Never while you’re online.',
+                    'Emails about the messages you didn’t read in this workspace’s channels: mentions and threads you follow.',
                 )}{' '}
+                {/* The daily digest is sent even to a member online. */}
+                {email === 'batched' && (
+                    <>{__('Never while you’re online.')} </>
+                )}
                 {__(
                     'Direct messages, groups and private channels are end-to-end encrypted: they are never in emails.',
                 )}

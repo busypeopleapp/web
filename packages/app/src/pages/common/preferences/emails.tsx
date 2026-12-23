@@ -114,6 +114,19 @@ export function NotificationEmailsSection() {
         return () => window.clearTimeout(timer);
     }, [__, api, form, handleSubmit, key, readOnly, workspaceId]);
 
+    // Only batched emails wait: for a while after the notification, and
+    // for the member to be offline. The daily one leaves at its time.
+    let modeDescription: string | undefined;
+    if (mode === 'daily') {
+        modeDescription = __(
+            'All the notifications you haven’t read, in one email a day. It is sent at its time, even if you’re online.',
+        );
+    } else if (mode === 'batched') {
+        modeDescription = __(
+            'A notification is emailed once it has stayed unread for 15 minutes, and never while you’re online.',
+        );
+    }
+
     // The instance doesn't send emails: nothing to set.
     if (
         (ready && !mailingEnabled) ||
@@ -125,7 +138,7 @@ export function NotificationEmailsSection() {
     return (
         <PreferencesSection
             description={__(
-                'What you missed in this workspace, sent to you by email. Never while you’re online.',
+                'What you missed in this workspace, sent to you by email.',
             )}
             id="emails"
             title={__('Notification emails')}
@@ -144,13 +157,7 @@ export function NotificationEmailsSection() {
                         >
                             <FormField
                                 control={form.control}
-                                description={
-                                    mode === 'off'
-                                        ? undefined
-                                        : __(
-                                              'A notification is emailed once it has stayed unread for 15 minutes. One you already read is never sent.',
-                                          )
-                                }
+                                description={modeDescription}
                                 label={__('Notifications')}
                                 name="mode"
                             >
