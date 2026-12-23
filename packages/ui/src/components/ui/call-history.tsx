@@ -1,11 +1,13 @@
-import type { DependencyList } from 'react';
+import { type DependencyList, useEffect, useRef, useState } from 'react';
 
+import { contentRange } from '@busypeople/lib/http/content-range';
 import { mcpTargetPath } from '@busypeople/lib/mcp/targets';
 import { formatDateTimeLocalized } from '@busypeople/lib/time/format';
 import type { OauthCallOutput } from '@busypeople/server/client/api';
 import { Badge } from '@busypeople/ui/components/badge';
+import { Pagination } from '@busypeople/ui/components/pagination';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
-import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';
+import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import type { LinkComponent } from '@busypeople/ui/layout/dashboard';
 import { cn } from '@busypeople/ui/lib/utils';
@@ -24,8 +26,8 @@ import {
     SquareCheck,
 } from 'lucide-react';
 
-/** Calls loaded per page. */
-const CALLS_PAGE_SIZE = 50;
+/** Calls shown per page. */
+const CALLS_PAGE_SIZE = 20;
 
 /**
  * A call as the history shows it: when, how it went, how long it took, and
@@ -41,7 +43,7 @@ interface ICallHistoryProps<C extends ICall> {
     action: (call: C) => { label: string; title: string };
     /** When to read the calls again from the start. */
     deps: DependencyList;
-    /** A page of calls, newest first, for a `Range` (`items=0-49`). */
+    /** A page of calls, newest first, for a `Range` (`items=0-19`). */
     fetchPage: (
         range: string,
     ) => Promise<{ data: { list: C[] }; headers?: unknown; status: number }>;
@@ -52,9 +54,8 @@ interface ICallHistoryProps<C extends ICall> {
 }
 
 /**
- * Calls made on someone's behalf (a connected app's), newest first, loaded
- * page by page as they scroll in: when, what, on what, how it went, how
- * long it took.
+ * Calls made on someone's behalf (a connected app's), newest first, one
+ * page at a time: when, what, on what, how it went, how long it took.
  */
 function CallHistory<C extends ICall>({
     action,
@@ -64,14 +65,37 @@ function CallHistory<C extends ICall>({
     name,
 }: ICallHistoryProps<C>) {
     const { __ } = useI18N();
-    const { done, error, items, loading, sentinelRef } = useAPIQueryPaginated(
-        fetchPage,
-        CALLS_PAGE_SIZE,
-        deps,
+    const [page, setPage] = useState(1);
+    const top = useRef<HTMLDivElement>(null);
+    // Other calls: from the start.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    useEffect(() => setPage(1), deps);
+    const { data, error, loading } = useAPIQuery(
+        async () => {
+            const offset = (page - 1) * CALLS_PAGE_SIZE;
+            const res = await fetchPage(
+                `items=${offset}-${offset + CALLS_PAGE_SIZE - 1}`,
+            );
+            const { list } = res.data;
+            // No total: they all came in one answer.
+            const total =
+                contentRange(res.headers)?.total ?? offset + list.length;
+            return { data: { list, total } };
+        },
+        [...deps, page],
         name,
     );
+    const count = Math.ceil((data?.total ?? 0) / CALLS_PAGE_SIZE);
 
-    if (!loading && !error && items.length === 0) {
+    // The page's end was in sight: its start is, for the next one.
+    const goTo = (next: number) => {
+        setPage(next);
+        if ((top.current?.getBoundingClientRect().top ?? 0) < 0) {
+            top.current?.scrollIntoView({ block: 'start' });
+        }
+    };
+
+    if (!loading && !error && data?.list.length === 0) {
         return (
             <p className={cn('text-muted-foreground', 'text-sm')}>
                 {__('No activity yet.')}
@@ -79,28 +103,41 @@ function CallHistory<C extends ICall>({
         );
     }
     return (
-        <div className={cn('flex', 'flex-col', 'gap-2')}>
-            <ol
-                aria-label={__('Activity')}
-                className={cn('border', 'divide-y', 'rounded-md', 'text-sm')}
-                data-slot="call-history"
-            >
-                {items.map((call) => (
-                    <CallRow
-                        action={action(call)}
-                        call={call}
-                        key={call.id}
-                        link={Link}
-                    />
-                ))}
-            </ol>
-            {error && (
-                <p className={cn('text-destructive', 'text-sm')}>
+        <div
+            className={cn('flex', 'flex-col', 'gap-2', 'scroll-mt-16')}
+            ref={top}
+        >
+            {error ? (
+                <p className={cn('text-destructive', 'text-sm')} role="alert">
                     {__('The activity couldn’t be loaded.')}
                 </p>
+            ) : data ? (
+                <ol
+                    aria-busy={loading}
+                    aria-label={__('Activity')}
+                    className={cn(
+                        'border',
+                        'divide-y',
+                        'rounded-md',
+                        'text-sm',
+
+                        loading && 'opacity-50',
+                    )}
+                    data-slot="call-history"
+                >
+                    {data.list.map((call) => (
+                        <CallRow
+                            action={action(call)}
+                            call={call}
+                            key={call.id}
+                            link={Link}
+                        />
+                    ))}
+                </ol>
+            ) : (
+                <Skeleton className={cn('h-8', 'w-full')} />
             )}
-            {loading && <Skeleton className={cn('h-8', 'w-full')} />}
-            {!done && <div aria-hidden ref={sentinelRef} />}
+            <Pagination count={count} page={page} onPageChange={goTo} />
         </div>
     );
 }

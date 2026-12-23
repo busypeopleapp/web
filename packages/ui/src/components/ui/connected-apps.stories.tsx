@@ -174,7 +174,7 @@ export const ShowsActivity: Story = {
         await expect(calls).toHaveBeenCalledWith(
             'w1',
             oauthMockGrants()[0].id,
-            'items=0-49',
+            'items=0-19',
         );
     },
 };
