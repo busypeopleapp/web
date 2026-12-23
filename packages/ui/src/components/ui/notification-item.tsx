@@ -13,6 +13,7 @@ import {
     notificationExternal,
     notificationGuest,
     notificationTarget,
+    notificationTargets,
 } from '@busypeople/lib/notifications/kinds';
 import type { NotificationsNotificationOutput } from '@busypeople/server/client/api';
 import useAPI from '@busypeople/ui/hooks/api/use';
@@ -55,6 +56,16 @@ function actorLabel(
  */
 function unresolved(id: null | string | undefined, item: unknown): boolean {
     return !!id && item === undefined;
+}
+
+/** A task in a sentence: its number and name, or why it has none. */
+function taskLabel(
+    __: ReturnType<typeof useI18N>['__'],
+    task: ReturnType<typeof useReference<'task'>>,
+): string {
+    if (task?.restricted) return __("a task you can't see");
+    if (task?.deleted || !task?.number) return __('a deleted task');
+    return __('#%1$d %2$s', task.number, task.name ?? '');
 }
 
 /**
@@ -155,6 +166,8 @@ export function NotificationItem({
             return <ChatReminder notification={notification} onOpen={onOpen} />;
         case 'reminder':
             return <NoteReminder notification={notification} onOpen={onOpen} />;
+        case 'task.assigned':
+            return <TaskAssigned notification={notification} onOpen={onOpen} />;
         case 'task.comment':
             return <TaskComment notification={notification} onOpen={onOpen} />;
         case 'calendar.invitation':
@@ -597,6 +610,68 @@ function DocumentComment({ notification, onOpen }: INotificationItemProps) {
 }
 
 /**
+ * Someone assigned the member one task, or several at once (one
+ * notification for them all). The link opens the task, or the project of
+ * the several.
+ */
+function TaskAssigned({ notification, onOpen }: INotificationItemProps) {
+    const { __, __n } = useI18N();
+    const nameOf = useResolvedMemberName();
+    const { href } = useReferences();
+    const tasks = notificationTargets(notification.data, 'tasks');
+    const several = tasks.length > 1;
+    // Only what the text names is read.
+    const taskId = several ? '' : (tasks[0] ?? '');
+    const projectId = several
+        ? (notificationTarget(notification.data, 'project') ?? '')
+        : '';
+    const task = useReference('task', taskId);
+    const project = useReference('project', projectId);
+    const actor = useReference('member', notification.actor ?? '');
+    const who = actorLabel(__, nameOf, notification.actor, actor);
+    const taskShown = task && !task.restricted && !task.deleted;
+    const projectShown = project && !project.restricted && !project.deleted;
+    const count = tasks.length;
+    return (
+        <Row
+            href={
+                taskShown
+                    ? href('task', taskId, task)
+                    : projectShown
+                      ? href('project', projectId, project)
+                      : null
+            }
+            notification={notification}
+            pending={
+                unresolved(taskId, task) ||
+                unresolved(projectId, project) ||
+                unresolved(notification.actor, actor)
+            }
+            onOpen={onOpen}
+        >
+            {!several
+                ? __('%1$s assigned you %2$s', who, taskLabel(__, task))
+                : projectShown && project.name
+                  ? __n(
+                        '%1$s assigned you %2$d task in %3$s',
+                        '%1$s assigned you %2$d tasks in %3$s',
+                        count,
+                        who,
+                        count,
+                        project.name,
+                    )
+                  : __n(
+                        '%1$s assigned you %2$d task',
+                        '%1$s assigned you %2$d tasks',
+                        count,
+                        who,
+                        count,
+                    )}
+        </Row>
+    );
+}
+
+/**
  * A comment on a task concerning the member: mentioned in it, or as the
  * task's assignee or creator, or in the thread. The link opens the task
  * at the thread.
@@ -613,12 +688,7 @@ function TaskComment({ notification, onOpen }: INotificationItemProps) {
     const hidden = task?.restricted || task?.deleted;
     const who = actorLabel(__, nameOf, notification.actor, actor);
     const target = task && !hidden ? href('task', taskId, task) : null;
-    const name =
-        task?.deleted || !task?.number
-            ? __('a deleted task')
-            : task.restricted
-              ? __("a task you can't see")
-              : __('#%1$d %2$s', task.number, task.name ?? '');
+    const name = taskLabel(__, task);
     return (
         <Row
             href={
