@@ -11058,6 +11058,10 @@ msgstr ""
 msgid "Press Delete or Backspace to remove an edge."
 msgstr ""
 
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:1030
+msgid "Archived/Closed"
+msgstr ""
+
 #: packages/app/src/pages/workspace/projects/statuses-card.tsx:174
 #: packages/app/src/pages/workspace/project-groups/overview.tsx:139
 #: packages/app/src/pages/workspace/project-groups/statuses.tsx:60
@@ -13334,6 +13338,7 @@ msgstr ""
 #: packages/ui/src/components/ui/dialog.tsx:123
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:98
 #: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:148
+#: packages/ui/src/components/ui/sheet.tsx:178
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:221
 msgid "Close"
 msgstr ""
@@ -20100,6 +20105,18 @@ msgstr ""
 msgid "Resize the sidebar"
 msgstr ""
 
+#: packages/ui/src/components/ui/sidebar.tsx:293
+msgid "Sidebar"
+msgstr ""
+
+#: packages/ui/src/components/ui/sidebar.tsx:295
+msgid "Displays the mobile sidebar."
+msgstr ""
+
+#: packages/ui/src/components/ui/sidebar.tsx:412
+msgid "Toggle Sidebar"
+msgstr ""
+
 #: packages/ui/src/components/ui/sign-in-methods.tsx:45
 msgid "Other ways to sign in"
 msgstr ""
@@ -20343,6 +20360,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/task-popover.tsx:98
 #: packages/app/src/pages/workspace/projects/activity-statuses.ts:20
+#: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:1001
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:100
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:68
 #: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:131

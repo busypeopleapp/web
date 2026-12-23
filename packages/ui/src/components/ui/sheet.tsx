@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import useI18N from '@busypeople/ui/hooks/i18n/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { XIcon } from 'lucide-react';
@@ -88,6 +89,7 @@ function SheetContent({
     side?: 'top' | 'right' | 'bottom' | 'left';
     showCloseButton?: boolean;
 }) {
+    const { __ } = useI18N();
     return (
         <SheetPortal>
             <SheetOverlay />
@@ -173,7 +175,7 @@ function SheetContent({
                         )}
                     >
                         <XIcon className="size-4" />
-                        <span className="sr-only">Close</span>
+                        <span className={cn('sr-only')}>{__('Close')}</span>
                     </SheetPrimitive.Close>
                 )}
             </SheetPrimitive.Content>

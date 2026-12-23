@@ -16,6 +16,7 @@ import {
     TooltipProvider,
     TooltipTrigger,
 } from '@busypeople/ui/components/tooltip';
+import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import SidebarContext, {
     type SidebarContextProps,
@@ -243,6 +244,7 @@ function Sidebar({
     variant?: 'sidebar' | 'floating' | 'inset';
     collapsible?: 'offcanvas' | 'icon' | 'none';
 }) {
+    const { __ } = useI18N();
     const { isMobile, openMobile, setOpenMobile, state } = useSidebar();
 
     if (collapsible === 'none') {
@@ -287,10 +289,10 @@ function Sidebar({
                         } as React.CSSProperties
                     }
                 >
-                    <SheetHeader className="sr-only">
-                        <SheetTitle>Sidebar</SheetTitle>
+                    <SheetHeader className={cn('sr-only')}>
+                        <SheetTitle>{__('Sidebar')}</SheetTitle>
                         <SheetDescription>
-                            Displays the mobile sidebar.
+                            {__('Displays the mobile sidebar.')}
                         </SheetDescription>
                     </SheetHeader>
                     <div className={cn('flex', 'flex-col', 'h-full', 'w-full')}>
@@ -390,6 +392,7 @@ function SidebarTrigger({
     onClick,
     ...props
 }: React.ComponentProps<typeof Button>) {
+    const { __ } = useI18N();
     const { toggleSidebar } = useSidebar();
 
     return (
@@ -406,7 +409,7 @@ function SidebarTrigger({
             {...props}
         >
             <PanelLeftIcon />
-            <span className="sr-only">Toggle Sidebar</span>
+            <span className={cn('sr-only')}>{__('Toggle Sidebar')}</span>
         </Button>
     );
 }
