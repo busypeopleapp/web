@@ -159,6 +159,10 @@ export default function useCollabDocument(
     const [error, setError] = useState(false);
     const [round, setRound] = useState(0);
     const [status, setStatus] = useState<CollabStatus>('saved');
+    // Some of the user's changes couldn't be sent, and still wait: offline
+    // alone doesn't say it (reading the others' changes fails too).
+    const [unsent, setUnsent] = useState(false);
+    const offline = useRef(false);
     const session = useRef<CollabSession | null>(null);
     const editorRef = useRef<Editor | null>(null);
     // Unsent changes of a co-editing that started again.
@@ -479,7 +483,13 @@ export default function useCollabDocument(
                     logger.debug('snapshot refused', describeError(err));
                     snapshotErrorRef.current?.(err);
                 },
-                onStatus: setStatus,
+                onStatus: (now) => {
+                    setStatus(now);
+                    // Trying again ("saving") changes nothing yet.
+                    if (now === 'saving') return;
+                    offline.current = now === 'offline';
+                    setUnsent(offline.current && next.pending);
+                },
                 onVersion: drawCursors,
                 schema: editor.schema,
                 snapshotSteps: start.version,
@@ -496,6 +506,7 @@ export default function useCollabDocument(
                     !isRemoteTransaction(transaction)
                 ) {
                     next.changed();
+                    if (offline.current) setUnsent(true);
                     // Changed by the user, said now and then.
                     const now = Date.now();
                     if (now - ownEditAt.current > 5_000) {
@@ -699,5 +710,6 @@ export default function useCollabDocument(
         onEditor,
         start,
         status,
+        unsent,
     };
 }

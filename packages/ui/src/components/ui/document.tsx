@@ -72,6 +72,11 @@ interface IDocumentProps {
     /** A task was made from a to-do (the page's subtasks to read again…). */
     onTaskCreated?: (taskId: string) => void;
     /**
+     * Whether some of the user's changes couldn't be sent and still wait
+     * (offline, or a send that takes long): leaving now can lose them.
+     */
+    onUnsentChange?: (unsent: boolean) => void;
+    /**
      * Placeholder shown by the editor when the document is empty.
      */
     placeholder?: string;
@@ -108,6 +113,31 @@ function useShownStatus(status: CollabStatus, documentId: string) {
         return () => stop.abort();
     }, [status, documentId]);
     return status === 'saving' && !slowSave ? 'saved' : status;
+}
+
+/**
+ * Tells when changes start waiting to be sent, then when all are saved:
+ * trying again in between says nothing. Gone, it holds nothing back.
+ */
+function useUnsentReport(
+    status: CollabStatus,
+    waiting: boolean,
+    onUnsentChange?: (unsent: boolean) => void,
+) {
+    const report = useRef(onUnsentChange);
+    useEffect(() => {
+        report.current = onUnsentChange;
+    });
+    const [unsent, setUnsent] = useState(false);
+    useEffect(() => {
+        if (waiting) setUnsent(true);
+        else if (status === 'saved') setUnsent(false);
+    }, [status, waiting]);
+    useEffect(() => {
+        if (!unsent) return;
+        report.current?.(true);
+        return () => report.current?.(false);
+    }, [unsent]);
 }
 
 /** Where its saves are: a word on wide screens, an icon on small ones. */
@@ -282,6 +312,7 @@ const CoEditedDocument = ({
     onEdited,
     onEmptyChange,
     onTaskCreated,
+    onUnsentChange,
     placeholder,
     profile,
     taskDefaults = null,
@@ -304,6 +335,11 @@ const CoEditedDocument = ({
     });
 
     const shownStatus = useShownStatus(collab.status, documentId);
+    useUnsentReport(
+        collab.status,
+        collab.unsent || shownStatus === 'saving',
+        onUnsentChange,
+    );
 
     // The same function from one render to the next: a new one would start
     // co-editing again, in the middle of a save.
@@ -367,6 +403,7 @@ const PlainDocument = ({
     onEdited,
     onEmptyChange,
     onTaskCreated,
+    onUnsentChange,
     placeholder,
     profile,
     taskDefaults = null,
@@ -386,6 +423,8 @@ const PlainDocument = ({
         },
     });
     const shownStatus = useShownStatus(plain.status, documentId);
+    // Offline once a save failed only: "saving" from the first key here.
+    useUnsentReport(plain.status, plain.status === 'offline', onUnsentChange);
     const start = plain.start;
     // Written while co-editing was on: the steps after its latest version,
     // applied once the editor is ready (and saved, as any change).

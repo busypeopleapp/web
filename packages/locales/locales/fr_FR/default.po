@@ -7231,130 +7231,130 @@ msgstr ""
 msgid "No other project"
 msgstr "Aucun autre projet"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:125
+#: packages/app/src/pages/workspace/docs/page.tsx:126
 msgid "%d person has this page open"
 msgid_plural "%d people have this page open"
 msgstr[0] "%d personne a cette page ouverte"
 msgstr[1] "%d personnes ont cette page ouverte"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:182
+#: packages/app/src/pages/workspace/docs/page.tsx:183
 #: packages/app/src/pages/workspace/docs/search.tsx:134
 msgid "Edited %s"
 msgstr "Modifié %s"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:187
+#: packages/app/src/pages/workspace/docs/page.tsx:188
 msgid "Edited by %s, %s"
 msgstr "Modifié par %s, %s"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:374
+#: packages/app/src/pages/workspace/docs/page.tsx:377
 msgid "You no longer follow this page."
 msgstr "Vous ne suivez plus cette page."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:375
+#: packages/app/src/pages/workspace/docs/page.tsx:378
 msgid "You follow this page: its updates are notified."
 msgstr "Vous suivez cette page : ses modifications vous sont notifiées."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:379
+#: packages/app/src/pages/workspace/docs/page.tsx:382
 msgid "The page could not be followed."
 msgstr "Le suivi de la page n’a pas pu être changé."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:389
+#: packages/app/src/pages/workspace/docs/page.tsx:392
 msgid "This page is no longer a template."
 msgstr "Cette page n’est plus un modèle."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:390
+#: packages/app/src/pages/workspace/docs/page.tsx:393
 msgid "This page is a template: new pages can start from it."
 msgstr "Cette page est un modèle : de nouvelles pages peuvent partir d’elle."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:396
+#: packages/app/src/pages/workspace/docs/page.tsx:399
 msgid "The page could not be changed."
 msgstr "La page n’a pas pu être modifiée."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:438
+#: packages/app/src/pages/workspace/docs/page.tsx:441
 msgid "Comments on this block"
 msgstr "Commentaires sur ce bloc"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:500
+#: packages/app/src/pages/workspace/docs/page.tsx:503
 msgid "The page could not be loaded."
 msgstr "La page n'a pas pu être chargée."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:574
+#: packages/app/src/pages/workspace/docs/page.tsx:577
 msgid "Stop using as a template"
 msgstr "Ne plus utiliser comme modèle"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:575
+#: packages/app/src/pages/workspace/docs/page.tsx:578
 msgid "Use as a template"
 msgstr "Utiliser comme modèle"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:582
+#: packages/app/src/pages/workspace/docs/page.tsx:585
 #: packages/app/src/pages/workspace/docs/versions.tsx:117
 msgid "Version history"
 msgstr "Historique des versions"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:647
-#: packages/app/src/pages/workspace/docs/page.tsx:842
-#: packages/app/src/pages/workspace/docs/page.tsx:1015
+#: packages/app/src/pages/workspace/docs/page.tsx:650
+#: packages/app/src/pages/workspace/docs/page.tsx:846
+#: packages/app/src/pages/workspace/docs/page.tsx:1020
 msgid "Page details"
 msgstr "Détails de la page"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:673
+#: packages/app/src/pages/workspace/docs/page.tsx:677
 msgid "Opened to read: “Edit” to change it."
 msgstr "Ouverte en lecture : « Modifier » pour la changer."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:675
+#: packages/app/src/pages/workspace/docs/page.tsx:679
 msgid "You can read and comment on this page, not edit it."
 msgstr "Vous pouvez lire et commenter cette page, mais pas la modifier."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:678
+#: packages/app/src/pages/workspace/docs/page.tsx:682
 msgid "You can read this page, not edit it."
 msgstr "Vous pouvez lire cette page, mais pas la modifier."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:718
+#: packages/app/src/pages/workspace/docs/page.tsx:722
 msgctxt "documents-action"
 msgid "Edit"
 msgstr "Modifier"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:725
-#: packages/app/src/pages/workspace/docs/page.tsx:732
+#: packages/app/src/pages/workspace/docs/page.tsx:729
+#: packages/app/src/pages/workspace/docs/page.tsx:736
 #: packages/app/src/pages/workspace/docs/people.tsx:128
 #: packages/app/src/pages/workspace/docs/people.tsx:140
 msgid "Stop following this page"
 msgstr "Ne plus suivre cette page"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:726
-#: packages/app/src/pages/workspace/docs/page.tsx:733
+#: packages/app/src/pages/workspace/docs/page.tsx:730
+#: packages/app/src/pages/workspace/docs/page.tsx:737
 msgid "Follow this page"
 msgstr "Suivre cette page"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:772
-#: packages/app/src/pages/workspace/docs/page.tsx:785
+#: packages/app/src/pages/workspace/docs/page.tsx:776
+#: packages/app/src/pages/workspace/docs/page.tsx:789
 msgid "Hide the comments"
 msgstr "Masquer les commentaires"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:773
-#: packages/app/src/pages/workspace/docs/page.tsx:786
+#: packages/app/src/pages/workspace/docs/page.tsx:777
+#: packages/app/src/pages/workspace/docs/page.tsx:790
 msgid "Show the comments (%d open)"
 msgstr "Afficher les commentaires (%d en cours)"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:801
-#: packages/app/src/pages/workspace/docs/page.tsx:809
+#: packages/app/src/pages/workspace/docs/page.tsx:805
+#: packages/app/src/pages/workspace/docs/page.tsx:813
 msgid "Hide details"
 msgstr "Masquer les détails"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:802
-#: packages/app/src/pages/workspace/docs/page.tsx:810
+#: packages/app/src/pages/workspace/docs/page.tsx:806
+#: packages/app/src/pages/workspace/docs/page.tsx:814
 msgid "Show details"
 msgstr "Afficher les détails"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:830
+#: packages/app/src/pages/workspace/docs/page.tsx:834
 msgid "Comments (%d)"
 msgstr "Commentaires (%d)"
 
-#: packages/app/src/pages/workspace/docs/page.tsx:900
+#: packages/app/src/pages/workspace/docs/page.tsx:904
 msgid "This page is in the trash."
 msgstr "Cette page est dans la corbeille."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:929
+#: packages/app/src/pages/workspace/docs/page.tsx:933
 msgid "Write something, or type / for blocks…"
 msgstr "Écrivez quelque chose, ou tapez / pour les blocs…"
 
@@ -8042,6 +8042,19 @@ msgstr "Partagés avec moi"
 #: packages/app/src/pages/workspace/docs/tree.tsx:1005
 msgid "New page in %s"
 msgstr "Nouvelle page dans %s"
+
+#: packages/app/src/pages/workspace/docs/unsent-dialog.tsx:46
+msgid "Leave before your changes are sent?"
+msgstr "Quitter avant l’envoi de vos modifications ?"
+
+#: packages/app/src/pages/workspace/docs/unsent-dialog.tsx:49
+msgid ""
+"Some of your changes to this page are not sent yet. They will be once the "
+"connection is back. If you leave now, they can be lost."
+msgstr ""
+"Certaines de vos modifications de cette page ne sont pas encore envoyées. "
+"Elles le seront au retour de la connexion. Si vous quittez maintenant, elles "
+"peuvent être perdues."
 
 #: packages/app/src/pages/workspace/docs/use-docs.ts:62
 msgctxt "documents-folder"
@@ -12409,6 +12422,7 @@ msgstr ""
 "quittez cette page, elles seront perdues."
 
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:746
+#: packages/app/src/pages/workspace/docs/unsent-dialog.tsx:55
 msgid "Stay on page"
 msgstr "Rester sur la page"
 
@@ -12935,9 +12949,9 @@ msgstr "Aucune description."
 
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:802
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:477
-#: packages/app/src/pages/workspace/docs/page.tsx:633
-#: packages/app/src/pages/workspace/docs/page.tsx:834
-#: packages/app/src/pages/workspace/docs/page.tsx:986
+#: packages/app/src/pages/workspace/docs/page.tsx:636
+#: packages/app/src/pages/workspace/docs/page.tsx:838
+#: packages/app/src/pages/workspace/docs/page.tsx:991
 msgid "Comments"
 msgstr "Commentaires"
 
@@ -13634,14 +13648,14 @@ msgid "The project could not be added to your favorites."
 msgstr "Le projet n’a pas pu être ajouté à vos favoris."
 
 #: packages/app/src/pages/workspace/projects/use-favorite-action.ts:72
-#: packages/app/src/pages/workspace/docs/page.tsx:745
-#: packages/app/src/pages/workspace/docs/page.tsx:752
+#: packages/app/src/pages/workspace/docs/page.tsx:749
+#: packages/app/src/pages/workspace/docs/page.tsx:756
 msgid "Remove from favorites"
 msgstr "Retirer des favoris"
 
 #: packages/app/src/pages/workspace/projects/use-favorite-action.ts:72
-#: packages/app/src/pages/workspace/docs/page.tsx:746
-#: packages/app/src/pages/workspace/docs/page.tsx:753
+#: packages/app/src/pages/workspace/docs/page.tsx:750
+#: packages/app/src/pages/workspace/docs/page.tsx:757
 msgid "Add to favorites"
 msgstr "Ajouter aux favoris"
 
@@ -15695,6 +15709,7 @@ msgstr "Terminer pour tous"
 
 #: packages/ui/src/components/ui/call-panel.tsx:917
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:760
+#: packages/app/src/pages/workspace/docs/unsent-dialog.tsx:68
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:267
 msgid "Leave"
 msgstr "Quitter"
@@ -16957,7 +16972,7 @@ msgid "Read and write"
 msgstr "Lecture et écriture"
 
 #: packages/ui/src/components/ui/connected-apps.tsx:150
-#: packages/app/src/pages/workspace/docs/page.tsx:683
+#: packages/app/src/pages/workspace/docs/page.tsx:687
 msgid "Read only"
 msgstr "Lecture seule"
 
@@ -17204,42 +17219,42 @@ msgstr ""
 "Les nouvelles notifications s’affichent hors de la page quand vous êtes dans "
 "un autre onglet ou une autre application."
 
-#: packages/ui/src/components/ui/document.tsx:118
+#: packages/ui/src/components/ui/document.tsx:148
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:673
 msgid "Saving…"
 msgstr "Enregistrement…"
 
-#: packages/ui/src/components/ui/document.tsx:120
+#: packages/ui/src/components/ui/document.tsx:150
 #: packages/app/src/pages/workspace/chats/chat.tsx:509
 msgid "Offline"
 msgstr "Hors ligne"
 
-#: packages/ui/src/components/ui/document.tsx:121
+#: packages/ui/src/components/ui/document.tsx:151
 msgid "Saved"
 msgstr "Enregistré"
 
-#: packages/ui/src/components/ui/document.tsx:145
+#: packages/ui/src/components/ui/document.tsx:175
 msgid "Your changes are sent once the connection is back."
 msgstr "Vos modifications seront envoyées dès le retour de la connexion."
 
-#: packages/ui/src/components/ui/document.tsx:186
+#: packages/ui/src/components/ui/document.tsx:216
 msgid "Your changes were not saved"
 msgstr "Vos modifications n'ont pas été enregistrées"
 
-#: packages/ui/src/components/ui/document.tsx:189
+#: packages/ui/src/components/ui/document.tsx:219
 msgid "The document holds something it may not: %s. Remove it to save again."
 msgstr ""
 "Le document contient quelque chose qui n’y est pas autorisé : %s. Retirez-le "
 "pour enregistrer à nouveau."
 
-#: packages/ui/src/components/ui/document.tsx:193
+#: packages/ui/src/components/ui/document.tsx:223
 msgid "The document holds something it may not. Remove it to save again."
 msgstr ""
 "Le document contient quelque chose qui n’y est pas autorisé. Retirez-le pour "
 "enregistrer à nouveau."
 
-#: packages/ui/src/components/ui/document.tsx:201
-#: packages/ui/src/components/ui/document.tsx:219
+#: packages/ui/src/components/ui/document.tsx:231
+#: packages/ui/src/components/ui/document.tsx:249
 #: packages/app/src/pages/workspace/settings/index.tsx:310
 #: packages/app/src/pages/workspace/projects/activities.tsx:197
 #: packages/app/src/pages/workspace/projects/admin.tsx:406
@@ -17290,7 +17305,7 @@ msgstr ""
 msgid "Error"
 msgstr "Erreur"
 
-#: packages/ui/src/components/ui/document.tsx:203
+#: packages/ui/src/components/ui/document.tsx:233
 msgid ""
 "Something in the document can't be used: a file or a linked task may have "
 "been deleted, or a file comes from a chat. Remove it and save again."
@@ -17299,7 +17314,7 @@ msgstr ""
 "liée a peut-être été supprimé, ou un fichier vient d'une discussion. Retirez-"
 "le et enregistrez à nouveau."
 
-#: packages/ui/src/components/ui/document.tsx:221
+#: packages/ui/src/components/ui/document.tsx:251
 msgid "Failed to load document."
 msgstr "Impossible de charger le document."
 
@@ -17815,7 +17830,7 @@ msgstr "Confirmer ma réponse"
 #: packages/app/src/pages/workspace/home/where-to-start.tsx:112
 #: packages/app/src/pages/workspace/docs/backlinks.tsx:82
 #: packages/app/src/pages/workspace/docs/folder-table.tsx:294
-#: packages/app/src/pages/workspace/docs/page.tsx:400
+#: packages/app/src/pages/workspace/docs/page.tsx:403
 #: packages/app/src/pages/workspace/docs/recent.tsx:94
 #: packages/app/src/pages/workspace/docs/search.tsx:122
 #: packages/app/src/pages/workspace/docs/start-here-editor.tsx:229
@@ -22873,7 +22888,7 @@ msgstr ""
 msgid "No microphone was found."
 msgstr "Aucun micro n’a été trouvé."
 
-#: packages/ui/src/hooks/collab/use-document.tsx:535
+#: packages/ui/src/hooks/collab/use-document.tsx:546
 msgid ""
 "The document was changed elsewhere: some of your latest changes could not be "
 "kept."
