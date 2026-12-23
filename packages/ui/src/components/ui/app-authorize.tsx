@@ -239,7 +239,7 @@ function AppAuthorize({ navigate = leave, request }: IAppAuthorizeProps) {
         try {
             const input = {
                 code_challenge: request.challenge ?? '',
-                code_challenge_method: 'S256',
+                code_challenge_method: 'S256' as const,
                 redirect_uri: request.redirect ?? '',
                 state: request.state ?? '',
             };

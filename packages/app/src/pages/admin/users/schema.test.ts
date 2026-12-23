@@ -31,55 +31,48 @@ const user = {
 } as UsersUserDetailsOutput;
 
 describe.concurrent('@busypeople/app/pages/admin/users/schema', () => {
-    it.concurrent('requires a valid email to create a user', ({ expect }) => {
-        const values = userCreateFormValues();
-        expect(userCreateFormSchema.safeParse(values).success).toBe(false);
-        expect(
-            userCreateFormSchema.safeParse({ ...values, email: 'nope' })
-                .success,
-        ).toBe(false);
-        expect(
-            userCreateFormSchema.safeParse({
-                ...values,
-                email: 'new@example.com',
-            }).success,
-        ).toBe(true);
-    });
+    const WORKSPACE = '01a265b9-4b57-75c1-abf9-0c0cb6cca739';
+    const created = {
+        email: 'new@example.com',
+        first_name: 'Ada',
+        instance_admin: true,
+        last_name: 'Lovelace',
+        workspaces: [WORKSPACE],
+    };
 
     it.concurrent(
-        'needs names only to add the new user to workspaces',
+        'requires an email, names and a workspace to create a user',
         ({ expect }) => {
-            const values = {
-                ...userCreateFormValues(),
-                email: 'new@example.com',
-            };
-            const joining = { ...values, workspaces: ['acme'] };
-            const result = userCreateFormSchema.safeParse(joining);
-            expect(result.error?.issues.map((i) => i.path)).toEqual([
-                ['first_name'],
-                ['last_name'],
+            const paths = (values: unknown) =>
+                userCreateFormSchema
+                    .safeParse(values)
+                    .error?.issues.map((i) => i.path[0]);
+            expect(paths(userCreateFormValues())).toEqual([
+                'email',
+                'first_name',
+                'last_name',
+                'workspaces',
             ]);
-            expect(
-                userCreateFormSchema.safeParse({
-                    ...joining,
-                    first_name: 'Ada',
-                    last_name: 'Lovelace',
-                }).success,
-            ).toBe(true);
+            expect(paths({ ...created, email: 'nope' })).toEqual(['email']);
+            // Administrators too join a workspace.
+            expect(paths({ ...created, workspaces: [] })).toEqual([
+                'workspaces',
+            ]);
+            expect(paths({ ...created, first_name: '  ' })).toEqual([
+                'first_name',
+            ]);
+            expect(paths(created)).toBeUndefined();
         },
     );
 
     it.concurrent(
-        'builds the create request without the admin flag',
+        'creates the user, their rights and memberships in one request',
         ({ expect }) => {
-            expect(
-                toUserPostInput({
-                    ...userCreateFormValues(),
-                    email: 'new@example.com',
-                    instance_admin: true,
-                    workspaces: ['acme'],
-                }),
-            ).toEqual({ email: 'new@example.com' });
+            const values = userCreateFormSchema.parse({
+                ...created,
+                first_name: ' Ada ',
+            });
+            expect(toUserPostInput(values)).toEqual(created);
         },
     );
 

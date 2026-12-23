@@ -1238,7 +1238,7 @@ msgid "Only do this on the member’s written request. It can’t be undone, and
 msgstr ""
 
 #: packages/app/src/pages/admin/users/erase-data-dialog.tsx:85
-#: packages/app/src/pages/admin/users/inspector.tsx:1396
+#: packages/app/src/pages/admin/users/inspector.tsx:1373
 msgid "Erase data"
 msgstr ""
 
@@ -1256,397 +1256,399 @@ msgid "The archive will be yours to download, in your My exports, for you to han
 msgstr ""
 
 #: packages/app/src/pages/admin/users/export-data-dialog.tsx:61
-#: packages/app/src/pages/admin/users/inspector.tsx:1386
+#: packages/app/src/pages/admin/users/inspector.tsx:1363
 msgid "Export data"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:140
+#: packages/app/src/pages/admin/users/index.tsx:138
 msgid "Manage users registered on this instance."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:141
-#: packages/app/src/pages/admin/users/index.tsx:365
+#: packages/app/src/pages/admin/users/index.tsx:139
+#: packages/app/src/pages/admin/users/index.tsx:363
 #: packages/app/src/pages/admin/plans/form.tsx:76
 msgid "Users"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:189
-#: packages/app/src/pages/admin/users/index.tsx:211
-#: packages/app/src/pages/admin/users/inspector.tsx:290
+#: packages/app/src/pages/admin/users/index.tsx:187
+#: packages/app/src/pages/admin/users/index.tsx:209
+#: packages/app/src/pages/admin/users/inspector.tsx:248
 msgid "New user"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:190
-#: packages/app/src/pages/admin/users/index.tsx:474
-#: packages/app/src/pages/admin/users/inspector.tsx:167
+#: packages/app/src/pages/admin/users/index.tsx:188
+#: packages/app/src/pages/admin/users/index.tsx:472
+#: packages/app/src/pages/admin/users/inspector.tsx:164
 msgid "User"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:208
+#: packages/app/src/pages/admin/users/index.tsx:206
 msgid "Pick a user to change it, or create one."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:247
+#: packages/app/src/pages/admin/users/index.tsx:245
 msgid "Search users"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:250
+#: packages/app/src/pages/admin/users/index.tsx:248
 msgid "Search by email ..."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:279
-#: packages/app/src/pages/admin/users/index.tsx:284
+#: packages/app/src/pages/admin/users/index.tsx:277
+#: packages/app/src/pages/admin/users/index.tsx:282
 msgid "All workspaces"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:294
+#: packages/app/src/pages/admin/users/index.tsx:292
 msgctxt "users-filter"
 msgid "Kind"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:303
+#: packages/app/src/pages/admin/users/index.tsx:301
 msgctxt "users-filter"
 msgid "People"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:306
+#: packages/app/src/pages/admin/users/index.tsx:304
 msgctxt "users-filter"
 msgid "Bots"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:321
+#: packages/app/src/pages/admin/users/index.tsx:319
 msgid "Default order"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:324
+#: packages/app/src/pages/admin/users/index.tsx:322
 msgid "Email, A to Z"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:327
+#: packages/app/src/pages/admin/users/index.tsx:325
 msgid "Email, Z to A"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:330
+#: packages/app/src/pages/admin/users/index.tsx:328
 msgid "By role"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:333
+#: packages/app/src/pages/admin/users/index.tsx:331
 msgid "By status"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:348
+#: packages/app/src/pages/admin/users/index.tsx:346
 msgid "%s user"
 msgid_plural "%s users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/admin/users/index.tsx:492
-#: packages/app/src/pages/admin/users/inspector.tsx:1034
+#: packages/app/src/pages/admin/users/index.tsx:490
+#: packages/app/src/pages/admin/users/inspector.tsx:1011
 msgid "Active"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:493
-#: packages/app/src/pages/admin/users/inspector.tsx:989
+#: packages/app/src/pages/admin/users/index.tsx:492
+#: packages/app/src/pages/admin/users/inspector.tsx:966
 msgid "Inactive"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:516
+#: packages/app/src/pages/admin/users/index.tsx:494
+msgctxt "user-account"
+msgid "Pending"
+msgstr ""
+
+#: packages/app/src/pages/admin/users/index.tsx:520
 msgid "No users found."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/index.tsx:526
+#: packages/app/src/pages/admin/users/index.tsx:530
 msgid "An error occurred while loading users."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:226
+#: packages/app/src/pages/admin/users/inspector.tsx:232
 msgid "A user with this email already exists."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:231
+#: packages/app/src/pages/admin/users/inspector.tsx:237
 msgid "Failed to create user."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:299
+#: packages/app/src/pages/admin/users/inspector.tsx:257
 msgid "Email address for the new user."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:307
-#: packages/app/src/pages/admin/users/inspector.tsx:1066
+#: packages/app/src/pages/admin/users/inspector.tsx:265
+#: packages/app/src/pages/admin/users/inspector.tsx:1043
 msgid "Administrators can manage all instance settings and users."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:310
-#: packages/app/src/pages/admin/users/inspector.tsx:1069
+#: packages/app/src/pages/admin/users/inspector.tsx:268
+#: packages/app/src/pages/admin/users/inspector.tsx:1046
 msgid "Administrator"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:328
+#: packages/app/src/pages/admin/users/inspector.tsx:286
 msgid "Instance admin"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:335
-msgid "Add the new user to workspaces, with the name they’ll have there."
+#: packages/app/src/pages/admin/users/inspector.tsx:293
+msgid "They join at least one workspace, with these names, and are invited to choose a password."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:359
-msgid "%d workspace picked."
-msgid_plural "%d workspaces picked."
+#. %1$d is how many, %2$s the first workspace's name
+#: packages/app/src/pages/admin/users/inspector.tsx:318
+msgid "%1$d workspace picked. The invitation is for the first one, \"%2$s\"."
+msgid_plural "%1$d workspaces picked. The invitation is for the first one, \"%2$s\"."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:365
-msgid "None picked: the user joins none."
+#: packages/app/src/pages/admin/users/inspector.tsx:327
+msgid "Pick one or more."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:367
+#: packages/app/src/pages/admin/users/inspector.tsx:329
 msgid "Workspaces to join"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:380
+#: packages/app/src/pages/admin/users/inspector.tsx:343
 msgid "Filter workspaces"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:387
+#: packages/app/src/pages/admin/users/inspector.tsx:350
 msgid "Filter by name…"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:616
+#: packages/app/src/pages/admin/users/inspector.tsx:576
 msgid "Their second factors could not be reset."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:679
+#: packages/app/src/pages/admin/users/inspector.tsx:639
 msgid "Failed to load user."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:731
+#: packages/app/src/pages/admin/users/inspector.tsx:705
 msgid "Failed to add user to workspace."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:756
+#: packages/app/src/pages/admin/users/inspector.tsx:730
 msgid "Failed to remove user from workspace."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:773
+#: packages/app/src/pages/admin/users/inspector.tsx:747
 msgid "The archive is being prepared"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:778
+#: packages/app/src/pages/admin/users/inspector.tsx:752
 msgid "It will be in your My exports once ready, and you’ll get an email."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:790
+#: packages/app/src/pages/admin/users/inspector.tsx:764
 msgid "This member’s data was exported less than an hour ago."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:799
+#: packages/app/src/pages/admin/users/inspector.tsx:773
 msgid "Failed to export the member’s data."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:827
+#: packages/app/src/pages/admin/users/inspector.tsx:801
 msgid "This member is the last admin of the workspace. Make another member an admin first."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:836
+#: packages/app/src/pages/admin/users/inspector.tsx:810
 msgid "Failed to erase the member’s data."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:865
+#: packages/app/src/pages/admin/users/inspector.tsx:839
 msgid "Failed to update workspace admin status."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:964
+#: packages/app/src/pages/admin/users/inspector.tsx:938
 msgid "This is the bot of an integration added to a workspace. Its integration manages it: it has no password, can’t be an administrator and can’t be deactivated. Remove the integration from its workspace to remove it."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:999
-#: packages/app/src/pages/admin/users/inspector.tsx:1010
+#. %s is the workspace name
+#: packages/app/src/pages/admin/users/inspector.tsx:979
+msgid "They haven’t chosen a password yet. Their invitation is for \"%s\"."
+msgstr ""
+
+#: packages/app/src/pages/admin/users/inspector.tsx:984
 msgid "User created"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1001
-msgid "The user was created, but could not be added to: %s. Add them from Workspaces below."
-msgstr ""
-
-#: packages/app/src/pages/admin/users/inspector.tsx:1012
-msgid "The user was created, but could not be made an administrator. Turn on Administrator below to try again."
-msgstr ""
-
-#: packages/app/src/pages/admin/users/inspector.tsx:1025
+#: packages/app/src/pages/admin/users/inspector.tsx:1002
 msgid "Manage account status, role, and locale."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1031
+#: packages/app/src/pages/admin/users/inspector.tsx:1008
 msgid "Deactivated users cannot sign in, and their sessions end."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1055
+#: packages/app/src/pages/admin/users/inspector.tsx:1032
 msgid "You cannot deactivate your own account."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1080
+#: packages/app/src/pages/admin/users/inspector.tsx:1057
 msgid "You cannot revoke your own admin privileges."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1089
+#: packages/app/src/pages/admin/users/inspector.tsx:1066
 msgid "This user will no longer be able to manage instance settings and users."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1092
+#: packages/app/src/pages/admin/users/inspector.tsx:1069
 msgid "This user will be able to manage all instance settings and users."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1096
+#: packages/app/src/pages/admin/users/inspector.tsx:1073
 msgid "Revoke instance admin privilege?"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1099
+#: packages/app/src/pages/admin/users/inspector.tsx:1076
 msgid "Grant instance admin privilege?"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1116
-#: packages/app/src/pages/admin/users/inspector.tsx:1376
+#: packages/app/src/pages/admin/users/inspector.tsx:1093
+#: packages/app/src/pages/admin/users/inspector.tsx:1353
 msgid "Grant admin"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1124
+#: packages/app/src/pages/admin/users/inspector.tsx:1101
 msgid "Preferred language for this user."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1127
+#: packages/app/src/pages/admin/users/inspector.tsx:1104
 msgid "Locale"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1138
+#: packages/app/src/pages/admin/users/inspector.tsx:1115
 msgid "Leave empty to keep the current password."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1156
+#: packages/app/src/pages/admin/users/inspector.tsx:1133
 msgid "Instance"
 msgstr ""
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1158
+#: packages/app/src/pages/admin/users/inspector.tsx:1135
 msgid "In workspace \"%s\""
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1164
+#: packages/app/src/pages/admin/users/inspector.tsx:1141
 msgid "User display name for this scope."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1168
+#: packages/app/src/pages/admin/users/inspector.tsx:1145
 msgid "Names"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1176
+#: packages/app/src/pages/admin/users/inspector.tsx:1153
 msgid "e.g. Mr., Dr."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1219
+#: packages/app/src/pages/admin/users/inspector.tsx:1196
 msgid "An authenticator app or a security key the user confirms it is them with when signing in."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1234
+#: packages/app/src/pages/admin/users/inspector.tsx:1211
 msgid "None set up"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1239
+#: packages/app/src/pages/admin/users/inspector.tsx:1216
 msgid "Their second factors, recovery codes and trusted browsers are removed: they sign in with their password alone, then add a second factor again. Do it only for someone who lost theirs, once you are sure it is them."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1242
+#: packages/app/src/pages/admin/users/inspector.tsx:1219
 msgid "Reset their second factors?"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1250
+#: packages/app/src/pages/admin/users/inspector.tsx:1227
 msgid "Reset second factors"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1264
+#: packages/app/src/pages/admin/users/inspector.tsx:1241
 msgid "Sign out every device, in every workspace and outside any. This session stays."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1267
+#: packages/app/src/pages/admin/users/inspector.tsx:1244
 msgid "Sign out every device, in every workspace and outside any. The user gets a mail."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1277
+#: packages/app/src/pages/admin/users/inspector.tsx:1254
 msgid "Your other devices will have to sign in again."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1280
+#: packages/app/src/pages/admin/users/inspector.tsx:1257
 msgid "Every device of this user will have to sign in again."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1283
+#: packages/app/src/pages/admin/users/inspector.tsx:1260
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1291
+#: packages/app/src/pages/admin/users/inspector.tsx:1268
 msgid "Sign out everywhere"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1302
+#: packages/app/src/pages/admin/users/inspector.tsx:1279
 msgid "Manage workspace memberships for this user."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1323
+#: packages/app/src/pages/admin/users/inspector.tsx:1300
 msgid "Not a member of any workspace."
 msgstr ""
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1354
+#: packages/app/src/pages/admin/users/inspector.tsx:1331
 msgid "This user will no longer be an administrator of \"%s\"."
 msgstr ""
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1359
+#: packages/app/src/pages/admin/users/inspector.tsx:1336
 msgid "This user will become an administrator of \"%s\"."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1364
+#: packages/app/src/pages/admin/users/inspector.tsx:1341
 msgid "Revoke admin privilege?"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1365
+#: packages/app/src/pages/admin/users/inspector.tsx:1342
 msgid "Grant admin privilege?"
 msgstr ""
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1403
+#: packages/app/src/pages/admin/users/inspector.tsx:1380
 msgid "This user will lose access to \"%s\"."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1407
+#: packages/app/src/pages/admin/users/inspector.tsx:1384
 msgid "Remove from workspace?"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1433
-#: packages/app/src/pages/admin/users/inspector.tsx:1488
+#: packages/app/src/pages/admin/users/inspector.tsx:1410
+#: packages/app/src/pages/admin/users/inspector.tsx:1465
 msgid "Add to workspace"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1439
+#: packages/app/src/pages/admin/users/inspector.tsx:1416
 msgid "Select a workspace..."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1466
+#: packages/app/src/pages/admin/users/inspector.tsx:1443
 msgid "Leave the names empty to use the ones of the instance."
 msgstr ""
 
 #. %s is the workspace name
-#: packages/app/src/pages/admin/users/inspector.tsx:1476
+#: packages/app/src/pages/admin/users/inspector.tsx:1453
 msgid "This user will be added as a member of \"%s\"."
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1481
+#: packages/app/src/pages/admin/users/inspector.tsx:1458
 msgid "Add to workspace?"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1539
+#: packages/app/src/pages/admin/users/inspector.tsx:1516
 msgid "Password set"
 msgstr ""
 
-#: packages/app/src/pages/admin/users/inspector.tsx:1539
+#: packages/app/src/pages/admin/users/inspector.tsx:1516
 msgid "No password"
 msgstr ""
 
@@ -1721,8 +1723,8 @@ msgstr ""
 
 #: packages/app/src/pages/admin/workspaces/index.tsx:193
 #: packages/app/src/pages/admin/workspaces/index.tsx:366
-#: packages/app/src/pages/admin/users/inspector.tsx:338
-#: packages/app/src/pages/admin/users/inspector.tsx:1303
+#: packages/app/src/pages/admin/users/inspector.tsx:296
+#: packages/app/src/pages/admin/users/inspector.tsx:1280
 msgid "Workspaces"
 msgstr ""
 
@@ -1800,7 +1802,7 @@ msgid "No storage"
 msgstr ""
 
 #: packages/app/src/pages/admin/workspaces/index.tsx:547
-#: packages/app/src/pages/admin/users/inspector.tsx:454
+#: packages/app/src/pages/admin/users/inspector.tsx:417
 msgid "No workspaces match."
 msgstr ""
 
@@ -1841,7 +1843,7 @@ msgid "This slug is already in use."
 msgstr ""
 
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:363
-#: packages/app/src/pages/admin/users/inspector.tsx:945
+#: packages/app/src/pages/admin/users/inspector.tsx:919
 #: packages/app/src/pages/admin/storages/code-view.tsx:214
 #: packages/app/src/pages/admin/storages/inspector.tsx:211
 #: packages/app/src/pages/admin/plans/inspector.tsx:137
@@ -2969,7 +2971,7 @@ msgstr[1] ""
 
 #: packages/app/src/pages/common/password.tsx:171
 #: packages/app/src/pages/anonymous/login/recover-3.tsx:145
-#: packages/app/src/pages/admin/users/inspector.tsx:1144
+#: packages/app/src/pages/admin/users/inspector.tsx:1121
 msgid "New password"
 msgstr ""
 
@@ -6629,7 +6631,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/search.tsx:164
 #: packages/app/src/pages/workspace/docs/search.tsx:176
 #: packages/app/src/pages/workspace/chats/search.tsx:285
-#: packages/app/src/pages/admin/users/index.tsx:260
+#: packages/app/src/pages/admin/users/index.tsx:258
 msgid "Search"
 msgstr ""
 
@@ -7010,7 +7012,7 @@ msgstr ""
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:232
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:439
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:687
-#: packages/app/src/pages/admin/users/index.tsx:275
+#: packages/app/src/pages/admin/users/index.tsx:273
 msgid "Workspace"
 msgstr ""
 
@@ -7836,7 +7838,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/home/welcome.tsx:148
 #: packages/app/src/pages/common/encryption/setup.tsx:82
-#: packages/app/src/pages/admin/users/inspector.tsx:1234
+#: packages/app/src/pages/admin/users/inspector.tsx:1211
 msgid "Set up"
 msgstr ""
 
@@ -8803,7 +8805,7 @@ msgstr ""
 #: packages/app/src/pages/common/exports/index.tsx:260
 #: packages/app/src/pages/common/exports/section.tsx:78
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:216
-#: packages/app/src/pages/admin/users/inspector.tsx:775
+#: packages/app/src/pages/admin/users/inspector.tsx:749
 #: packages/app/src/pages/account/index.tsx:163
 #: packages/app/src/layouts/admin-dashboard.tsx:62
 #: packages/app/src/layouts/dashboard.tsx:556
@@ -8878,7 +8880,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:251
 #: packages/app/src/pages/anonymous/login/login.tsx:326
 #: packages/app/src/pages/anonymous/login/recover-1.tsx:108
-#: packages/app/src/pages/admin/users/inspector.tsx:300
+#: packages/app/src/pages/admin/users/inspector.tsx:258
 msgid "Email"
 msgstr ""
 
@@ -9044,7 +9046,7 @@ msgid "Bots"
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/index.tsx:362
-#: packages/app/src/pages/admin/users/index.tsx:314
+#: packages/app/src/pages/admin/users/index.tsx:312
 msgid "Sort"
 msgstr ""
 
@@ -9101,10 +9103,12 @@ msgid "The names could not be saved."
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:164
+#: packages/app/src/pages/admin/users/invitation.tsx:83
 msgid "An invitation can be resent once an hour."
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:165
+#: packages/app/src/pages/admin/users/invitation.tsx:84
 msgid "The invitation could not be sent."
 msgstr ""
 
@@ -9118,14 +9122,14 @@ msgid "The admin rights could not be changed."
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:211
-#: packages/app/src/pages/admin/users/inspector.tsx:634
+#: packages/app/src/pages/admin/users/inspector.tsx:594
 msgid "%d session ended."
 msgid_plural "%d sessions ended."
 msgstr[0] ""
 msgstr[1] ""
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:220
-#: packages/app/src/pages/admin/users/inspector.tsx:646
+#: packages/app/src/pages/admin/users/inspector.tsx:606
 msgid "Their sessions could not be ended."
 msgstr ""
 
@@ -9141,6 +9145,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:340
 #: packages/app/src/pages/workspace/home/blocks.tsx:396
+#: packages/app/src/pages/admin/users/inspector.tsx:984
 msgid "Invitation"
 msgstr ""
 
@@ -9149,10 +9154,12 @@ msgid "They haven’t chosen a password yet. An invitation can be resent once an
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:356
+#: packages/app/src/pages/admin/users/invitation.tsx:112
 msgid "Resend invitation"
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:361
+#: packages/app/src/pages/admin/users/invitation.tsx:99
 msgid "Invitation sent to %s."
 msgstr ""
 
@@ -9247,8 +9254,8 @@ msgid "No members yet."
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/members-card.tsx:242
-#: packages/app/src/pages/admin/users/inspector.tsx:1115
-#: packages/app/src/pages/admin/users/inspector.tsx:1375
+#: packages/app/src/pages/admin/users/inspector.tsx:1092
+#: packages/app/src/pages/admin/users/inspector.tsx:1352
 msgid "Revoke admin"
 msgstr ""
 
@@ -9257,26 +9264,26 @@ msgid "Remove member?"
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:34
-#: packages/app/src/pages/admin/users/inspector.tsx:344
-#: packages/app/src/pages/admin/users/inspector.tsx:1181
-#: packages/app/src/pages/admin/users/inspector.tsx:1445
+#: packages/app/src/pages/admin/users/inspector.tsx:302
+#: packages/app/src/pages/admin/users/inspector.tsx:1158
+#: packages/app/src/pages/admin/users/inspector.tsx:1422
 msgid "First name"
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:41
-#: packages/app/src/pages/admin/users/inspector.tsx:350
-#: packages/app/src/pages/admin/users/inspector.tsx:1191
-#: packages/app/src/pages/admin/users/inspector.tsx:1452
+#: packages/app/src/pages/admin/users/inspector.tsx:308
+#: packages/app/src/pages/admin/users/inspector.tsx:1168
+#: packages/app/src/pages/admin/users/inspector.tsx:1429
 msgid "Last name"
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:48
-#: packages/app/src/pages/admin/users/inspector.tsx:1186
+#: packages/app/src/pages/admin/users/inspector.tsx:1163
 msgid "Middle name"
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:55
-#: packages/app/src/pages/admin/users/inspector.tsx:1174
+#: packages/app/src/pages/admin/users/inspector.tsx:1151
 msgid "Title"
 msgstr ""
 
@@ -9290,7 +9297,7 @@ msgid "Shown instead of their name when set."
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/name-fields.tsx:66
-#: packages/app/src/pages/admin/users/inspector.tsx:1197
+#: packages/app/src/pages/admin/users/inspector.tsx:1174
 msgid "Nickname"
 msgstr ""
 
@@ -9914,7 +9921,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:173
 #: packages/app/src/pages/workspace/project-groups/create.tsx:125
 #: packages/app/src/pages/admin/workspaces/form.tsx:65
-#: packages/app/src/pages/admin/users/inspector.tsx:1026
+#: packages/app/src/pages/admin/users/inspector.tsx:1003
 #: packages/app/src/pages/admin/storages/inspector.tsx:295
 msgid "Properties"
 msgstr ""
@@ -9980,7 +9987,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/admin.tsx:417
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:232
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:459
-#: packages/app/src/pages/admin/users/inspector.tsx:1212
+#: packages/app/src/pages/admin/users/inspector.tsx:1189
 #: packages/app/src/pages/admin/storages/inspector.tsx:283
 #: packages/app/src/pages/admin/plans/inspector.tsx:221
 msgid "Saving..."
@@ -10259,7 +10266,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:201
 #: packages/app/src/pages/workspace/project-groups/create.tsx:176
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:460
-#: packages/app/src/pages/admin/users/inspector.tsx:468
+#: packages/app/src/pages/admin/users/inspector.tsx:431
 #: packages/app/src/pages/admin/storages/inspector.tsx:283
 #: packages/app/src/pages/admin/plans/inspector.tsx:221
 msgid "Creating..."
@@ -10277,8 +10284,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:323
 #: packages/app/src/pages/admin/workspaces/index.tsx:191
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:463
-#: packages/app/src/pages/admin/users/index.tsx:139
-#: packages/app/src/pages/admin/users/inspector.tsx:469
+#: packages/app/src/pages/admin/users/index.tsx:137
+#: packages/app/src/pages/admin/users/inspector.tsx:432
 #: packages/app/src/pages/admin/storages/index.tsx:124
 #: packages/app/src/pages/admin/storages/inspector.tsx:282
 #: packages/app/src/pages/admin/plans/index.tsx:89
@@ -11498,7 +11505,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:191
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:314
 #: packages/app/src/pages/workspace/integrations/deliveries.tsx:138
-#: packages/app/src/pages/admin/users/inspector.tsx:1541
+#: packages/app/src/pages/admin/users/inspector.tsx:1518
 #: packages/app/src/pages/admin/storages/inspector.tsx:457
 #: packages/app/src/pages/admin/plans/inspector.tsx:246
 msgid "Created"
@@ -12933,7 +12940,7 @@ msgid "Default"
 msgstr ""
 
 #: packages/app/src/pages/workspace/settings/inspector.tsx:656
-#: packages/app/src/pages/admin/users/inspector.tsx:1549
+#: packages/app/src/pages/admin/users/inspector.tsx:1526
 #: packages/app/src/pages/admin/storages/inspector.tsx:467
 #: packages/app/src/pages/admin/settings/inspector.tsx:344
 #: packages/app/src/pages/admin/plans/inspector.tsx:256
@@ -13534,7 +13541,7 @@ msgid "Removed bot"
 msgstr ""
 
 #: packages/ui/src/components/ui/bot-badge.tsx:37
-#: packages/app/src/pages/admin/users/index.tsx:471
+#: packages/app/src/pages/admin/users/index.tsx:469
 msgctxt "member-kind"
 msgid "Bot"
 msgstr ""
@@ -14682,7 +14689,7 @@ msgstr ""
 #: packages/app/src/pages/common/preferences/identity.tsx:171
 #: packages/app/src/pages/common/preferences/position.tsx:118
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:462
-#: packages/app/src/pages/admin/users/inspector.tsx:1213
+#: packages/app/src/pages/admin/users/inspector.tsx:1190
 #: packages/app/src/pages/admin/storages/inspector.tsx:282
 #: packages/app/src/pages/admin/settings/inspector.tsx:272
 #: packages/app/src/pages/admin/plans/inspector.tsx:220
@@ -15047,7 +15054,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/member-picks.tsx:63
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:104
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:106
-#: packages/app/src/pages/admin/users/inspector.tsx:1399
+#: packages/app/src/pages/admin/users/inspector.tsx:1376
 msgid "Remove"
 msgstr ""
 
@@ -15660,8 +15667,8 @@ msgstr ""
 #: packages/app/src/pages/common/exports/index.tsx:111
 #: packages/app/src/pages/admin/settings.tsx:100
 #: packages/app/src/pages/admin/workspaces/index.tsx:556
-#: packages/app/src/pages/admin/users/index.tsx:524
-#: packages/app/src/pages/admin/users/inspector.tsx:677
+#: packages/app/src/pages/admin/users/index.tsx:528
+#: packages/app/src/pages/admin/users/inspector.tsx:637
 #: packages/app/src/pages/admin/storages/index.tsx:176
 #: packages/app/src/pages/admin/storages/inspector.tsx:395
 #: packages/app/src/pages/admin/plans/index.tsx:130
@@ -18278,8 +18285,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/admin.tsx:224
 #: packages/app/src/pages/workspace/members/account.tsx:45
 #: packages/app/src/pages/workspace/chats/details/members-tab.tsx:181
-#: packages/app/src/pages/admin/users/index.tsx:473
-#: packages/app/src/pages/admin/users/inspector.tsx:984
+#: packages/app/src/pages/admin/users/index.tsx:471
+#: packages/app/src/pages/admin/users/inspector.tsx:958
 msgid "Admin"
 msgstr ""
 
@@ -18637,8 +18644,8 @@ msgstr ""
 #: packages/app/src/pages/common/password.tsx:171
 #: packages/app/src/pages/anonymous/login/activate.tsx:142
 #: packages/app/src/pages/anonymous/login/login.tsx:334
-#: packages/app/src/pages/admin/users/inspector.tsx:1142
-#: packages/app/src/pages/admin/users/inspector.tsx:1536
+#: packages/app/src/pages/admin/users/inspector.tsx:1119
+#: packages/app/src/pages/admin/users/inspector.tsx:1513
 msgid "Password"
 msgstr ""
 
@@ -20014,7 +20021,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/second-factors.tsx:265
 #: packages/ui/src/components/ui/second-factors.tsx:275
-#: packages/app/src/pages/admin/users/inspector.tsx:1222
+#: packages/app/src/pages/admin/users/inspector.tsx:1199
 msgid "Second factors"
 msgstr ""
 
@@ -20129,7 +20136,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/sessions-list.tsx:229
 #: packages/app/src/pages/common/security.tsx:105
-#: packages/app/src/pages/admin/users/inspector.tsx:1271
+#: packages/app/src/pages/admin/users/inspector.tsx:1248
 msgid "Sessions"
 msgstr ""
 
