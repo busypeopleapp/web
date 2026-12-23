@@ -22,6 +22,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - build the image of a commit of next on demand (#32) ([36ab102](https://github.com/busypeopleapp/web/commit/36ab102fb95e1669c265e899442ac3079a6b73f0))
 - gather the next release on next, main holds released code only (#31) ([d611613](https://github.com/busypeopleapp/web/commit/d6116134c8b4ad13ac56e2d63b284e8ae8283d7d))
 
+### Fix
+
+#### ui
+- keep linked to-dos readable on narrow screens (#37) ([daa46a1](https://github.com/busypeopleapp/web/commit/daa46a193294f24af348ce1446e28906de72d8fe))
+
 
 <a name="v1.14.0"></a>
 
