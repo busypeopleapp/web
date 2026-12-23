@@ -586,8 +586,8 @@ msgid "Workspaces on it"
 msgstr ""
 
 #: packages/app/src/pages/admin/plans/inspector.tsx:276
-msgid "%s workspace is on this plan. This can’t be undone."
-msgid_plural "%s workspaces are on this plan. This can’t be undone."
+msgid "%s workspace is on this plan. It will have no plan: every feature, and no limits. This can’t be undone."
+msgid_plural "%s workspaces are on this plan. They will have no plan: every feature, and no limits. This can’t be undone."
 msgstr[0] ""
 msgstr[1] ""
 
