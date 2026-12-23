@@ -135,7 +135,7 @@ export default function PrivateChatsProvider({
     const { appDomain, workspace } = useWorkspace();
     // The platform's own store of secrets, if it gives one.
     const { secrets } = useTransport();
-    const { subscribe } = useRealtime();
+    const { onConnected, subscribe } = useRealtime();
     const { getLogger } = useLogger();
     const { queue: queueBackup } = useBackup();
     const logger = React.useMemo(
@@ -728,8 +728,36 @@ export default function PrivateChatsProvider({
         /* effect dep */ me,
         /* effect dep */ workspaceId,
     ]);
+    // Back after a cut: the encryption's changes never come again. What this
+    // device was welcomed to, then every chat again, once the list and its
+    // devices digests (both read again too) are the new ones.
+    const stale = React.useRef<null | {
+        chats: typeof chats;
+        unread: typeof unread;
+    }>(null);
     React.useEffect(() => {
         if (!ready || !workspaceId) return;
+        return onConnected(({ reconnected }) => {
+            if (!reconnected) return;
+            stale.current = {
+                chats: chatsRef.current,
+                unread: unreadRef.current,
+            };
+            void joinWelcomes().catch((err: unknown) =>
+                logger.debug('could not read welcomes', describeError(err)),
+            );
+        });
+    }, [joinWelcomes, logger, onConnected, ready, workspaceId]);
+    React.useEffect(() => {
+        if (!ready || !workspaceId) return;
+        if (
+            stale.current &&
+            stale.current.chats !== chats &&
+            stale.current.unread !== unread
+        ) {
+            stale.current = null;
+            seen.current = new Set();
+        }
         for (const chat of chats.values()) {
             if (chat.visibility !== 'private' || seen.current.has(chat.id)) {
                 continue;

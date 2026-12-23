@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /**
  * A number that grows each time the server says the user's reminders
  * changed in the workspace (set, sent, done or not, turned off, cancelled,
- * dropped with their date): put it in a query's dependencies to read them
+ * dropped with their date), or that changes were missed: put it in a query's dependencies to read them
  * again.
  */
 export default function useRemindersVersion(): number {
@@ -27,5 +28,6 @@ export default function useRemindersVersion(): number {
             }
         });
     }, [subscribe, workspaceId]);
+    useMissedChanges(() => setVersion((v) => v + 1));
     return version;
 }

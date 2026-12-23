@@ -100,6 +100,8 @@ import {
 } from '@busypeople/ui/hooks/members/use-member';
 import usePublicSettings from '@busypeople/ui/hooks/public-settings/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkHours from '@busypeople/ui/hooks/work-hours/use';
 import useWorkspaceSettings from '@busypeople/ui/hooks/workspace-settings/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
@@ -346,6 +348,20 @@ export function EventDialog({
     // Someone answered: the guests' answers read again.
     const eventId = event?.id;
     const eventSeries = event?.series;
+    const answered = useBurst(() => {
+        if (!eventId || !workspaceId) return;
+        api.calendarsEventsIdGet(workspaceId, eventId)
+            .then((res) =>
+                // Another one may be open by then.
+                setEvent((e) => (e?.id === eventId ? res.data : e)),
+            )
+            .catch((err: unknown) =>
+                getLogger(
+                    '@busypeople/app/pages/workspace/calendar:event',
+                ).debug('could not read an answered event', describeError(err)),
+            );
+    });
+    useMissedChanges(answered);
     React.useEffect(() => {
         if (!eventId || !workspaceId) return;
         return subscribe((frame) => {
@@ -359,18 +375,9 @@ export function EventDialog({
             ) {
                 return;
             }
-            api.calendarsEventsIdGet(workspaceId, eventId)
-                .then((res) => setEvent(res.data))
-                .catch((err: unknown) =>
-                    getLogger(
-                        '@busypeople/app/pages/workspace/calendar:event',
-                    ).debug(
-                        'could not read an answered event',
-                        describeError(err),
-                    ),
-                );
+            answered();
         });
-    }, [api, eventId, eventSeries, getLogger, subscribe, workspaceId]);
+    }, [answered, eventId, eventSeries, subscribe, workspaceId]);
 
     // The start last seen, to move the end along when the start moves.
     const lastStart = React.useRef<null | string>(null);

@@ -181,6 +181,12 @@ export function useTaskCommentEvents(
 export const LIVE_BATCH_MS = 300;
 
 /**
+ * How many changed tasks are read again one by one: past it (many come at
+ * once after a cut), the whole list is.
+ */
+export const LIVE_READS_MAX = 10;
+
+/**
  * Gathers keys heard in a burst (a subtask change sends its own event and
  * its parent's), then hands them over once, `delay` ms after the first.
  */

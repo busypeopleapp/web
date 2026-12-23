@@ -19,6 +19,7 @@ import useAuth from '@busypeople/ui/hooks/auth/use';
 import useDashboardPanel from '@busypeople/ui/hooks/dashboard/use-panel';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /** Wait for the rest of a burst of changes before reading again. */
@@ -144,6 +145,8 @@ const DocsLayout = () => {
             timer.current = null;
         };
     }, [subscribe, workspaceId]);
+
+    useMissedChanges(refresh);
 
     // Access given through a group, project or chat sends nothing: what's
     // shown is read again on coming back to the window.

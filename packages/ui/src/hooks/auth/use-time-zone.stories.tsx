@@ -1,6 +1,12 @@
 import * as React from 'react';
 
-import type { IRealtimeFrame } from '@busypeople/lib/realtime/client';
+import type {
+    IRealtimeConnection,
+    IRealtimeFrame,
+} from '@busypeople/lib/realtime/client';
+import type { SessionsApi } from '@busypeople/server/client/api';
+import APIContext from '@busypeople/ui/hooks/api/context';
+import apiDefault from '@busypeople/ui/hooks/api/default';
 import AuthContext, { type User } from '@busypeople/ui/hooks/auth/context';
 import authDefault from '@busypeople/ui/hooks/auth/default';
 import useTimeZone from '@busypeople/ui/hooks/auth/use-time-zone';
@@ -10,9 +16,21 @@ import realtimeDefault from '@busypeople/ui/hooks/realtime/default';
 import { DEVICE_ZONE } from '@busypeople/ui/lib/time-zone';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 
 const listeners = new Set<(frame: IRealtimeFrame) => void>();
+const sessionsGet = fn();
+const connects = new Set<(info: IRealtimeConnection) => void>();
+const onConnected = (listener: (info: IRealtimeConnection) => void) => {
+    connects.add(listener);
+    return () => connects.delete(listener);
+};
+/** Back after a cut, some changes missed for good or none. */
+const reconnect = (missed: boolean) => {
+    for (const listener of [...connects]) {
+        listener({ missed, reconnected: true });
+    }
+};
 const send = (frame: IRealtimeFrame) => {
     for (const listener of listeners) listener(frame);
 };
@@ -35,6 +53,7 @@ const withUser =
                 <RealtimeContext.Provider
                     value={{
                         ...realtimeDefault,
+                        onConnected,
                         subscribe: (listener) => {
                             listeners.add(listener);
                             return () => listeners.delete(listener);
@@ -50,7 +69,16 @@ const withUser =
                             user,
                         }}
                     >
-                        <Story />
+                        <APIContext.Provider
+                            value={{
+                                ...apiDefault,
+                                sessions: {
+                                    sessionsGet,
+                                } as unknown as SessionsApi,
+                            }}
+                        >
+                            <Story />
+                        </APIContext.Provider>
                     </AuthContext.Provider>
                 </RealtimeContext.Provider>
             );
@@ -115,5 +143,31 @@ export const Unknown: Story = {
     decorators: [withUser('Mars/Olympus_Mons')],
     play: async ({ canvas }) => {
         await expect(canvas.getByTestId('zone')).toHaveTextContent(DEVICE_ZONE);
+    },
+};
+
+/**
+ * Changes missed for good: the user is read again. A failed read leaves
+ * them as they are, still signed in.
+ */
+export const ReadAgainWhenMissed: Story = {
+    decorators: [withUser('Europe/Paris')],
+    play: async ({ canvas }) => {
+        sessionsGet.mockReset();
+        reconnect(false);
+        await expect(sessionsGet).not.toHaveBeenCalled();
+        sessionsGet.mockRejectedValueOnce(new Error('offline'));
+        reconnect(true);
+        await waitFor(() => expect(sessionsGet).toHaveBeenCalledTimes(1));
+        await expect(canvas.getByTestId('zone')).toHaveTextContent(
+            'Europe/Paris',
+        );
+        sessionsGet.mockResolvedValueOnce({
+            data: { user: { id: 'me', time_zone: 'Asia/Tokyo' } },
+        });
+        reconnect(true);
+        await waitFor(() =>
+            expect(canvas.getByTestId('zone')).toHaveTextContent('Asia/Tokyo'),
+        );
     },
 };

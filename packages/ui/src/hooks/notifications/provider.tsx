@@ -7,13 +7,14 @@ import NotificationsContext, {
     type INotificationsValue,
 } from '@busypeople/ui/hooks/notifications/context';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useAppState from '@busypeople/ui/hooks/transport/use-app-state';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /**
  * The member's notifications in the workspace: the unread count, read
- * again on each `notification` frame and when the window comes back in
- * focus; and marking them read.
+ * again when one comes, when some are read on any device, and when the
+ * window comes back in focus; and marking them read.
  */
 const NotificationsProvider = ({ children }: { children: React.ReactNode }) => {
     const { notifications: api } = useAPI();
@@ -45,14 +46,22 @@ const NotificationsProvider = ({ children }: { children: React.ReactNode }) => {
         };
     }, [api, getLogger, workspaceId, /* effect dep */ version]);
 
-    // A notification for this member: count and lists read again.
+    // A notification for this member, or some they read here or on another
+    // device (`notifications.read`): count and lists read again.
     React.useEffect(
         () =>
             subscribe((frame) => {
-                if (frame.type === 'notification') refresh();
+                if (
+                    frame.type === 'notification' ||
+                    (frame.type === 'notifications.read' &&
+                        frame.workspace === workspaceId)
+                ) {
+                    refresh();
+                }
             }),
-        [refresh, subscribe],
+        [refresh, subscribe, workspaceId],
     );
+    useMissedChanges(refresh);
 
     React.useEffect(() => {
         return appState.on('focus', refresh);

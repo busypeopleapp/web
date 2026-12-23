@@ -28,6 +28,7 @@ import useAuth from '@busypeople/ui/hooks/auth/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspaceSettings from '@busypeople/ui/hooks/workspace-settings/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
@@ -87,6 +88,7 @@ export function ApprovalsSection({
             }
         });
     }, [documentId, subscribe, workspaceId]);
+    useMissedChanges(() => setRound((r) => r + 1));
 
     const approvals = useAPIQuery(
         () => api.documentsDocumentIdApprovalsGet(workspaceId, documentId),

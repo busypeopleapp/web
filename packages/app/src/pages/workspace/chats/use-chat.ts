@@ -45,7 +45,7 @@ export function useChat(id: string | undefined): IUseChat {
     const [loading, setLoading] = React.useState(false);
     // Read again: the chat changed while shown out of the list.
     const [round, setRound] = React.useState(0);
-    const { subscribe } = useRealtime();
+    const { onConnected, subscribe } = useRealtime();
     // The chat just hidden from its own page: leaving the list makes it read
     // again before the page closes, and that read must not show it again.
     const hiddenHere = React.useRef<string | null>(null);
@@ -130,6 +130,41 @@ export function useChat(id: string | undefined): IUseChat {
         /* effect dep */ round,
         workspaceId,
     ]);
+
+    // Out of the list, back after a cut: its changes never come again. Read
+    // again in place, the page staying as it is meanwhile.
+    React.useEffect(() => {
+        if (!needsFetch || !workspaceId || !id) return;
+        let cancelled = false;
+        const stop = onConnected(({ reconnected }) => {
+            if (!reconnected) return;
+            api.chatsIdGet(workspaceId, id)
+                .then((res) => {
+                    if (!cancelled) keep(res.data as Chat);
+                })
+                .catch((err: unknown) => {
+                    if (cancelled) return;
+                    getLogger(
+                        '@busypeople/app/pages/workspace/chats:useChat',
+                    ).debug('failed to read a chat again', {
+                        chat: id,
+                        ...describeError(err),
+                    });
+                    // Other failures leave what is known.
+                    const status = (
+                        err as { response?: { status?: number } } | null
+                    )?.response?.status;
+                    if (status !== 403 && status !== 404) return;
+                    setFetched(undefined);
+                    if (status === 403) setForbidden(true);
+                    else setNotFound(true);
+                });
+        });
+        return () => {
+            cancelled = true;
+            stop();
+        };
+    }, [api, getLogger, id, keep, needsFetch, onConnected, workspaceId]);
 
     // Out of the list (a public channel's preview): read again when it
     // changes (made closed or private: no longer readable), gone when

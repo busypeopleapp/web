@@ -7,7 +7,10 @@ import AuthContext, {
     type User as AuthUser,
 } from '@busypeople/ui/hooks/auth/context';
 import authDefault from '@busypeople/ui/hooks/auth/default';
-import { eraseMember } from '@busypeople/ui/hooks/members/use-member';
+import {
+    eraseMember,
+    refreshMembers,
+} from '@busypeople/ui/hooks/members/use-member';
 import WorkspaceSettingsContext from '@busypeople/ui/hooks/workspace-settings/context';
 import workspaceSettingsDefault from '@busypeople/ui/hooks/workspace-settings/default';
 
@@ -767,5 +770,67 @@ export const PendingMemberCard: Story = {
                 '[data-slot="member-free-slot"]',
             ),
         ).toBeNull();
+    },
+};
+
+let readAgain: 'fails' | 'gone' | 'renamed' | null = null;
+
+/**
+ * Changes of the members were missed: read again, the name staying
+ * meanwhile, and when that fails. Left out of the answer: a former member.
+ */
+export const ReadAgainWhenMissed: Story = {
+    args: {
+        api: {
+            workspacesMembersBatchGet: async (
+                _: string,
+                ids: string[] = [],
+            ) => {
+                if (readAgain === 'fails') throw new Error('offline');
+                return {
+                    data: {
+                        list:
+                            readAgain === 'gone'
+                                ? []
+                                : ids.map((user_id) =>
+                                      makeMember({
+                                          first_name: readAgain
+                                              ? 'Alicia'
+                                              : 'Alice',
+                                          last_name: 'Doe',
+                                          user_id,
+                                      }),
+                                  ),
+                    },
+                };
+            },
+        } as unknown as WorkspacesApi,
+        id: 'user-missed',
+        workspaceId: 'workspace-missed',
+    },
+    beforeEach: () => {
+        readAgain = null;
+    },
+    play: async ({ canvas }) => {
+        await waitFor(
+            () => expect(canvas.getByText('Alice Doe')).toBeInTheDocument(),
+            WAIT,
+        );
+        readAgain = 'fails';
+        refreshMembers('workspace-missed');
+        await new Promise((resolve) => setTimeout(resolve, 1_200));
+        await expect(canvas.getByText('Alice Doe')).toBeInTheDocument();
+        readAgain = 'renamed';
+        refreshMembers('workspace-missed');
+        await waitFor(
+            () => expect(canvas.getByText('Alicia Doe')).toBeInTheDocument(),
+            WAIT,
+        );
+        readAgain = 'gone';
+        refreshMembers('workspace-missed');
+        await waitFor(
+            () => expect(canvas.getByText('Former member')).toBeInTheDocument(),
+            WAIT,
+        );
     },
 };

@@ -10,6 +10,7 @@ import CalendarsContext, {
 } from '@busypeople/ui/hooks/calendars/context';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspaceSettings from '@busypeople/ui/hooks/workspace-settings/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
@@ -33,7 +34,7 @@ export default function CalendarsProvider({
     const { calendars: api } = useAPI();
     const { workspace } = useWorkspace();
     const { calendars: settings } = useWorkspaceSettings();
-    const { onConnected, subscribe } = useRealtime();
+    const { subscribe } = useRealtime();
     const { getLogger } = useLogger();
     const { user } = useAuth();
     const me = user?.id;
@@ -120,16 +121,11 @@ export default function CalendarsProvider({
         });
     }, [bump, enabled, me, refresh, subscribe, workspaceId]);
 
-    // Back after a drop: what was missed, read again.
-    React.useEffect(
-        () =>
-            onConnected(({ reconnected }) => {
-                if (!reconnected) return;
-                refresh();
-                bump(calendarsRef.current.map((c) => c.id));
-            }),
-        [bump, onConnected, refresh],
-    );
+    // Changes missed for good: everything read again.
+    useMissedChanges(() => {
+        refresh();
+        bump(calendarsRef.current.map((c) => c.id));
+    });
 
     const touch = React.useCallback(
         () => bump(calendarsRef.current.map((c) => c.id)),

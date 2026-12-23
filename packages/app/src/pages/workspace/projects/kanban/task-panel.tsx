@@ -46,6 +46,8 @@ import { ViaAppBadges } from '@busypeople/ui/components/via-app-badge';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useSheetWidth from '@busypeople/ui/hooks/sheet/use-width';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import { cn } from '@busypeople/ui/lib/utils';
@@ -131,8 +133,10 @@ export const TaskPanel = ({
         if (loadedCount > 0) loadSubTasks();
     }, [loadSubTasks, loadedCount, /* effect dep */ loadedDoneCount]);
     // Changed by anyone, its first one included.
+    const subTasksChanged = useBurst(loadSubTasks);
+    useMissedChanges(subTasksChanged);
     useTaskEvents(projectId, (event) => {
-        if (loaded && event.parentTask === loaded.id) loadSubTasks();
+        if (loaded && event.parentTask === loaded.id) subTasksChanged();
     });
     // Its counts follow the list, for the question asked before completing
     // it. A list cut at its maximum can't tell them.

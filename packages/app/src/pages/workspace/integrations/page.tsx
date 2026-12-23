@@ -37,6 +37,7 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -84,6 +85,7 @@ const IntegrationPage = () => {
             if (id === integrationId) setRound((r) => r + 1);
         },
     });
+    useMissedChanges(() => setRound((r) => r + 1));
 
     const asked = params.get('tab');
     const tab: Tab =

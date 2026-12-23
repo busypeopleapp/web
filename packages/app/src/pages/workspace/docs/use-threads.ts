@@ -5,6 +5,7 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import { useMemberErased } from '@busypeople/ui/hooks/members/use-member';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 export type Thread = DocumentsThreadOutput;
@@ -36,6 +37,7 @@ export function useThreads(documentId: string) {
             }
         });
     }, [documentId, subscribe, workspaceId]);
+    useMissedChanges(() => setRound((r) => r + 1));
 
     useMemberErased((workspace) => {
         if (workspace === workspaceId) setRound((r) => r + 1);

@@ -39,6 +39,8 @@ import E2EEContext, {
 } from '@busypeople/ui/hooks/e2ee/context';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useTransport from '@busypeople/ui/hooks/transport/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { openSecretsStore } from '@busypeople/ui/lib/e2ee-store';
@@ -271,16 +273,19 @@ export default function E2EEProvider({ children }: React.PropsWithChildren) {
 
     // Changed in another tab or on another device (`e2ee.updated`): a
     // device linked or revoked, a new identity, a backup…
+    const devicesChanged = useBurst(() => void reloadDevices());
     React.useEffect(
         () =>
             subscribe((frame) => {
-                if (frame.type === 'e2ee.updated') void reloadDevices();
+                if (frame.type === 'e2ee.updated') devicesChanged();
             }),
-        [reloadDevices, subscribe],
+        [devicesChanged, subscribe],
     );
+    useMissedChanges(devicesChanged);
 
     // A tab left open for days may hand out many key packages: count them
-    // again every hour and after a reconnection, and top them up.
+    // again every hour and after a reconnection (no live change tells they
+    // were taken), and top them up.
     const recount = React.useCallback(async () => {
         if (!me) return;
         try {

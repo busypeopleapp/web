@@ -140,11 +140,13 @@ export const IgnoresOthers: Story = {
     },
 };
 
-/** After a reconnect (frames may be lost), the state is read again. */
-export const ReadsAgainOnReconnect: Story = {
+/** Read again when changes were missed for good, not after each cut. */
+export const ReadsAgainWhenMissed: Story = {
     play: async () => {
         for (const listener of connects)
             listener({ missed: false, reconnected: false });
+        for (const listener of connects)
+            listener({ missed: false, reconnected: true });
         await expect(refresh).not.toHaveBeenCalled();
         for (const listener of connects)
             listener({ missed: true, reconnected: true });

@@ -16,6 +16,7 @@ import type { ILabelCategoryValues } from '@busypeople/lib/labels/types';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 /**
@@ -91,6 +92,7 @@ export const LabelsProvider = ({ children }: { children: ReactNode }) => {
     }, [projectId, subscribe, workspaceId]);
 
     const reload = useCallback(() => setTick((t) => t + 1), []);
+    useMissedChanges(reload);
 
     const value = useMemo<IProjectLabels>(
         () => ({ categories, loaded, reload }),

@@ -33,6 +33,7 @@ import useE2EE from '@busypeople/ui/hooks/e2ee/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useTransport from '@busypeople/ui/hooks/transport/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { openSecretsStore } from '@busypeople/ui/lib/e2ee-store';
@@ -181,6 +182,7 @@ export default function BackupProvider({ children }: React.PropsWithChildren) {
             }),
         [refresh, subscribe],
     );
+    useMissedChanges(refresh);
 
     // Uploads what this browser holds and the backup doesn't yet: the
     // identity, and the read keys of the chats queued (all of them with

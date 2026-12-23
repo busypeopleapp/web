@@ -51,6 +51,7 @@ import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspaceMemberUpdates from '@busypeople/ui/hooks/members/use-workspace-member-updates';
 import useNotifications from '@busypeople/ui/hooks/notifications/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import useWorkspaceStateSync from '@busypeople/ui/hooks/workspace/use-state-sync';
@@ -184,6 +185,7 @@ const DashboardContent = ({
             }
         });
     }, [subscribe, workspaceId]);
+    useMissedChanges(() => setProjectsRound((r) => r + 1));
 
     React.useEffect(() => {
         if (!workspace) {

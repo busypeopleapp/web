@@ -9,6 +9,7 @@ import { isSprintFilterValue } from '@busypeople/app/pages/workspace/projects/sp
 import {
     createBatcher,
     LIVE_BATCH_MS,
+    LIVE_READS_MAX,
     useTaskCommentEvents,
     useTaskEvents,
 } from '@busypeople/app/pages/workspace/projects/task-events';
@@ -102,6 +103,7 @@ import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useLeavesWarning from '@busypeople/ui/hooks/projects/use-leaves-warning';
 import { canEditProjectTasks } from '@busypeople/ui/hooks/projects/use-role';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import { useMediaQuery } from '@busypeople/ui/hooks/use-media-query';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
@@ -1052,11 +1054,22 @@ const ProjectTasksList = () => {
         });
     }, []);
 
+    // Everything read again, the unfolded parents' subtasks too.
+    const reloadAll = React.useCallback(() => {
+        setSubStates(new Map());
+        setRefreshVersion((v) => v + 1);
+    }, []);
+    useMissedChanges(reloadAll);
+
     // Heard live: an unfolded group read again, a task of the page (its
     // counts, its state) read again, gathered over a short burst.
     const onBatch = React.useRef<(keys: Set<string>) => void>(() => {});
     React.useEffect(() => {
         onBatch.current = (keys) => {
+            if (keys.size > LIVE_READS_MAX) {
+                reloadAll();
+                return;
+            }
             for (const key of keys) {
                 const [kind, taskId, subId] = key.split(':') as [
                     string,

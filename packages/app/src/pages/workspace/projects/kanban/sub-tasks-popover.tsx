@@ -18,6 +18,8 @@ import {
 import { SubTaskChecklist } from '@busypeople/ui/components/sub-task-checklist';
 import { SubTaskProgress } from '@busypeople/ui/components/sub-tasks';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import { cn } from '@busypeople/ui/lib/utils';
 
 /** Inside a card: neither opens it, nor drags it, nor moves it by keys. */
@@ -48,9 +50,13 @@ export const KanbanSubTasks = ({
     });
 
     // Changed by anyone, once loaded: read again.
-    useTaskEvents(projectId, (event) => {
-        if (event.parentTask === task.id && subTasks) load();
+    const changed = useBurst(() => {
+        if (subTasks) load();
     });
+    useTaskEvents(projectId, (event) => {
+        if (event.parentTask === task.id) changed();
+    });
+    useMissedChanges(changed);
 
     const changeOpen = (next: boolean) => {
         setOpen(next);

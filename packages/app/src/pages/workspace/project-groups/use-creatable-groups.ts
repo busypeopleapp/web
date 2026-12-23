@@ -5,6 +5,7 @@ import { describeError } from '@busypeople/lib/error/describe';
 import type { ProjectgroupsProjectGroupOutput } from '@busypeople/server/client/api';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 // The groups read at once: as the move card and the projects list do.
@@ -38,6 +39,7 @@ export function useCreatableGroups(): {
         if (event.type === 'statuses.changed') return;
         setRound((r) => r + 1);
     });
+    useMissedChanges(() => setRound((r) => r + 1));
 
     React.useEffect(() => {
         if (!workspaceId) return;

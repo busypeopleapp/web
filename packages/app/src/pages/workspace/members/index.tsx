@@ -50,6 +50,7 @@ import {
     useMemberErased,
     useUpdatedMembers,
 } from '@busypeople/ui/hooks/members/use-member';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import { isBot, memberLabel } from '@busypeople/ui/lib/member';
@@ -156,6 +157,8 @@ const WorkspaceMembers = () => {
             },
             { replace: true },
         );
+
+    useMissedChanges(() => setRound((r) => r + 1));
 
     // A member's data erased: gone from the list, read again.
     useMemberErased((workspace, user) => {

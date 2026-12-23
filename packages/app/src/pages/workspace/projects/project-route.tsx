@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { Navigate, Outlet, useLocation, useParams } from 'react-router';
 
 import { useRecordRecent } from '@busypeople/app/layouts/palette/use-recent';
@@ -28,6 +28,8 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -132,37 +134,46 @@ const ProjectRoute = () => {
     // leave, when no longer readable).
     const { subscribe } = useRealtime();
     const projectId = project?.id;
+    // The one just deleted: said already, not read again.
+    const deleted = useRef<null | string>(null);
+    const changed = useBurst(() => {
+        if (!workspace || !projectId || deleted.current === projectId) return;
+        projectsApi
+            .projectsIdGet(workspace.id, projectId)
+            .then((res) =>
+                // Another one may be shown by then.
+                setLoaded((l) =>
+                    l?.project.id === projectId
+                        ? { ...l, project: res.data }
+                        : l,
+                ),
+            )
+            .catch((err: unknown) => {
+                if (deleted.current === projectId) return;
+                if (isNotFoundError(err) || isForbiddenError(err)) {
+                    toast(__('You no longer have access to this project.'));
+                    setError('lost');
+                    return;
+                }
+                getLogger(
+                    '@busypeople/app/pages/workspace/projects/project-route:subscribe',
+                ).debug('failed to reload a changed project', {
+                    error: describeError(err),
+                    projectId,
+                });
+            });
+    });
+    useMissedChanges(() => {
+        changed();
+        setStatusesRound((r) => r + 1);
+    });
     useEffect(() => {
         if (!workspace || !projectId) return;
         return subscribe((frame) => {
             const access = parseProjectsAccessChanged(frame, workspace.id);
             if (access) {
                 if (!access.lost.includes(projectId)) return;
-                projectsApi
-                    .projectsIdGet(workspace.id, projectId)
-                    .then((res) =>
-                        setLoaded((l) => (l ? { ...l, project: res.data } : l)),
-                    )
-                    .catch((err: unknown) => {
-                        if (isNotFoundError(err) || isForbiddenError(err)) {
-                            toast(
-                                __(
-                                    'You no longer have access to this project.',
-                                ),
-                            );
-                            setError('lost');
-                            return;
-                        }
-                        getLogger(
-                            '@busypeople/app/pages/workspace/projects/project-route:subscribe',
-                        ).debug(
-                            'failed to reload a project after lost access',
-                            {
-                                error: describeError(err),
-                                projectId,
-                            },
-                        );
-                    });
+                changed();
                 return;
             }
             const data = frame.data as
@@ -185,6 +196,7 @@ const ProjectRoute = () => {
                 data?.project === projectId &&
                 data.type === 'project.deleted'
             ) {
+                deleted.current = projectId;
                 toast(__('This project was deleted.'), {
                     id: `project-deleted-${projectId}`,
                 });
@@ -202,21 +214,9 @@ const ProjectRoute = () => {
             ) {
                 return;
             }
-            projectsApi
-                .projectsIdGet(workspace.id, projectId)
-                .then((res) =>
-                    setLoaded((l) => (l ? { ...l, project: res.data } : l)),
-                )
-                .catch((err: unknown) => {
-                    getLogger(
-                        '@busypeople/app/pages/workspace/projects/project-route:subscribe',
-                    ).debug('failed to reload a changed project', {
-                        error: describeError(err),
-                        projectId,
-                    });
-                });
+            changed();
         });
-    }, [__, getLogger, projectId, projectsApi, subscribe, workspace]);
+    }, [__, changed, projectId, subscribe, workspace]);
     const current = useMemo<ICurrentProject | null>(
         () =>
             project

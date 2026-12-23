@@ -14,6 +14,7 @@ import EmojiContext, {
 } from '@busypeople/ui/hooks/emoji/context';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 interface ICustomEmojiProviderProps {
@@ -34,7 +35,7 @@ export default function CustomEmojiProvider({
 }: React.PropsWithChildren<ICustomEmojiProviderProps>) {
     const { workspaces } = useAPI();
     const { workspace } = useWorkspace();
-    const { onConnected, subscribe } = useRealtime();
+    const { subscribe } = useRealtime();
     const { getLogger } = useLogger();
     const workspaceId = workspace?.id;
     // The list and the workspace it is of: another one's is never shown.
@@ -42,7 +43,7 @@ export default function CustomEmojiProvider({
         list: null | readonly ICustomEmoji[];
         workspace?: string;
     }>({ list: null });
-    // Bumped to read the list again (after a reconnection).
+    // Bumped to read the list again (changes were missed).
     const [round, setRound] = React.useState(0);
 
     React.useEffect(() => {
@@ -91,13 +92,7 @@ export default function CustomEmojiProvider({
         [apply, subscribe, workspaceId],
     );
 
-    React.useEffect(
-        () =>
-            onConnected(({ reconnected }) => {
-                if (reconnected) setRound((r) => r + 1);
-            }),
-        [onConnected],
-    );
+    useMissedChanges(() => setRound((r) => r + 1));
 
     const list = state.workspace === workspaceId ? state.list : null;
     const custom = React.useMemo(() => customCatalogEmoji(list ?? []), [list]);

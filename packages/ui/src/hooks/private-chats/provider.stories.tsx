@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import type { IRealtimeConnection } from '@busypeople/lib/realtime/client';
 import type {
     ChatsApi,
     ChatsChatOutput as Chat,
@@ -16,6 +17,8 @@ import E2EEProvider from '@busypeople/ui/hooks/e2ee/provider';
 import useE2EE from '@busypeople/ui/hooks/e2ee/use';
 import PrivateChatsProvider from '@busypeople/ui/hooks/private-chats/provider';
 import usePrivateChats from '@busypeople/ui/hooks/private-chats/use';
+import RealtimeContext from '@busypeople/ui/hooks/realtime/context';
+import realtimeDefault from '@busypeople/ui/hooks/realtime/default';
 import WorkspaceContext from '@busypeople/ui/hooks/workspace/context';
 import workspaceDefault from '@busypeople/ui/hooks/workspace/default';
 
@@ -36,6 +39,8 @@ const conflict = () => Promise.reject({ response: { status: 409 } });
  * user, and a private group chat's members, commits and welcomes.
  */
 function createServer() {
+    /** How many times the browsers asked for each. */
+    const reads = { commits: 0, welcomes: 0 };
     const identities = new Map<string, E2eeIdentityOutput>();
     const packages = new Map<
         string,
@@ -145,10 +150,12 @@ function createServer() {
                     ],
                 },
             }),
-        chatsIdMlsCommitsGet: (_w: string, _c: string, from = 0) =>
-            Promise.resolve({
+        chatsIdMlsCommitsGet: (_w: string, _c: string, from = 0) => {
+            reads.commits++;
+            return Promise.resolve({
                 data: { list: commits.filter((c) => c.epoch >= from) },
-            }),
+            });
+        },
         chatsIdMlsCommitsPost: (
             _w: string,
             _c: string,
@@ -165,14 +172,16 @@ function createServer() {
             }
             return Promise.resolve({ data: {} });
         },
-        chatsMlsWelcomesGet: (_w: string, device: string) =>
-            Promise.resolve({
+        chatsMlsWelcomesGet: (_w: string, device: string) => {
+            reads.welcomes++;
+            return Promise.resolve({
                 data: {
                     list: welcomes
                         .filter((w) => w.device === device)
                         .map((w) => ({ ...w, chat: CHAT, epoch: 1 })),
                 },
-            }),
+            });
+        },
         chatsMlsWelcomesWelcomeIdDelete: (_w: string, id: string) => {
             welcomes.splice(
                 welcomes.findIndex((w) => w.id === id),
@@ -185,8 +194,15 @@ function createServer() {
     // One person's browser, in the private group chat Alice created.
     const Browser = ({
         children,
+        lists,
         user,
-    }: React.PropsWithChildren<{ user: string }>) => {
+    }: React.PropsWithChildren<{
+        /** The chats and their counts, as the list has them now. */
+        lists?: Partial<React.ContextType<typeof ChatsContext>>;
+        user: string;
+    }>) => {
+        // One for the browser's life: another one reads everything again.
+        const e2eeAPI = React.useMemo(() => e2ee(user), [user]);
         const chat = {
             created_by: ALICE,
             id: CHAT,
@@ -200,7 +216,7 @@ function createServer() {
                 value={{
                     ...apiDefault,
                     chats,
-                    e2ee: e2ee(user),
+                    e2ee: e2eeAPI,
                     serverURL: `https://private-story-${user}`,
                 }}
             >
@@ -221,6 +237,7 @@ function createServer() {
                             value={{
                                 ...chatsDefault,
                                 chats: new Map([[CHAT, chat]]),
+                                ...lists,
                             }}
                         >
                             <E2EEProvider>
@@ -237,6 +254,7 @@ function createServer() {
 
     return {
         Browser,
+        reads,
         /** The welcomes waiting for a device. */
         welcomeCount: () => welcomes.length,
     };
@@ -384,4 +402,124 @@ export const GroupRoundTrip: Story = {
             </server.Browser>
         </>
     ),
+};
+
+const awayServer = createServer();
+const connects = new Set<(info: IRealtimeConnection) => void>();
+const awayRealtime = {
+    ...realtimeDefault,
+    onConnected: (listener: (info: IRealtimeConnection) => void) => {
+        connects.add(listener);
+        return () => connects.delete(listener);
+    },
+};
+/** The chats list and its counts, new ones each time they are read. */
+const readLists = () => ({
+    chats: new Map([
+        [
+            CHAT,
+            {
+                created_by: ALICE,
+                id: CHAT,
+                kind: 'group',
+                membership: { pending: false },
+                mls_epoch: 0,
+                visibility: 'private',
+            } as Chat,
+        ],
+    ]),
+    unread: new Map([
+        [
+            CHAT,
+            {
+                chat: CHAT,
+                last_read_seq: 0,
+                last_seq: 0,
+                mentions: 0,
+                threads: 0,
+                unread: 0,
+            },
+        ],
+    ]),
+});
+
+/** Alice's browser, whose lists are read again with a button for each. */
+const Away = () => {
+    const [lists, setLists] = React.useState(readLists);
+    return (
+        <RealtimeContext.Provider value={awayRealtime}>
+            <button
+                type="button"
+                onClick={() =>
+                    setLists((l) => ({ ...l, chats: readLists().chats }))
+                }
+            >
+                chats read
+            </button>
+            <button
+                type="button"
+                onClick={() =>
+                    setLists((l) => ({ ...l, unread: readLists().unread }))
+                }
+            >
+                counts read
+            </button>
+            <awayServer.Browser lists={lists} user={ALICE}>
+                <Panel label="Alice" user={ALICE} />
+            </awayServer.Browser>
+        </RealtimeContext.Provider>
+    );
+};
+
+/**
+ * Back after a cut, the encryption's changes never come again: the welcomes
+ * are read at once, and each chat's commits once its list and counts are
+ * the new ones. New lists alone read nothing.
+ */
+export const CatchesUpAfterACut: Story = {
+    play: async ({ canvas }) => {
+        const { reads } = awayServer;
+        const settle = () => new Promise((resolve) => setTimeout(resolve, 200));
+        const click = (name: string) =>
+            userEvent.click(canvas.getByRole('button', { name }));
+        await waitFor(
+            () => expect(canvas.getByTestId('e2ee')).toHaveTextContent('none'),
+            TIMEOUT,
+        );
+        await click('set up');
+        await waitFor(
+            () => expect(canvas.getByTestId('e2ee')).toHaveTextContent('ready'),
+            TIMEOUT,
+        );
+        // Commits are only read once this device has the chat's group.
+        await click('open chat');
+        await waitFor(
+            () => expect(canvas.getByTestId('chat')).toHaveTextContent('ready'),
+            TIMEOUT,
+        );
+        await waitFor(() => expect(reads.commits).toBeGreaterThan(0), TIMEOUT);
+        await waitFor(() => expect(reads.welcomes).toBeGreaterThan(0), TIMEOUT);
+        await settle();
+        let { commits, welcomes } = reads;
+        await click('chats read');
+        await click('counts read');
+        await settle();
+        await expect(reads).toEqual({ commits, welcomes });
+
+        for (const l of [...connects]) l({ missed: false, reconnected: true });
+        await waitFor(() => expect(reads.welcomes).toBeGreaterThan(welcomes));
+        await click('chats read');
+        await settle();
+        await expect(reads.commits).toBe(commits);
+        await click('counts read');
+        await waitFor(() => expect(reads.commits).toBeGreaterThan(commits));
+        // Once for a cut.
+        await settle();
+        ({ commits, welcomes } = reads);
+        await click('chats read');
+        await click('counts read');
+        await settle();
+        await expect(reads).toEqual({ commits, welcomes });
+    },
+    render: () => <Away />,
 };

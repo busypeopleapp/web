@@ -123,7 +123,7 @@ export default function CallsProvider({
     const memberDisplayName = useMemberDisplayName();
     const { user } = useAuth();
     const { workspace } = useWorkspace();
-    const { subscribe } = useRealtime();
+    const { onConnected, subscribe } = useRealtime();
     const { __ } = useI18N();
     const { getLogger } = useLogger();
     const logger = React.useMemo(
@@ -396,6 +396,41 @@ export default function CallsProvider({
     const refresh = React.useCallback(
         (chatId: string) => void readCurrent(chatId),
         [readCurrent],
+    );
+
+    // Back after a cut: a chat's call events never come again. The calls
+    // known are read again: over meanwhile, they go and ring no more.
+    const catchUp = React.useRef<() => void>(() => undefined);
+    // With the render itself: a call just shown is known at once.
+    React.useLayoutEffect(() => {
+        catchUp.current = () => {
+            const known = new Set(ongoing.keys());
+            if (incoming?.chat) known.add(incoming.chat);
+            for (const chatId of known) {
+                void readCurrent(chatId).then((call) => {
+                    // Unknown: left as it is.
+                    if (call === undefined) return;
+                    setIncoming((ringing) =>
+                        ringing?.chat === chatId &&
+                        (ringing.id !== call?.id ||
+                            !me ||
+                            !shouldRing(call, me))
+                            ? null
+                            : ringing,
+                    );
+                    // The one the user is in; its end comes from the media
+                    // server.
+                    if (call) update(call, false);
+                });
+            }
+        };
+    });
+    React.useEffect(
+        () =>
+            onConnected(({ reconnected }) => {
+                if (reconnected) catchUp.current();
+            }),
+        [onConnected],
     );
 
     const join = React.useCallback(

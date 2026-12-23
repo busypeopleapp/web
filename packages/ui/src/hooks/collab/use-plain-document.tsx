@@ -10,6 +10,8 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
+import useBurst from '@busypeople/ui/hooks/realtime/use-burst';
+import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import type { CollabStatus } from '@busypeople/ui/lib/collab-session';
@@ -252,6 +254,26 @@ export default function usePlainDocument(
     );
 
     // Someone else saved: taken in when nothing of the user's waits.
+    const savedElsewhere = useBurst(() => {
+        if (!workspaceId) return;
+        latest(false).then(
+            ({ version }) => {
+                // The user's own save, or theirs is waiting: left as is.
+                if (version <= known.current) return;
+                if (pending.current || saving.current) return;
+                editedRef.current?.({ at: new Date().toISOString(), by: null });
+                setRound((r) => r + 1);
+            },
+            (err: unknown) =>
+                getLogger(
+                    '@busypeople/ui/hooks/collab/use-plain-document',
+                ).debug('failed to read the latest version', {
+                    documentId,
+                    error: describeError(err),
+                }),
+        );
+    });
+    useMissedChanges(savedElsewhere);
     useEffect(() => {
         if (!workspaceId) return;
         return subscribe((frame) => {
@@ -264,15 +286,9 @@ export default function usePlainDocument(
             ) {
                 return;
             }
-            void latest(false).then(({ version }) => {
-                // The user's own save, or theirs is waiting: left as is.
-                if (version <= known.current) return;
-                if (pending.current || saving.current) return;
-                editedRef.current?.({ at: new Date().toISOString(), by: null });
-                setRound((r) => r + 1);
-            });
+            savedElsewhere();
         });
-    }, [documentId, latest, subscribe, workspaceId]);
+    }, [documentId, savedElsewhere, subscribe, workspaceId]);
 
     return { error, onChange, start, status };
 }

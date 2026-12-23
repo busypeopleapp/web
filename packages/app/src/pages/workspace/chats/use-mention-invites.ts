@@ -35,7 +35,7 @@ export type MentionInvite =
 export function useMentionInvites(chat: Chat, me: string) {
     const { chats: api } = useAPI();
     const { workspace } = useWorkspace();
-    const { subscribe } = useRealtime();
+    const { onConnected, subscribe } = useRealtime();
     const { getLogger } = useLogger();
     const logger = React.useMemo(
         () =>
@@ -111,6 +111,15 @@ export function useMentionInvites(chat: Chat, me: string) {
             }
         });
     }, [applies, chatId, joined, subscribe, workspaceId]);
+
+    // Who joined while away isn't told again: read whole when next asked.
+    React.useEffect(
+        () =>
+            onConnected(({ reconnected }) => {
+                if (reconnected) members.current = null;
+            }),
+        [onConnected],
+    );
 
     /** A message was sent: who it mentions outside the channel, asked. */
     const noteSent = React.useCallback(
