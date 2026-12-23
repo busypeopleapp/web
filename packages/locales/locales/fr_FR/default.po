@@ -5876,15 +5876,15 @@ msgstr ""
 "Choisissez une discussion dans le menu, ou commencez-en une nouvelle depuis "
 "celui-ci."
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:37
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:50
 msgid "Picked people"
 msgstr "Personnes choisies"
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:75
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:92
 msgid "No one else can be added."
 msgstr "Personne d’autre ne peut être ajouté."
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:75
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:92
 msgid "Add people…"
 msgstr "Ajouter des personnes…"
 
@@ -13748,16 +13748,6 @@ msgstr "Tous les canaux"
 msgid "No one has written in a public channel yet."
 msgstr "Personne n’a encore écrit dans un canal public."
 
-#: packages/app/src/pages/workspace/pulse/channels.tsx:111
-#: packages/app/src/pages/workspace/home/meet-team.tsx:315
-#: packages/app/src/pages/workspace/home/stay-in-touch.tsx:173
-#: packages/app/src/pages/workspace/chats/chat.tsx:742
-#: packages/app/src/pages/workspace/chats/directory.tsx:177
-msgid "%d member"
-msgid_plural "%d members"
-msgstr[0] "%d membre"
-msgstr[1] "%d membres"
-
 #: packages/app/src/pages/workspace/pulse/pulse.tsx:69
 msgid "What changed in your team lately."
 msgstr "Ce qui a changé récemment dans votre équipe."
@@ -14161,26 +14151,57 @@ msgstr ""
 "L’adresse de l’espace de travail, %s, ne change pas avec son nom. Seuls les "
 "administrateurs de votre instance peuvent la modifier."
 
-#: packages/app/src/pages/workspace/settings/index.tsx:104
+#: packages/app/src/pages/workspace/settings/index.tsx:150
 msgid "What this workspace can use, and how it behaves for its members."
 msgstr ""
 "Ce que cet espace de travail peut utiliser, et son comportement pour ses "
 "membres."
 
-#: packages/app/src/pages/workspace/settings/index.tsx:107
+#: packages/app/src/pages/workspace/settings/index.tsx:153
 msgid "Workspace settings"
 msgstr "Réglages de l’espace de travail"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:174
+#: packages/app/src/pages/workspace/settings/index.tsx:192
+msgctxt "work-hours"
+msgid "Working hours"
+msgstr "Heures de travail"
+
+#: packages/app/src/pages/workspace/settings/index.tsx:195
+msgctxt "work-hours"
+msgid "No day worked"
+msgstr "Aucun jour travaillé"
+
+#: packages/app/src/pages/workspace/settings/index.tsx:201
+msgctxt "work-hours"
+msgid "Exempt members"
+msgstr "Membres exemptés"
+
+#: packages/app/src/pages/workspace/settings/index.tsx:203
+#: packages/app/src/pages/workspace/pulse/channels.tsx:111
+#: packages/app/src/pages/workspace/home/meet-team.tsx:315
+#: packages/app/src/pages/workspace/home/stay-in-touch.tsx:173
+#: packages/app/src/pages/workspace/chats/chat.tsx:742
+#: packages/app/src/pages/workspace/chats/directory.tsx:177
+msgid "%d member"
+msgid_plural "%d members"
+msgstr[0] "%d membre"
+msgstr[1] "%d membres"
+
+#: packages/app/src/pages/workspace/settings/index.tsx:209
+msgctxt "work-hours"
+msgid "Nobody"
+msgstr "Personne"
+
+#: packages/app/src/pages/workspace/settings/index.tsx:257
 msgid "How members sign in to the workspace."
 msgstr "Comment les membres se connectent à l’espace de travail."
 
-#: packages/app/src/pages/workspace/settings/index.tsx:178
-#: packages/app/src/pages/workspace/settings/index.tsx:273
+#: packages/app/src/pages/workspace/settings/index.tsx:261
+#: packages/app/src/pages/workspace/settings/index.tsx:390
 msgid "Sign-in methods"
 msgstr "Méthodes de connexion"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:211
+#: packages/app/src/pages/workspace/settings/index.tsx:295
 #: packages/app/src/pages/workspace/settings/inspector.tsx:278
 #: packages/app/src/pages/admin/sign-in/index.tsx:208
 #: packages/app/src/pages/admin/settings/display.ts:24
@@ -14188,7 +14209,7 @@ msgstr "Méthodes de connexion"
 msgid "On"
 msgstr "Activé"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:211
+#: packages/app/src/pages/workspace/settings/index.tsx:295
 #: packages/app/src/pages/workspace/settings/inspector.tsx:278
 #: packages/app/src/pages/admin/sign-in/index.tsx:208
 #: packages/app/src/pages/admin/settings/display.ts:24
@@ -14196,19 +14217,24 @@ msgstr "Activé"
 msgid "Off"
 msgstr "Désactivé"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:228
+#: packages/app/src/pages/workspace/settings/index.tsx:312
 #: packages/app/src/pages/admin/settings.tsx:102
 msgid "An error occurred while loading settings."
 msgstr "Une erreur est survenue lors du chargement des réglages."
 
-#: packages/app/src/pages/workspace/settings/index.tsx:242
+#: packages/app/src/pages/workspace/settings/index.tsx:326
 msgid "Only workspace admins can change these settings."
 msgstr ""
 "Seuls les administrateurs de l’espace de travail peuvent modifier ces "
 "réglages."
 
-#: packages/app/src/pages/workspace/settings/index.tsx:296
-#: packages/app/src/pages/workspace/settings/index.tsx:403
+#: packages/app/src/pages/workspace/settings/index.tsx:336
+msgctxt "work-hours"
+msgid "The working hours could not be loaded."
+msgstr "Les heures de travail n’ont pas pu être chargées."
+
+#: packages/app/src/pages/workspace/settings/index.tsx:417
+#: packages/app/src/pages/workspace/settings/index.tsx:524
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:150
 #: packages/app/src/pages/workspace/chats/details/index.tsx:96
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:148
@@ -14218,47 +14244,48 @@ msgstr ""
 msgid "Settings"
 msgstr "Paramètres"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:314
+#: packages/app/src/pages/workspace/settings/index.tsx:435
 #: packages/app/src/pages/admin/settings/list-view.tsx:127
 msgid "Pick a setting to see and change it."
 msgstr "Choisissez un réglage pour le voir et le modifier."
 
-#: packages/app/src/pages/workspace/settings/index.tsx:355
+#: packages/app/src/pages/workspace/settings/index.tsx:476
 #: packages/app/src/pages/admin/settings/list-view.tsx:166
 msgid "Search settings"
 msgstr "Rechercher des réglages"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:357
+#: packages/app/src/pages/workspace/settings/index.tsx:478
 #: packages/app/src/pages/admin/settings/list-view.tsx:168
 msgid "Search by name, key or description…"
 msgstr "Rechercher par nom, clé ou description…"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:378
+#: packages/app/src/pages/workspace/settings/index.tsx:499
 #: packages/app/src/pages/admin/settings/list-view.tsx:189
 msgid "Modified only"
 msgstr "Modifiés uniquement"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:388
+#: packages/app/src/pages/workspace/settings/index.tsx:509
 #: packages/app/src/pages/admin/settings/list-view.tsx:199
 msgid "%d setting"
 msgid_plural "%d settings"
 msgstr[0] "%d réglage"
 msgstr[1] "%d réglages"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:508
-#: packages/app/src/pages/workspace/settings/index.tsx:610
+#: packages/app/src/pages/workspace/settings/index.tsx:631
+#: packages/app/src/pages/workspace/settings/index.tsx:751
 #: packages/app/src/pages/workspace/settings/inspector.tsx:650
 #: packages/app/src/pages/admin/settings/inspector.tsx:334
 #: packages/app/src/pages/admin/settings/list-view.tsx:329
 msgid "Empty"
 msgstr "Vide"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:637
+#: packages/app/src/pages/workspace/settings/index.tsx:643
+#: packages/app/src/pages/workspace/settings/index.tsx:778
 #: packages/app/src/pages/admin/settings/list-view.tsx:334
 msgid "Modified"
 msgstr "Modifié"
 
-#: packages/app/src/pages/workspace/settings/index.tsx:663
+#: packages/app/src/pages/workspace/settings/index.tsx:804
 #: packages/app/src/pages/admin/settings/list-view.tsx:359
 msgid "No settings match."
 msgstr "Aucun réglage ne correspond."
@@ -14440,6 +14467,59 @@ msgid ""
 msgstr ""
 "Non inclus dans votre forfait : %s. Demandez aux administrateurs de votre "
 "instance de le changer."
+
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:75
+msgctxt "work-hours"
+msgid "Give each range a start and a later end, without overlaps in a day."
+msgstr ""
+"Donnez à chaque plage un début et une fin plus tardive, sans chevauchement "
+"dans une même journée."
+
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:109
+msgctxt "work-hours"
+msgid ""
+"An exempt member is no longer in the workspace. Remove them from the exempt "
+"members, then save the hours again."
+msgstr ""
+"Un membre exempté n’est plus dans l’espace de travail. Retirez-le des "
+"membres exemptés, puis enregistrez de nouveau les heures."
+
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:118
+msgctxt "work-hours"
+msgid "The working hours could not be saved."
+msgstr "Les heures de travail n’ont pas pu être enregistrées."
+
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:148
+msgctxt "work-hours"
+msgid "The days and hours the workspace works, in its time zone: %s."
+msgstr ""
+"Les jours et heures de travail de l’espace de travail, dans son fuseau "
+"horaire : %s."
+
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:153
+msgctxt "work-hours"
+msgid ""
+"What is blocked outside working hours stays open to these members. Workspace "
+"admins are blocked too, unless they are here."
+msgstr ""
+"Ce qui est bloqué en dehors des heures de travail reste ouvert à ces "
+"membres. Les administrateurs de l’espace de travail sont bloqués aussi, sauf "
+"s’ils figurent ici."
+
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:160
+msgctxt "work-hours"
+msgid "Nothing is blocked outside working hours for now."
+msgstr "Rien n’est bloqué en dehors des heures de travail pour l’instant."
+
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:176
+msgctxt "work-hours"
+msgid "Days and hours"
+msgstr "Jours et heures"
+
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:192
+msgctxt "work-hours"
+msgid "Members"
+msgstr "Membres"
 
 #: packages/app/src/pages/workspace/start-here/index.tsx:29
 msgid "What every newcomer reads first, at the top of their Home."
@@ -14748,6 +14828,7 @@ msgstr "Application d’authentification"
 #: packages/app/src/pages/workspace/settings/inspector.tsx:538
 #: packages/app/src/pages/workspace/settings/inspector.tsx:574
 #: packages/app/src/pages/workspace/settings/inspector.tsx:608
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:220
 #: packages/app/src/pages/workspace/projects/statuses-card.tsx:842
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:1304
 #: packages/app/src/pages/workspace/projects/tasks/list.tsx:1803
@@ -16162,6 +16243,7 @@ msgstr "Modifier le message"
 #: packages/app/src/pages/workspace/settings/identity.tsx:177
 #: packages/app/src/pages/workspace/settings/inspector.tsx:528
 #: packages/app/src/pages/workspace/settings/inspector.tsx:585
+#: packages/app/src/pages/workspace/settings/work-hours.tsx:213
 #: packages/app/src/pages/workspace/projects/admin.tsx:418
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:673
 #: packages/app/src/pages/workspace/projects/statuses-card.tsx:383
@@ -16549,7 +16631,7 @@ msgstr "Retirer %s"
 #: packages/ui/src/components/ui/verified-domains.tsx:350
 #: packages/app/src/pages/workspace/members/members-card.tsx:284
 #: packages/app/src/pages/workspace/integrations/page.tsx:322
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:49
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:63
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:104
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:106
 #: packages/app/src/pages/admin/users/inspector.tsx:1398
@@ -17158,7 +17240,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/document.tsx:201
 #: packages/ui/src/components/ui/document.tsx:219
-#: packages/app/src/pages/workspace/settings/index.tsx:226
+#: packages/app/src/pages/workspace/settings/index.tsx:310
 #: packages/app/src/pages/workspace/projects/activities.tsx:197
 #: packages/app/src/pages/workspace/projects/admin.tsx:406
 #: packages/app/src/pages/workspace/projects/create.tsx:242
@@ -17914,13 +17996,13 @@ msgid "%s could not be removed."
 msgstr "%s n’a pas pu être supprimé."
 
 #: packages/ui/src/components/ui/identity-providers.tsx:549
-#: packages/app/src/pages/workspace/settings/index.tsx:623
+#: packages/app/src/pages/workspace/settings/index.tsx:764
 #: packages/app/src/pages/workspace/settings/inspector.tsx:404
 msgid "Turned off on this instance"
 msgstr "Désactivé sur cette instance"
 
 #: packages/ui/src/components/ui/identity-providers.tsx:550
-#: packages/app/src/pages/workspace/settings/index.tsx:626
+#: packages/app/src/pages/workspace/settings/index.tsx:767
 #: packages/app/src/pages/workspace/settings/inspector.tsx:405
 msgid "Not in your plan"
 msgstr "Hors de votre forfait"
@@ -18228,7 +18310,7 @@ msgstr "Affiché sur le bouton de connexion."
 #: packages/ui/src/components/ui/identity-providers.tsx:1319
 #: packages/ui/src/components/ui/verified-domains.tsx:434
 #: packages/app/src/pages/workspace/settings/identity.tsx:117
-#: packages/app/src/pages/workspace/settings/index.tsx:125
+#: packages/app/src/pages/workspace/settings/index.tsx:171
 #: packages/app/src/pages/workspace/projects/admin.tsx:280
 #: packages/app/src/pages/workspace/projects/create.tsx:276
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:856
@@ -19798,6 +19880,7 @@ msgid "Working hours (%s)"
 msgstr "Heures de travail (%s)"
 
 #: packages/ui/src/components/ui/outside-work-hours-dialog.tsx:119
+#: packages/ui/src/components/ui/work-schedule-input.tsx:114
 msgctxt "work-hours"
 msgid "Not worked"
 msgstr "Non travaillé"
@@ -20700,7 +20783,7 @@ msgstr "Titre"
 
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:78
 #: packages/app/src/pages/workspace/settings/identity.tsx:117
-#: packages/app/src/pages/workspace/settings/index.tsx:131
+#: packages/app/src/pages/workspace/settings/index.tsx:177
 #: packages/app/src/pages/workspace/projects/admin.tsx:335
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:210
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:739
@@ -22642,6 +22725,33 @@ msgstr "Avec %s"
 #: packages/ui/src/components/ui/via-app-badge.tsx:68
 msgid "Written with %s"
 msgstr "Écrit avec %s"
+
+#: packages/ui/src/components/ui/work-schedule-input.tsx:132
+msgctxt "work-hours"
+msgid "Start"
+msgstr "Début"
+
+#: packages/ui/src/components/ui/work-schedule-input.tsx:158
+msgctxt "work-hours"
+msgid "End"
+msgstr "Fin"
+
+#: packages/ui/src/components/ui/work-schedule-input.tsx:176
+msgctxt "work-hours"
+msgid "Remove these hours"
+msgstr "Retirer ces heures"
+
+#: packages/ui/src/components/ui/work-schedule-input.tsx:203
+#: packages/ui/src/components/ui/work-schedule-input.tsx:208
+msgctxt "work-hours"
+msgid "Add hours"
+msgstr "Ajouter des heures"
+
+#: packages/ui/src/components/ui/work-schedule-input.tsx:220
+#: packages/ui/src/components/ui/work-schedule-input.tsx:225
+msgctxt "work-hours"
+msgid "Copy to the other worked days"
+msgstr "Copier vers les autres jours travaillés"
 
 #: packages/ui/src/components/ui/workspace-guests.tsx:101
 msgctxt "guest-filter"

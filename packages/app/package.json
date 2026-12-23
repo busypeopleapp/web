@@ -198,6 +198,8 @@
         "./pages/workspace/settings/format": "./src/pages/workspace/settings/format.ts",
         "./pages/workspace/settings/identity-keys": "./src/pages/workspace/settings/identity-keys.ts",
         "./pages/workspace/settings/setting-keys": "./src/pages/workspace/settings/setting-keys.ts",
+        "./pages/workspace/settings/work-hours-keys": "./src/pages/workspace/settings/work-hours-keys.ts",
+        "./pages/workspace/settings/work-hours-schema": "./src/pages/workspace/settings/work-hours-schema.ts",
         "./pages/workspace/start-here": "./src/pages/workspace/start-here/index.tsx",
         "./platform/context": "./src/platform/context.ts",
         "./platform/use": "./src/platform/use.ts",

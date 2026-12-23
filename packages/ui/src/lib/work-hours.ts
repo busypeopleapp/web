@@ -55,3 +55,32 @@ export function weekSchedule(
             ),
     }));
 }
+
+/**
+ * The working hours on one line, the days in a row with the same hours
+ * together (`Mon – Fri 08:00 – 20:00 · Sat 09:00 – 12:00`); empty when no
+ * day is worked.
+ *
+ * @param luxonCode - The BCP 47 locale tag.
+ */
+export function weekSummary(
+    hours: WorkspacesWorkHoursOutput,
+    luxonCode: string,
+): string {
+    const names = Info.weekdays('short', { locale: luxonCode });
+    const groups: Array<{ from: number; ranges: string; to: number }> = [];
+    weekSchedule(hours, luxonCode).forEach(({ ranges }, day) => {
+        const text = ranges.join(', ');
+        const last = groups.at(-1);
+        if (last?.ranges === text) last.to = day;
+        else groups.push({ from: day, ranges: text, to: day });
+    });
+    return groups
+        .filter((g) => g.ranges)
+        .map(({ from, ranges, to }) => {
+            const days =
+                from === to ? names[from] : `${names[from]} – ${names[to]}`;
+            return `${days} ${ranges}`;
+        })
+        .join(' · ');
+}
