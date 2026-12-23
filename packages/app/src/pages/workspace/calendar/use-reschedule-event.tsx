@@ -5,9 +5,13 @@ import {
     ScopeDialog,
 } from '@busypeople/app/pages/workspace/calendar/event-dialog';
 import { shiftSeries } from '@busypeople/app/pages/workspace/calendar/schema';
+import { isBookingConflict } from '@busypeople/lib/calendars/booking-conflict';
 import { describeError } from '@busypeople/lib/error/describe';
 import { getServiceError } from '@busypeople/lib/error/service.error';
-import type { CalendarsOccurrenceOutput as Occurrence } from '@busypeople/server/client/api';
+import type {
+    CalendarsCalendarOutput as Calendar,
+    CalendarsOccurrenceOutput as Occurrence,
+} from '@busypeople/server/client/api';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -26,6 +30,8 @@ import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import type { DateTime } from 'luxon';
 
 interface IMove {
+    /** The calendar of the event. */
+    calendar: Calendar;
     end: string;
     o: Occurrence;
     start: string;
@@ -82,15 +88,19 @@ export function useRescheduleEvent(onMoved: () => void, data: unknown) {
         setPlaced(null);
     };
 
-    const fail = (err: unknown) => {
+    const fail = (err: unknown, { calendar }: IMove) => {
         getLogger('@busypeople/app/pages/workspace/calendar:reschedule').debug(
             'could not move an event',
             describeError(err),
         );
         setPlaced(null);
         setError(
-            getServiceError(err)?.message ??
-                __('The event could not be moved.'),
+            isBookingConflict(err, calendar)
+                ? __(
+                      'Booking conflict: this calendar already has a busy event at that time.',
+                  )
+                : (getServiceError(err)?.message ??
+                      __('The event could not be moved.')),
         );
     };
 
@@ -128,7 +138,7 @@ export function useRescheduleEvent(onMoved: () => void, data: unknown) {
         api.calendarsEventsIdPatch(workspaceId, next.o.event, {
             end: next.end,
             start: next.start,
-        }).then(saved, fail);
+        }).then(saved, (err: unknown) => fail(err, next));
     };
 
     const dialogs = (
@@ -173,7 +183,10 @@ export function useRescheduleEvent(onMoved: () => void, data: unknown) {
                 onChoose={(scope) => {
                     const next = scoping;
                     setScoping(null);
-                    if (next) saveSeries(next, scope).then(saved, fail);
+                    if (!next) return;
+                    saveSeries(next, scope).then(saved, (err: unknown) =>
+                        fail(err, next),
+                    );
                 }}
                 onOpenChange={(open) => {
                     if (open) return;
@@ -202,8 +215,12 @@ export function useRescheduleEvent(onMoved: () => void, data: unknown) {
 
     return {
         dialogs,
-        move: (o: Occurrence, start: DateTime, end: DateTime) =>
-            move({ end: iso(end), o, start: iso(start) }),
+        move: (
+            calendar: Calendar,
+            o: Occurrence,
+            start: DateTime,
+            end: DateTime,
+        ) => move({ calendar, end: iso(end), o, start: iso(start) }),
         /** Where an occurrence shows meanwhile, when being moved. */
         placed: (o: Occurrence) =>
             placed && same(placed.o, o)

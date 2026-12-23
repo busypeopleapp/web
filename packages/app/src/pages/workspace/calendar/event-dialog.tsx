@@ -21,6 +21,7 @@ import {
 } from '@busypeople/app/pages/workspace/calendar/schema';
 import { useCalendarNames } from '@busypeople/app/pages/workspace/calendar/use-calendar-names';
 import { useRecurrenceText } from '@busypeople/app/pages/workspace/calendar/use-recurrence-text';
+import { isBookingConflict } from '@busypeople/lib/calendars/booking-conflict';
 import {
     callJoiners,
     chooseJoiner,
@@ -495,12 +496,19 @@ export function EventDialog({
         return !eventFits(workHours.hours, from, to, false);
     })();
 
+    // Brought into view: saved with Enter, the form may be scrolled away
+    // from its error, shown next to Save.
+    const rootError = form.formState.errors.root;
+    const rootErrorRef = React.useRef<HTMLDivElement>(null);
+    React.useEffect(() => {
+        if (rootError) {
+            rootErrorRef.current?.scrollIntoView({ block: 'nearest' });
+        }
+    }, [rootError]);
+
     const fail = (err: unknown) => {
         logger.debug('an event change failed', describeError(err));
-        const status = (err as { response?: { status?: number } } | null)
-            ?.response?.status;
-        const message = getServiceError(err)?.message ?? '';
-        if (status === 409 && /busy event/i.test(message)) {
+        if (isBookingConflict(err, calendarOf(form.getValues('calendar')))) {
             form.setError('root', {
                 message: __(
                     'Booking conflict: this calendar already has a busy event at that time.',
@@ -870,7 +878,6 @@ export function EventDialog({
                             form={form}
                             onSubmit={onSubmit}
                         >
-                            <FormRootError />
                             <FormInput
                                 control={form.control}
                                 label={__p('calendar-event', 'Title')}
@@ -1249,6 +1256,11 @@ export function EventDialog({
                                         )}
                                     </AlertDescription>
                                 </Alert>
+                            )}
+                            {rootError && (
+                                <div ref={rootErrorRef}>
+                                    <FormRootError />
+                                </div>
                             )}
                             <DialogFooter
                                 className={cn('gap-2', 'sm:justify-between')}

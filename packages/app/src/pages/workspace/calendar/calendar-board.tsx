@@ -346,7 +346,8 @@ export function CalendarBoard({
                         onOpen: see,
                         // Dragged in the day and week views.
                         onReschedule: canEdit
-                            ? (start, end) => rescheduling.move(o, start, end)
+                            ? (start, end) =>
+                                  rescheduling.move(calendar, o, start, end)
                             : undefined,
                         start: placed?.start ?? o.start,
                         status: o.status,

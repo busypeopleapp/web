@@ -3457,12 +3457,12 @@ msgid "Answer for"
 msgstr ""
 
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:155
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:197
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:198
 msgid "This event"
 msgstr ""
 
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:156
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:199
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:200
 msgid "All events"
 msgstr ""
 
@@ -3620,41 +3620,41 @@ msgstr ""
 msgid "See"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:509
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:511
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:510
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:512
 msgctxt "calendar-period"
 msgid "Previous"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:521
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:523
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:522
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:524
 msgctxt "calendar-period"
 msgid "Next"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:549
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:550
 msgid "Show declined invitations"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:558
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:559
 msgctxt "calendar-toolbar"
 msgid "Declined"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:590
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:592
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:591
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:593
 msgid "Fit the working hours"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:619
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:620
 msgid "Day"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:620
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:621
 msgid "Week"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:622
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:623
 msgid "Month"
 msgstr ""
 
@@ -3726,172 +3726,173 @@ msgstr ""
 msgid "CalDAV account"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:187
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:188
 msgid "Delete a repeating event"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:188
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:189
 msgid "Change a repeating event"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:198
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:199
 msgid "This and following events"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:217
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:218
 msgid "A single event of a series can’t get or lose its call: that change is left out."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:226
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:227
 msgid "Changing the time or the repeat of all events discards the changes made to single events."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:310
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:311
 msgid "The end must be after the start."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:313
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:314
 msgid "Invite %s people at most."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:505
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:513
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:99
 msgid "Booking conflict: this calendar already has a busy event at that time."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:516
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:524
 msgid "The event could not be saved."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:766
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:774
 msgid "This event is no longer available."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:790
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:798
 msgid "Only its time is shared with you."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:825
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1031
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:833
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1038
 msgid "Organised by %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:850
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1045
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1172
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:858
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1052
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1179
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:289
 msgid "Attendees"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:876
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:883
 msgctxt "calendar-event"
 msgid "Title"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:896
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:903
 msgctxt "calendar-event"
 msgid "From"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:902
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:909
 msgctxt "calendar-event"
 msgid "To"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:917
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:924
 msgid "Starts"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:923
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:936
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:930
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:943
 msgid "At"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:930
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:937
 #: packages/app/src/pages/workspace/calendar/repeat-dialog.tsx:210
 msgid "Ends"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:945
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:952
 msgid "Repeat"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:990
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:997
 msgid "Calendar"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1000
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1007
 msgid "Location"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1008
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1015
 msgid "The people invited join it from the event, from 15 minutes before it starts. Each event of the series has its own."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1011
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1018
 msgid "The people invited join it from the event, from 15 minutes before it starts."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1015
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1022
 msgid "Add a call"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1040
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1047
 msgid "Attendee changes apply to all the events of the series."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1063
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1070
 msgid "Invite a member"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1097
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1104
 msgid "People without an account. They answer from links in an email, which shows the title, time and place of the event, and your name."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1200
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1207
 msgid "Show as busy"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1210
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1217
 msgid "Others see only a busy slot, without its details."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1213
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1220
 msgid "Others don’t see it at all: it isn’t busy."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1227
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1234
 msgid "Confirmed"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1231
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1238
 msgid "Tentative"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1235
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1242
 msgid "Cancelled"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1246
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1253
 msgctxt "work-hours"
 msgid "This event is outside your workspace’s working hours and will be refused. Keep it inside one working range of its day, or make it an all-day event."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1262
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1274
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:84
 msgid "The event is deleted for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1265
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1277
 msgid "Delete this event?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1320
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:147
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1332
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:157
 msgid "Change the time?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1323
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:150
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1335
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:160
 msgid "Attendees will be asked to answer again."
 msgstr ""
 
@@ -4448,8 +4449,8 @@ msgstr[1] ""
 msgid "%s, until %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:93
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:191
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:103
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:204
 msgid "The event could not be moved."
 msgstr ""
 
@@ -7246,7 +7247,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/call-layer.tsx:267
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:525
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:110
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:196
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:209
 msgid "OK"
 msgstr ""
 
@@ -7428,7 +7429,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/home/today-card.tsx:241
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:47
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:228
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:756
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:764
 msgid "Private event"
 msgstr ""
 
@@ -7794,8 +7795,8 @@ msgid "Restart setup"
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/today.tsx:89
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:640
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:754
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:641
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:762
 msgid "New event"
 msgstr ""
 
@@ -8177,7 +8178,7 @@ msgid "Dropped"
 msgstr ""
 
 #: packages/app/src/pages/workspace/integrations/deliveries.tsx:119
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:757
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:765
 msgid "Event"
 msgstr ""
 
@@ -9974,7 +9975,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/create.tsx:164
 #: packages/app/src/pages/workspace/project-groups/list.tsx:216
 #: packages/app/src/pages/workspace/project-groups/overview.tsx:280
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1217
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1224
 msgid "Private"
 msgstr ""
 
@@ -11280,7 +11281,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:319
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:116
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:478
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:408
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:409
 msgid "Sprint"
 msgstr ""
 
@@ -12049,7 +12050,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:159
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:164
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:317
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1223
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1230
 msgid "Status"
 msgstr ""
 
@@ -13261,15 +13262,15 @@ msgstr ""
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:298
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:450
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:219
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:238
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1295
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1327
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:239
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1307
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1339
 #: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:393
 #: packages/app/src/pages/workspace/calendar/repeat-dialog.tsx:244
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:448
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:489
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:88
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:154
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:164
 #: packages/app/src/pages/workspace/calendar/use-subscription.tsx:127
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:268
 #: packages/app/src/pages/common/encryption/add-device-dialog.tsx:209
@@ -13547,7 +13548,7 @@ msgstr[1] ""
 
 #: packages/ui/src/components/ui/calendar-week-view.tsx:769
 #: packages/app/src/pages/workspace/home/blocks.tsx:371
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:882
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:889
 #: packages/app/src/pages/workspace/calendar/next-events-list.tsx:46
 msgid "All day"
 msgstr ""
@@ -13647,8 +13648,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/emoji/index.tsx:252
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:282
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:314
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:245
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1278
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:246
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1290
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:426
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:196
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:463
@@ -13719,7 +13720,7 @@ msgid "Devices"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-guests.tsx:70
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1102
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1109
 msgid "Invite by email"
 msgstr ""
 
@@ -13735,7 +13736,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/call-guests.tsx:129
 #: packages/ui/src/components/ui/page-guests.tsx:105
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:312
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:313
 msgid "%s is not a valid email address."
 msgstr ""
 
@@ -14609,11 +14610,11 @@ msgstr ""
 #: packages/app/src/pages/workspace/groups/inspector.tsx:258
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:141
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:221
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:245
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1297
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1335
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:246
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1309
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1347
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:510
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:164
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:174
 #: packages/app/src/pages/common/preferences/identity.tsx:171
 #: packages/app/src/pages/common/preferences/position.tsx:118
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:462
@@ -14908,7 +14909,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:143
 #: packages/app/src/pages/workspace/home/blocks.tsx:357
 #: packages/app/src/pages/workspace/home/today-card.tsx:391
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:505
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:506
 msgid "Today"
 msgstr ""
 
@@ -17307,7 +17308,7 @@ msgid "Slot length"
 msgstr ""
 
 #: packages/ui/src/components/ui/member-availability.tsx:259
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:981
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:988
 msgid "Custom…"
 msgstr ""
 
@@ -18750,7 +18751,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:147
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:107
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:166
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1021
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1028
 #: packages/app/src/pages/admin/workspaces/form.tsx:83
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:192
 #: packages/app/src/pages/admin/plans/form.tsx:140
@@ -18922,8 +18923,8 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:254
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:306
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:309
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:567
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:570
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:568
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:571
 msgid "Zoom out"
 msgstr ""
 
@@ -18934,8 +18935,8 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:273
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:338
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:341
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:578
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:581
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:579
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:582
 msgid "Zoom in"
 msgstr ""
 
@@ -19694,7 +19695,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/activity-item.tsx:345
 #: packages/app/src/pages/workspace/projects/sprints/labels.ts:30
 #: packages/app/src/pages/workspace/projects/kanban/card.tsx:127
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:407
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:408
 msgid "Sprint %d"
 msgstr ""
 
