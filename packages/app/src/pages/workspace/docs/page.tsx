@@ -22,6 +22,7 @@ import { PageLinks } from '@busypeople/app/pages/workspace/docs/page-links';
 import { NotFound } from '@busypeople/app/pages/workspace/docs/parts';
 import { PagePeople } from '@busypeople/app/pages/workspace/docs/people';
 import { PropertiesPanel } from '@busypeople/app/pages/workspace/docs/properties/panel';
+import { UnsentDialog } from '@busypeople/app/pages/workspace/docs/unsent-dialog';
 import { useBlockFocus } from '@busypeople/app/pages/workspace/docs/use-block-focus';
 import {
     changeCount,
@@ -284,6 +285,8 @@ const DocsPage = () => {
         by: null | string;
         document: string;
     } | null>(null);
+    // Whether some of the user's changes to it wait to be sent.
+    const [unsent, setUnsent] = useState(false);
     // Where the document puts its Edit, Save and Cancel buttons.
     const [controls, setControls] = useState<HTMLElement | null>(null);
     const folderName = useFolderName();
@@ -662,6 +665,7 @@ const DocsPage = () => {
                     </div>
                 </SheetContent>
             </Sheet>
+            <UnsentDialog unsent={unsent} />
             <DocsHeader breadcrumb={breadcrumb}>
                 {/* Theirs to read, not to change: said where it stays in sight. */}
                 {live && (!mayEdit || reading) && (
@@ -953,6 +957,7 @@ const DocsPage = () => {
                                     document: current.id,
                                 }))
                             }
+                            onUnsentChange={setUnsent}
                         />
                     </article>
                 </div>

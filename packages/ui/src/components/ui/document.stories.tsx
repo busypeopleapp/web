@@ -15,7 +15,7 @@ import WorkspaceContext, {
 import { cn } from '@busypeople/ui/lib/utils';
 
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 const paragraph = (text: string) => ({
     content: [{ content: [{ text, type: 'text' }], type: 'paragraph' }],
@@ -45,6 +45,8 @@ class FakeServer {
     /** Sends and saves answered once it resolves (see `hold`). */
     held: Promise<void> = Promise.resolve();
     listeners = new Set<(frame: IRealtimeFrame) => void>();
+    /** The connection lost: reads of steps, sends and saves fail. */
+    offline = false;
     /** The versions sent (snapshots and saves), with their request's options. */
     posts: {
         input: { content: object; steps_version?: number };
@@ -82,9 +84,14 @@ class FakeServer {
                 _ws: string,
                 _doc: string,
                 since: number,
-            ) => ({
-                data: { steps: this.steps.filter((s) => s.version > since) },
-            }),
+            ) => {
+                if (this.offline) throw new Error('Network Error');
+                return {
+                    data: {
+                        steps: this.steps.filter((s) => s.version > since),
+                    },
+                };
+            },
             documentsDocumentIdStepsPost: async (
                 _ws: string,
                 _doc: string,
@@ -96,6 +103,7 @@ class FakeServer {
             ) => {
                 this.pushes += 1;
                 await this.held;
+                if (this.offline) throw new Error('Network Error');
                 if (input.version !== this.steps.length) {
                     throw refused('StaleSteps', 409);
                 }
@@ -127,6 +135,7 @@ class FakeServer {
             ) => {
                 this.posts.push({ input, options });
                 await this.held;
+                if (this.offline) throw new Error('Network Error');
                 if (this.snapshotError) throw this.snapshotError;
                 const version = this.versions.length + 1;
                 this.versions.push({
@@ -340,6 +349,95 @@ export const SavedAfterASlowSend: Story = {
     },
 };
 
+/** Whether the page was last told that changes wait to be sent. */
+const lastUnsent = (onUnsentChange: unknown) =>
+    (onUnsentChange as ReturnType<typeof fn>).mock.calls.at(-1)?.[0] as
+        boolean | undefined;
+
+/**
+ * Written offline: the page is told once that changes wait (whatever the
+ * tries in between), then once they are sent.
+ */
+export const UnsentWhileOffline: Story = {
+    args: { onUnsentChange: fn() },
+    play: async ({ args, canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saved',
+            ),
+        );
+        // Sent at once: nothing to say.
+        await typeIn(canvasElement, '!');
+        await waitFor(() => {
+            expect(JSON.stringify(server.steps)).toContain('!');
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saved',
+            );
+        });
+        await expect(args.onUnsentChange).not.toHaveBeenCalled();
+
+        server.offline = true;
+        await typeIn(canvasElement, '?');
+        await waitFor(() => expect(lastUnsent(args.onUnsentChange)).toBe(true));
+        // Tried again, in vain: still waiting, not said twice.
+        const { pushes } = server;
+        await typeIn(canvasElement, '?');
+        await waitFor(() => expect(server.pushes).toBeGreaterThan(pushes));
+        await expect(args.onUnsentChange).toHaveBeenCalledTimes(1);
+        await expect(JSON.stringify(server.steps)).not.toContain('?');
+
+        server.offline = false;
+        await waitFor(
+            () => expect(lastUnsent(args.onUnsentChange)).toBe(false),
+            { timeout: 8_000 },
+        );
+        await expect(args.onUnsentChange).toHaveBeenCalledTimes(2);
+        await expect(JSON.stringify(server.steps)).toContain('?');
+    },
+};
+
+/** Offline with nothing written: nothing waits. */
+export const NothingUnsentWhenOnlyReading: Story = {
+    args: { onUnsentChange: fn() },
+    play: async ({ args, canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saved',
+            ),
+        );
+        server.offline = true;
+        // Someone else's change, which can't be read.
+        server.add(insert(1, 'x'));
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'offline',
+            ),
+        );
+        await expect(args.onUnsentChange).not.toHaveBeenCalled();
+    },
+};
+
+/** Without an answer (a connection just lost): the changes wait too. */
+export const UnsentWhileSendingTakesLong: Story = {
+    args: { onUnsentChange: fn() },
+    play: async ({ args, canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        const release = server.hold();
+        await typeIn(canvasElement, '!');
+        await waitFor(() => expect(lastUnsent(args.onUnsentChange)).toBe(true));
+        release();
+        await waitFor(() =>
+            expect(lastUnsent(args.onUnsentChange)).toBe(false),
+        );
+    },
+};
+
 /**
  * A paste too big for a step: saved as a version, co-editing starts again
  * from it, and the status says it's saved.
@@ -490,6 +588,38 @@ export const PlainSavesWithoutCoediting: Story = {
         );
         // No step sent: only plain saves.
         await expect(server.steps).toHaveLength(0);
+    },
+};
+
+/** Without co-editing: told once a save failed, not while typing. */
+export const PlainUnsentWhileOffline: Story = {
+    args: { onUnsentChange: fn() },
+    decorators: PlainSavesWithoutCoediting.decorators,
+    play: async ({ args, canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        server.offline = true;
+        await typeIn(canvasElement, ' edited');
+        await waitFor(() =>
+            expect(shownStatus(canvasElement)).toHaveAttribute(
+                'data-status',
+                'saving',
+            ),
+        );
+        await expect(args.onUnsentChange).not.toHaveBeenCalled();
+        await waitFor(
+            () => expect(lastUnsent(args.onUnsentChange)).toBe(true),
+            { timeout: 5_000 },
+        );
+        // Sent once, then tried again later: not without a pause.
+        await expect(server.posts).toHaveLength(1);
+        server.offline = false;
+        // Changed again: saved a moment later.
+        await typeIn(canvasElement, '!');
+        await waitFor(
+            () => expect(lastUnsent(args.onUnsentChange)).toBe(false),
+            { timeout: 5_000 },
+        );
+        await expect(args.onUnsentChange).toHaveBeenCalledTimes(2);
     },
 };
 

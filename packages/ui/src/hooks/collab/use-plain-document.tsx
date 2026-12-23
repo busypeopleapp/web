@@ -191,6 +191,7 @@ export default function usePlainDocument(
         saving.current = true;
         pending.current = null;
         setStatus('saving');
+        let failed = false;
         try {
             const res = await api.documentsDocumentIdVersionsPost(
                 workspaceId,
@@ -217,6 +218,7 @@ export default function usePlainDocument(
                 setStatus('saved');
             } else {
                 // Kept (unless newer came), tried again later.
+                failed = true;
                 pending.current ??= content;
                 setStatus('offline');
                 window.setTimeout(() => saveAgain.current(), RETRY_MS);
@@ -224,7 +226,9 @@ export default function usePlainDocument(
         } finally {
             saving.current = false;
         }
-        if (pending.current) saveAgain.current();
+        // Changed meanwhile: saved too. After a failure, only later: at
+        // once, it would be sent again and again without a pause.
+        if (pending.current && !failed) saveAgain.current();
     }, [api, documentId, getLogger, userId, workspaceId]);
     useEffect(() => {
         saveAgain.current = () => void save();
