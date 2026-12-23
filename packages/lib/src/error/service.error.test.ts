@@ -1,6 +1,7 @@
 import {
     getServiceError,
     getServiceErrorCode,
+    getServiceErrorDetail,
     getMfaAttemptsLeft,
     getServiceErrorMessage,
     isAuthError,
@@ -167,6 +168,47 @@ describe.concurrent('@busypeople/lib/error/service.error', () => {
             'returns "Unknown error" for non-service errors',
             ({ expect }) => {
                 expect(getServiceErrorMessage('string')).toBe('Unknown error');
+            },
+        );
+    });
+
+    describe.concurrent('getServiceErrorDetail()', () => {
+        const rateLimit = (details?: string[]) =>
+            axiosError({
+                details,
+                message: 'Too many requests',
+                type: ResterrorsErrorTypeEnum.RateLimit,
+            });
+
+        it.concurrent(
+            'returns the first detail, as a sentence',
+            ({ expect }) => {
+                expect(
+                    getServiceErrorDetail(
+                        rateLimit([
+                            'an invitation can be sent once an hour: next one from December 23, 2026 at 4:12 PM',
+                            'another detail',
+                        ]),
+                    ),
+                ).toBe(
+                    'An invitation can be sent once an hour: next one from December 23, 2026 at 4:12 PM',
+                );
+            },
+        );
+
+        it.concurrent('leaves out the empty details', ({ expect }) => {
+            expect(getServiceErrorDetail(rateLimit(['', ' ', 'next']))).toBe(
+                'Next',
+            );
+        });
+
+        it.concurrent(
+            'returns null without a detail, never the message',
+            ({ expect }) => {
+                expect(getServiceErrorDetail(rateLimit())).toBeNull();
+                expect(getServiceErrorDetail(rateLimit([]))).toBeNull();
+                expect(getServiceErrorDetail(rateLimit(['']))).toBeNull();
+                expect(getServiceErrorDetail('string')).toBeNull();
             },
         );
     });

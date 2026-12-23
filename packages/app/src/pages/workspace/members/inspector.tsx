@@ -17,8 +17,8 @@ import { useMemberPicture } from '@busypeople/app/pages/workspace/members/use-me
 import { useNameRefusal } from '@busypeople/app/pages/workspace/members/use-name-refusal';
 import { describeError } from '@busypeople/lib/error/describe';
 import {
-    getServiceError,
     getServiceErrorCode,
+    getServiceErrorDetail,
 } from '@busypeople/lib/error/service.error';
 import { setServiceErrors } from '@busypeople/lib/form/set-service-errors';
 import { fullName, memberPosition } from '@busypeople/lib/members/names';
@@ -160,7 +160,7 @@ export function MemberInspector({
                 kind: 'error',
                 message:
                     code === ResterrorsErrorTypeEnum.RateLimit
-                        ? (getServiceError(err)?.message ??
+                        ? (getServiceErrorDetail(err) ??
                           __('An invitation can be resent once an hour.'))
                         : __('The invitation could not be sent.'),
             });

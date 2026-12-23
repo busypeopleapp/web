@@ -1,3 +1,4 @@
+import { capitalize } from '@busypeople/lib/strings/utils';
 import {
     ResterrorsError,
     ResterrorsErrorTypeEnum,
@@ -84,6 +85,19 @@ export function getServiceErrorMessage(error: unknown): string {
         return decodeURI(serviceError.message) || 'Unknown service error';
     }
     return 'Unknown error';
+}
+
+/**
+ * Returns the first of the details of an Axios service error, as a sentence
+ * (they are written in lowercase, to follow a message), or `null` when it has
+ * none. The server translates them: "An invitation can be sent once an hour:
+ * next one from…".
+ *
+ * @param error - The value to check.
+ */
+export function getServiceErrorDetail(error: unknown): null | string {
+    const detail = getServiceError(error)?.details?.find((d) => d.trim());
+    return detail ? capitalize(detail.trim()) : null;
 }
 
 /**
