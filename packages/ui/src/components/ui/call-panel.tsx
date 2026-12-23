@@ -202,7 +202,9 @@ function PersonTile({
             {tile}
             <Button
                 aria-label={__('Full screen')}
-                className={cn('absolute', 'bottom-1', 'right-1')}
+                // Away from one's own camera, at the bottom right of the
+                // stage; over it if the window is too short for both.
+                className={cn('absolute', 'right-1', 'top-1', 'z-10')}
                 size="icon-sm"
                 title={__('Full screen')}
                 type="button"

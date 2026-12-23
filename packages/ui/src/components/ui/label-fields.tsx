@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { labelText } from '@busypeople/lib/labels/display';
 import { sameLabelName } from '@busypeople/lib/labels/names';
 import type {
     IItemLabel,
@@ -76,7 +77,7 @@ function LabelFields({
                 const labelId = `label-field-${category.id}`;
                 let field: React.ReactNode;
                 if (!canEdit) {
-                    field = <LabelChips labels={own} />;
+                    field = <LabelChips fit labels={own} />;
                 } else if (category.multiple) {
                     field = (
                         <LabelValuePicker
@@ -112,7 +113,8 @@ function LabelFields({
                         >
                             <SelectTrigger
                                 aria-labelledby={labelId}
-                                className={cn('h-8', 'min-w-40')}
+                                className={cn('h-8', 'min-w-0')}
+                                title={own[0] && labelText(own[0])}
                             >
                                 <SelectValue />
                             </SelectTrigger>
@@ -127,6 +129,7 @@ function LabelFields({
                                 {category.values.map((v) => (
                                     <SelectItem key={v.id} value={v.id}>
                                         <LabelChip
+                                            fit
                                             label={{ category, value: v }}
                                         />
                                     </SelectItem>

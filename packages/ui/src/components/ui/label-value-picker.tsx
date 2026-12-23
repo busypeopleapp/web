@@ -215,7 +215,8 @@ function LabelValuePicker({
                         !inline && 'min-h-8',
                         !inline && 'font-normal',
                         !inline && 'justify-between',
-                        !inline && 'min-w-40',
+                        // As wide as a select, in a column that wide.
+                        !inline && 'min-w-[min(10rem,100%)]',
                     )}
                     disabled={disabled}
                     size="sm"
@@ -236,6 +237,7 @@ function LabelValuePicker({
                             {chosen.map((v) => (
                                 <LabelChip
                                     compact
+                                    fit
                                     key={v.id}
                                     label={{ category, value: v }}
                                 />
@@ -282,6 +284,7 @@ function LabelValuePicker({
                     >
                         {chosen.map((v) => (
                             <LabelChip
+                                fit
                                 key={v.id}
                                 label={{ category, value: v }}
                                 trailing={
@@ -376,7 +379,7 @@ function LabelValuePicker({
                                     !isSelected(v) && 'invisible',
                                 )}
                             />
-                            <LabelChip label={{ category, value: v }} />
+                            <LabelChip fit label={{ category, value: v }} />
                         </li>
                     ))}
                 </ul>

@@ -370,7 +370,7 @@ export function TaskProperties({
                         </div>
                     </>
                 ) : task.labels?.length ? (
-                    <LabelChips labels={task.labels} />
+                    <LabelChips fit labels={task.labels} />
                 ) : (
                     <span className={cn('text-muted-foreground')}>
                         {__('No labels')}

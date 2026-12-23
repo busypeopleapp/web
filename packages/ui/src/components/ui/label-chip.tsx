@@ -27,6 +27,11 @@ interface ILabelChipProps {
      * short name where it has one, the full label in a tooltip.
      */
     compact?: boolean;
+    /**
+     * Never wider than its container: too long, it's cut with an ellipsis,
+     * the full label in a tooltip.
+     */
+    fit?: boolean;
     label: ILabelShown;
     /** Clicked (to filter on it): a button. */
     onClick?: () => void;
@@ -43,6 +48,7 @@ interface ILabelChipProps {
 function LabelChip({
     className,
     compact = false,
+    fit = false,
     label,
     onClick,
     trailing,
@@ -62,10 +68,11 @@ function LabelChip({
                 'leading-5',
                 'px-2',
                 'rounded-full',
-                'shrink-0',
                 'text-xs',
                 'whitespace-nowrap',
 
+                fit ? 'max-w-full' : 'shrink-0',
+                fit && 'min-w-0',
                 onClick && 'cursor-pointer',
                 onClick && 'focus-visible:outline-2',
                 onClick && 'focus-visible:outline-offset-2',
@@ -82,16 +89,22 @@ function LabelChip({
                         ? '0 1px 1px rgb(0 0 0 / 0.25)'
                         : undefined,
             }}
+            title={fit && !shortened ? full : undefined}
             type={onClick ? 'button' : undefined}
             onClick={onClick}
         >
-            <span aria-hidden className={cn('font-semibold')}>
+            <span
+                aria-hidden
+                className={cn('font-semibold', fit && 'truncate')}
+            >
                 {labelSideText(label.category, compact)}
             </span>
             <span aria-hidden className={cn('opacity-75')}>
                 ::
             </span>
-            <span aria-hidden>{labelSideText(label.value, compact)}</span>
+            <span aria-hidden className={cn(fit && 'truncate')}>
+                {labelSideText(label.value, compact)}
+            </span>
             {trailing}
         </Root>
     );
@@ -113,6 +126,8 @@ interface ILabelChipsProps<T extends ILabelShown> {
     className?: string;
     /** Tight place: short names (see `LabelChip`). */
     compact?: boolean;
+    /** Each cut to the room there is (see `LabelChip`). */
+    fit?: boolean;
     /** The labels, in the API's order (category priority, value position). */
     labels: T[];
     /**
@@ -131,6 +146,7 @@ interface ILabelChipsProps<T extends ILabelShown> {
 function LabelChips<T extends ILabelShown>({
     className,
     compact = false,
+    fit = false,
     labels,
     max,
     onLabelClick,
@@ -142,6 +158,7 @@ function LabelChips<T extends ILabelShown>({
     const chip = (label: T) => (
         <LabelChip
             compact={compact}
+            fit={fit}
             key={labelText(label)}
             label={label}
             onClick={onLabelClick ? () => onLabelClick(label) : undefined}
@@ -163,7 +180,11 @@ function LabelChips<T extends ILabelShown>({
             role="list"
         >
             {shown.map((label) => (
-                <span key={labelText(label)} role="listitem">
+                <span
+                    className={cn(fit && 'flex', fit && 'max-w-full')}
+                    key={labelText(label)}
+                    role="listitem"
+                >
                     {chip(label)}
                 </span>
             ))}
