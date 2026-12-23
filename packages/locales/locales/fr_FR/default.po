@@ -2190,17 +2190,21 @@ msgstr ""
 #. %s is the default storage name
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:538
 msgid ""
-"Defaults to the instance default (\"%s\"). Pick another storage or \"None\" "
-"to override."
+"Defaults to the instance default (\"%s\"). With \"None\", the workspace "
+"takes no files until a storage is assigned to it."
 msgstr ""
-"La valeur par défaut est celle de l'instance (« %s »). Choisissez un autre "
-"emplacement de stockage ou « Aucun » pour la remplacer."
+"Par défaut, celui de l’instance (« %s »). Avec « Aucun », l’espace de "
+"travail n’accepte aucun fichier tant qu’un stockage ne lui est pas attribué."
 
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:542
-msgid "No instance default is configured. Pick a storage or leave as \"None\"."
+msgid ""
+"No instance default is configured. Left as \"None\", the workspace takes no "
+"files until it has a storage: the first default one set later, or one you "
+"assign."
 msgstr ""
-"Aucune valeur par défaut n'est configurée pour l'instance. Sélectionnez un "
-"emplacement de stockage ou laissez la valeur « Aucun »."
+"Aucun stockage par défaut n’est configuré pour l’instance. Avec « Aucun », "
+"l’espace de travail n’accepte aucun fichier tant qu’il n’a pas de stockage : "
+"le premier défini par défaut plus tard, ou celui que vous lui attribuez."
 
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:564
 msgid ""
@@ -23062,6 +23066,19 @@ msgstr "En dehors des heures de travail : les appels sont indisponibles."
 #: packages/ui/src/lib/rich-text-files.ts:104
 msgid "The file exceeds the maximum upload size of %s."
 msgstr "Le fichier dépasse la taille maximale d’envoi de %s."
+
+#~ msgid ""
+#~ "Defaults to the instance default (\"%s\"). Pick another storage or "
+#~ "\"None\" to override."
+#~ msgstr ""
+#~ "La valeur par défaut est celle de l'instance (« %s »). Choisissez un "
+#~ "autre emplacement de stockage ou « Aucun » pour la remplacer."
+
+#~ msgid ""
+#~ "No instance default is configured. Pick a storage or leave as \"None\"."
+#~ msgstr ""
+#~ "Aucune valeur par défaut n'est configurée pour l'instance. Sélectionnez "
+#~ "un emplacement de stockage ou laissez la valeur « Aucun »."
 
 #~ msgid "Add the new user to workspaces, with the name they’ll have there."
 #~ msgstr ""

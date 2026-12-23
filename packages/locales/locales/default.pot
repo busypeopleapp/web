@@ -1904,11 +1904,11 @@ msgstr ""
 
 #. %s is the default storage name
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:538
-msgid "Defaults to the instance default (\"%s\"). Pick another storage or \"None\" to override."
+msgid "Defaults to the instance default (\"%s\"). With \"None\", the workspace takes no files until a storage is assigned to it."
 msgstr ""
 
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:542
-msgid "No instance default is configured. Pick a storage or leave as \"None\"."
+msgid "No instance default is configured. Left as \"None\", the workspace takes no files until it has a storage: the first default one set later, or one you assign."
 msgstr ""
 
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:564

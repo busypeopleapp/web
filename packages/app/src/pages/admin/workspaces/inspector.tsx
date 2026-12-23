@@ -354,7 +354,7 @@ function WorkspaceEditor({
                     field: 'slug',
                     message: __('This slug is already in use.'),
                 },
-                fields: { remove_plan: 'plan' },
+                fields: { no_storage: 'storage', remove_plan: 'plan' },
             });
             if (form.getFieldState('slug').invalid) setSlugEditing(true);
             if (!handled) {
@@ -536,11 +536,11 @@ function WorkspaceEditor({
                                             : defaultStorage
                                               ? // @gettext: %s is the default storage name
                                                 __(
-                                                    'Defaults to the instance default ("%s"). Pick another storage or "None" to override.',
+                                                    'Defaults to the instance default ("%s"). With "None", the workspace takes no files until a storage is assigned to it.',
                                                     defaultStorage.name,
                                                 )
                                               : __(
-                                                    'No instance default is configured. Pick a storage or leave as "None".',
+                                                    'No instance default is configured. Left as "None", the workspace takes no files until it has a storage: the first default one set later, or one you assign.',
                                                 )
                                     }
                                     form={form}
