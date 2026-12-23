@@ -11,6 +11,7 @@ export const KNOWN_NOTIFICATION_KINDS = [
     'document.reminder',
     'chat.reminder',
     'reminder',
+    'task.assigned',
     'task.comment',
     'calendar.invitation',
     'calendar.answer',
@@ -63,4 +64,15 @@ export function notificationTarget(
 ): null | string {
     const value = data?.[key];
     return typeof value === 'string' && value !== '' ? value : null;
+}
+
+/** The ids a notification's data lists under `key`; none without a list. */
+export function notificationTargets(
+    data: Record<string, unknown> | undefined,
+    key: string,
+): string[] {
+    const value = data?.[key];
+    return Array.isArray(value)
+        ? value.filter((id): id is string => typeof id === 'string' && !!id)
+        : [];
 }

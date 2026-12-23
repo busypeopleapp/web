@@ -38,9 +38,16 @@ const DOCUMENTS: Record<string, object> = {
     task: { name: '', profile: 'task_description' },
 };
 
-/** The tasks commented on. */
+/** The projects of tasks assigned. */
+const PROJECTS: Record<string, object> = {
+    hidden: { restricted: true },
+    p1: { name: 'Website', slug: 'website' },
+};
+
+/** The tasks commented on, or assigned. */
 const TASKS: Record<string, object> = {
     gone: { deleted: true },
+    hidden: { restricted: true },
     t42: { name: 'Ship it', number: 42 },
 };
 
@@ -77,9 +84,13 @@ const withReferences = (Story: ComponentType) => (
                     ? DOCUMENTS[id]
                     : kind === 'task'
                       ? TASKS[id]
-                      : kind === 'member'
-                        ? { first_name: 'Ada' }
-                        : undefined) as typeof referencesDefault.get,
+                      : kind === 'project'
+                        ? PROJECTS[id]
+                        : kind === 'member'
+                          ? id === 'erased'
+                              ? { deleted: true }
+                              : { first_name: 'Ada' }
+                          : undefined) as typeof referencesDefault.get,
             // As the app does: descriptions open through their owner.
             href: ((
                 kind: string,
@@ -88,17 +99,20 @@ const withReferences = (Story: ComponentType) => (
                     chat?: { id: string };
                     number?: number;
                     profile?: string;
+                    slug?: string;
                 },
             ) =>
-                kind === 'task'
-                    ? `/t/${value.number}`
-                    : kind === 'message' && value.chat
-                      ? `/chats/${value.chat.id}${id ? `?message=${id}` : ''}`
-                      : kind !== 'document' || value.profile === 'comment'
-                        ? null
-                        : value.profile === 'page'
-                          ? `/docs/${id}`
-                          : `/docs/${id}/open`) as typeof referencesDefault.href,
+                kind === 'project'
+                    ? `/projects/${value.slug}`
+                    : kind === 'task'
+                      ? `/t/${value.number}`
+                      : kind === 'message' && value.chat
+                        ? `/chats/${value.chat.id}${id ? `?message=${id}` : ''}`
+                        : kind !== 'document' || value.profile === 'comment'
+                          ? null
+                          : value.profile === 'page'
+                            ? `/docs/${id}`
+                            : `/docs/${id}/open`) as typeof referencesDefault.href,
             linkComponent: Link,
         }}
     >
@@ -295,6 +309,98 @@ export const DocumentComment: Story = {
         await expect(
             canvas.getByRole('link', { name: /Ada commented in Specs/ }),
         ).toHaveAttribute('href', '/docs/page?thread=t1');
+    },
+};
+
+/** Tasks of a project assigned to the member, by `actor`. */
+const assigned = (
+    tasks: string[],
+    project = 'p1',
+    actor = 'u1',
+): Notification => ({
+    ...mention('page'),
+    actor,
+    data: { project, tasks },
+    id: 'n-task-assigned',
+    kind: 'task.assigned',
+});
+
+/** A task assigned to the member: opens it. */
+export const TaskAssigned: Story = {
+    args: {
+        notification: assigned(['t42']),
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /Ada assigned you #42 Ship it/ }),
+        ).toHaveAttribute('href', '/t/42');
+    },
+};
+
+/** Several tasks assigned at once: their project, which it opens. */
+export const TasksAssigned: Story = {
+    args: {
+        notification: assigned(['t42', 't43', 'gone']),
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada assigned you 3 tasks in Website/,
+            }),
+        ).toHaveAttribute('href', '/projects/website');
+    },
+};
+
+/** Several tasks of a project the member no longer sees: no link. */
+export const TasksAssignedHiddenProject: Story = {
+    args: {
+        notification: assigned(['t42', 't43'], 'hidden'),
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByText('Ada assigned you 2 tasks'),
+        ).toBeVisible();
+        await expect(canvas.queryByRole('link')).toBeNull();
+    },
+};
+
+/** The task assigned is gone: no link. */
+export const TaskAssignedDeleted: Story = {
+    args: {
+        notification: assigned(['gone']),
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByText('Ada assigned you a deleted task'),
+        ).toBeVisible();
+        await expect(canvas.queryByRole('link')).toBeNull();
+    },
+};
+
+/** The member can no longer see the task assigned: no link. */
+export const TaskAssignedNotVisible: Story = {
+    args: {
+        notification: assigned(['hidden']),
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByText("Ada assigned you a task you can't see"),
+        ).toBeVisible();
+        await expect(canvas.queryByRole('link')).toBeNull();
+    },
+};
+
+/** Assigned by someone whose data was erased since. */
+export const TaskAssignedFormerMember: Story = {
+    args: {
+        notification: assigned(['t42'], 'p1', 'erased'),
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Former member assigned you #42 Ship it/,
+            }),
+        ).toHaveAttribute('href', '/t/42');
     },
 };
 

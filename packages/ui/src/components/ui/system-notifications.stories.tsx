@@ -255,11 +255,17 @@ function Harness({
                 ? { name: 'Specs' }
                 : kind === 'member'
                   ? { first_name: 'Ada' }
-                  : undefined) as typeof referencesDefault.get,
+                  : kind === 'task'
+                    ? { name: 'Ship it', number: 42 }
+                    : kind === 'project'
+                      ? { name: 'Website', slug: 'website' }
+                      : undefined) as typeof referencesDefault.get,
         href: ((kind: string, id: string) =>
             kind === 'document'
                 ? `/docs/${id}`
-                : null) as typeof referencesDefault.href,
+                : kind === 'task' || kind === 'project'
+                  ? `/${kind}/${id}`
+                  : null) as typeof referencesDefault.href,
         linkComponent: LinkStub,
     };
     const content = (
@@ -452,6 +458,33 @@ export const NotifiesWhenUnfocused: Story = {
             }),
         );
         await expect(notify).toHaveBeenCalledTimes(1);
+    },
+};
+
+/** Tasks assigned: one names it and opens it, several name their project. */
+export const TasksAssignedNotify: Story = {
+    play: async () => {
+        await waitFor(() => expect(notificationsGet).toHaveBeenCalledTimes(1));
+        await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        const assigned = (id: string, tasks: string[]): Notification => ({
+            ...mention(id, 'u1'),
+            data: { project: 'p1', tasks },
+            kind: 'task.assigned',
+        });
+        unreadList = [assigned('one', ['t1']), assigned('bulk', ['t1', 't2'])];
+        notified();
+        await waitFor(() => expect(notify).toHaveBeenCalledTimes(2));
+        await expect(notify).toHaveBeenCalledWith({
+            body: 'Ada assigned you #42 Ship it',
+            path: '/task/t1',
+            title: 'Acme',
+        });
+        await expect(notify).toHaveBeenCalledWith({
+            body: 'Ada assigned you 2 tasks in Website',
+            path: '/project/p1',
+            title: 'Acme',
+        });
     },
 };
 
