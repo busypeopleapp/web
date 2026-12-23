@@ -216,9 +216,33 @@ const open = (_chat: string, message: ISealedMessage): OpenResult => {
 
 const LinkStub = ({ children }: { children: React.ReactNode }) => children;
 
+// One of each for all, as in the app: another one reads everything again.
+const api = {
+    ...apiDefault,
+    chats: {
+        chatsIdMessagesMessageIdThreadGet: threadGet,
+        chatsIdMessagesPost: messagesPost,
+        chatsIdReadPost: readPost,
+        chatsIdThreadsMessageIdReadPost: threadReadPost,
+    } as unknown as ChatsApi,
+    notifications: { notificationsGet } as unknown as NotificationsApi,
+    ready: true,
+    workspaces: {
+        workspacesMembersBatchGet: membersBatchGet,
+    } as unknown as WorkspacesApi,
+};
+
+const realtime: typeof realtimeDefault = {
+    ...realtimeDefault,
+    subscribe: (listener) => {
+        listeners.add(listener);
+        return () => listeners.delete(listener);
+    },
+};
+
 /**
  * The providers it reads, with buttons changing the unread count, signing
- * out, and taking it away. `chats`: with the chats above.
+ * out, taking it away, and putting the window in the background. `chats`: with the chats above.
  */
 function Harness({
     chats = false,
@@ -233,20 +257,7 @@ function Harness({
     const [unread, setUnread] = useState(2);
     const [signedIn, setSignedIn] = useState(true);
     const [mounted, setMounted] = useState(true);
-    const api = {
-        ...apiDefault,
-        chats: {
-            chatsIdMessagesMessageIdThreadGet: threadGet,
-            chatsIdMessagesPost: messagesPost,
-            chatsIdReadPost: readPost,
-            chatsIdThreadsMessageIdReadPost: threadReadPost,
-        } as unknown as ChatsApi,
-        notifications: { notificationsGet } as unknown as NotificationsApi,
-        ready: true,
-        workspaces: {
-            workspacesMembersBatchGet: membersBatchGet,
-        } as unknown as WorkspacesApi,
-    };
+    const [away, setAway] = useState(false);
     const references = {
         ...referencesDefault,
         active: true,
@@ -282,10 +293,13 @@ function Harness({
             <button type="button" onClick={() => setMounted(false)}>
                 Leave
             </button>
+            <button type="button" onClick={() => setAway(true)}>
+                Background
+            </button>
             {mounted && (
                 <SystemNotifications
                     chatName={(chat) => `#${chat.name}`}
-                    hasFocus={() => focused}
+                    hasFocus={() => focused && !away}
                     notify={notify}
                     setBadge={setBadge}
                 />
@@ -311,15 +325,7 @@ function Harness({
                         workspace: { id: WORKSPACE, name: 'Acme' } as Workspace,
                     }}
                 >
-                    <RealtimeContext.Provider
-                        value={{
-                            ...realtimeDefault,
-                            subscribe: (listener) => {
-                                listeners.add(listener);
-                                return () => listeners.delete(listener);
-                            },
-                        }}
-                    >
+                    <RealtimeContext.Provider value={realtime}>
                         <ChatsContext.Provider
                             value={{
                                 ...chatsDefault,
@@ -390,6 +396,9 @@ const SUBSCRIBED = 2;
 /** Messages of a chat are gathered a few seconds before they show. */
 const BURST = { timeout: 6000 };
 
+/** Past the gathering of a burst of frames, and the read after it. */
+const afterFrames = () => new Promise((resolve) => setTimeout(resolve, 600));
+
 /** Long enough for a burst to have shown, had there been one. */
 const afterBurst = () => new Promise((resolve) => setTimeout(resolve, 3600));
 
@@ -448,7 +457,7 @@ export const NotifiesWhenUnfocused: Story = {
         await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
         // Read before the list changed: wait for it to be kept.
         await new Promise((resolve) => setTimeout(resolve, 50));
-        unreadList = [mention('new', 'u1'), mention('old', 'u1')];
+        unreadList = [mention('new', 'u1'), ...unreadList];
         notified();
         await waitFor(() =>
             expect(notify).toHaveBeenCalledWith({
@@ -495,10 +504,92 @@ export const NotWhenFocused: Story = {
         await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
         unreadList = [mention('new', 'u1')];
         notified();
-        await new Promise((resolve) => setTimeout(resolve, 200));
+        await afterFrames();
         await expect(notify).not.toHaveBeenCalled();
-        // Only the read at the start: none for the frame.
-        await expect(notificationsGet).toHaveBeenCalledTimes(1);
+    },
+};
+
+/** At a time of the day, for the order they came in. */
+const at = (time: string, n: Notification): Notification => ({
+    ...n,
+    created_at: `2026-12-23T${time}Z`,
+});
+
+/** The ones there before are read, and kept. */
+const started = async () => {
+    await waitFor(() => expect(notificationsGet).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(listeners.size).toBe(SUBSCRIBED));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+};
+
+/** Said by the bell while the page had the focus: never shown later. */
+export const NotLaterWhenSeenFocused: Story = {
+    args: { focused: true },
+    play: async ({ canvas }) => {
+        await started();
+        const a = at('10:00:00', mention('a', 'u1'));
+        unreadList = [a];
+        notified();
+        await afterFrames();
+        await expect(notify).not.toHaveBeenCalled();
+
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Background' }),
+        );
+        // Its frame again, as the server replays them after a cut.
+        notified();
+        await afterFrames();
+        await expect(notify).not.toHaveBeenCalled();
+
+        const b = {
+            ...at('10:05:00', mention('b', 'u1')),
+            data: { block: 'b2', document: 'd2' },
+        };
+        unreadList = [b, a];
+        notified();
+        await waitFor(() => expect(notify).toHaveBeenCalled());
+        await afterFrames();
+        await expect(notify).toHaveBeenCalledTimes(1);
+        await expect(notify).toHaveBeenCalledWith(
+            expect.objectContaining({ path: '/docs/d2#block-b2' }),
+        );
+    },
+};
+
+/**
+ * Only the newest are read: older ones come up in the list once those are
+ * read in the bell, and aren't new.
+ */
+export const NotOlderOnesComingUp: Story = {
+    beforeEach: () => {
+        unreadList = [at('10:00:00', mention('known', 'u1'))];
+    },
+    play: async () => {
+        await started();
+        unreadList = [at('08:00:00', mention('older', 'u1'))];
+        notified();
+        await afterFrames();
+        await expect(notificationsGet).toHaveBeenCalledTimes(2);
+        await expect(notify).not.toHaveBeenCalled();
+    },
+};
+
+/**
+ * One the server refreshes (a followed page changed again: the same one,
+ * unread, with a new date) is new again.
+ */
+export const RefreshedNotifiesAgain: Story = {
+    beforeEach: () => {
+        unreadList = [at('10:00:00', mention('page', 'u1'))];
+    },
+    play: async () => {
+        await started();
+        unreadList = [at('11:00:00', mention('page', 'u1'))];
+        notified();
+        await waitFor(() => expect(notify).toHaveBeenCalledTimes(1));
+        notified();
+        await afterFrames();
+        await expect(notify).toHaveBeenCalledTimes(1);
     },
 };
 
