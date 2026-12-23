@@ -84,6 +84,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- show the sign-in page in a browser without WebGL (#56) ([13b5ef2](https://github.com/busypeopleapp/web/commit/13b5ef230b8497e47395f5ebb695a6ba1da73d69))
 - fix the call's full screen button, long labels and the repeat field (#55) ([df2210c](https://github.com/busypeopleapp/web/commit/df2210cd70de8d80304a84c9378b338fe71b3e39))
 - ask before leaving a page with changes not sent (#54) ([9629d3c](https://github.com/busypeopleapp/web/commit/9629d3cddee09b1daa287be0476bb0a6965aadb8))
 - don't show later a notification received with the focus (#53) ([eeffa51](https://github.com/busypeopleapp/web/commit/eeffa519403256018c5e2c8fe9dd0bb93cf43325))
