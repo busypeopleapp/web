@@ -30,6 +30,7 @@ import {
     eventLink,
     guestCounts,
 } from '@busypeople/lib/calendars/event-info';
+import { allDayDates, wholeDay } from '@busypeople/lib/calendars/layout';
 import {
     NEW_EVENT_KEYS,
     readNewEvent,
@@ -364,22 +365,25 @@ export function CalendarBoard({
                           ? projectPath(project.slug, `milestones/${item.id}`)
                           : projectPath(project.slug, 'kanban');
                 // A due date: that whole day. A sprint: its days.
-                const day = DateTime.fromISO(item.start).startOf('day');
                 const dueDate = item.kind !== 'sprint';
-                const lastDay = DateTime.fromISO(item.end)
-                    .minus({ days: 1 })
-                    .setLocale(lang);
-                const sprintDays = `${DateTime.fromISO(item.start)
-                    .setLocale(lang)
-                    .toFormat('d LLL')} – ${lastDay.toFormat('d LLL')}`;
+                const times = dueDate
+                    ? wholeDay(item.start)
+                    : { end: item.end, start: item.start };
+                const { first, last } = allDayDates({
+                    all_day: true,
+                    ...times,
+                });
+                const sprintDays = [first, last]
+                    .map((d) =>
+                        DateTime.fromISO(d).setLocale(lang).toFormat('d LLL'),
+                    )
+                    .join(' – ');
                 return {
                     all_day: dueDate || item.all_day,
                     // Sprints apart from due dates, in either theme.
                     color: item.kind === 'sprint' ? SPRINT_COLOR : undefined,
                     done: item.done,
-                    end: dueDate
-                        ? (day.plus({ days: 1 }).toISO() ?? item.end)
-                        : item.end,
+                    end: times.end,
                     key: `${project.id}|${item.kind}|${item.id ?? item.number ?? item.start}`,
                     kind: 'project',
                     // A task or a sprint: its popup; a milestone: its page.
@@ -398,7 +402,7 @@ export function CalendarBoard({
                             navigate(href);
                         }
                     },
-                    start: dueDate ? (day.toISO() ?? item.start) : item.start,
+                    start: times.start,
                     title:
                         item.kind === 'task' && item.number
                             ? `#${item.number} ${item.title}`
