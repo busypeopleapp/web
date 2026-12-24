@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - invite the users created by an instance admin (#61) ([d880380](https://github.com/busypeopleapp/web/commit/d8803808a7ef6d027090c02621fca9483184e037))
 
 #### app
+- show the exact date when hovering a relative one (#69) ([92e0c74](https://github.com/busypeopleapp/web/commit/92e0c7464cc7a8069e3eccb9436118d945206829))
 - show when an invitation can be sent again on the user's clock (#66) ([4acbda4](https://github.com/busypeopleapp/web/commit/4acbda470b0df680be94a1d2aa42d7a0e457dec4))
 - create workspaces without a storage (#63) ([e14ef0c](https://github.com/busypeopleapp/web/commit/e14ef0ca16c9ef8f5e6206b2de2acbd89ef42973))
 - let statuses complete their tasks (#62) ([080ce67](https://github.com/busypeopleapp/web/commit/080ce67af51d520735576cd0f693df477ab71196))
@@ -49,6 +50,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - catch up on the live changes missed after a cut (#38) ([2974217](https://github.com/busypeopleapp/web/commit/29742171cbf487469a4723763789c29549a3efcd))
 
 #### translations
+- show the exact date when hovering a relative one (#69) ([92e0c74](https://github.com/busypeopleapp/web/commit/92e0c7464cc7a8069e3eccb9436118d945206829))
 - show when an invitation can be sent again on the user's clock (#66) ([4acbda4](https://github.com/busypeopleapp/web/commit/4acbda470b0df680be94a1d2aa42d7a0e457dec4))
 - create workspaces without a storage (#63) ([e14ef0c](https://github.com/busypeopleapp/web/commit/e14ef0ca16c9ef8f5e6206b2de2acbd89ef42973))
 - let statuses complete their tasks (#62) ([080ce67](https://github.com/busypeopleapp/web/commit/080ce67af51d520735576cd0f693df477ab71196))
@@ -58,6 +60,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - show the notification of tasks assigned to me (#40) ([83bad61](https://github.com/busypeopleapp/web/commit/83bad619b5a5f35e3a9982fa85f2d946cb10098b))
 
 #### ui
+- show the exact date when hovering a relative one (#69) ([92e0c74](https://github.com/busypeopleapp/web/commit/92e0c7464cc7a8069e3eccb9436118d945206829))
 - invite the users created by an instance admin (#61) ([d880380](https://github.com/busypeopleapp/web/commit/d8803808a7ef6d027090c02621fca9483184e037))
 - show the activity of a connected app by page (#60) ([03d804b](https://github.com/busypeopleapp/web/commit/03d804b112a73d795aaeac84527add0d6d4b9414))
 - let admins set the working hours and exempt members (#51) ([6848e9b](https://github.com/busypeopleapp/web/commit/6848e9b25f20ee637573f6e519648c42cccbfc5b))
