@@ -1781,178 +1781,198 @@ msgid ""
 msgstr ""
 
 #: packages/app/src/pages/admin/workspaces/delete-dialog.tsx:175
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:567
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:576
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:581
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:590
 msgid "Delete workspace"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/form.tsx:71
+#: packages/app/src/pages/admin/workspaces/form.tsx:75
 msgid "Display name of the workspace."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/form.tsx:80
+#: packages/app/src/pages/admin/workspaces/form.tsx:84
 msgid "A short description of the workspace."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/form.tsx:91
+#: packages/app/src/pages/admin/workspaces/form.tsx:94
+msgid ""
+"The language of the accounts created when inviting people to this workspace. "
+"Existing accounts keep theirs."
+msgstr ""
+
+#: packages/app/src/pages/admin/workspaces/form.tsx:97
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:205
+msgid "Default language"
+msgstr ""
+
+#: packages/app/src/pages/admin/workspaces/form.tsx:103
+msgctxt "workspace-language"
+msgid "Instance default"
+msgstr ""
+
+#: packages/app/src/pages/admin/workspaces/form.tsx:116
+msgid "Select a language..."
+msgstr ""
+
+#: packages/app/src/pages/admin/workspaces/form.tsx:122
 msgid "The offer this workspace is on, and its usage limits."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/form.tsx:94
-#: packages/app/src/pages/admin/workspaces/form.tsx:103
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:200
+#: packages/app/src/pages/admin/workspaces/form.tsx:125
+#: packages/app/src/pages/admin/workspaces/form.tsx:134
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:213
 #: packages/app/src/pages/admin/plans/inspector.tsx:173
 msgid "Plan"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/form.tsx:100
+#: packages/app/src/pages/admin/workspaces/form.tsx:131
 msgid "With no plan, the workspace has every feature and no limits."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/form.tsx:106
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:204
+#: packages/app/src/pages/admin/workspaces/form.tsx:137
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:217
 msgid "No plan"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/form.tsx:148
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:487
+#: packages/app/src/pages/admin/workspaces/form.tsx:179
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:501
 msgid "Storage backend"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/form.tsx:163
+#: packages/app/src/pages/admin/workspaces/form.tsx:194
 msgid "Select a storage..."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:77
+#: packages/app/src/pages/admin/workspaces/index.tsx:95
 msgid "This workspace is not in use. Find it in the list."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:192
+#: packages/app/src/pages/admin/workspaces/index.tsx:210
 msgid "Manage workspaces on this instance."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:193
-#: packages/app/src/pages/admin/workspaces/index.tsx:366
+#: packages/app/src/pages/admin/workspaces/index.tsx:211
+#: packages/app/src/pages/admin/workspaces/index.tsx:384
 #: packages/app/src/pages/admin/users/inspector.tsx:296
 #: packages/app/src/pages/admin/users/inspector.tsx:1286
 msgid "Workspaces"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:253
-#: packages/app/src/pages/admin/workspaces/index.tsx:273
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:447
+#: packages/app/src/pages/admin/workspaces/index.tsx:271
+#: packages/app/src/pages/admin/workspaces/index.tsx:291
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:460
 msgid "New workspace"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:270
+#: packages/app/src/pages/admin/workspaces/index.tsx:288
 msgid "Pick a workspace to change it, or create one."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:313
+#: packages/app/src/pages/admin/workspaces/index.tsx:331
 msgid "Search workspaces"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:322
+#: packages/app/src/pages/admin/workspaces/index.tsx:340
 msgctxt "workspaces-filter"
 msgid "Show"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:331
+#: packages/app/src/pages/admin/workspaces/index.tsx:349
 msgctxt "workspaces"
 msgid "All"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:334
+#: packages/app/src/pages/admin/workspaces/index.tsx:352
 msgctxt "workspaces"
 msgid "In use"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:337
+#: packages/app/src/pages/admin/workspaces/index.tsx:355
 msgctxt "workspaces"
 msgid "Deleted"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:348
+#: packages/app/src/pages/admin/workspaces/index.tsx:366
 #: packages/app/src/pages/admin/plans/index.tsx:385
 msgid "%s workspace"
 msgid_plural "%s workspaces"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:449
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:702
+#: packages/app/src/pages/admin/workspaces/index.tsx:467
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:716
 msgctxt "workspace"
 msgid "Deleted"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:477
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:217
+#: packages/app/src/pages/admin/workspaces/index.tsx:495
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:230
 #: packages/app/src/pages/admin/workspaces/state-section.tsx:83
 #: packages/app/src/pages/account/index.tsx:55
 msgctxt "workspace-state"
 msgid "Locked"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:481
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:219
+#: packages/app/src/pages/admin/workspaces/index.tsx:499
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:232
 #: packages/app/src/pages/admin/workspaces/state-section.tsx:76
 #: packages/app/src/pages/account/index.tsx:60
 msgctxt "workspace-state"
 msgid "Read-only"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:514
+#: packages/app/src/pages/admin/workspaces/index.tsx:532
 msgctxt "plan"
 msgid "Unlimited"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:525
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:211
+#: packages/app/src/pages/admin/workspaces/index.tsx:543
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:224
 msgid "No storage"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:547
+#: packages/app/src/pages/admin/workspaces/index.tsx:565
 #: packages/app/src/pages/admin/users/inspector.tsx:417
 msgid "No workspaces match."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:548
+#: packages/app/src/pages/admin/workspaces/index.tsx:566
 msgid "No workspaces found."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/index.tsx:558
+#: packages/app/src/pages/admin/workspaces/index.tsx:576
 msgid "An error occurred while loading workspaces."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:195
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:197
 msgid "No description"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:207
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:482
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:220
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:496
 #: packages/app/src/pages/admin/storages/inspector.tsx:245
 #: packages/app/src/pages/admin/plans/form.tsx:81
 msgid "Storage"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:214
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:227
 #: packages/app/src/pages/admin/workspaces/state-section.tsx:124
 #: packages/app/src/pages/admin/workspaces/state-section.tsx:127
 msgctxt "workspace-state"
 msgid "State"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:220
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:233
 #: packages/app/src/pages/admin/workspaces/state-section.tsx:69
 msgctxt "workspace-state"
 msgid "Active"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:355
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:368
 msgid "This slug is already in use."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:363
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:376
 #: packages/app/src/pages/admin/users/inspector.tsx:928
 #: packages/app/src/pages/admin/storages/code-view.tsx:214
 #: packages/app/src/pages/admin/storages/inspector.tsx:211
@@ -1960,122 +1980,122 @@ msgstr ""
 msgid "Failed to save changes."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:364
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:377
 msgid "Failed to create workspace."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:373
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:386
 msgid "URL-friendly identifier. Changing this will break existing links."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:423
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:436
 msgid "URL-friendly identifier. Leave empty to generate from name."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:428
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:441
 msgid "auto-generated"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:468
-msgid "Workspace name, slug, and description."
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:482
+msgid "Workspace name, slug, description, and default language."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:477
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:491
 msgid "The storage backend assigned to this workspace."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:480
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:494
 msgid "Choose where this workspace stores its data."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:489
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:503
 msgid ""
 "Storage is sticky once set. Moving data to a different storage requires the "
 "migration tool."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:508
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:522
 msgid "Assigning storage is permanent"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:511
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:525
 msgid "Storage is fixed at creation"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:517
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:531
 msgid ""
 "This workspace has no storage yet. Once you assign one and save, it cannot "
 "be changed from this page — moving data to a different storage requires the "
 "migration tool."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:520
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:534
 msgid ""
 "Once the workspace is created, the assigned storage cannot be changed from "
 "this page — moving data to a different storage requires the migration tool."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:533
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:547
 msgid ""
 "Pick a storage to assign to this workspace, or leave as \"None\" to keep it "
 "unassigned."
 msgstr ""
 
 #. %s is the default storage name
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:538
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:552
 msgid ""
 "Defaults to the instance default (\"%s\"). With \"None\", the workspace "
 "takes no files until a storage is assigned to it."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:542
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:556
 msgid ""
 "No instance default is configured. Left as \"None\", the workspace takes no "
 "files until it has a storage: the first default one set later, or one you "
 "assign."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:564
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:578
 msgid ""
 "Its members lose access at once. It can be restored for a while, then "
 "everything in it is deleted for good."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:594
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:608
 msgid "Assign storage permanently?"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:597
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:611
 msgid ""
 "You are about to assign a storage to this workspace. This is permanent — it "
 "cannot be changed from this page once saved, and moving data to a different "
 "storage requires the migration tool."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:657
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:671
 msgid "Workspace restored."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:674
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:688
 msgid "Failed to restore the workspace."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:718
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:732
 msgid ""
 "Its members can no longer use it. Restore it to give it back to them as it "
 "was; after its purge, everything in it is deleted for good."
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:731
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:745
 msgid "Restore workspace"
 msgstr ""
 
 #. %s is the workspace's name
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:739
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:753
 msgid "Restore %s?"
 msgstr ""
 
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:743
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:757
 msgid ""
 "Its members get it back as it was, with everything in it. They only need to "
 "reload the page."
@@ -3951,7 +3971,7 @@ msgid "Colour"
 msgstr ""
 
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:176
-#: packages/app/src/pages/admin/workspaces/form.tsx:167
+#: packages/app/src/pages/admin/workspaces/form.tsx:198
 msgid "None"
 msgstr ""
 
@@ -6811,7 +6831,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/parts.tsx:131
 #: packages/app/src/pages/workspace/docs/trash.tsx:492
 #: packages/app/src/pages/common/encryption/restore-card.tsx:36
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:753
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:767
 msgid "Restore"
 msgstr ""
 
@@ -7401,9 +7421,9 @@ msgid "%s could not be moved."
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/tree.tsx:269
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:232
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:439
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:687
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:245
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:452
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:701
 #: packages/app/src/pages/admin/users/index.tsx:273
 msgid "Workspace"
 msgstr ""
@@ -7679,7 +7699,7 @@ msgid "Search groups"
 msgstr ""
 
 #: packages/app/src/pages/workspace/groups/index.tsx:253
-#: packages/app/src/pages/admin/workspaces/index.tsx:315
+#: packages/app/src/pages/admin/workspaces/index.tsx:333
 #: packages/app/src/pages/admin/storages/index.tsx:309
 msgid "Search by name…"
 msgstr ""
@@ -10413,7 +10433,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:181
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:173
 #: packages/app/src/pages/workspace/project-groups/create.tsx:125
-#: packages/app/src/pages/admin/workspaces/form.tsx:65
+#: packages/app/src/pages/admin/workspaces/form.tsx:69
 #: packages/app/src/pages/admin/users/inspector.tsx:1012
 #: packages/app/src/pages/admin/storages/inspector.tsx:295
 msgid "Properties"
@@ -10436,9 +10456,9 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/admin.tsx:306
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:196
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:184
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:376
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:426
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:186
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:389
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:439
 msgid "Slug"
 msgstr ""
 
@@ -10483,7 +10503,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/admin.tsx:417
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:232
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:459
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:472
 #: packages/app/src/pages/admin/users/inspector.tsx:1195
 #: packages/app/src/pages/admin/storages/inspector.tsx:283
 #: packages/app/src/pages/admin/plans/inspector.tsx:221
@@ -10791,7 +10811,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:1292
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:201
 #: packages/app/src/pages/workspace/project-groups/create.tsx:176
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:460
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:473
 #: packages/app/src/pages/admin/users/inspector.tsx:431
 #: packages/app/src/pages/admin/storages/inspector.tsx:283
 #: packages/app/src/pages/admin/plans/inspector.tsx:221
@@ -10808,8 +10828,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/templates.tsx:332
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:207
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:323
-#: packages/app/src/pages/admin/workspaces/index.tsx:191
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:463
+#: packages/app/src/pages/admin/workspaces/index.tsx:209
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:476
 #: packages/app/src/pages/admin/users/index.tsx:137
 #: packages/app/src/pages/admin/users/inspector.tsx:432
 #: packages/app/src/pages/admin/storages/index.tsx:124
@@ -13967,9 +13987,9 @@ msgstr ""
 #: packages/app/src/pages/anonymous/login/login.tsx:390
 #: packages/app/src/pages/anonymous/login/recover-1.tsx:131
 #: packages/app/src/pages/admin/workspaces/delete-dialog.tsx:169
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:392
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:603
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:750
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:405
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:617
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:764
 #: packages/app/src/pages/admin/workspaces/state-section.tsx:199
 #: packages/app/src/pages/admin/users/erase-data-dialog.tsx:80
 #: packages/app/src/pages/admin/users/export-data-dialog.tsx:59
@@ -14215,7 +14235,7 @@ msgstr ""
 #: packages/ui/src/components/ui/button.tsx:128
 #: packages/ui/src/components/ui/reauth-dialog.tsx:532
 #: packages/ui/src/components/ui/reauth-dialog.tsx:605
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:610
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:624
 msgid "Confirm"
 msgstr ""
 
@@ -14905,7 +14925,7 @@ msgstr ""
 
 #. %s is the storage name
 #: packages/ui/src/components/ui/call-sound-fields.tsx:92
-#: packages/app/src/pages/admin/workspaces/form.tsx:173
+#: packages/app/src/pages/admin/workspaces/form.tsx:204
 msgid "%s (default)"
 msgstr ""
 
@@ -15324,7 +15344,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:174
 #: packages/app/src/pages/common/preferences/identity.tsx:171
 #: packages/app/src/pages/common/preferences/position.tsx:118
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:462
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:475
 #: packages/app/src/pages/admin/users/inspector.tsx:1196
 #: packages/app/src/pages/admin/storages/inspector.tsx:282
 #: packages/app/src/pages/admin/settings/inspector.tsx:272
@@ -15429,7 +15449,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/reminders.tsx:257
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:312
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:432
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:414
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:427
 msgid "Edit"
 msgstr ""
 
@@ -16317,7 +16337,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/groups/index.tsx:413
 #: packages/app/src/pages/common/exports/index.tsx:111
 #: packages/app/src/pages/admin/settings.tsx:100
-#: packages/app/src/pages/admin/workspaces/index.tsx:556
+#: packages/app/src/pages/admin/workspaces/index.tsx:574
 #: packages/app/src/pages/admin/users/index.tsx:528
 #: packages/app/src/pages/admin/users/inspector.tsx:637
 #: packages/app/src/pages/admin/storages/index.tsx:176
@@ -17302,8 +17322,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:313
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:101
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:157
-#: packages/app/src/pages/admin/workspaces/form.tsx:72
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:182
+#: packages/app/src/pages/admin/workspaces/form.tsx:76
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:184
 #: packages/app/src/pages/admin/storages/inspector.tsx:339
 #: packages/app/src/pages/admin/plans/form.tsx:131
 msgid "Name"
@@ -19645,8 +19665,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:107
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:166
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1032
-#: packages/app/src/pages/admin/workspaces/form.tsx:83
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:192
+#: packages/app/src/pages/admin/workspaces/form.tsx:87
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:194
 #: packages/app/src/pages/admin/plans/form.tsx:140
 msgid "Description"
 msgstr ""

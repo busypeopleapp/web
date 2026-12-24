@@ -14,15 +14,32 @@ export const STORAGE_NONE = 'none';
 /** The plan select's value for "no plan" (no limits). */
 export const PLAN_NONE = 'none';
 
+/** The language select's value for a new workspace when none is picked. */
+export const LOCALE_DEFAULT = 'default';
+
+/**
+ * The language select's value for a workspace whose language isn't known:
+ * some routes leave it out, and a newer server may have more of them.
+ */
+export const LOCALE_UNKNOWN = '';
+
+const zLocale = zWorkspacesPostInput.shape.locale.unwrap();
+
 /**
  * The workspace form: the API's rules. `plan` is a plan id, or
- * {@link PLAN_NONE} for none (no limits). `storage` is null to follow the default
+ * {@link PLAN_NONE} for none (no limits). `locale` is a language,
+ * {@link LOCALE_DEFAULT} or {@link LOCALE_UNKNOWN}. `storage` is null to follow the default
  * (the instance default storage on creation, none on edit),
  * {@link STORAGE_NONE} for no storage, or a storage id.
  */
 export const workspaceFormSchema = z
     .object({
         description: zWorkspacesPostInput.shape.description.unwrap(),
+        locale: z.union([
+            z.literal(LOCALE_DEFAULT),
+            z.literal(LOCALE_UNKNOWN),
+            zLocale,
+        ]),
         name: zWorkspacesPostInput.shape.name,
         plan: z.union([
             z.literal(PLAN_NONE),
@@ -56,6 +73,9 @@ export function workspaceFormValues(
 ): WorkspaceFormValues {
     return {
         description: workspace?.description ?? '',
+        locale: workspace
+            ? (zLocale.safeParse(workspace.locale).data ?? LOCALE_UNKNOWN)
+            : LOCALE_DEFAULT,
         name: workspace?.name ?? '',
         plan: workspace?.plan ?? PLAN_NONE,
         slug: workspace?.slug ?? '',
@@ -64,8 +84,22 @@ export function workspaceFormValues(
 }
 
 /**
+ * The workspace a route returned, with the language already known when that
+ * route leaves it out (reading one, restoring one).
+ */
+export function keepLocale(
+    workspace: WorkspacesWorkspaceOutput,
+    known: Pick<WorkspacesWorkspaceOutput, 'locale'>,
+): WorkspacesWorkspaceOutput {
+    return workspace.locale || !known.locale
+        ? workspace
+        : { ...workspace, locale: known.locale };
+}
+
+/**
  * The create request for the form values. An empty slug or description is
- * left out (the server generates the slug from the name). `defaultStorage`
+ * left out (the server generates the slug from the name), and so is a
+ * language that wasn't picked (the server has its default). `defaultStorage`
  * is the instance default storage, used when the storage wasn't picked.
  * "None" over a default sends `no_storage`; without a default nothing is
  * sent, and the server gives the workspace the first default set later.
@@ -81,6 +115,9 @@ export function toWorkspacePostInput(
     }
     if (values.description) {
         input.description = values.description;
+    }
+    if (values.locale !== LOCALE_DEFAULT && values.locale !== LOCALE_UNKNOWN) {
+        input.locale = values.locale;
     }
     if (values.plan !== PLAN_NONE) {
         input.plan = values.plan;
@@ -111,6 +148,13 @@ export function toWorkspacePatchInput(
     }
     if (values.description !== workspace.description) {
         patch.description = values.description;
+    }
+    if (
+        values.locale !== LOCALE_DEFAULT &&
+        values.locale !== LOCALE_UNKNOWN &&
+        values.locale !== workspace.locale
+    ) {
+        patch.locale = values.locale;
     }
     if (values.plan === PLAN_NONE) {
         if (workspace.plan) patch.remove_plan = true;

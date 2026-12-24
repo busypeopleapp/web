@@ -2,6 +2,9 @@ import {
     DEFAULT_PURGE_DAYS,
     deleteConfirmSchema,
     isAssigningStorage,
+    keepLocale,
+    LOCALE_DEFAULT,
+    LOCALE_UNKNOWN,
     parsePurgeDays,
     purgeDate,
     PLAN_NONE,
@@ -22,6 +25,7 @@ const STORAGE = '9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d';
 const workspace = {
     description: 'Team space',
     id: 'w1',
+    locale: 'fr_FR',
     name: 'Team',
     plan: PLAN_A,
     slug: 'team',
@@ -35,6 +39,7 @@ describe.concurrent('@busypeople/app/pages/admin/workspaces/schema', () => {
         ({ expect }) => {
             expect(workspaceFormValues()).toEqual({
                 description: '',
+                locale: LOCALE_DEFAULT,
                 name: '',
                 plan: PLAN_NONE,
                 slug: '',
@@ -111,6 +116,7 @@ describe.concurrent('@busypeople/app/pages/admin/workspaces/schema', () => {
             toWorkspacePostInput(
                 {
                     description: 'D',
+                    locale: 'fr_FR',
                     name: 'New',
                     plan: PLAN_A,
                     slug: 'new',
@@ -120,6 +126,7 @@ describe.concurrent('@busypeople/app/pages/admin/workspaces/schema', () => {
             ),
         ).toEqual({
             description: 'D',
+            locale: 'fr_FR',
             name: 'New',
             no_storage: true,
             plan: PLAN_A,
@@ -148,6 +155,35 @@ describe.concurrent('@busypeople/app/pages/admin/workspaces/schema', () => {
                 { ...workspace, plan: undefined },
             ),
         ).toEqual({});
+    });
+
+    it.concurrent('sends the language only when changed', ({ expect }) => {
+        const values = workspaceFormValues(workspace);
+        expect(values.locale).toBe('fr_FR');
+        expect(
+            toWorkspacePatchInput({ ...values, locale: 'en_US' }, workspace),
+        ).toEqual({ locale: 'en_US' });
+    });
+
+    it.concurrent('never sends a language it does not know', ({ expect }) => {
+        // Left out by the route, or of a newer server.
+        for (const locale of [undefined, 'xx_XX']) {
+            const unknown = { ...workspace, locale };
+            const values = workspaceFormValues(unknown);
+            expect(values.locale).toBe(LOCALE_UNKNOWN);
+            expect(workspaceFormSchema.safeParse(values).success).toBe(true);
+            expect(toWorkspacePatchInput(values, unknown)).toEqual({});
+            expect(
+                toWorkspacePatchInput({ ...values, locale: 'en_US' }, unknown),
+            ).toEqual({ locale: 'en_US' });
+        }
+    });
+
+    it.concurrent('keeps the language a route leaves out', ({ expect }) => {
+        const without = { ...workspace, locale: undefined };
+        expect(keepLocale(without, workspace).locale).toBe('fr_FR');
+        expect(keepLocale(workspace, { locale: 'en_US' }).locale).toBe('fr_FR');
+        expect(keepLocale(without, {})).toBe(without);
     });
 
     it.concurrent('empties the description', ({ expect }) => {

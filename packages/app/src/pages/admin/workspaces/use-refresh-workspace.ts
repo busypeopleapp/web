@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 
+import { keepLocale } from '@busypeople/app/pages/admin/workspaces/schema';
 import { describeError } from '@busypeople/lib/error/describe';
 import type { WorkspacesWorkspaceOutput } from '@busypeople/server/client/api';
 import useAPI from '@busypeople/ui/hooks/api/use';
@@ -21,7 +22,8 @@ export default function useRefreshWorkspace(
     return useCallback(
         async (workspace: WorkspacesWorkspaceOutput) => {
             try {
-                onChanged((await api.workspacesIdGet(workspace.id)).data);
+                const { data } = await api.workspacesIdGet(workspace.id);
+                onChanged(keepLocale(data, workspace));
             } catch (err) {
                 getLogger(
                     '@busypeople/app/pages/admin/workspaces/use-refresh-workspace',

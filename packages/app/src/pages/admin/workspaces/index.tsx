@@ -5,6 +5,7 @@ import { useCompactPage } from '@busypeople/app/layouts/use-compact-page';
 import { ManagedBadge } from '@busypeople/app/pages/admin/managed';
 import { WorkspaceInspector } from '@busypeople/app/pages/admin/workspaces/inspector';
 import {
+    keepLocale,
     parsePurgeDays,
     PURGE_DAYS_SETTING,
     type WorkspaceFilter,
@@ -48,7 +49,14 @@ const SEARCH_DELAY = 300;
 
 type Workspace = WorkspacesWorkspaceOutput;
 
-/** A workspace not in the pages read yet (a link to it): read alone. */
+/** How many workspaces of the same name are looked through for one. */
+const SAME_NAME = 100;
+
+/**
+ * A workspace not in the pages read yet (a link to it): read alone. Its
+ * language only comes with the list, so it is looked up there by its name;
+ * without it, the workspace is still shown.
+ */
 const LoadedWorkspace = ({
     children,
     id,
@@ -59,7 +67,17 @@ const LoadedWorkspace = ({
     const { __ } = useI18N();
     const { workspaces: api } = useAPI();
     const { data, error } = useAPIQuery(
-        () => api.workspacesIdGet(id),
+        async () => {
+            const res = await api.workspacesIdGet(id);
+            if (res.data.locale) return res;
+            const listed = await api
+                .workspacesGet(`items=0-${SAME_NAME - 1}`, res.data.name)
+                .then(({ data: { list } }) => list.find((w) => w.id === id))
+                .catch(() => undefined);
+            return listed
+                ? { ...res, data: keepLocale(res.data, listed) }
+                : res;
+        },
         [api, id],
         '@busypeople/app/pages/admin/workspaces:workspace',
     );

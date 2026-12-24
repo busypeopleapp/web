@@ -13456,7 +13456,7 @@ paths:
                         format: uuid
                 - name: assigned
                   in: query
-                  description: 'Tri-state: omitted = no filter; true = only assigned tasks; false = only unassigned tasks. Composes via AND with assignee.'
+                  description: 'Tri-state: omitted = no filter; true = only assigned tasks; false = only unassigned tasks, or, with assignee, unassigned ones and those of these users.'
                   required: false
                   schema:
                     type: boolean
@@ -13472,7 +13472,7 @@ paths:
                         format: uuid
                 - name: with_status
                   in: query
-                  description: 'Tri-state: omitted = no filter; true = only tasks with a status; false = only tasks without a status. Composes via AND with status.'
+                  description: 'Tri-state: omitted = no filter; true = only tasks with a status; false = only tasks without a status, or, with status, those without one and those with one of these.'
                   required: false
                   schema:
                     type: boolean
@@ -13488,7 +13488,7 @@ paths:
                         format: uuid
                 - name: with_milestone
                   in: query
-                  description: 'Tri-state: omitted = no filter; true = only tasks with a milestone; false = only tasks without one. Ignored while milestones are disabled.'
+                  description: 'Tri-state: omitted = no filter; true = only tasks with a milestone; false = only tasks without one, or, with milestone, those without one and those with one of these. Ignored while milestones are disabled.'
                   required: false
                   schema:
                     type: boolean
@@ -13503,7 +13503,7 @@ paths:
                         type: string
                 - name: with_sprint
                   in: query
-                  description: 'Tri-state: omitted = no filter; true = only planned tasks; false = only unplanned ones. Ignored while sprints are disabled.'
+                  description: 'Tri-state: omitted = no filter; true = only planned tasks; false = only unplanned ones, or, with sprint, unplanned ones and those of these sprints. Ignored while sprints are disabled.'
                   required: false
                   schema:
                     type: boolean
@@ -18202,7 +18202,7 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/resterrorsError'
                 "422":
-                    description: Invalid slug, unknown storage, or a storage given with no_storage
+                    description: Invalid slug, unknown storage or locale, or a storage given with no_storage
                     content:
                         application/json:
                             schema:
@@ -19875,7 +19875,7 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/resterrorsError'
                 "422":
-                    description: Storage does not exist
+                    description: Invalid slug, or unknown storage or locale
                     content:
                         application/json:
                             schema:
@@ -36498,6 +36498,10 @@ components:
                 managed:
                     type: boolean
                     description: 'Whether the SaaS that sells this instance manages the workspace: instance admins cannot change, delete nor restore it'
+                locale:
+                    type: string
+                    description: Default language of the workspace, that of the accounts created when inviting people to it; only in the answers instance admins get when listing, creating and updating workspaces
+                    example: fr_FR
             required:
                 - id
                 - name
@@ -36601,6 +36605,10 @@ components:
                 managed:
                     type: boolean
                     description: 'Whether the SaaS that sells this instance manages the workspace: instance admins cannot change, delete nor restore it'
+                locale:
+                    type: string
+                    description: Default language of the workspace, that of the accounts created when inviting people to it; only in the answers instance admins get when listing, creating and updating workspaces
+                    example: fr_FR
                 sign_in:
                     type: object
                     properties:
@@ -38007,6 +38015,12 @@ components:
                 no_storage:
                     type: boolean
                     description: 'Create the workspace without a storage, even when the instance has a default one: it takes no file until one is assigned, once; not with storage'
+                locale:
+                    type: string
+                    enum:
+                        - en_US
+                        - fr_FR
+                    description: 'Default language of the workspace, that of the accounts created when inviting people to it: a supported locale, e.g. fr_FR (default: en_US)'
             required:
                 - name
         workspacesPatchIDInput:
@@ -38044,6 +38058,12 @@ components:
                         - read_only
                         - locked
                     description: 'New state: active (everything allowed), read_only (members only read) or locked (members only leave with their data)'
+                locale:
+                    type: string
+                    enum:
+                        - en_US
+                        - fr_FR
+                    description: 'New default language of the workspace, that of the accounts created when inviting people to it: a supported locale, e.g. fr_FR'
         workspacesPostMemberInput:
             type: object
             properties:
