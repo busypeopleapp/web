@@ -3,6 +3,7 @@ import type { UseFormReturn } from 'react-hook-form';
 
 import { FormSection } from '@busypeople/app/pages/admin/storages/form';
 import {
+    LOCALE_DEFAULT,
     PLAN_NONE,
     STORAGE_NONE,
 } from '@busypeople/app/pages/admin/workspaces/schema';
@@ -32,6 +33,8 @@ interface IWorkspaceFormProps {
     /** The submit button. */
     footer: React.ReactNode;
     form: UseFormReturn<WorkspaceFormValues>;
+    /** A new workspace: its language can be left to the instance. */
+    isNew: boolean;
     onSubmit: (values: WorkspaceFormValues) => Promise<void>;
     plans: { id: string; name: string }[];
     propertiesDescription: string;
@@ -48,12 +51,13 @@ export function WorkspaceForm({
     children,
     footer,
     form,
+    isNew,
     onSubmit,
     plans,
     propertiesDescription,
     slug,
 }: IWorkspaceFormProps) {
-    const { __ } = useI18N();
+    const { __, __p, locales } = useI18N();
     return (
         <Form
             className={cn('flex', 'flex-col', 'gap-6', 'w-full')}
@@ -83,6 +87,33 @@ export function WorkspaceForm({
                         label={__('Description')}
                         name="description"
                         rows={3}
+                    />
+                    <FormSelect
+                        control={form.control}
+                        controlClassName={cn('w-64')}
+                        description={__(
+                            'The language of the accounts created when inviting people to this workspace. Existing accounts keep theirs.',
+                        )}
+                        label={__('Default language')}
+                        name="locale"
+                        options={[
+                            ...(isNew
+                                ? [
+                                      {
+                                          label: __p(
+                                              'workspace-language',
+                                              'Instance default',
+                                          ),
+                                          value: LOCALE_DEFAULT,
+                                      },
+                                  ]
+                                : []),
+                            ...locales.map((l) => ({
+                                label: `${l.flag} ${l.localizedName}`,
+                                value: l.code,
+                            })),
+                        ]}
+                        placeholder={__('Select a language...')}
                     />
                 </FieldGroup>
             </FormSection>

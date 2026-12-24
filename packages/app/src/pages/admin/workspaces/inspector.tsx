@@ -13,6 +13,7 @@ import {
 } from '@busypeople/app/pages/admin/workspaces/form';
 import {
     isAssigningStorage,
+    keepLocale,
     toWorkspacePatchInput,
     toWorkspacePostInput,
     workspaceFormSchema,
@@ -176,7 +177,8 @@ function ManagedWorkspace({
     storages,
     workspace,
 }: IManagedWorkspaceProps) {
-    const { __, __p } = useI18N();
+    const { __, __p, locales } = useI18N();
+    const language = locales.find((l) => l.code === workspace.locale);
     const state = parseWorkspaceState(workspace.state);
     const fields: { label: string; value: ReactNode }[] = [
         { label: __('Name'), value: workspace.name },
@@ -196,6 +198,17 @@ function ManagedWorkspace({
                 </span>
             ),
         },
+        // Left out by some routes: not shown rather than wrong.
+        ...(workspace.locale
+            ? [
+                  {
+                      label: __('Default language'),
+                      value: language
+                          ? `${language.flag} ${language.localizedName}`
+                          : workspace.locale,
+                  },
+              ]
+            : []),
         {
             label: __('Plan'),
             value: workspace.plan
@@ -464,9 +477,10 @@ function WorkspaceEditor({
                     </FormSubmit>
                 }
                 form={form}
+                isNew={!workspace}
                 plans={plans}
                 propertiesDescription={__(
-                    'Workspace name, slug, and description.',
+                    'Workspace name, slug, description, and default language.',
                 )}
                 slug={slug}
                 onSubmit={onSubmit}
@@ -655,7 +669,7 @@ function DeletedWorkspace({
                 .data;
             logger.info('workspace restored', { id: workspace.id });
             toast.success(__('Workspace restored.'));
-            onRestored(restored);
+            onRestored(keepLocale(restored, workspace));
             onReload();
         } catch (err) {
             logger.debug('failed to restore a workspace', {
