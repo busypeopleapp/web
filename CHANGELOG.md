@@ -13,6 +13,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### tooling
 - run the release bot's workflows in their own environment (#71) ([7b4f58a](https://github.com/busypeopleapp/web/commit/7b4f58af31a5007fcb3a81bb59d8c18525a2ed62))
 
+### Feat
+
+#### api
+- choose a workspace's default language in the web admin (#72) ([024964d](https://github.com/busypeopleapp/web/commit/024964dc95ae087febe0a6ae11e0916fa3956a74))
+
+#### app
+- choose a workspace's default language in the web admin (#72) ([024964d](https://github.com/busypeopleapp/web/commit/024964dc95ae087febe0a6ae11e0916fa3956a74))
+
+#### translations
+- choose a workspace's default language in the web admin (#72) ([024964d](https://github.com/busypeopleapp/web/commit/024964dc95ae087febe0a6ae11e0916fa3956a74))
+
 
 <a name="v1.15.0"></a>
 
