@@ -71,6 +71,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - clear a user's names and use the route of their names in the instance (#64) ([d7cedf0](https://github.com/busypeopleapp/web/commit/d7cedf038b49664a257fbe15cc15b6cc3a031d51))
 
 #### app
+- show the tasks created elsewhere on open boards and task lists (#67) ([0bbaefe](https://github.com/busypeopleapp/web/commit/0bbaefebb65f53cf664f5921e3f5aedf5632289d))
 - say that the workspace has no storage when it refuses a file (#65) ([888bfad](https://github.com/busypeopleapp/web/commit/888bfad22b313de62489ca1366cd4fbd48cc6ee9))
 - clear a user's names and use the route of their names in the instance (#64) ([d7cedf0](https://github.com/busypeopleapp/web/commit/d7cedf038b49664a257fbe15cc15b6cc3a031d51))
 - fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
@@ -86,6 +87,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### documentation
+- show the tasks created elsewhere on open boards and task lists (#67) ([0bbaefe](https://github.com/busypeopleapp/web/commit/0bbaefebb65f53cf664f5921e3f5aedf5632289d))
 - check the master password in the browser only (#49) ([8e19abe](https://github.com/busypeopleapp/web/commit/8e19abe71b6443960d4a2ecda754eeec41f311d9))
 
 #### lib
@@ -116,6 +118,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- show the tasks created elsewhere on open boards and task lists (#67) ([0bbaefe](https://github.com/busypeopleapp/web/commit/0bbaefebb65f53cf664f5921e3f5aedf5632289d))
 - say that the workspace has no storage when it refuses a file (#65) ([888bfad](https://github.com/busypeopleapp/web/commit/888bfad22b313de62489ca1366cd4fbd48cc6ee9))
 - fix the deletion texts, instance menu, secrets and workspace lists (#59) ([7ca1786](https://github.com/busypeopleapp/web/commit/7ca17864b5eadb6c804effc7466247f95dbcb08c))
 - read the earlier private messages in a browser added by link (#58) ([3a784c4](https://github.com/busypeopleapp/web/commit/3a784c4231c783962eb39425eab50b1ced9f8186))
