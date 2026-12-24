@@ -15,6 +15,7 @@ import {
     isForbiddenError,
     isNotFoundError,
 } from '@busypeople/lib/error/service.error';
+import { readPages } from '@busypeople/lib/http/read-pages';
 import { labelNamesById } from '@busypeople/lib/labels/items';
 import { listProjectTasks } from '@busypeople/lib/projects/list-tasks';
 import type {
@@ -470,11 +471,19 @@ function TaskCounts({
     const workspaceId = workspace?.id ?? '';
     const filterKey = JSON.stringify(filter);
     const { data, error } = useAPIQuery(
-        async () =>
-            listProjectTasks(api, workspaceId, project, {
-                ...(await taskQueryOf(api, workspaceId, project, filter)),
-                range: `items=0-${COUNTED - 1}`,
-            }),
+        async () => {
+            const query = await taskQueryOf(api, workspaceId, project, filter);
+            const pages = await readPages(
+                (range) =>
+                    listProjectTasks(api, workspaceId, project, {
+                        ...query,
+                        range,
+                    }),
+                COUNTED,
+                (res) => res.data.list,
+            );
+            return { data: { list: pages.flatMap((res) => res.data.list) } };
+        },
         [api, filterKey, project, workspaceId],
         '@busypeople/ui/components/ui/rich-text-editor-widget-views:counts',
     );

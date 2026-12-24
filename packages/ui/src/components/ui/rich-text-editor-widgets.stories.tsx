@@ -62,7 +62,7 @@ const TASKS = [
 ];
 
 /** The project's tasks, as the route filters them (completed, or only). */
-const tasksGet = fn(async (...args: unknown[]) => {
+const listTasks = async (...args: unknown[]) => {
     const completed = args[23] === true;
     const completedOnly = args[24] === true;
     const list = TASKS.filter((t) =>
@@ -70,9 +70,12 @@ const tasksGet = fn(async (...args: unknown[]) => {
     );
     return {
         data: { list },
-        headers: { 'content-range': `items 0-0/${list.length}` },
+        headers: {
+            'content-range': `items 0-${list.length - 1}/${list.length}`,
+        },
     };
-});
+};
+const tasksGet = fn(listTasks);
 const tasksByNumber = fn(async () => ({
     data: { id: 't1', name: 'Specs', number: 1, project: 'p1' },
 }));
@@ -217,6 +220,40 @@ export const TaskCountsByStatus: Story = {
             })}
         />
     ),
+};
+
+/** More tasks than the server gives at once (100): read page by page. */
+export const TaskCountsPastOnePage: Story = {
+    beforeEach: () => {
+        tasksGet.mockImplementation(async (...args: unknown[]) => {
+            const [from, to] = String(args[2])
+                .slice('items='.length)
+                .split('-')
+                .map(Number);
+            if (to - from + 1 > 100) throw new Error('Invalid range');
+            const list = Array.from(
+                { length: Math.min(to + 1, 230) - from },
+                (_, i) => ({ ...TASKS[0], id: `n${from + i}` }),
+            );
+            return {
+                data: { list },
+                headers: {
+                    'content-range': `items=${from}-${from + list.length - 1}/230`,
+                },
+            };
+        });
+        return () => tasksGet.mockImplementation(listTasks);
+    },
+    play: async ({ canvasElement }) => {
+        await waitFor(() =>
+            expect(
+                widget(canvasElement)
+                    .getAllByRole('listitem')
+                    .map((li) => li.textContent),
+            ).toEqual(['To do230']),
+        );
+    },
+    render: TaskCountsByStatus.render,
 };
 
 /** A task list: its tasks, with the columns asked for. */

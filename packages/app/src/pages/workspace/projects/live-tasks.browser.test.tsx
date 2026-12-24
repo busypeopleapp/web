@@ -54,15 +54,25 @@ const task = (
 /** The tasks of the server, the last created first. */
 let tasks: ProjectsTaskOutput[] = [];
 
-/** Lists the open tasks, as the views ask, by position in the client. */
+/**
+ * Lists the open tasks, as the views ask, by position in the client. Like
+ * the server, refuses more than 100 at once.
+ */
 const tasksGet = vi.fn((...args: unknown[]) => {
+    const [from, to] = (args[2] as string)
+        .slice('items='.length)
+        .split('-')
+        .map(Number);
+    if (to - from + 1 > 100) return Promise.reject(new Error('422'));
     const completedOnly = args[24] as boolean | undefined;
+    const all = tasks.filter((t) => !!t.completed_at === !!completedOnly);
+    const list = all.slice(from, to + 1);
     return Promise.resolve({
-        data: {
-            list: tasks.filter((t) => !!t.completed_at === !!completedOnly),
+        data: { list },
+        headers: {
+            'content-range': `items=${from}-${from + list.length - 1}/${all.length}`,
         },
-        headers: {},
-        status: 200,
+        status: list.length === all.length ? 200 : 206,
     });
 });
 
@@ -274,5 +284,22 @@ describe('the board, live', () => {
         expect(shown()).not.toContain('Second');
         await userEvent.keyboard('{Escape}');
         await shows('Second', 'First');
+    });
+});
+
+describe('a long column of the board', () => {
+    it('shows more than the 100 tasks the server gives at once', async () => {
+        tasks = Array.from({ length: 130 }, (_, i) => task(i + 1, `N${i + 1}`));
+        render(<KanbanView projectId={PROJECT} workspaceId="w" />);
+        const cards = () =>
+            document.querySelectorAll('section[aria-label] li').length;
+        for (const count of [20, 40, 60, 80, 100, 120]) {
+            await vi.waitFor(() => expect(cards()).toBe(count));
+            await page.getByRole('button', { name: 'Show more' }).click();
+        }
+        await vi.waitFor(() => expect(cards()).toBe(130));
+        expect(
+            page.getByRole('button', { name: 'Show more' }).elements(),
+        ).toHaveLength(0);
     });
 });

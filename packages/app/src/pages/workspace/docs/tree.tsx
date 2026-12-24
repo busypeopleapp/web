@@ -39,6 +39,8 @@ import {
 import { searchable } from '@busypeople/lib/documents/search';
 import { describeError } from '@busypeople/lib/error/describe';
 import { isConflictError } from '@busypeople/lib/error/service.error';
+import { contentRange } from '@busypeople/lib/http/content-range';
+import { readPages } from '@busypeople/lib/http/read-pages';
 import type {
     DocumentsTreeOutput,
     DocumentsTreeDocumentOutput,
@@ -728,16 +730,6 @@ function TreeLevel({
 /** How many shared pages are read at a time. */
 const SHARED_PAGE_SIZE = 50;
 
-/** The total of a paginated answer, from `Content-Range: items 0-49/120`. */
-const rangeTotal = (headers: unknown): null | number => {
-    const range = String(
-        (headers as Record<string, unknown> | undefined)?.['content-range'] ??
-            '',
-    );
-    const total = /\/(\d+)\s*$/.exec(range);
-    return total ? Number(total[1]) : null;
-};
-
 /**
  * What's shared with the user inside folders they can't see, which has no
  * place in the tree otherwise: folders, opened like the tree's, and pages,
@@ -762,13 +754,16 @@ function SharedWithMe({ changes, expanded, onToggle, round }: ITreeProps) {
     useEffect(() => {
         if (!workspaceId) return;
         let cancelled = false;
-        const pages = more + 1;
-        api.documentsSharedGet(
-            workspaceId,
-            `items=0-${pages * SHARED_PAGE_SIZE - 1}`,
+        readPages(
+            (range) => api.documentsSharedGet(workspaceId, range),
+            (more + 1) * SHARED_PAGE_SIZE,
+            (res) => res.data.documents,
         )
-            .then((res) => {
+            .then((pages) => {
                 if (cancelled) return;
+                // The folders come whole with each page.
+                const res = pages[pages.length - 1];
+                const documents = pages.flatMap((p) => p.data.documents);
                 setFolders(
                     res.data.folders.map((f) => ({
                         ...f,
@@ -776,10 +771,8 @@ function SharedWithMe({ changes, expanded, onToggle, round }: ITreeProps) {
                         has_children: f.has_children ?? true,
                     })),
                 );
-                setDocuments(
-                    res.data.documents.map((d) => ({ ...d, is_link: false })),
-                );
-                setTotal(rangeTotal(res.headers) ?? res.data.documents.length);
+                setDocuments(documents.map((d) => ({ ...d, is_link: false })));
+                setTotal(contentRange(res.headers)?.total ?? documents.length);
             })
             .catch((err: unknown) => {
                 if (cancelled) return;
