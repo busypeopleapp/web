@@ -9566,154 +9566,144 @@ msgstr ""
 msgid "An error occurred while loading members."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:132
+#: packages/app/src/pages/workspace/members/inspector.tsx:130
 msgid "The names could not be saved."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:164
-#: packages/app/src/pages/admin/users/invitation.tsx:83
-msgid "An invitation can be resent once an hour."
-msgstr ""
-
-#: packages/app/src/pages/workspace/members/inspector.tsx:165
-#: packages/app/src/pages/admin/users/invitation.tsx:84
-msgid "The invitation could not be sent."
-msgstr ""
-
-#: packages/app/src/pages/workspace/members/inspector.tsx:192
-#: packages/app/src/pages/workspace/members/inspector.tsx:491
+#: packages/app/src/pages/workspace/members/inspector.tsx:183
+#: packages/app/src/pages/workspace/members/inspector.tsx:482
 msgid "You can’t remove your own admin rights."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:193
+#: packages/app/src/pages/workspace/members/inspector.tsx:184
 msgid "The admin rights could not be changed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:211
+#: packages/app/src/pages/workspace/members/inspector.tsx:202
 #: packages/app/src/pages/admin/users/inspector.tsx:594
 msgid "%d session ended."
 msgid_plural "%d sessions ended."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:220
+#: packages/app/src/pages/workspace/members/inspector.tsx:211
 #: packages/app/src/pages/admin/users/inspector.tsx:606
 msgid "Their sessions could not be ended."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:240
-#: packages/app/src/pages/workspace/members/inspector.tsx:549
+#: packages/app/src/pages/workspace/members/inspector.tsx:231
+#: packages/app/src/pages/workspace/members/inspector.tsx:540
 msgid "Remove their admin rights first."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:241
+#: packages/app/src/pages/workspace/members/inspector.tsx:232
 #: packages/app/src/pages/workspace/groups/inspector.tsx:186
 msgid "The member could not be removed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:340
+#: packages/app/src/pages/workspace/members/inspector.tsx:331
 #: packages/app/src/pages/workspace/home/blocks.tsx:396
 #: packages/app/src/pages/admin/users/inspector.tsx:993
 msgid "Invitation"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:342
+#: packages/app/src/pages/workspace/members/inspector.tsx:333
 msgid ""
 "They haven’t chosen a password yet. An invitation can be resent once an hour."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:356
-#: packages/app/src/pages/admin/users/invitation.tsx:112
+#: packages/app/src/pages/workspace/members/inspector.tsx:347
+#: packages/app/src/pages/admin/users/invitation.tsx:105
 msgid "Resend invitation"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:361
-#: packages/app/src/pages/admin/users/invitation.tsx:99
+#: packages/app/src/pages/workspace/members/inspector.tsx:352
+#: packages/app/src/pages/admin/users/invitation.tsx:92
 msgid "Invitation sent to %s."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:381
+#: packages/app/src/pages/workspace/members/inspector.tsx:372
 msgctxt "member-section"
 msgid "Picture"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:400
+#: packages/app/src/pages/workspace/members/inspector.tsx:391
 msgid "%s’s picture"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:415
+#: packages/app/src/pages/workspace/members/inspector.tsx:406
 msgid "They get a notification when you change or remove it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:428
+#: packages/app/src/pages/workspace/members/inspector.tsx:419
 msgid "Names in this workspace"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:430
+#: packages/app/src/pages/workspace/members/inspector.tsx:421
 msgid ""
 "How the other members see them here. Their other workspaces keep their own."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:455
+#: packages/app/src/pages/workspace/members/inspector.tsx:446
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:364
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:759
 msgid "Access"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:461
+#: packages/app/src/pages/workspace/members/inspector.tsx:452
 msgid "%s will no longer manage this workspace’s settings and members."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:465
+#: packages/app/src/pages/workspace/members/inspector.tsx:456
 msgid "%s will manage this workspace’s settings and members."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:470
+#: packages/app/src/pages/workspace/members/inspector.tsx:461
 msgid "Remove admin rights?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:471
+#: packages/app/src/pages/workspace/members/inspector.tsx:462
 msgid "Make them an admin?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:486
+#: packages/app/src/pages/workspace/members/inspector.tsx:477
 msgid "Remove admin rights"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:487
+#: packages/app/src/pages/workspace/members/inspector.tsx:478
 #: packages/app/src/pages/workspace/members/members-card.tsx:259
 #: packages/app/src/pages/workspace/chats/details/members-tab.tsx:265
 #: packages/app/src/pages/workspace/chats/details/members-tab.tsx:271
 msgid "Make admin"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:500
+#: packages/app/src/pages/workspace/members/inspector.tsx:491
 msgid ""
 "Your other devices will have to sign in to this workspace again. This "
 "session stays."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:503
+#: packages/app/src/pages/workspace/members/inspector.tsx:494
 msgid ""
 "%s will have to sign in to this workspace again on every device. Their other "
 "workspaces are not affected."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:507
+#: packages/app/src/pages/workspace/members/inspector.tsx:498
 msgid "Sign out of this workspace?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:517
+#: packages/app/src/pages/workspace/members/inspector.tsx:508
 msgid "Sign out of this workspace"
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:531
+#: packages/app/src/pages/workspace/members/inspector.tsx:522
 msgid ""
 "%s will lose access to this workspace. Their messages, tasks and events "
 "stay. Adding them back restores their access."
 msgstr ""
 
-#: packages/app/src/pages/workspace/members/inspector.tsx:545
+#: packages/app/src/pages/workspace/members/inspector.tsx:536
 msgid "Remove from workspace"
 msgstr ""
 
@@ -9785,6 +9775,18 @@ msgstr ""
 #: packages/app/src/pages/workspace/members/name-fields.tsx:77
 #: packages/app/src/pages/common/preferences/position.tsx:110
 msgid "Position"
+msgstr ""
+
+#: packages/app/src/pages/workspace/members/use-invitation-refusal.ts:22
+msgid "The invitation could not be sent."
+msgstr ""
+
+#: packages/app/src/pages/workspace/members/use-invitation-refusal.ts:28
+msgid "An invitation can be resent once an hour."
+msgstr ""
+
+#: packages/app/src/pages/workspace/members/use-invitation-refusal.ts:31
+msgid "An invitation can be sent once an hour: next one from %s."
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/use-member-picture.ts:38
@@ -13934,7 +13936,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:526
 #: packages/app/src/pages/workspace/projects/sprints/current-card.tsx:268
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:323
-#: packages/app/src/pages/workspace/members/inspector.tsx:445
+#: packages/app/src/pages/workspace/members/inspector.tsx:436
 #: packages/app/src/pages/workspace/integrations/add-dialog.tsx:523
 #: packages/app/src/pages/workspace/groups/inspector.tsx:266
 #: packages/app/src/pages/workspace/emoji/index.tsx:247
@@ -14683,7 +14685,7 @@ msgstr ""
 #: packages/ui/src/components/ui/call-panel.tsx:648
 #: packages/app/src/pages/workspace/reminders/new-reminder-dialog.tsx:153
 #: packages/app/src/pages/workspace/members/index.tsx:526
-#: packages/app/src/pages/workspace/members/inspector.tsx:283
+#: packages/app/src/pages/workspace/members/inspector.tsx:274
 msgid "You"
 msgstr ""
 
@@ -15308,7 +15310,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:396
 #: packages/app/src/pages/workspace/projects/boards/form-sheet.tsx:544
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:232
-#: packages/app/src/pages/workspace/members/inspector.tsx:439
+#: packages/app/src/pages/workspace/members/inspector.tsx:430
 #: packages/app/src/pages/workspace/labels/settings.tsx:730
 #: packages/app/src/pages/workspace/labels/settings.tsx:871
 #: packages/app/src/pages/workspace/home/step-dialogs.tsx:210
@@ -17146,7 +17148,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/identity-providers.tsx:807
 #: packages/ui/src/components/ui/verified-domains.tsx:343
-#: packages/app/src/pages/workspace/members/inspector.tsx:535
+#: packages/app/src/pages/workspace/members/inspector.tsx:526
 #: packages/app/src/pages/workspace/integrations/page.tsx:315
 msgid "Remove %s?"
 msgstr ""
@@ -21383,7 +21385,7 @@ msgid "Workspace admin"
 msgstr ""
 
 #: packages/ui/src/components/ui/user.tsx:376
-#: packages/app/src/pages/workspace/members/inspector.tsx:326
+#: packages/app/src/pages/workspace/members/inspector.tsx:317
 msgid "Member since %s"
 msgstr ""
 

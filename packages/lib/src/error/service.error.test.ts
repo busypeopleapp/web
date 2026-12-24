@@ -1,6 +1,7 @@
 import {
     getServiceError,
     getServiceErrorCode,
+    getRetryIn,
     getServiceErrorDetail,
     getMfaAttemptsLeft,
     getServiceErrorMessage,
@@ -429,6 +430,17 @@ describe.concurrent('@busypeople/lib/error/service.error', () => {
                 ),
             ).toBe(3);
             expect(getMfaAttemptsLeft(badRequest)).toBeNull();
+        });
+
+        it.concurrent('reads the wait before trying again', ({ expect }) => {
+            const type = ResterrorsErrorTypeEnum.RateLimit;
+            const retryIn = (retry_in: number) =>
+                getRetryIn(
+                    axiosError({ data: { retry_in }, message: 'msg', type }),
+                );
+            expect(retryIn(90)).toBe(90);
+            expect(retryIn(0)).toBe(0);
+            expect(getRetryIn(axiosErrorOfType(type))).toBeNull();
         });
 
         it.concurrent(

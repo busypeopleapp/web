@@ -1,12 +1,9 @@
 import { useState } from 'react';
 
 import { ActivationLink } from '@busypeople/app/pages/workspace/members/account';
+import { useInvitationRefusal } from '@busypeople/app/pages/workspace/members/use-invitation-refusal';
 import { describeError } from '@busypeople/lib/error/describe';
-import {
-    getServiceErrorDetail,
-    isConflictError,
-    isRateLimitError,
-} from '@busypeople/lib/error/service.error';
+import { isConflictError } from '@busypeople/lib/error/service.error';
 import { Alert, AlertDescription } from '@busypeople/ui/components/alert';
 import { Button } from '@busypeople/ui/components/button';
 import useAPI from '@busypeople/ui/hooks/api/use';
@@ -47,6 +44,7 @@ export function UserInvitation({
     const { __ } = useI18N();
     const { workspaces: api } = useAPI();
     const { getLogger } = useLogger();
+    const invitationRefused = useInvitationRefusal();
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<null | string>(null);
     const [made, setMade] = useState<IUserInvitation | undefined>(created);
@@ -77,12 +75,7 @@ export function UserInvitation({
                 onAccepted();
                 return;
             }
-            setError(
-                isRateLimitError(err)
-                    ? (getServiceErrorDetail(err) ??
-                          __('An invitation can be resent once an hour.'))
-                    : __('The invitation could not be sent.'),
-            );
+            setError(invitationRefused(err));
         } finally {
             setBusy(false);
         }
