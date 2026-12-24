@@ -123,6 +123,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - translate the status graph and the sidebar button (#42) ([ed69839](https://github.com/busypeopleapp/web/commit/ed698392f5c02ce1c1e54d86b70b207860548322))
 
 #### ui
+- wait for the typed text to be sent in the leaving snapshot stories (#70) ([0f0a3a9](https://github.com/busypeopleapp/web/commit/0f0a3a971fc74b258c6b145aa5b7d29f4e2ac8af))
 - read lists of more than 100 items page by page (#68) ([8bbd105](https://github.com/busypeopleapp/web/commit/8bbd1050b3d32612320551e7a28d6b408f0cfa17))
 - show the tasks created elsewhere on open boards and task lists (#67) ([0bbaefe](https://github.com/busypeopleapp/web/commit/0bbaefebb65f53cf664f5921e3f5aedf5632289d))
 - say that the workspace has no storage when it refuses a file (#65) ([888bfad](https://github.com/busypeopleapp/web/commit/888bfad22b313de62489ca1366cd4fbd48cc6ee9))
