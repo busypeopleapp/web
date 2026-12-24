@@ -9,6 +9,7 @@ import {
     statusOfColumn,
     type Task,
 } from '@busypeople/app/pages/workspace/projects/kanban/rules';
+import { readPages } from '@busypeople/lib/http/read-pages';
 import {
     type ITaskListQuery,
     listProjectTasks,
@@ -101,7 +102,6 @@ export function useColumns(
                 order: completed
                     ? ProjectsIdTasksGetOrderEnum.DoneAt
                     : ProjectsIdTasksGetOrderEnum.Position,
-                range: `items=0-${limit}`,
                 sprint: stableFilters.sprints.length
                     ? stableFilters.sprints
                     : undefined,
@@ -111,13 +111,18 @@ export function useColumns(
             };
             const list = async (only: ITaskListQuery = {}) =>
                 (
-                    await listProjectTasks(
-                        projectsApi,
-                        workspaceId,
-                        projectId,
-                        { ...query, ...only },
+                    await readPages(
+                        (range) =>
+                            listProjectTasks(
+                                projectsApi,
+                                workspaceId,
+                                projectId,
+                                { ...query, ...only, range },
+                            ),
+                        limit + 1,
+                        (res) => res.data.list,
                     )
-                ).data.list;
+                ).flatMap((res) => res.data.list);
             // Completed, without the tasks the completing columns keep:
             // those of the other statuses, and those without one.
             const others = statusesKey
