@@ -105,6 +105,10 @@ return (
 </ScrollArea>
 );`} language="tsx" />
 
+### Refreshing in place
+
+`refresh()` reads the loaded pages again, for a change heard live: the items stay until the new ones are in, and `resetKey` doesn't change, so the scroll position is kept.
+
 ### Accessing the full response
 
 The `data` field contains the full response from the **last** fetched page,
@@ -139,5 +143,6 @@ const counts = data?.count_by_category ?? [];`} language="tsx" />
 | `loading`     | `boolean`                  | Whether a page is currently being fetched.                                        |
 | `done`        | `boolean`                  | Whether all pages have been loaded (or an error occurred).                        |
 | `error`       | `Error \| null`            | Error from the last failed fetch, if any.                                         |
+| `refresh`     | `() => void`               | Reads the loaded pages again, the items staying in place meanwhile.               |
 | `resetKey`    | `number`                   | Increments when deps change. Use as `key` to reset scroll position.               |
 | `sentinelRef` | `RefCallback<HTMLElement>` | Attach to an element at the bottom of your list to trigger loading the next page. |

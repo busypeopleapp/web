@@ -23,6 +23,11 @@ interface IUseAPIQueryPaginatedResult<D extends { list: unknown[] }> {
     items: D['list'];
     /** Whether a page is currently being fetched. */
     loading: boolean;
+    /**
+     * Reads the loaded pages again, the items staying in place meanwhile:
+     * no reset, `resetKey` doesn't change. A failure keeps them as they are.
+     */
+    refresh: () => void;
     /** Increments when deps change. Use as `key` to reset scroll position. */
     resetKey: number;
     /** Attach to an element at the bottom of your list to trigger loading the next page. */
@@ -82,6 +87,10 @@ const useAPIQueryPaginated = <D extends { list: unknown[] }>(
      * later than Chromium does).
      */
     const doneRef = useRef(false);
+    /** Changes at each reset: an answer to the former dependencies is dropped. */
+    const roundRef = useRef(0);
+    /** A refresh asked for while a page was loading: done after it. */
+    const refreshRef = useRef(false);
     /** Whether the sentinel element is currently intersecting the viewport. */
     const visibleRef = useRef(false);
     /** The sentinel DOM element observed for infinite-scroll triggering. */
@@ -92,6 +101,7 @@ const useAPIQueryPaginated = <D extends { list: unknown[] }>(
     const fetchPage = useCallback(
         (offset: number, append: boolean) => {
             if (loadingRef.current || (append && doneRef.current)) return;
+            const round = roundRef.current;
             loadingRef.current = true;
             setLoading(true);
             const range = `items=${offset}-${offset + pageSize - 1}`;
@@ -102,6 +112,7 @@ const useAPIQueryPaginated = <D extends { list: unknown[] }>(
             }
             fetcher(range)
                 .then((res) => {
+                    if (roundRef.current !== round) return;
                     const list = res.data.list;
                     const last = isLastPage(res, list.length, pageSize);
                     logger.trace('page fetched', {
@@ -123,6 +134,7 @@ const useAPIQueryPaginated = <D extends { list: unknown[] }>(
                     }
                 })
                 .catch((err: Error) => {
+                    if (roundRef.current !== round) return;
                     logger.debug('fetch failed', {
                         message: err.message,
                         range,
@@ -132,6 +144,7 @@ const useAPIQueryPaginated = <D extends { list: unknown[] }>(
                     setDone(true);
                 })
                 .finally(() => {
+                    if (roundRef.current !== round) return;
                     loadingRef.current = false;
                     setLoading(false);
                 });
@@ -139,6 +152,57 @@ const useAPIQueryPaginated = <D extends { list: unknown[] }>(
         // eslint-disable-next-line react-hooks/exhaustive-deps
         deps,
     );
+
+    const refresh = useCallback(() => {
+        if (loadingRef.current) {
+            refreshRef.current = true;
+            return;
+        }
+        refreshRef.current = false;
+        const round = roundRef.current;
+        const loaded = offsetRef.current;
+        const complete = doneRef.current;
+        loadingRef.current = true;
+        setLoading(true);
+        // One page after the other, as many as loaded (the server limits
+        // the size of a range); to the end when all of them were.
+        const read = async () => {
+            let list: D['list'] = [];
+            for (;;) {
+                const from = list.length;
+                const res = await fetcher(
+                    `items=${from}-${from + pageSize - 1}`,
+                );
+                if (roundRef.current !== round) return;
+                const page = res.data.list;
+                list = [...list, ...page];
+                const last = isLastPage(res, page.length, pageSize);
+                if (!last && (complete || list.length < loaded)) continue;
+                logger.trace('refreshed', { count: list.length, last });
+                setItems(list);
+                setData(res.data);
+                setError(null);
+                offsetRef.current = list.length;
+                setTotal(
+                    contentRange(res.headers)?.total ??
+                        (last ? list.length : null),
+                );
+                doneRef.current = last;
+                setDone(last);
+                return;
+            }
+        };
+        read()
+            .catch((err: Error) => {
+                logger.debug('refresh failed', { message: err.message });
+            })
+            .finally(() => {
+                if (roundRef.current !== round) return;
+                loadingRef.current = false;
+                setLoading(false);
+            });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, deps);
 
     const [resetKey, setResetKey] = useState(0);
     const fetchedRef = useRef(false);
@@ -149,6 +213,9 @@ const useAPIQueryPaginated = <D extends { list: unknown[] }>(
             logger.debug('dependencies changed, resetting pagination');
         }
         fetchedRef.current = true;
+        roundRef.current += 1;
+        loadingRef.current = false;
+        refreshRef.current = false;
         offsetRef.current = 0;
         visibleRef.current = false;
         doneRef.current = false;
@@ -161,12 +228,16 @@ const useAPIQueryPaginated = <D extends { list: unknown[] }>(
         fetchPage(0, false);
     }, [fetchPage, logger]);
 
-    // When loading finishes and sentinel is still visible, fetch next page
+    // When loading finishes: the refresh asked for meanwhile, or the next page
+    // while the sentinel is still visible.
     useEffect(() => {
-        if (!loading && !done && visibleRef.current) {
+        if (loading) return;
+        if (refreshRef.current) {
+            refresh();
+        } else if (!done && visibleRef.current) {
             fetchPage(offsetRef.current, true);
         }
-    }, [loading, done, fetchPage]);
+    }, [loading, done, fetchPage, refresh]);
 
     const sentinelRef: RefCallback<HTMLElement> = useCallback(
         (node) => {
@@ -195,7 +266,17 @@ const useAPIQueryPaginated = <D extends { list: unknown[] }>(
         [fetchPage],
     );
 
-    return { data, done, error, items, loading, resetKey, sentinelRef, total };
+    return {
+        data,
+        done,
+        error,
+        items,
+        loading,
+        refresh,
+        resetKey,
+        sentinelRef,
+        total,
+    };
 };
 
 export default useAPIQueryPaginated;

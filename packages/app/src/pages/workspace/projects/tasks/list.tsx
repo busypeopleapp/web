@@ -587,6 +587,7 @@ const ProjectTasksList = () => {
         done,
         error,
         items: tasks,
+        refresh,
         resetKey,
         sentinelRef,
     } = useAPIQueryPaginated(
@@ -1065,6 +1066,12 @@ const ProjectTasksList = () => {
     }, []);
     useMissedChanges(reloadAll);
 
+    // Dragging a row under another task, or a subtask out of its parent.
+    const draggedRef = React.useRef<{ hasSubs: boolean; task: Task } | null>(
+        null,
+    );
+    const refreshAfterDrag = React.useRef(false);
+
     // Heard live: an unfolded group read again, a task of the page (its
     // counts, its state) read again, gathered over a short burst.
     const onBatch = React.useRef<(keys: Set<string>) => void>(() => {});
@@ -1075,6 +1082,12 @@ const ProjectTasksList = () => {
                 return;
             }
             for (const key of keys) {
+                if (key === 'list') {
+                    // Not under a row being dragged: once it is dropped.
+                    if (draggedRef.current) refreshAfterDrag.current = true;
+                    else refresh();
+                    continue;
+                }
                 const [kind, taskId, subId] = key.split(':') as [
                     string,
                     string,
@@ -1178,7 +1191,21 @@ const ProjectTasksList = () => {
             }));
             return;
         }
-        if (!tasks.some((t) => t.id === event.id)) return;
+        if (!shownTasks.some((t) => t.id === event.id)) {
+            if (event.type === 'task.deleted') return;
+            // Taken off as it went under a parent, and back.
+            setFresh((f) => {
+                if (!f.deleted.has(event.id)) return f;
+                const deleted = new Set(f.deleted);
+                deleted.delete(event.id);
+                return { ...f, deleted };
+            });
+            // Created, or it may match now: only the list knows, and where
+            // it goes. While more pages are to be loaded, a changed one is
+            // likely further down.
+            if (event.type === 'task.created' || done) batcher.add('list');
+            return;
+        }
         if (event.type === 'task.deleted') {
             setFresh((f) => ({
                 ...f,
@@ -1200,14 +1227,10 @@ const ProjectTasksList = () => {
         batcher.add(`task:${event.task}`);
     });
 
-    // Dragging a row under another task, or a subtask out of its parent.
     const role = useProjectRole(id);
     const canEditTasks = role !== 'loading' && canEditProjectTasks(role);
     const moveTask = useMoveTask();
     const leavesWarning = useLeavesWarning();
-    const draggedRef = React.useRef<{ hasSubs: boolean; task: Task } | null>(
-        null,
-    );
     // A drop that takes a task out of its milestone or sprint, asked first.
     const [pendingMove, setPendingMove] = useState<{
         task: Task;
@@ -1244,6 +1267,8 @@ const ProjectTasksList = () => {
                       },
                       end: () => {
                           draggedRef.current = null;
+                          if (refreshAfterDrag.current) refresh();
+                          refreshAfterDrag.current = false;
                       },
                       onDrop: (target, zone) => {
                           const d = draggedRef.current;
@@ -1284,7 +1309,14 @@ const ProjectTasksList = () => {
                       },
                   }
                 : undefined,
-        [canEditTasks, subStates, milestones, applyMove, leavesWarning],
+        [
+            canEditTasks,
+            subStates,
+            milestones,
+            applyMove,
+            leavesWarning,
+            refresh,
+        ],
     );
 
     const tickSubTask = React.useCallback(

@@ -38,7 +38,10 @@ import {
 import { sameIds } from '@busypeople/app/pages/workspace/projects/tasks/patch';
 import { useAskCompleteParent } from '@busypeople/app/pages/workspace/projects/tasks/use-ask-complete-parent';
 import { describeError } from '@busypeople/lib/error/describe';
-import { isInvalidRequestError } from '@busypeople/lib/error/service.error';
+import {
+    isInvalidRequestError,
+    isNotFoundError,
+} from '@busypeople/lib/error/service.error';
 import {
     Alert,
     AlertDescription,
@@ -191,24 +194,37 @@ export const KanbanBoard = ({
     };
 
     // Heard live: a card's task read again (its counts, its state), moved
-    // or dropped as needed; a deleted one taken off. Not while a card is
-    // dragged or saved: its drop reads it back.
+    // or dropped as needed; a deleted one taken off. A task without a card
+    // (created elsewhere, or that may match the filters now) has its column
+    // read again. Not while a card is dragged or saved: right after.
+    const takeOff = (taskId: string) =>
+        setTasks((c) => {
+            const column = columnOf(c, taskId);
+            if (!column) return c;
+            return {
+                ...c,
+                [column]: c[column].filter((t) => t.id !== taskId),
+            };
+        });
     const busyRef = useRef(false);
     busyRef.current = !!dragging || !!movingTaskId;
     const onBatch = useRef<(ids: Set<string>) => void>(() => {});
     onBatch.current = (ids) => {
-        if (busyRef.current) return;
+        const later = () => ids.forEach((id) => batcher.add(id));
+        if (busyRef.current) {
+            later();
+            return;
+        }
         if (ids.size > LIVE_READS_MAX) {
             reload(columnIds);
             return;
         }
-        for (const taskId of ids) {
+        const read = (taskId: string) =>
             projectsApi
                 .projectsIdTasksTaskIdGet(workspaceId, projectId, taskId)
-                .then((res) => {
-                    if (!busyRef.current) onTaskChanged(res.data);
-                })
+                .then((res) => res.data)
                 .catch((err: unknown) => {
+                    if (isNotFoundError(err)) takeOff(taskId);
                     getLogger(
                         '@busypeople/app/pages/workspace/projects/kanban/board:live',
                     ).debug('failed to read a changed card again', {
@@ -216,8 +232,22 @@ export const KanbanBoard = ({
                         projectId,
                         taskId,
                     });
+                    return null;
                 });
-        }
+        void Promise.all([...ids].map(read)).then((found) => {
+            if (busyRef.current) {
+                later();
+                return;
+            }
+            const entered = new Set<string>();
+            for (const task of found) {
+                if (!task || task.parent_task) continue;
+                if (columnOf(tasksRef.current, task.id)) onTaskChanged(task);
+                else entered.add(boardColumnOf(task, completing));
+            }
+            // Each column once, however many tasks it got.
+            reload(columnIds.filter((c) => entered.has(c)));
+        });
     };
     const batcher = useMemo(
         () => createBatcher(LIVE_BATCH_MS, (ids) => onBatch.current(ids)),
@@ -236,15 +266,11 @@ export const KanbanBoard = ({
     }, [busy, columnIds, reload, stale]);
     useTaskEvents(projectId, (event) => {
         // Subtasks have no card: their parent's own event follows.
-        if (event.parentTask || busyRef.current) return;
-        const current = tasksRef.current;
-        const column = columnOf(current, event.id);
-        if (!column) return;
+        if (event.parentTask) return;
         if (event.type === 'task.deleted') {
-            setTasks((c) => ({
-                ...c,
-                [column]: (c[column] ?? []).filter((t) => t.id !== event.id),
-            }));
+            // Dragged or saved meanwhile: found missing right after.
+            if (busyRef.current) batcher.add(event.id);
+            else takeOff(event.id);
             return;
         }
         batcher.add(event.id);
