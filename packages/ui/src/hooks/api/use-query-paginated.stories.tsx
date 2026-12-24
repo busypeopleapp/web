@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';
 import { cn } from '@busypeople/ui/lib/utils';
@@ -182,4 +182,90 @@ export const StopsAtTotalOnAFullPage: Story = {
                 : Promise.reject(new Error('Range not satisfiable'));
         return <Harness fetcher={fetcher} />;
     },
+};
+
+/** Six items, two pages; item 0 comes first once added, on `refresh()`. */
+const RefreshHarness = () => {
+    const [search, setSearch] = useState('');
+    const addedRef = useRef(false);
+    const [calls] = useState<string[]>([]);
+    const { items, refresh, resetKey, sentinelRef } = useAPIQueryPaginated(
+        async (range) => {
+            calls.push(`${search}${range}`);
+            // The first search answers after the one that replaces it.
+            await new Promise((done) =>
+                setTimeout(done, search === 'slow' ? 300 : 20),
+            );
+            const all = [
+                ...(addedRef.current ? [0] : []),
+                ...[1, 2, 3, 4, 5, 6],
+            ].map((id) => ({ id: search ? `${search}-${id}` : id }));
+            const [from, to] = range.slice('items='.length).split('-');
+            const list = all.slice(Number(from), Number(to) + 1);
+            const end = Number(from) + list.length - 1;
+            return {
+                data: { list },
+                headers: {
+                    'content-range': `items=${from}-${end}/${all.length}`,
+                },
+                status: 206,
+            };
+        },
+        PAGE_SIZE,
+        [search],
+    );
+    return (
+        <div>
+            <span data-testid="items">{items.map((i) => i.id).join(' ')}</span>
+            <span data-testid="reset-key">{resetKey}</span>
+            <span data-testid="calls">{calls.join(' ')}</span>
+            <button
+                type="button"
+                onClick={() => {
+                    addedRef.current = true;
+                    refresh();
+                    // Asked again meanwhile: done once more, after it.
+                    refresh();
+                }}
+            >
+                Refresh
+            </button>
+            <button type="button" onClick={() => setSearch('slow')}>
+                Slow
+            </button>
+            <button type="button" onClick={() => setSearch('fast')}>
+                Fast
+            </button>
+            <div className={cn('h-1')} ref={sentinelRef} />
+        </div>
+    );
+};
+
+/** Every loaded page read again, in place: no reset. */
+export const RefreshesInPlace: Story = {
+    play: async function ({ canvas, userEvent }) {
+        const items = canvas.getByTestId('items');
+        await waitFor(() => expect(items.textContent).toBe('1 2 3 4 5 6'));
+        const resetKey = canvas.getByTestId('reset-key').textContent;
+        await userEvent.click(canvas.getByRole('button', { name: 'Refresh' }));
+        await waitFor(() => expect(items.textContent).toBe('0 1 2 3 4 5 6'));
+        expect(canvas.getByTestId('reset-key').textContent).toBe(resetKey);
+    },
+    render: () => <RefreshHarness />,
+};
+
+/** Dependencies changed while a page loads: only the last ones count. */
+export const DropsTheAnswerToFormerDeps: Story = {
+    play: async function ({ canvas, userEvent }) {
+        const items = canvas.getByTestId('items');
+        await waitFor(() => expect(items.textContent).toBe('1 2 3 4 5 6'));
+        await userEvent.click(canvas.getByRole('button', { name: 'Slow' }));
+        await userEvent.click(canvas.getByRole('button', { name: 'Fast' }));
+        const fast = [1, 2, 3, 4, 5, 6].map((id) => `fast-${id}`).join(' ');
+        await waitFor(() => expect(items.textContent).toBe(fast));
+        // The slow answer is in by then.
+        await new Promise((done) => setTimeout(done, 400));
+        expect(items.textContent).toBe(fast);
+    },
+    render: () => <RefreshHarness />,
 };
