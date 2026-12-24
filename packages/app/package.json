@@ -130,6 +130,7 @@
         "./pages/workspace/labels/schema": "./src/pages/workspace/labels/schema.ts",
         "./pages/workspace/members": "./src/pages/workspace/members/index.tsx",
         "./pages/workspace/members/schema": "./src/pages/workspace/members/schema.ts",
+        "./pages/workspace/members/use-invitation-refusal": "./src/pages/workspace/members/use-invitation-refusal.ts",
         "./pages/workspace/members/use-member-picture": "./src/pages/workspace/members/use-member-picture.ts",
         "./pages/workspace/members/use-name-refusal": "./src/pages/workspace/members/use-name-refusal.ts",
         "./pages/workspace/notifications": "./src/pages/workspace/notifications/index.tsx",

@@ -13,13 +13,11 @@ import {
     type MemberNamesValues,
     toMemberPatchInput,
 } from '@busypeople/app/pages/workspace/members/schema';
+import { useInvitationRefusal } from '@busypeople/app/pages/workspace/members/use-invitation-refusal';
 import { useMemberPicture } from '@busypeople/app/pages/workspace/members/use-member-picture';
 import { useNameRefusal } from '@busypeople/app/pages/workspace/members/use-name-refusal';
 import { describeError } from '@busypeople/lib/error/describe';
-import {
-    getServiceErrorCode,
-    getServiceErrorDetail,
-} from '@busypeople/lib/error/service.error';
+import { getServiceErrorCode } from '@busypeople/lib/error/service.error';
 import { setServiceErrors } from '@busypeople/lib/form/set-service-errors';
 import { fullName, memberPosition } from '@busypeople/lib/members/names';
 import {
@@ -135,6 +133,7 @@ export function MemberInspector({
         }
     };
 
+    const invitationRefused = useInvitationRefusal();
     const resend = async () => {
         setBusy(true);
         setInvitation(null);
@@ -150,20 +149,12 @@ export function MemberInspector({
             );
         } catch (err) {
             log('failed to resend an invitation', err);
-            const code = getServiceErrorCode(err);
-            if (code === ResterrorsErrorTypeEnum.Conflict) {
+            if (getServiceErrorCode(err) === ResterrorsErrorTypeEnum.Conflict) {
                 // They chose a password meanwhile.
                 onChanged({ ...member, account: 'active' });
                 return;
             }
-            setInvitation({
-                kind: 'error',
-                message:
-                    code === ResterrorsErrorTypeEnum.RateLimit
-                        ? (getServiceErrorDetail(err) ??
-                          __('An invitation can be resent once an hour.'))
-                        : __('The invitation could not be sent.'),
-            });
+            setInvitation({ kind: 'error', message: invitationRefused(err) });
         } finally {
             setBusy(false);
         }

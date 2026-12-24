@@ -225,6 +225,16 @@ export function getMfaAttemptsLeft(error: unknown): null | number {
 }
 
 /**
+ * How many seconds to wait before trying again, as a `RateLimit` error says
+ * it (`data.retry_in`: an invitation sent again too soon), or `null`.
+ *
+ * @param error - The error to read.
+ */
+export function getRetryIn(error: unknown): null | number {
+    return getServiceError(error)?.data?.retry_in ?? null;
+}
+
+/**
  * Tells if the provided error ends the session because the workspace no
  * longer allows the method it was opened with (`SignInMethodRevoked`, a
  * 401 on any workspace request; `data.method` names it).

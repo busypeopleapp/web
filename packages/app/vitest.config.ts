@@ -31,7 +31,11 @@ export default defineConfig({
                         enabled: true,
                         headless: true,
                         instances: [{ browser: 'chromium' }],
-                        provider: playwright(),
+                        // A device's time zone that is neither UTC nor a
+                        // whole number of hours from it.
+                        provider: playwright({
+                            contextOptions: { timezoneId: 'Asia/Kolkata' },
+                        }),
                     },
                     include: ['src/**/*.browser.test.tsx'],
                     name: 'browser',
