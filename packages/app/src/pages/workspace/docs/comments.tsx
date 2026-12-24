@@ -9,11 +9,11 @@ import {
     CommentComposer,
     CommentItem,
 } from '@busypeople/ui/components/comment';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import {
     useMemberName,
@@ -107,8 +107,6 @@ function ThreadCard({
         workspaceId,
         resolved && thread.resolved_by ? [thread.resolved_by] : [],
     )[thread.resolved_by ?? ''];
-    const ago = useRelativeTime();
-    const resolvedAgo = thread.resolved_at ? ago(thread.resolved_at) : null;
     // Shown: in sight in the panel, which scrolls alone (moving the page
     // too would stop it scrolling to the thread's text).
     useEffect(() => {
@@ -333,19 +331,24 @@ function ThreadCard({
                     );
                 })}
             </ul>
-            {resolved && (
+            {thread.resolved_at && (
                 <p
                     className={cn('text-muted-foreground', 'text-xs')}
                     data-slot="docs-thread-resolved"
                 >
-                    {__(
-                        'Resolved by %s, %s',
-                        // No one: a former member.
-                        thread.resolved_by
-                            ? memberName(resolver)
-                            : __('Former member'),
-                        resolvedAgo ?? '',
-                    )}
+                    <RelativeTime
+                        at={thread.resolved_at}
+                        sentence={(ago) =>
+                            __(
+                                'Resolved by %s, %s',
+                                // No one: a former member.
+                                thread.resolved_by
+                                    ? memberName(resolver)
+                                    : __('Former member'),
+                                ago,
+                            )
+                        }
+                    />
                 </p>
             )}
             {canComment && !resolved && active && (

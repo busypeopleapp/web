@@ -9,11 +9,11 @@ import {
     CardHeader,
     CardTitle,
 } from '@busypeople/ui/components/card';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -29,7 +29,6 @@ export function ActiveChannelsCard() {
     const { __, __n } = useI18N();
     const { chats: api } = useAPI();
     const { workspace } = useWorkspace();
-    const ago = useRelativeTime();
     const { data } = useAPIQuery(
         () =>
             workspace
@@ -123,7 +122,10 @@ export function ActiveChannelsCard() {
                                             'text-xs',
                                         )}
                                     >
-                                        {ago(c.last_message_at!)}
+                                        <RelativeTime
+                                            at={c.last_message_at!}
+                                            focusable={false}
+                                        />
                                     </span>
                                 </Link>
                             </li>

@@ -29,12 +29,12 @@ import {
 } from '@busypeople/lib/labels/filter';
 import type { DocumentsPropertiesOutput } from '@busypeople/server/client/api';
 import { LabelChips } from '@busypeople/ui/components/label-chip';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { User, UserAvatar } from '@busypeople/ui/components/user';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -163,7 +163,6 @@ export function FolderTable({
     const shownFolders = active ? [] : folders;
     const today = todayUTC();
     const luxon = locale?.luxonCode ?? 'en-US';
-    const when = useRelativeTime();
 
     if (localFilters && active && !props) {
         return <Skeleton className={cn('h-24', 'w-full')} />;
@@ -273,7 +272,7 @@ export function FolderTable({
                                     {__p('docs-kind', 'Folder')}
                                 </td>
                                 <td className={cn(td, muted)}>
-                                    {when(folder.updated_at)}
+                                    <RelativeTime at={folder.updated_at} />
                                 </td>
                                 {actions && (
                                     <td
@@ -416,7 +415,7 @@ export function FolderTable({
                                     />
                                 </td>
                                 <td className={cn(td, muted)}>
-                                    {when(page.updated_at)}
+                                    <RelativeTime at={page.updated_at} />
                                 </td>
                                 {actions && (
                                     <td

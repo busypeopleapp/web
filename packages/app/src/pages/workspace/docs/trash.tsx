@@ -19,12 +19,12 @@ import {
 import type { DocumentsPurgeTrashInput } from '@busypeople/server/client/api';
 import { Button } from '@busypeople/ui/components/button';
 import { Checkbox } from '@busypeople/ui/components/checkbox';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useDashboardPage from '@busypeople/ui/hooks/dashboard/use-page';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspaceSettings from '@busypeople/ui/hooks/workspace-settings/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
@@ -64,7 +64,6 @@ const DocsTrash = () => {
     const { getLogger } = useLogger();
     const { refresh, round } = useDocs();
     const folderName = useFolderName();
-    const ago = useRelativeTime();
     const workspaceId = workspace?.id ?? '';
     const [busy, setBusy] = useState(false);
     const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
@@ -456,10 +455,12 @@ const DocsTrash = () => {
                                             >
                                                 {holder &&
                                                     `${__('In “%s”', holder)} · `}
-                                                {__(
-                                                    'Trashed %s',
-                                                    ago(item.trashedAt),
-                                                )}
+                                                <RelativeTime
+                                                    at={item.trashedAt}
+                                                    sentence={(ago) =>
+                                                        __('Trashed %s', ago)
+                                                    }
+                                                />
                                                 {left !== null &&
                                                     ` · ${
                                                         left === 0

@@ -43,6 +43,7 @@ import { isNotFoundError } from '@busypeople/lib/error/service.error';
 import { Badge } from '@busypeople/ui/components/badge';
 import { Button } from '@busypeople/ui/components/button';
 import { Document } from '@busypeople/ui/components/document';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import {
     Sheet,
     SheetContent,
@@ -51,11 +52,6 @@ import {
     SheetTitle,
 } from '@busypeople/ui/components/sheet';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipTrigger,
-} from '@busypeople/ui/components/tooltip';
 import { UserAvatar } from '@busypeople/ui/components/user';
 import { ViaAppBadges } from '@busypeople/ui/components/via-app-badge';
 import useAPI from '@busypeople/ui/hooks/api/use';
@@ -63,7 +59,6 @@ import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useDashboardPage from '@busypeople/ui/hooks/dashboard/use-page';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import {
     useMemberDisplayName,
     useMembers,
@@ -92,7 +87,6 @@ import {
     Pencil,
     Star,
 } from 'lucide-react';
-import { DateTime } from 'luxon';
 import { toast } from 'sonner';
 
 /** Shown this long, a page counts as opened (recent pages). */
@@ -153,42 +147,34 @@ function Editors({ documentId }: { documentId: string }) {
  * minute ago", "2 minutes ago"…); who and the full date on hover.
  */
 function LastEdit({ at, by }: { at: string; by: null | string }) {
-    const { __, locale } = useI18N();
+    const { __ } = useI18N();
     const { workspaces: api } = useAPI();
     const { workspace } = useWorkspace();
     const displayName = useMemberDisplayName();
     const members = useMembers(api, workspace?.id, by ? [by] : []);
-    const relative = useRelativeTime();
-    const when = DateTime.fromISO(at).setLocale(locale?.luxonCode ?? 'en-US');
-    if (!when.isValid) return null;
-    const ago = relative(when);
-    const full = when.toLocaleString(DateTime.DATETIME_MED_WITH_WEEKDAY);
     const member = by ? members[by] : null;
     return (
-        <Tooltip>
-            <TooltipTrigger asChild>
-                <span
-                    className={cn(
-                        'cursor-default',
-                        'hidden',
-                        'md:inline',
-                        'mr-2',
-                        'text-muted-foreground',
-                        'text-xs',
-                    )}
-                    data-slot="docs-last-edit"
-                    // Reached by keyboard too, for its tooltip.
-                    tabIndex={0}
-                >
-                    {__('Edited %s', ago)}
-                </span>
-            </TooltipTrigger>
-            <TooltipContent>
-                {member
-                    ? __('Edited by %s, %s', displayName(member), full)
-                    : full}
-            </TooltipContent>
-        </Tooltip>
+        <span
+            className={cn(
+                'cursor-default',
+                'hidden',
+                'md:inline',
+                'mr-2',
+                'text-muted-foreground',
+                'text-xs',
+            )}
+            data-slot="docs-last-edit"
+        >
+            <RelativeTime
+                at={at}
+                sentence={(ago) => __('Edited %s', ago)}
+                tooltip={(exact) =>
+                    member
+                        ? __('Edited by %s, %s', displayName(member), exact)
+                        : exact
+                }
+            />
+        </span>
     );
 }
 

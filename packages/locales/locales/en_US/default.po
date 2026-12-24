@@ -3741,144 +3741,144 @@ msgstr ""
 msgid "Removed it"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:133
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:132
 msgid "You have the most app passwords allowed. Revoke one you no longer use."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:141
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:140
 msgid "The app password could not be created."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:157
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:156
 msgid "The app password could not be revoked."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:165
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:164
 msgid "Mac (Calendar)"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:166
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:165
 msgid ""
 "Calendar → Settings → Accounts → + → Other CalDAV account → Account type "
 "“Manual”, then paste the user name, password and server address."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:171
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:170
 msgid "iPhone or iPad"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:172
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:171
 msgid ""
 "Settings → Calendar → Accounts → Add account → Other → Add CalDAV account, "
 "then paste the server address, user name and password."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:177
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:176
 msgid "Thunderbird"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:178
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:177
 msgid ""
 "New calendar → On the network → user name, then the server address as "
 "location: it finds the calendars."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:183
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:182
 msgid "Android"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:184
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:183
 msgid ""
 "Install DAVx5 → Add account → Login with URL and user name, then paste the "
 "three fields."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:193
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:192
 msgid ""
 "Connect a calendar app as an account: all your calendars of this workspace, "
 "synced. Each app or device gets its own password, which you can revoke."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:204
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:206
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:203
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:205
 msgid "Server"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:211
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:213
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:210
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:212
 msgid "User name"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:226
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:225
 msgid "Copy the password now"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:228
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:227
 msgid "You won’t be able to see it again."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:235
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:234
 msgid "How to set it up"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:280
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:279
 msgid "What it’s for, to recognise it later."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:283
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:282
 msgid "App or device"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:285
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:284
 msgid "iPhone, Thunderbird at work…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:289
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:288
 msgid "Create password"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:309
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:308
 msgid "New app password"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:316
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:315
 msgid "The app passwords could not be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:373
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:271
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:372
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:270
 msgctxt "calendar-sync"
 msgid "Paused"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:384
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:386
 msgid "Created on %s, last used %s."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:392
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:397
 msgid "Created on %s, never used yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:418
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:424
 msgid ""
 "Google Calendar and Outlook don’t support CalDAV accounts: add a calendar to "
 "them by link instead."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:422
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:428
 msgid "Open a calendar’s menu, then “Add to a calendar app”."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:429
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:435
 #: packages/app/src/pages/workspace/calendar/connect-dialog.tsx:92
 msgid "Add by link"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:441
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:447
 msgid "Revoke “%s”?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:444
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:450
 msgid "Apps using this password will be disconnected."
 msgstr ""
 
@@ -4301,109 +4301,109 @@ msgstr ""
 msgid "The link could not be revoked."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:216
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:215
 msgid ""
 "Get a private link to see this calendar in Google Calendar, Apple Calendar "
 "or Outlook."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:229
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:228
 msgid "Create link"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:237
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:236
 msgid "Calendar link"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:248
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:247
 msgid "Open in my calendar app"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:252
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:251
 msgid "Google Calendar: Other calendars → + → From URL → paste the link."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:258
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:257
 msgid "Keep this link private"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:260
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:259
 msgid ""
 "Anyone with this link can see this calendar. You won’t be able to see the "
 "link again: copy it now."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:276
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:278
 msgid "Link created on %s, last used %s."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:281
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:286
 msgid "Link created on %s, never used yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:288
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:294
 msgid ""
 "For security, the link can’t be shown again. Create a new one to add this "
 "calendar to another app."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:303
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:405
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:309
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:411
 msgid "Create a new link"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:312
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:404
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:318
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:410
 msgid "Revoke link"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:321
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:327
 msgid "What your calendar app shows"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:337
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:343
 msgid ""
 "Its tasks on their due date, its sprints and milestones, from one year ago "
 "to five years ahead."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:341
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:347
 msgid "Done ones are marked with a ✓."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:343
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:349
 msgid "They show as free time: they don’t make you busy."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:351
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:357
 msgid "Events from one year ago to five years ahead, repeating ones included."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:356
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:362
 msgid "Others’ private events appear as “Busy”, without details."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:361
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:367
 msgid ""
 "Members invited, by name with their answers, never their email addresses. "
 "External people are left out. Answer invitations in BusyPeople."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:368
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:374
 msgid ""
 "Calendar apps refresh it on their own schedule, about every hour: changes "
 "can take a while to appear."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:383
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:389
 msgid "Revoke the link?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:384
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:390
 msgid "Create a new link?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:387
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:393
 msgid "The current link will stop working in every app that uses it."
 msgstr ""
 
@@ -5951,7 +5951,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/actions.tsx:245
 #: packages/app/src/pages/workspace/docs/actions.tsx:291
 #: packages/app/src/pages/workspace/docs/parts.tsx:232
-#: packages/app/src/pages/workspace/docs/tree.tsx:191
+#: packages/app/src/pages/workspace/docs/tree.tsx:193
 msgid "A folder with this name is already there."
 msgstr ""
 
@@ -6058,27 +6058,27 @@ msgstr ""
 msgid "Task description"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/block-history.tsx:99
+#: packages/app/src/pages/workspace/docs/block-history.tsx:98
 msgid "first version"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/block-history.tsx:113
+#: packages/app/src/pages/workspace/docs/block-history.tsx:112
 msgid "(empty)"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/block-history.tsx:223
+#: packages/app/src/pages/workspace/docs/block-history.tsx:222
 msgid "Edits of this block"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/block-history.tsx:225
+#: packages/app/src/pages/workspace/docs/block-history.tsx:224
 msgid "Newest first, with the words added and removed each time."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/block-history.tsx:233
+#: packages/app/src/pages/workspace/docs/block-history.tsx:232
 msgid "No edits yet: this block appears in the history once the page is saved."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/block-history.tsx:236
+#: packages/app/src/pages/workspace/docs/block-history.tsx:235
 msgid "The edits could not be loaded."
 msgstr ""
 
@@ -6171,78 +6171,78 @@ msgstr ""
 msgid "%s: %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:150
+#: packages/app/src/pages/workspace/docs/comments.tsx:148
 msgid "The thread could not be changed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:156
-#: packages/app/src/pages/workspace/docs/comments.tsx:539
+#: packages/app/src/pages/workspace/docs/comments.tsx:154
+#: packages/app/src/pages/workspace/docs/comments.tsx:542
 msgid "Comment on the page"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:209
+#: packages/app/src/pages/workspace/docs/comments.tsx:207
 msgid "Text since replaced"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:225
-#: packages/app/src/pages/workspace/docs/comments.tsx:243
+#: packages/app/src/pages/workspace/docs/comments.tsx:223
+#: packages/app/src/pages/workspace/docs/comments.tsx:241
 msgid "Show it in the page"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:261
+#: packages/app/src/pages/workspace/docs/comments.tsx:259
 msgid "On the page"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:268
-#: packages/app/src/pages/workspace/docs/comments.tsx:275
+#: packages/app/src/pages/workspace/docs/comments.tsx:266
+#: packages/app/src/pages/workspace/docs/comments.tsx:273
 msgid "Reopen the thread"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:269
-#: packages/app/src/pages/workspace/docs/comments.tsx:276
+#: packages/app/src/pages/workspace/docs/comments.tsx:267
+#: packages/app/src/pages/workspace/docs/comments.tsx:274
 msgid "Resolve the thread"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:341
+#: packages/app/src/pages/workspace/docs/comments.tsx:342
 msgid "Resolved by %s, %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:443
+#: packages/app/src/pages/workspace/docs/comments.tsx:446
 msgid "This block is no longer on the page."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:476
+#: packages/app/src/pages/workspace/docs/comments.tsx:479
 msgid "New comment"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:517
+#: packages/app/src/pages/workspace/docs/comments.tsx:520
 msgid ""
 "Comments are turned off in this workspace: those here can still be read and "
 "resolved."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:527
+#: packages/app/src/pages/workspace/docs/comments.tsx:530
 msgid "Comment on the page…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:553
+#: packages/app/src/pages/workspace/docs/comments.tsx:556
 msgid "No open comment. Select text in the page and choose “Comment”."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:570
+#: packages/app/src/pages/workspace/docs/comments.tsx:573
 msgid "Hide the resolved ones"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:571
+#: packages/app/src/pages/workspace/docs/comments.tsx:574
 msgid "Show the resolved ones (%d)"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:582
-#: packages/app/src/pages/workspace/docs/comments.tsx:586
+#: packages/app/src/pages/workspace/docs/comments.tsx:585
+#: packages/app/src/pages/workspace/docs/comments.tsx:589
 msgid "Orphaned"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/comments.tsx:594
+#: packages/app/src/pages/workspace/docs/comments.tsx:597
 msgid "Their text was deleted from the page."
 msgstr ""
 
@@ -6346,29 +6346,29 @@ msgid "Folder"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/folder-picker.tsx:260
-#: packages/app/src/pages/workspace/docs/tree.tsx:950
+#: packages/app/src/pages/workspace/docs/tree.tsx:943
 msgid "Close folder"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/folder-picker.tsx:260
-#: packages/app/src/pages/workspace/docs/tree.tsx:950
+#: packages/app/src/pages/workspace/docs/tree.tsx:943
 msgid "Open folder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:175
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:174
 msgid "No page matches these filters."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:176
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:175
 msgid "This folder is empty."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:218
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:217
 msgctxt "docs-column"
 msgid "Name"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:220
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:219
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:112
 #: packages/app/src/pages/workspace/docs/properties/filters.tsx:125
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:171
@@ -6376,49 +6376,49 @@ msgctxt "document-property"
 msgid "Status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:224
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:223
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:204
 msgctxt "document-property"
 msgid "Review"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:227
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:226
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:410
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:213
 msgctxt "document-property"
 msgid "Reviewers"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:230
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:229
 msgctxt "docs-column"
 msgid "Created by"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:232
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:231
 msgctxt "docs-column"
 msgid "Edited"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:236
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:235
 msgctxt "docs-column"
 msgid "Actions"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:273
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:272
 msgctxt "docs-kind"
 msgid "Folder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:320
-#: packages/app/src/pages/workspace/docs/tree.tsx:1107
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:319
+#: packages/app/src/pages/workspace/docs/tree.tsx:1100
 msgid "Linked here"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:369
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:368
 msgid "Due since %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:377
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:376
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:376
 msgid "%d reviewer"
 msgid_plural "%d reviewers"
@@ -6538,25 +6538,25 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/index.tsx:127
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:97
 #: packages/app/src/pages/workspace/docs/parts.tsx:236
-#: packages/app/src/pages/workspace/docs/tree.tsx:292
+#: packages/app/src/pages/workspace/docs/tree.tsx:294
 msgid "New folder"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/index.tsx:134
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:91
-#: packages/app/src/pages/workspace/docs/tree.tsx:299
+#: packages/app/src/pages/workspace/docs/tree.tsx:301
 msgid "Import a page…"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/index.tsx:139
-#: packages/app/src/pages/workspace/docs/tree.tsx:335
+#: packages/app/src/pages/workspace/docs/tree.tsx:337
 msgctxt "document-labels"
 msgid "Manage labels"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/index.tsx:159
 #: packages/app/src/pages/workspace/docs/parts.tsx:68
-#: packages/app/src/pages/workspace/docs/tree.tsx:247
+#: packages/app/src/pages/workspace/docs/tree.tsx:249
 #: packages/app/src/layouts/palette/use-palette-host.tsx:489
 msgid "All documents"
 msgstr ""
@@ -6656,130 +6656,130 @@ msgstr ""
 msgid "No other project"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:126
+#: packages/app/src/pages/workspace/docs/page.tsx:120
 msgid "%d person has this page open"
 msgid_plural "%d people have this page open"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:183
-#: packages/app/src/pages/workspace/docs/search.tsx:134
+#: packages/app/src/pages/workspace/docs/page.tsx:170
+#: packages/app/src/pages/workspace/docs/search.tsx:136
 msgid "Edited %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:188
+#: packages/app/src/pages/workspace/docs/page.tsx:173
 msgid "Edited by %s, %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:377
+#: packages/app/src/pages/workspace/docs/page.tsx:363
 msgid "You no longer follow this page."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:378
+#: packages/app/src/pages/workspace/docs/page.tsx:364
 msgid "You follow this page: its updates are notified."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:382
+#: packages/app/src/pages/workspace/docs/page.tsx:368
 msgid "The page could not be followed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:392
+#: packages/app/src/pages/workspace/docs/page.tsx:378
 msgid "This page is no longer a template."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:393
+#: packages/app/src/pages/workspace/docs/page.tsx:379
 msgid "This page is a template: new pages can start from it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:399
+#: packages/app/src/pages/workspace/docs/page.tsx:385
 msgid "The page could not be changed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:441
+#: packages/app/src/pages/workspace/docs/page.tsx:427
 msgid "Comments on this block"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:503
+#: packages/app/src/pages/workspace/docs/page.tsx:489
 msgid "The page could not be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:577
+#: packages/app/src/pages/workspace/docs/page.tsx:563
 msgid "Stop using as a template"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:578
+#: packages/app/src/pages/workspace/docs/page.tsx:564
 msgid "Use as a template"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:585
-#: packages/app/src/pages/workspace/docs/versions.tsx:117
+#: packages/app/src/pages/workspace/docs/page.tsx:571
+#: packages/app/src/pages/workspace/docs/versions.tsx:109
 msgid "Version history"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:650
-#: packages/app/src/pages/workspace/docs/page.tsx:846
-#: packages/app/src/pages/workspace/docs/page.tsx:1020
+#: packages/app/src/pages/workspace/docs/page.tsx:636
+#: packages/app/src/pages/workspace/docs/page.tsx:832
+#: packages/app/src/pages/workspace/docs/page.tsx:1006
 msgid "Page details"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:677
+#: packages/app/src/pages/workspace/docs/page.tsx:663
 msgid "Opened to read: “Edit” to change it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:679
+#: packages/app/src/pages/workspace/docs/page.tsx:665
 msgid "You can read and comment on this page, not edit it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:682
+#: packages/app/src/pages/workspace/docs/page.tsx:668
 msgid "You can read this page, not edit it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:722
+#: packages/app/src/pages/workspace/docs/page.tsx:708
 msgctxt "documents-action"
 msgid "Edit"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:729
-#: packages/app/src/pages/workspace/docs/page.tsx:736
+#: packages/app/src/pages/workspace/docs/page.tsx:715
+#: packages/app/src/pages/workspace/docs/page.tsx:722
 #: packages/app/src/pages/workspace/docs/people.tsx:128
 #: packages/app/src/pages/workspace/docs/people.tsx:140
 msgid "Stop following this page"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:730
-#: packages/app/src/pages/workspace/docs/page.tsx:737
+#: packages/app/src/pages/workspace/docs/page.tsx:716
+#: packages/app/src/pages/workspace/docs/page.tsx:723
 msgid "Follow this page"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:776
-#: packages/app/src/pages/workspace/docs/page.tsx:789
+#: packages/app/src/pages/workspace/docs/page.tsx:762
+#: packages/app/src/pages/workspace/docs/page.tsx:775
 msgid "Hide the comments"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:777
-#: packages/app/src/pages/workspace/docs/page.tsx:790
+#: packages/app/src/pages/workspace/docs/page.tsx:763
+#: packages/app/src/pages/workspace/docs/page.tsx:776
 msgid "Show the comments (%d open)"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:805
-#: packages/app/src/pages/workspace/docs/page.tsx:813
+#: packages/app/src/pages/workspace/docs/page.tsx:791
+#: packages/app/src/pages/workspace/docs/page.tsx:799
 msgid "Hide details"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:806
-#: packages/app/src/pages/workspace/docs/page.tsx:814
+#: packages/app/src/pages/workspace/docs/page.tsx:792
+#: packages/app/src/pages/workspace/docs/page.tsx:800
 msgid "Show details"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:834
+#: packages/app/src/pages/workspace/docs/page.tsx:820
 msgid "Comments (%d)"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:904
+#: packages/app/src/pages/workspace/docs/page.tsx:890
 msgid "This page is in the trash."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:933
+#: packages/app/src/pages/workspace/docs/page.tsx:919
 msgid "Write something, or type / for blocks…"
 msgstr ""
 
@@ -6809,7 +6809,7 @@ msgid "%s moved to trash."
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/parts.tsx:131
-#: packages/app/src/pages/workspace/docs/trash.tsx:491
+#: packages/app/src/pages/workspace/docs/trash.tsx:492
 #: packages/app/src/pages/common/encryption/restore-card.tsx:36
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:753
 msgid "Restore"
@@ -6986,41 +6986,41 @@ msgstr ""
 msgid "Page properties"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/recent.tsx:40
-#: packages/app/src/pages/workspace/docs/recent.tsx:51
+#: packages/app/src/pages/workspace/docs/recent.tsx:39
+#: packages/app/src/pages/workspace/docs/recent.tsx:50
 msgid "Recently opened"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/recent.tsx:108
+#: packages/app/src/pages/workspace/docs/recent.tsx:110
 msgid "Opened %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/search.tsx:62
+#: packages/app/src/pages/workspace/docs/search.tsx:61
 #: packages/app/src/pages/workspace/chats/search.tsx:318
 msgid "The search failed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/search.tsx:69
+#: packages/app/src/pages/workspace/docs/search.tsx:68
 msgid "No page holds these words. Accents count: “ete” doesn’t find “été”."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/search.tsx:156
+#: packages/app/src/pages/workspace/docs/search.tsx:159
 msgid "Search: %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/search.tsx:156
-#: packages/app/src/pages/workspace/docs/search.tsx:164
-#: packages/app/src/pages/workspace/docs/search.tsx:176
+#: packages/app/src/pages/workspace/docs/search.tsx:159
+#: packages/app/src/pages/workspace/docs/search.tsx:167
+#: packages/app/src/pages/workspace/docs/search.tsx:179
 #: packages/app/src/pages/workspace/chats/search.tsx:285
 #: packages/app/src/pages/admin/users/index.tsx:258
 msgid "Search"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/search.tsx:176
+#: packages/app/src/pages/workspace/docs/search.tsx:179
 msgid "“%s”"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/search.tsx:182
+#: packages/app/src/pages/workspace/docs/search.tsx:185
 msgid "Type 2 letters or more in the search box, in the sidebar."
 msgstr ""
 
@@ -7271,76 +7271,76 @@ msgctxt "page"
 msgid "Starts from"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:79
-#: packages/app/src/pages/workspace/docs/trash.tsx:257
-#: packages/app/src/pages/workspace/docs/trash.tsx:287
-#: packages/app/src/pages/workspace/docs/tree.tsx:349
+#: packages/app/src/pages/workspace/docs/trash.tsx:78
+#: packages/app/src/pages/workspace/docs/trash.tsx:256
+#: packages/app/src/pages/workspace/docs/trash.tsx:286
+#: packages/app/src/pages/workspace/docs/tree.tsx:351
 #: packages/app/src/layouts/palette/use-palette-host.tsx:507
 msgid "Trash"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:156
+#: packages/app/src/pages/workspace/docs/trash.tsx:155
 msgid "The trash could not be emptied."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:163
+#: packages/app/src/pages/workspace/docs/trash.tsx:162
 msgid "%d item deleted for good."
 msgid_plural "%d items deleted for good."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:174
+#: packages/app/src/pages/workspace/docs/trash.tsx:173
 msgid "%d item was not deleted: already gone or not yours to manage."
 msgid_plural "%d items were not deleted: already gone or not yours to manage."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:197
+#: packages/app/src/pages/workspace/docs/trash.tsx:196
 msgid "“%s” restored."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:203
+#: packages/app/src/pages/workspace/docs/trash.tsx:202
 msgid "It is no longer in the trash."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:204
+#: packages/app/src/pages/workspace/docs/trash.tsx:203
 msgid "It could not be restored."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:214
+#: packages/app/src/pages/workspace/docs/trash.tsx:213
 msgid ""
 "A folder goes with its subfolders and the pages in them. This can’t be "
 "undone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:217
+#: packages/app/src/pages/workspace/docs/trash.tsx:216
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:160
 #: packages/app/src/pages/admin/storages/inspector.tsx:421
 #: packages/app/src/pages/admin/plans/inspector.tsx:284
 msgid "This can’t be undone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:218
+#: packages/app/src/pages/workspace/docs/trash.tsx:217
 msgid "Delete %d item permanently?"
 msgid_plural "Delete %d items permanently?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:261
+#: packages/app/src/pages/workspace/docs/trash.tsx:260
 msgid ""
 "Everything listed here is deleted permanently, folders with their subfolders "
 "and pages. This can’t be undone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:264
+#: packages/app/src/pages/workspace/docs/trash.tsx:263
 msgid "Empty the trash?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:272
+#: packages/app/src/pages/workspace/docs/trash.tsx:271
 msgid "Empty the trash"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:290
+#: packages/app/src/pages/workspace/docs/trash.tsx:289
 msgid ""
 "What you trashed and manage stays here %d day, then is deleted for good."
 msgid_plural ""
@@ -7348,59 +7348,59 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:301
+#: packages/app/src/pages/workspace/docs/trash.tsx:300
 msgid "The trash could not be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:311
+#: packages/app/src/pages/workspace/docs/trash.tsx:310
 msgid "The trash is empty."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:329
+#: packages/app/src/pages/workspace/docs/trash.tsx:328
 msgid "Select all"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:354
+#: packages/app/src/pages/workspace/docs/trash.tsx:353
 msgid "%d selected"
 msgid_plural "%d selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:376
+#: packages/app/src/pages/workspace/docs/trash.tsx:375
 msgid "Delete permanently (%d)"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:414
+#: packages/app/src/pages/workspace/docs/trash.tsx:413
 msgid "Select %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:458
+#: packages/app/src/pages/workspace/docs/trash.tsx:457
 msgid "In “%s”"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:459
+#: packages/app/src/pages/workspace/docs/trash.tsx:461
 msgid "Trashed %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:466
+#: packages/app/src/pages/workspace/docs/trash.tsx:467
 msgid "deleted for good soon"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:469
+#: packages/app/src/pages/workspace/docs/trash.tsx:470
 msgid "deleted for good in %d day"
 msgid_plural "deleted for good in %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/trash.tsx:505
+#: packages/app/src/pages/workspace/docs/trash.tsx:506
 msgid "Delete for good"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:192
+#: packages/app/src/pages/workspace/docs/tree.tsx:194
 msgid "%s could not be moved."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:267
+#: packages/app/src/pages/workspace/docs/tree.tsx:269
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:232
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:439
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:687
@@ -7408,35 +7408,35 @@ msgstr ""
 msgid "Workspace"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:273
 #: packages/app/src/pages/workspace/docs/tree.tsx:275
+#: packages/app/src/pages/workspace/docs/tree.tsx:277
 msgid "New page or folder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:397
+#: packages/app/src/pages/workspace/docs/tree.tsx:399
 msgid "Search the pages"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:468
-#: packages/app/src/pages/workspace/docs/tree.tsx:482
+#: packages/app/src/pages/workspace/docs/tree.tsx:470
+#: packages/app/src/pages/workspace/docs/tree.tsx:484
 msgid "Favorites"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:682
+#: packages/app/src/pages/workspace/docs/tree.tsx:684
 msgid "Could not load this folder."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:697
+#: packages/app/src/pages/workspace/docs/tree.tsx:699
 msgid "No documents yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:805
-#: packages/app/src/pages/workspace/docs/tree.tsx:825
+#: packages/app/src/pages/workspace/docs/tree.tsx:798
+#: packages/app/src/pages/workspace/docs/tree.tsx:818
 msgid "Shared with me"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:1002
-#: packages/app/src/pages/workspace/docs/tree.tsx:1005
+#: packages/app/src/pages/workspace/docs/tree.tsx:995
+#: packages/app/src/pages/workspace/docs/tree.tsx:998
 msgid "New page in %s"
 msgstr ""
 
@@ -7463,52 +7463,52 @@ msgstr ""
 msgid "The page could not be added to your favorites."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:91
+#: packages/app/src/pages/workspace/docs/versions.tsx:89
 msgid "Version %d restored."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:98
+#: packages/app/src/pages/workspace/docs/versions.tsx:96
 msgid "The version could not be restored."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:119
+#: packages/app/src/pages/workspace/docs/versions.tsx:111
 msgid ""
 "Each save of the page, newest first. Restoring one makes it the latest; "
 "nothing is lost."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:134
+#: packages/app/src/pages/workspace/docs/versions.tsx:126
 msgid "Versions"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:180
+#: packages/app/src/pages/workspace/docs/versions.tsx:171
 msgid "Version %d (current)"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:184
-#: packages/app/src/pages/workspace/docs/versions.tsx:215
+#: packages/app/src/pages/workspace/docs/versions.tsx:175
+#: packages/app/src/pages/workspace/docs/versions.tsx:209
 msgid "Version %d"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:200
+#: packages/app/src/pages/workspace/docs/versions.tsx:194
 msgid "%d block changed"
 msgid_plural "%d blocks changed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:234
+#: packages/app/src/pages/workspace/docs/versions.tsx:228
 msgid "It becomes the latest version; the current one stays in the history."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:237
+#: packages/app/src/pages/workspace/docs/versions.tsx:231
 msgid "Restore version %d?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:247
+#: packages/app/src/pages/workspace/docs/versions.tsx:241
 msgid "Restore this version"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/versions.tsx:254
+#: packages/app/src/pages/workspace/docs/versions.tsx:248
 msgid "This version could not be loaded."
 msgstr ""
 
@@ -7835,88 +7835,88 @@ msgstr ""
 msgid "Private event"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:421
+#: packages/app/src/pages/workspace/home/blocks.tsx:420
 msgid "%d more"
 msgid_plural "%d more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:425
+#: packages/app/src/pages/workspace/home/blocks.tsx:424
 msgid "Assigned to you, across your projects"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:426
+#: packages/app/src/pages/workspace/home/blocks.tsx:425
 msgid "No open task assigned to you."
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:428
+#: packages/app/src/pages/workspace/home/blocks.tsx:427
 msgid "My tasks"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:448
+#: packages/app/src/pages/workspace/home/blocks.tsx:454
 #: packages/app/src/pages/workspace/home/today-card.tsx:240
 msgid "Due today"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:523
+#: packages/app/src/pages/workspace/home/blocks.tsx:533
 msgid "You’re all caught up."
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:525
+#: packages/app/src/pages/workspace/home/blocks.tsx:535
 msgid "Unread"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:569
+#: packages/app/src/pages/workspace/home/blocks.tsx:578
 msgid "The pages you opened lately, to pick up where you left off."
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:573
+#: packages/app/src/pages/workspace/home/blocks.tsx:582
 msgid "Pages you open show here."
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:575
+#: packages/app/src/pages/workspace/home/blocks.tsx:584
 msgid "Your recent pages"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:638
+#: packages/app/src/pages/workspace/home/blocks.tsx:647
 msgid "All reminders"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:641
+#: packages/app/src/pages/workspace/home/blocks.tsx:650
 msgid "No reminder coming."
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:643
+#: packages/app/src/pages/workspace/home/blocks.tsx:652
 msgid "Reminders"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:656
+#: packages/app/src/pages/workspace/home/blocks.tsx:665
 msgid "Reminder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:700
+#: packages/app/src/pages/workspace/home/blocks.tsx:709
 msgid "%s · from %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:768
+#: packages/app/src/pages/workspace/home/blocks.tsx:777
 #: packages/app/src/pages/admin/settings/inspector.tsx:342
 msgid "Everyone"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:774
+#: packages/app/src/pages/workspace/home/blocks.tsx:783
 msgid "Hover someone to see their time and when you’re both free"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:776
+#: packages/app/src/pages/workspace/home/blocks.tsx:785
 msgid "You’re the first one here."
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:778
+#: packages/app/src/pages/workspace/home/blocks.tsx:787
 #: packages/app/src/pages/workspace/home/meet-team.tsx:136
 msgid "Your team"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:820
+#: packages/app/src/pages/workspace/home/blocks.tsx:829
 #: packages/app/src/pages/workspace/home/meet-team.tsx:198
 msgid "Message"
 msgstr ""
@@ -9208,7 +9208,7 @@ msgid "Values of %s"
 msgstr ""
 
 #: packages/app/src/pages/workspace/labels/value-list.tsx:115
-#: packages/app/src/pages/workspace/docs/trash.tsx:360
+#: packages/app/src/pages/workspace/docs/trash.tsx:359
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
@@ -10700,7 +10700,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/create.tsx:160
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:96
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1125
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1124
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:91
 #: packages/app/src/pages/workspace/project-groups/create.tsx:62
 msgid "No workspace selected."
@@ -10788,7 +10788,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/create.tsx:460
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:379
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1293
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1292
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:201
 #: packages/app/src/pages/workspace/project-groups/create.tsx:176
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:460
@@ -10824,7 +10824,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/folder-picker.tsx:148
 #: packages/app/src/pages/workspace/docs/header.tsx:34
 #: packages/app/src/pages/workspace/docs/index.tsx:92
-#: packages/app/src/pages/workspace/docs/tree.tsx:217
+#: packages/app/src/pages/workspace/docs/tree.tsx:219
 #: packages/app/src/pages/admin/plans/form.tsx:97
 msgid "Documents"
 msgstr ""
@@ -10839,7 +10839,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/index.tsx:107
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:95
 #: packages/app/src/pages/workspace/docs/templates.tsx:279
-#: packages/app/src/pages/workspace/docs/tree.tsx:286
+#: packages/app/src/pages/workspace/docs/tree.tsx:288
 msgid "New page"
 msgstr ""
 
@@ -10929,22 +10929,22 @@ msgstr ""
 msgid "Add a board"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:481
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:507
 msgid "Failed to move task."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:489
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:515
 msgid "Dragging is off on touch screens"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:492
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:518
 msgid ""
 "A swipe scrolls the board. To move a task, tap its card and change its "
 "status."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/kanban/column.tsx:250
-#: packages/app/src/pages/workspace/docs/tree.tsx:864
+#: packages/app/src/pages/workspace/docs/tree.tsx:857
 msgid "Show more"
 msgstr ""
 
@@ -11766,7 +11766,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:142
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1160
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1159
 #: packages/app/src/pages/workspace/projects/tasks/task-name-form.tsx:77
 msgid "A task with this name already exists."
 msgstr ""
@@ -11798,8 +11798,8 @@ msgid "Optional details about the task."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:215
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:745
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1214
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:744
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1213
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:183
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:427
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:408
@@ -11807,7 +11807,7 @@ msgid "Add some details…"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:225
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1223
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1222
 #: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:259
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:163
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:383
@@ -11819,7 +11819,7 @@ msgid "Optional deadline for the task."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:229
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1226
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1225
 #: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:245
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:169
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:386
@@ -11860,7 +11860,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:301
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:313
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1231
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1230
 #: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:209
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:98
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:383
@@ -12030,44 +12030,44 @@ msgstr ""
 msgid "closed this task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:454
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:627
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:453
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:626
 msgid "Rename the task"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:464
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:463
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:271
 msgid "Discuss"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:472
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:471
 msgid "Move under a task…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:481
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:480
 msgid "Make it a task of its own"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:532
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:531
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:1673
 #: packages/app/src/pages/workspace/projects/tasks/goto.tsx:79
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:352
 msgid "Failed to load task."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:573
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:572
 msgid "This task is archived."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:575
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:574
 msgid "It no longer shows on the board or in the list."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:661
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:660
 msgid "Created by"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:669
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:668
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:105
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:113
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:191
@@ -12079,59 +12079,59 @@ msgstr ""
 msgid "Created"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:704
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:703
 msgid "From the page"
 msgid_plural "From the pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:767
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:766
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:442
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:429
 msgid "No description."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:802
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:801
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:475
-#: packages/app/src/pages/workspace/docs/page.tsx:636
-#: packages/app/src/pages/workspace/docs/page.tsx:838
-#: packages/app/src/pages/workspace/docs/page.tsx:991
+#: packages/app/src/pages/workspace/docs/page.tsx:622
+#: packages/app/src/pages/workspace/docs/page.tsx:824
+#: packages/app/src/pages/workspace/docs/page.tsx:977
 msgid "Comments"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:831
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:830
 msgid "Task properties"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:979
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:978
 msgid "Add subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:994
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:993
 msgid "No subtasks yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1293
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1292
 msgid "Create subtask"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1404
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1402
 msgid "History"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1413
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1411
 msgid "Hide the history"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1413
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1411
 msgid "Show the history"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1422
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1420
 msgid "Failed to load history."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1428
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1426
 msgid "No history yet."
 msgstr ""
 
@@ -12139,30 +12139,30 @@ msgstr ""
 msgid "See the comment"
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1323
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1355
 #: packages/app/src/pages/workspace/projects/kanban/use-sub-tasks.ts:128
 msgid "The subtask could not be updated."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1399
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1431
 msgid "The status could not be changed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1512
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1544
 #: packages/app/src/pages/workspace/projects/kanban/column.tsx:194
 msgid "Failed to load tasks."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1520
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1552
 msgid "Failed to update the selected tasks. Some of them may not have changed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1658
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1751
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1690
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1783
 msgid "No tasks match the current filters."
 msgstr ""
 
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1831
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1863
 msgid "Move #%d under another task?"
 msgstr ""
 
@@ -12567,18 +12567,18 @@ msgid "Replies"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:233
-#: packages/app/src/pages/workspace/docs/comments.tsx:353
+#: packages/app/src/pages/workspace/docs/comments.tsx:356
 msgid "Reply…"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:234
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:259
-#: packages/app/src/pages/workspace/docs/comments.tsx:354
+#: packages/app/src/pages/workspace/docs/comments.tsx:357
 msgid "Reply"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:335
-#: packages/app/src/pages/workspace/docs/comments.tsx:547
+#: packages/app/src/pages/workspace/docs/comments.tsx:550
 msgid "The comments could not be loaded."
 msgstr ""
 
@@ -12600,7 +12600,7 @@ msgid "Say why…"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:388
-#: packages/app/src/pages/workspace/docs/comments.tsx:502
+#: packages/app/src/pages/workspace/docs/comments.tsx:505
 msgid "Add a comment…"
 msgstr ""
 
@@ -12718,7 +12718,7 @@ msgid "In a week"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:168
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1089
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1088
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:302
 #: packages/app/src/pages/workspace/projects/milestones/list.tsx:110
 msgid "No due date"
@@ -12733,7 +12733,7 @@ msgid "Add a label…"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:219
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:874
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:873
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:145
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:448
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:396
@@ -12741,12 +12741,12 @@ msgid "Reopen"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:219
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:874
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:873
 msgid "Complete"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:233
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:886
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:885
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:143
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:445
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:397
@@ -12755,13 +12755,13 @@ msgid "Close"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:240
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:896
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:895
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:252
 msgid "Unarchive"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:240
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:896
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:895
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:129
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:413
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:252
@@ -12790,14 +12790,14 @@ msgid "The project could not be added to your favorites."
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/use-favorite-action.ts:72
-#: packages/app/src/pages/workspace/docs/page.tsx:749
-#: packages/app/src/pages/workspace/docs/page.tsx:756
+#: packages/app/src/pages/workspace/docs/page.tsx:735
+#: packages/app/src/pages/workspace/docs/page.tsx:742
 msgid "Remove from favorites"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/use-favorite-action.ts:72
-#: packages/app/src/pages/workspace/docs/page.tsx:750
-#: packages/app/src/pages/workspace/docs/page.tsx:757
+#: packages/app/src/pages/workspace/docs/page.tsx:736
+#: packages/app/src/pages/workspace/docs/page.tsx:743
 msgid "Add to favorites"
 msgstr ""
 
@@ -12826,88 +12826,88 @@ msgid_plural "%1$d tasks already in \"%2$s\" stay open."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:89
+#: packages/app/src/pages/workspace/pulse/activity.tsx:88
 msgid "%s created %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:91
+#: packages/app/src/pages/workspace/pulse/activity.tsx:90
 msgid "%s completed %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:94
+#: packages/app/src/pages/workspace/pulse/activity.tsx:93
 msgid "%s closed %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:96
+#: packages/app/src/pages/workspace/pulse/activity.tsx:95
 msgid "%s reopened %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:98
+#: packages/app/src/pages/workspace/pulse/activity.tsx:97
 msgid "%s started sprint %d in %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:100
+#: packages/app/src/pages/workspace/pulse/activity.tsx:99
 msgid "%s closed sprint %d in %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:102
+#: packages/app/src/pages/workspace/pulse/activity.tsx:101
 msgid "%s reached the milestone %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:104
+#: packages/app/src/pages/workspace/pulse/activity.tsx:103
 msgid "%s created the page %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:108
+#: packages/app/src/pages/workspace/pulse/activity.tsx:107
 msgid "%s published %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:110
+#: packages/app/src/pages/workspace/pulse/activity.tsx:109
 msgid "%s joined the workspace"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:154
+#: packages/app/src/pages/workspace/pulse/activity.tsx:153
 msgid "Lately in your projects and pages"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:239
+#: packages/app/src/pages/workspace/pulse/activity.tsx:241
 msgid "Nothing happened lately."
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:244
+#: packages/app/src/pages/workspace/pulse/activity.tsx:246
 msgid "Activity pages"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:262
+#: packages/app/src/pages/workspace/pulse/activity.tsx:264
 msgid "%s–%s of %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:270
-#: packages/app/src/pages/workspace/pulse/activity.tsx:273
+#: packages/app/src/pages/workspace/pulse/activity.tsx:272
+#: packages/app/src/pages/workspace/pulse/activity.tsx:275
 msgctxt "activity-page"
 msgid "Newer"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/activity.tsx:280
-#: packages/app/src/pages/workspace/pulse/activity.tsx:283
+#: packages/app/src/pages/workspace/pulse/activity.tsx:282
+#: packages/app/src/pages/workspace/pulse/activity.tsx:285
 msgctxt "activity-page"
 msgid "Older"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/channels.tsx:60
+#: packages/app/src/pages/workspace/pulse/channels.tsx:59
 msgid "Active channels"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/channels.tsx:63
+#: packages/app/src/pages/workspace/pulse/channels.tsx:62
 msgid "Public channels, the latest talk first"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/channels.tsx:67
+#: packages/app/src/pages/workspace/pulse/channels.tsx:66
 #: packages/app/src/pages/workspace/home/stay-in-touch.tsx:220
 msgid "All channels"
 msgstr ""
 
-#: packages/app/src/pages/workspace/pulse/channels.tsx:76
+#: packages/app/src/pages/workspace/pulse/channels.tsx:75
 msgid "No one has written in a public channel yet."
 msgstr ""
 
@@ -13069,98 +13069,98 @@ msgstr ""
 msgid "The reminder could not be cancelled."
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:338
+#: packages/app/src/pages/workspace/reminders/index.tsx:336
 msgctxt "reminders"
 msgid "Done"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:339
+#: packages/app/src/pages/workspace/reminders/index.tsx:337
 msgctxt "reminders"
 msgid "Set for others"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:340
+#: packages/app/src/pages/workspace/reminders/index.tsx:338
 msgctxt "reminders"
 msgid "Overdue"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:341
+#: packages/app/src/pages/workspace/reminders/index.tsx:339
 msgctxt "reminders"
 msgid "Upcoming"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:344
+#: packages/app/src/pages/workspace/reminders/index.tsx:342
 msgid "No reminder done yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:345
+#: packages/app/src/pages/workspace/reminders/index.tsx:343
 msgid ""
 "You haven’t set reminders for others. Use “Set a reminder”, or /remind "
 "@someone in a chat."
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:348
+#: packages/app/src/pages/workspace/reminders/index.tsx:346
 msgid "Nothing overdue."
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:349
+#: packages/app/src/pages/workspace/reminders/index.tsx:347
 msgid ""
 "No upcoming reminder. Use “Set a reminder”, “Remind me” on a date in a page, "
 "or /remindme in a chat."
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:384
+#: packages/app/src/pages/workspace/reminders/index.tsx:382
 msgid "The reminders could not be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:512
-#: packages/app/src/pages/workspace/home/blocks.tsx:654
+#: packages/app/src/pages/workspace/reminders/index.tsx:510
+#: packages/app/src/pages/workspace/home/blocks.tsx:663
 msgid "About a message"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:534
+#: packages/app/src/pages/workspace/reminders/index.tsx:532
 msgid "For"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:545
+#: packages/app/src/pages/workspace/reminders/index.tsx:543
 msgctxt "reminder"
 msgid "From"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:565
+#: packages/app/src/pages/workspace/reminders/index.tsx:570
 msgctxt "reminder"
 msgid "Due %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:574
+#: packages/app/src/pages/workspace/reminders/index.tsx:579
 msgid "Done %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:582
+#: packages/app/src/pages/workspace/reminders/index.tsx:587
 msgid "Sent %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:606
+#: packages/app/src/pages/workspace/reminders/index.tsx:611
 msgid "Don’t remind me"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:615
+#: packages/app/src/pages/workspace/reminders/index.tsx:620
 msgid "You won’t be reminded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:632
+#: packages/app/src/pages/workspace/reminders/index.tsx:637
 msgid "Mark as done (checks the to-do)"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:635
+#: packages/app/src/pages/workspace/reminders/index.tsx:640
 msgid "Mark as done"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:661
+#: packages/app/src/pages/workspace/reminders/index.tsx:666
 msgid "Mark as not done"
 msgstr ""
 
-#: packages/app/src/pages/workspace/reminders/index.tsx:669
+#: packages/app/src/pages/workspace/reminders/index.tsx:674
 msgid "Cancel this reminder"
 msgstr ""
 
@@ -13323,7 +13323,7 @@ msgid "Exempt members"
 msgstr ""
 
 #: packages/app/src/pages/workspace/settings/index.tsx:203
-#: packages/app/src/pages/workspace/pulse/channels.tsx:111
+#: packages/app/src/pages/workspace/pulse/channels.tsx:110
 #: packages/app/src/pages/workspace/home/meet-team.tsx:315
 #: packages/app/src/pages/workspace/home/stay-in-touch.tsx:173
 #: packages/app/src/pages/workspace/chats/chat.tsx:742
@@ -13931,8 +13931,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/settings/inspector.tsx:608
 #: packages/app/src/pages/workspace/settings/work-hours.tsx:220
 #: packages/app/src/pages/workspace/projects/statuses-card.tsx:896
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1302
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1841
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1301
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1873
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:526
 #: packages/app/src/pages/workspace/projects/sprints/current-card.tsx:268
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:323
@@ -13947,13 +13947,13 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:319
 #: packages/app/src/pages/workspace/chats/poll-dialog.tsx:214
 #: packages/app/src/pages/workspace/chats/reminders.tsx:249
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:298
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:450
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:297
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:456
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:219
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:239
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1311
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1343
-#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:393
+#: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:399
 #: packages/app/src/pages/workspace/calendar/repeat-dialog.tsx:244
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:448
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:489
@@ -14498,8 +14498,8 @@ msgstr ""
 #: packages/ui/src/components/ui/call-guests.tsx:290
 #: packages/ui/src/components/ui/page-guests.tsx:492
 #: packages/ui/src/components/ui/workspace-guests.tsx:316
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:408
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:455
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:414
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:461
 #: packages/app/src/pages/common/encryption/devices-card.tsx:124
 msgid "Revoke"
 msgstr ""
@@ -14534,7 +14534,7 @@ msgid "The activity couldn’t be loaded."
 msgstr ""
 
 #: packages/ui/src/components/ui/call-history.tsx:117
-#: packages/app/src/pages/workspace/pulse/activity.tsx:151
+#: packages/app/src/pages/workspace/pulse/activity.tsx:150
 #: packages/app/src/pages/workspace/projects/activities.tsx:93
 #: packages/app/src/pages/workspace/projects/activities.tsx:95
 #: packages/app/src/pages/workspace/projects/activities.tsx:101
@@ -14616,7 +14616,7 @@ msgid "Microphone level"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-panel.tsx:132
-#: packages/ui/src/components/ui/notification-item.tsx:549
+#: packages/ui/src/components/ui/notification-item.tsx:550
 #: packages/ui/src/components/ui/page-decision.tsx:128
 msgid "%s (external)"
 msgstr ""
@@ -15295,7 +15295,7 @@ msgid "Edit the message"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-message.tsx:508
-#: packages/ui/src/components/ui/comment.tsx:427
+#: packages/ui/src/components/ui/comment.tsx:425
 #: packages/ui/src/components/ui/identity-providers.tsx:1582
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:90
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:363
@@ -15381,8 +15381,8 @@ msgstr ""
 
 #: packages/ui/src/components/ui/chat-message.tsx:849
 #: packages/ui/src/components/ui/chat-message.tsx:851
-#: packages/ui/src/components/ui/comment.tsx:353
-#: packages/ui/src/components/ui/comment.tsx:360
+#: packages/ui/src/components/ui/comment.tsx:351
+#: packages/ui/src/components/ui/comment.tsx:358
 #: packages/ui/src/components/ui/reactions.tsx:148
 #: packages/ui/src/components/ui/reactions.tsx:160
 msgid "Add a reaction"
@@ -15679,7 +15679,7 @@ msgstr ""
 #: packages/ui/src/components/ui/label-value-picker.tsx:292
 #: packages/app/src/pages/workspace/projects/create.tsx:83
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:326
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1238
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1237
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:582
 msgid "Remove %s"
 msgstr ""
@@ -15826,37 +15826,37 @@ msgstr ""
 msgid "%s + Enter to send"
 msgstr ""
 
-#: packages/ui/src/components/ui/comment.tsx:272
+#: packages/ui/src/components/ui/comment.tsx:270
 msgid "The comment could not be deleted."
 msgstr ""
 
-#: packages/ui/src/components/ui/comment.tsx:321
+#: packages/ui/src/components/ui/comment.tsx:319
 msgid "edited"
 msgstr ""
 
-#: packages/ui/src/components/ui/comment.tsx:371
-#: packages/ui/src/components/ui/comment.tsx:378
+#: packages/ui/src/components/ui/comment.tsx:369
+#: packages/ui/src/components/ui/comment.tsx:376
 msgid "Edit the comment"
 msgstr ""
 
-#: packages/ui/src/components/ui/comment.tsx:387
-#: packages/ui/src/components/ui/comment.tsx:400
+#: packages/ui/src/components/ui/comment.tsx:385
+#: packages/ui/src/components/ui/comment.tsx:398
 msgid "Delete the comment"
 msgstr ""
 
-#: packages/ui/src/components/ui/comment.tsx:394
+#: packages/ui/src/components/ui/comment.tsx:392
 msgid "It stays in the thread as deleted."
 msgstr ""
 
-#: packages/ui/src/components/ui/comment.tsx:397
+#: packages/ui/src/components/ui/comment.tsx:395
 msgid "Delete this comment?"
 msgstr ""
 
-#: packages/ui/src/components/ui/comment.tsx:418
+#: packages/ui/src/components/ui/comment.tsx:416
 msgid "Comment deleted"
 msgstr ""
 
-#: packages/ui/src/components/ui/comment.tsx:426
+#: packages/ui/src/components/ui/comment.tsx:424
 msgid "Edit the comment…"
 msgstr ""
 
@@ -15999,41 +15999,41 @@ msgid ""
 "the app: it asks you to sign in and approve, then shows up here."
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:149
+#: packages/ui/src/components/ui/connected-apps.tsx:148
 msgid "Read and write"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:150
-#: packages/app/src/pages/workspace/docs/page.tsx:687
+#: packages/ui/src/components/ui/connected-apps.tsx:149
+#: packages/app/src/pages/workspace/docs/page.tsx:673
 msgid "Read only"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:173
+#: packages/ui/src/components/ui/connected-apps.tsx:172
 msgctxt "connected-app-label"
 msgid "%s, %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:231
+#: packages/ui/src/components/ui/connected-apps.tsx:230
 msgid "Can invite external people"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:253
+#: packages/ui/src/components/ui/connected-apps.tsx:252
 msgid "%s loses access to %s. You can connect it again from the app."
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:258
+#: packages/ui/src/components/ui/connected-apps.tsx:257
 msgid "Disconnect %s?"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:265
+#: packages/ui/src/components/ui/connected-apps.tsx:264
 msgid "Disconnect"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:279
+#: packages/ui/src/components/ui/connected-apps.tsx:278
 msgid "Connected on"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:289
+#: packages/ui/src/components/ui/connected-apps.tsx:288
 msgid "Last used"
 msgstr ""
 
@@ -16042,154 +16042,154 @@ msgctxt "connected-app-last-used"
 msgid "Never"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:297
+#: packages/ui/src/components/ui/connected-apps.tsx:298
 #: packages/app/src/pages/workspace/projects/activities.tsx:186
 msgid "Last 30 days"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:300
+#: packages/ui/src/components/ui/connected-apps.tsx:301
 msgid "%d call"
 msgid_plural "%d calls"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:311
+#: packages/ui/src/components/ui/connected-apps.tsx:312
 msgid "The app couldn’t be disconnected. Try again."
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:323
+#: packages/ui/src/components/ui/connected-apps.tsx:324
 msgid "Hide activity"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:323
+#: packages/ui/src/components/ui/connected-apps.tsx:324
 msgid "Show activity"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:371
+#: packages/ui/src/components/ui/connected-apps.tsx:372
 msgid "Answered an invitation"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:372
+#: packages/ui/src/components/ui/connected-apps.tsx:373
 msgid "Created a document"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:373
+#: packages/ui/src/components/ui/connected-apps.tsx:374
 msgid "Created an event"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:374
+#: packages/ui/src/components/ui/connected-apps.tsx:375
 msgid "Created a task"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:375
+#: packages/ui/src/components/ui/connected-apps.tsx:376
 msgid "Looked for a free slot"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:376
+#: packages/ui/src/components/ui/connected-apps.tsx:377
 msgid "Read a document"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:377
+#: packages/ui/src/components/ui/connected-apps.tsx:378
 msgid "Read an event"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:378
+#: packages/ui/src/components/ui/connected-apps.tsx:379
 msgid "Read a project"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:379
+#: packages/ui/src/components/ui/connected-apps.tsx:380
 msgid "Read a task"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:380
+#: packages/ui/src/components/ui/connected-apps.tsx:381
 msgid "Read a task’s history"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:381
+#: packages/ui/src/components/ui/connected-apps.tsx:382
 msgid "Listed calendars"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:382
+#: packages/ui/src/components/ui/connected-apps.tsx:383
 msgid "Listed channels"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:383
+#: packages/ui/src/components/ui/connected-apps.tsx:384
 msgid "Listed documents"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:384
+#: packages/ui/src/components/ui/connected-apps.tsx:385
 msgid "Listed events"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:385
+#: packages/ui/src/components/ui/connected-apps.tsx:386
 msgid "Listed labels"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:386
+#: packages/ui/src/components/ui/connected-apps.tsx:387
 msgid "Listed milestones"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:387
+#: packages/ui/src/components/ui/connected-apps.tsx:388
 msgid "Listed notifications"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:388
+#: packages/ui/src/components/ui/connected-apps.tsx:389
 msgid "Listed project members"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:389
+#: packages/ui/src/components/ui/connected-apps.tsx:390
 msgid "Listed projects"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:390
+#: packages/ui/src/components/ui/connected-apps.tsx:391
 msgid "Listed sprints"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:391
+#: packages/ui/src/components/ui/connected-apps.tsx:392
 msgid "Listed task statuses"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:392
+#: packages/ui/src/components/ui/connected-apps.tsx:393
 msgid "Listed tasks"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:393
+#: packages/ui/src/components/ui/connected-apps.tsx:394
 msgid "Marked notifications as read"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:394
+#: packages/ui/src/components/ui/connected-apps.tsx:395
 msgid "Moved a task"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:395
+#: packages/ui/src/components/ui/connected-apps.tsx:396
 msgid "Posted a message"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:396
+#: packages/ui/src/components/ui/connected-apps.tsx:397
 msgid "Read messages"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:397
+#: packages/ui/src/components/ui/connected-apps.tsx:398
 msgid "Searched documents"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:398
+#: packages/ui/src/components/ui/connected-apps.tsx:399
 msgid "Searched members"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:399
+#: packages/ui/src/components/ui/connected-apps.tsx:400
 msgid "Searched messages"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:400
+#: packages/ui/src/components/ui/connected-apps.tsx:401
 msgid "Updated an event"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:401
+#: packages/ui/src/components/ui/connected-apps.tsx:402
 msgid "Updated a task"
 msgstr ""
 
-#: packages/ui/src/components/ui/connected-apps.tsx:402
+#: packages/ui/src/components/ui/connected-apps.tsx:403
 msgid "Checked who you are"
 msgstr ""
 
@@ -16223,7 +16223,7 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-block-views.tsx:287
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:221
 #: packages/app/src/pages/workspace/home/welcome.tsx:357
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:256
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:255
 #: packages/app/src/pages/workspace/calendar/repeat-dialog.tsx:246
 #: packages/app/src/pages/common/encryption/add-device-dialog.tsx:200
 #: packages/app/src/pages/common/encryption/recovery-key-step.tsx:94
@@ -16287,18 +16287,18 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/project-route.tsx:241
 #: packages/app/src/pages/workspace/projects/project-statuses-card.tsx:144
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:654
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:530
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:843
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:986
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1285
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1420
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:529
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:842
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:985
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1284
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1418
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:1671
 #: packages/app/src/pages/workspace/projects/tasks/goto.tsx:77
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1510
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1518
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1542
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1550
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:168
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:346
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:479
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:505
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:350
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:358
 #: packages/app/src/pages/workspace/projects/kanban/view.tsx:74
@@ -16441,7 +16441,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/external-attendees.tsx:117
 #: packages/ui/src/components/ui/page-decision.tsx:179
-#: packages/app/src/pages/workspace/pulse/activity.tsx:221
+#: packages/app/src/pages/workspace/pulse/activity.tsx:220
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:491
 msgctxt "attendee"
 msgid "External"
@@ -16807,33 +16807,33 @@ msgid "Confirm my answer"
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-page.tsx:97
-#: packages/ui/src/components/ui/notification-item.tsx:466
-#: packages/ui/src/components/ui/notification-item.tsx:510
-#: packages/ui/src/components/ui/notification-item.tsx:546
-#: packages/ui/src/components/ui/notification-item.tsx:589
-#: packages/ui/src/components/ui/notification-item.tsx:737
-#: packages/ui/src/components/ui/notification-item.tsx:774
+#: packages/ui/src/components/ui/notification-item.tsx:467
+#: packages/ui/src/components/ui/notification-item.tsx:511
+#: packages/ui/src/components/ui/notification-item.tsx:547
+#: packages/ui/src/components/ui/notification-item.tsx:590
+#: packages/ui/src/components/ui/notification-item.tsx:738
+#: packages/ui/src/components/ui/notification-item.tsx:775
 #: packages/ui/src/components/ui/reference-chip.tsx:221
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:331
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:961
 #: packages/ui/src/components/ui/workspace-guests.tsx:335
 #: packages/ui/src/components/ui/workspace-guests.tsx:349
 #: packages/app/src/pages/workspace/reminders/use-reminder-kind.ts:25
-#: packages/app/src/pages/workspace/reminders/index.tsx:499
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:720
-#: packages/app/src/pages/workspace/home/blocks.tsx:583
+#: packages/app/src/pages/workspace/reminders/index.tsx:497
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:719
+#: packages/app/src/pages/workspace/home/blocks.tsx:592
 #: packages/app/src/pages/workspace/home/where-to-start.tsx:112
 #: packages/app/src/pages/workspace/docs/backlinks.tsx:82
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:294
-#: packages/app/src/pages/workspace/docs/page.tsx:403
-#: packages/app/src/pages/workspace/docs/recent.tsx:94
-#: packages/app/src/pages/workspace/docs/search.tsx:122
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:293
+#: packages/app/src/pages/workspace/docs/page.tsx:389
+#: packages/app/src/pages/workspace/docs/recent.tsx:93
+#: packages/app/src/pages/workspace/docs/search.tsx:121
 #: packages/app/src/pages/workspace/docs/start-here-editor.tsx:229
 #: packages/app/src/pages/workspace/docs/start-here-editor.tsx:428
 #: packages/app/src/pages/workspace/docs/templates.tsx:270
-#: packages/app/src/pages/workspace/docs/trash.tsx:92
-#: packages/app/src/pages/workspace/docs/tree.tsx:486
-#: packages/app/src/pages/workspace/docs/tree.tsx:1049
+#: packages/app/src/pages/workspace/docs/trash.tsx:91
+#: packages/app/src/pages/workspace/docs/tree.tsx:488
+#: packages/app/src/pages/workspace/docs/tree.tsx:1042
 #: packages/app/src/layouts/palette/use-palette-host.tsx:815
 msgid "Untitled"
 msgstr ""
@@ -17282,7 +17282,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/create.tsx:276
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:863
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:191
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1191
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1190
 #: packages/app/src/pages/workspace/projects/tasks/task-name-form.tsx:101
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:112
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:142
@@ -17578,7 +17578,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:94
 #: packages/ui/src/components/ui/move-under-dialog.tsx:268
-#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1852
+#: packages/app/src/pages/workspace/projects/tasks/list.tsx:1884
 #: packages/app/src/pages/workspace/docs/actions.tsx:310
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:93
 msgid "Move"
@@ -17638,7 +17638,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/labels.tsx:104
 #: packages/app/src/pages/workspace/project-groups/overview.tsx:134
 #: packages/app/src/pages/workspace/labels/settings.tsx:235
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:222
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:221
 #: packages/app/src/pages/workspace/docs/labels.tsx:20
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:198
 msgctxt "labels"
@@ -17922,7 +17922,7 @@ msgid "Search values"
 msgstr ""
 
 #: packages/ui/src/components/ui/label-value-picker.tsx:323
-#: packages/app/src/pages/workspace/docs/tree.tsx:404
+#: packages/app/src/pages/workspace/docs/tree.tsx:406
 msgid "Search…"
 msgstr ""
 
@@ -18289,7 +18289,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/notification-item.tsx:68
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:273
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:500
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:499
 msgid "#%1$d %2$s"
 msgstr ""
 
@@ -18353,149 +18353,149 @@ msgstr ""
 msgid "%s deleted your emoji :%s:"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:463
+#: packages/ui/src/components/ui/notification-item.tsx:464
 msgid "a deleted document"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:465
+#: packages/ui/src/components/ui/notification-item.tsx:466
 msgid "a document you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:472
+#: packages/ui/src/components/ui/notification-item.tsx:473
 msgid "%s mentioned you in a task"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:474
+#: packages/ui/src/components/ui/notification-item.tsx:475
 msgid "%s mentioned you in a milestone"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:476
+#: packages/ui/src/components/ui/notification-item.tsx:477
 msgid "%s mentioned you in a comment"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:477
+#: packages/ui/src/components/ui/notification-item.tsx:478
 msgid "%s mentioned you in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:507
-#: packages/ui/src/components/ui/notification-item.tsx:543
-#: packages/ui/src/components/ui/notification-item.tsx:586
-#: packages/ui/src/components/ui/notification-item.tsx:771
+#: packages/ui/src/components/ui/notification-item.tsx:508
+#: packages/ui/src/components/ui/notification-item.tsx:544
+#: packages/ui/src/components/ui/notification-item.tsx:587
+#: packages/ui/src/components/ui/notification-item.tsx:772
 msgid "a deleted page"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:509
-#: packages/ui/src/components/ui/notification-item.tsx:545
-#: packages/ui/src/components/ui/notification-item.tsx:588
-#: packages/ui/src/components/ui/notification-item.tsx:773
+#: packages/ui/src/components/ui/notification-item.tsx:510
+#: packages/ui/src/components/ui/notification-item.tsx:546
+#: packages/ui/src/components/ui/notification-item.tsx:589
+#: packages/ui/src/components/ui/notification-item.tsx:774
 msgid "a page you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:524
+#: packages/ui/src/components/ui/notification-item.tsx:525
 msgid "%s updated %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:566
+#: packages/ui/src/components/ui/notification-item.tsx:567
 msgid "%s asked for changes to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:567
-#: packages/app/src/pages/workspace/pulse/activity.tsx:107
+#: packages/ui/src/components/ui/notification-item.tsx:568
+#: packages/app/src/pages/workspace/pulse/activity.tsx:106
 msgid "%s approved %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:607
+#: packages/ui/src/components/ui/notification-item.tsx:608
 msgid "%s commented in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:653
+#: packages/ui/src/components/ui/notification-item.tsx:654
 msgid "%1$s assigned you %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:655
+#: packages/ui/src/components/ui/notification-item.tsx:656
 msgid "%1$s assigned you %2$d task in %3$s"
 msgid_plural "%1$s assigned you %2$d tasks in %3$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:663
+#: packages/ui/src/components/ui/notification-item.tsx:664
 msgid "%1$s assigned you %2$d task"
 msgid_plural "%1$s assigned you %2$d tasks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:707
+#: packages/ui/src/components/ui/notification-item.tsx:708
 msgid "%1$s mentioned you in a comment on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:709
+#: packages/ui/src/components/ui/notification-item.tsx:710
 msgid "%1$s commented on %2$s, assigned to you"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:711
+#: packages/ui/src/components/ui/notification-item.tsx:712
 msgid "%1$s commented on %2$s, which you created"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:713
+#: packages/ui/src/components/ui/notification-item.tsx:714
 msgid "%1$s replied in a thread you follow on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:718
+#: packages/ui/src/components/ui/notification-item.tsx:719
 msgid "%1$s commented on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:734
+#: packages/ui/src/components/ui/notification-item.tsx:735
 msgid "A deleted page was due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:736
+#: packages/ui/src/components/ui/notification-item.tsx:737
 msgid "A page you can't see is due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:737
+#: packages/ui/src/components/ui/notification-item.tsx:738
 msgid "%s is due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:786
+#: packages/ui/src/components/ui/notification-item.tsx:787
 msgid "Reminder: %s in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:810
+#: packages/ui/src/components/ui/notification-item.tsx:811
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:548
 msgid "a chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:813
-#: packages/ui/src/components/ui/notification-item.tsx:1007
+#: packages/ui/src/components/ui/notification-item.tsx:814
+#: packages/ui/src/components/ui/notification-item.tsx:1008
 msgid "%s reminds you: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:815
+#: packages/ui/src/components/ui/notification-item.tsx:816
 msgid "%s reminds you about a message"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:816
+#: packages/ui/src/components/ui/notification-item.tsx:817
 msgid "%s reminds you, from %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:818
-#: packages/ui/src/components/ui/notification-item.tsx:1008
+#: packages/ui/src/components/ui/notification-item.tsx:819
+#: packages/ui/src/components/ui/notification-item.tsx:1009
 msgid "Reminder: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:820
+#: packages/ui/src/components/ui/notification-item.tsx:821
 msgid "Reminder about a message"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:821
+#: packages/ui/src/components/ui/notification-item.tsx:822
 msgid "Reminder from %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:857
+#: packages/ui/src/components/ui/notification-item.tsx:858
 msgid "a deleted event"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:859
+#: packages/ui/src/components/ui/notification-item.tsx:860
 #: packages/app/src/pages/workspace/home/blocks.tsx:385
 #: packages/app/src/pages/workspace/home/today-card.tsx:248
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:48
@@ -18503,31 +18503,31 @@ msgstr ""
 msgid "(No title)"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:891
+#: packages/ui/src/components/ui/notification-item.tsx:892
 msgid "%s invited you to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:916
+#: packages/ui/src/components/ui/notification-item.tsx:917
 msgid "%s on %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:926
+#: packages/ui/src/components/ui/notification-item.tsx:927
 msgid "%s accepted %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:928
+#: packages/ui/src/components/ui/notification-item.tsx:929
 msgid "%s declined %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:929
+#: packages/ui/src/components/ui/notification-item.tsx:930
 msgid "%s answered maybe to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:961
+#: packages/ui/src/components/ui/notification-item.tsx:962
 msgid "A guest"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:983
+#: packages/ui/src/components/ui/notification-item.tsx:984
 msgid "%s is waiting in the call of %s"
 msgstr ""
 
@@ -18771,9 +18771,9 @@ msgstr ""
 #: packages/ui/src/components/ui/page-decision-task.tsx:135
 #: packages/ui/src/components/ui/rich-text-editor-task-dialog.tsx:162
 #: packages/ui/src/components/ui/rich-text-editor-todo-link-dialog.tsx:85
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:501
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:511
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:519
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:500
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:510
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:518
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:332
 msgid "Task"
 msgstr ""
@@ -19429,9 +19429,9 @@ msgid "Your directory password"
 msgstr ""
 
 #: packages/ui/src/components/ui/reauth-dialog.tsx:598
-#: packages/ui/src/components/ui/sessions-list.tsx:223
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:218
-#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:220
+#: packages/ui/src/components/ui/sessions-list.tsx:228
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:217
+#: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:219
 #: packages/app/src/pages/common/password.tsx:138
 #: packages/app/src/pages/common/password.tsx:171
 #: packages/app/src/pages/anonymous/login/activate.tsx:142
@@ -19461,10 +19461,10 @@ msgid "Copy"
 msgstr ""
 
 #: packages/ui/src/components/ui/reference-chip.tsx:89
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:262
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:261
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:315
-#: packages/app/src/pages/workspace/docs/tree.tsx:991
-#: packages/app/src/pages/workspace/docs/tree.tsx:1117
+#: packages/app/src/pages/workspace/docs/tree.tsx:984
+#: packages/app/src/pages/workspace/docs/tree.tsx:1110
 msgid "Restricted"
 msgstr ""
 
@@ -19631,8 +19631,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/settings/index.tsx:177
 #: packages/app/src/pages/workspace/projects/admin.tsx:335
 #: packages/app/src/pages/workspace/projects/tasks/create.tsx:210
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:739
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1209
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:738
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1208
 #: packages/app/src/pages/workspace/projects/milestones/create.tsx:178
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:421
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:402
@@ -20088,8 +20088,8 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-menus.tsx:608
 #: packages/ui/src/components/ui/rich-text-editor-menus.tsx:712
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:390
-#: packages/app/src/pages/workspace/docs/comments.tsx:503
-#: packages/app/src/pages/workspace/docs/comments.tsx:528
+#: packages/app/src/pages/workspace/docs/comments.tsx:506
+#: packages/app/src/pages/workspace/docs/comments.tsx:531
 msgctxt "comment-action"
 msgid "Comment"
 msgstr ""
@@ -20406,8 +20406,8 @@ msgid "Status"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-widget-dialog.tsx:168
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:89
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:99
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:90
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:100
 msgid "Widget settings"
 msgstr ""
 
@@ -20518,81 +20518,81 @@ msgctxt "widget-dialog"
 msgid "Insert"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:108
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:109
 msgid "Data of the workspace, not shown here"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:195
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:196
 msgid "You don't have access to this project."
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:196
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:197
 msgid "You don't have access to this task."
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:233
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:766
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:234
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:775
 #: packages/ui/src/components/ui/task.tsx:274
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:320
 #: packages/app/src/pages/workspace/projects/milestones/list.tsx:100
-#: packages/app/src/pages/workspace/home/blocks.tsx:446
-#: packages/app/src/pages/workspace/home/blocks.tsx:449
+#: packages/app/src/pages/workspace/home/blocks.tsx:450
+#: packages/app/src/pages/workspace/home/blocks.tsx:456
 msgid "Due %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:267
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:268
 msgid "%s of %s done (%s%%)"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:328
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:329
 msgid "Milestones done"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:328
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:329
 msgid "Tasks done"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:398
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:399
 msgid "Subtasks done"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:497
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1075
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:506
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1074
 #: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:219
 #: packages/app/src/pages/workspace/projects/tasks/list/row.tsx:538
 msgid "Unassigned"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:499
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:508
 #: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:147
 #: packages/app/src/pages/workspace/projects/milestones/select.tsx:74
 msgid "No milestone"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:500
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:509
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:153
 msgid "No status"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:514
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:523
 msgid "Tasks by assignee"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:516
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:525
 msgid "Tasks by milestone"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:517
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:526
 msgid "Tasks by status"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:520
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:727
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:529
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:736
 #: packages/app/src/pages/workspace/projects/kanban/column.tsx:199
 msgid "No tasks."
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:649
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:658
 #: packages/ui/src/components/ui/sprint-popover.tsx:128
 #: packages/ui/src/components/ui/task-popover.tsx:181
 #: packages/app/src/pages/workspace/pulse/pulse.tsx:173
@@ -20603,15 +20603,15 @@ msgstr ""
 msgid "Sprint %d"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:658
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:665
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:667
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:674
 msgid "From its parent task #%d"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:723
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:732
 #: packages/ui/src/components/ui/sub-task-checklist.tsx:101
 #: packages/app/src/pages/workspace/projects/activities.tsx:133
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:970
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:969
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:109
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:127
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:318
@@ -20619,9 +20619,9 @@ msgstr ""
 msgid "Subtasks"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:723
+#: packages/ui/src/components/ui/rich-text-editor-widget-views.tsx:732
 #: packages/app/src/pages/workspace/projects/activities.tsx:131
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:491
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:490
 #: packages/app/src/layouts/palette/use-palette-host.tsx:731
 #: packages/app/src/layouts/palette/use-palette-host.tsx:806
 msgid "Tasks"
@@ -20786,7 +20786,7 @@ msgid "Show the toolbar"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor.tsx:1288
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:498
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:524
 #: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:111
 #: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:114
 msgid "Dismiss"
@@ -20916,86 +20916,86 @@ msgstr ""
 msgid "Work laptop"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:144
+#: packages/ui/src/components/ui/sessions-list.tsx:133
+msgid "Signed in on %s, expires on %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/sessions-list.tsx:149
 msgid "The session could not be signed out."
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:155
+#: packages/ui/src/components/ui/sessions-list.tsx:160
 msgid "%d session signed out."
 msgid_plural "%d sessions signed out."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:167
+#: packages/ui/src/components/ui/sessions-list.tsx:172
 msgid "Your other sessions could not be signed out."
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:176
+#: packages/ui/src/components/ui/sessions-list.tsx:181
 msgid "Your sessions could not be loaded."
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:199
+#: packages/ui/src/components/ui/sessions-list.tsx:204
 msgctxt "session-device"
 msgid "%s on %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:201
+#: packages/ui/src/components/ui/sessions-list.tsx:206
 msgid "Unknown device"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:229
+#: packages/ui/src/components/ui/sessions-list.tsx:234
 #: packages/app/src/pages/common/security.tsx:105
 #: packages/app/src/pages/admin/users/inspector.tsx:1254
 msgid "Sessions"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:236
+#: packages/ui/src/components/ui/sessions-list.tsx:241
 msgid "Outside any workspace"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:239
+#: packages/ui/src/components/ui/sessions-list.tsx:244
 msgid "Unknown location"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:297
+#: packages/ui/src/components/ui/sessions-list.tsx:302
 msgid "This session"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:327
-msgid "Signed in on %s, expires on %s"
-msgstr ""
-
-#: packages/ui/src/components/ui/sessions-list.tsx:334
+#: packages/ui/src/components/ui/sessions-list.tsx:339
 msgid "Active now"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:335
+#: packages/ui/src/components/ui/sessions-list.tsx:344
 msgid "Last active %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:350
+#: packages/ui/src/components/ui/sessions-list.tsx:364
 msgctxt "session-action"
 msgid "Rename"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:356
+#: packages/ui/src/components/ui/sessions-list.tsx:370
 msgid "This device will have to sign in again."
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:359
+#: packages/ui/src/components/ui/sessions-list.tsx:373
 msgid "Sign out \"%s\"?"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:369
+#: packages/ui/src/components/ui/sessions-list.tsx:383
 msgctxt "session-action"
 msgid "Sign out"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:382
+#: packages/ui/src/components/ui/sessions-list.tsx:396
 msgid "More sessions could not be loaded."
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:390
+#: packages/ui/src/components/ui/sessions-list.tsx:404
 msgid ""
 "The %d other device will have to sign in again. This one stays signed in."
 msgid_plural ""
@@ -21003,11 +21003,11 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:396
+#: packages/ui/src/components/ui/sessions-list.tsx:410
 msgid "Sign out all other sessions?"
 msgstr ""
 
-#: packages/ui/src/components/ui/sessions-list.tsx:402
+#: packages/ui/src/components/ui/sessions-list.tsx:416
 msgid "Sign out all other sessions"
 msgstr ""
 
@@ -21149,7 +21149,7 @@ msgid "All its tasks are done."
 msgstr ""
 
 #: packages/ui/src/components/ui/sub-task-checklist.tsx:106
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:988
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:987
 msgid "Failed to load subtasks."
 msgstr ""
 
@@ -21180,10 +21180,10 @@ msgstr ""
 #: packages/ui/src/components/ui/task-popover.tsx:129
 #: packages/ui/src/components/ui/task.tsx:210
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:87
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:507
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:508
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:509
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:650
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1060
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:649
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1059
 #: packages/app/src/pages/workspace/projects/tasks/list/card.tsx:165
 #: packages/app/src/pages/workspace/projects/tasks/list/row.tsx:444
 #: packages/app/src/pages/workspace/projects/kanban/card.tsx:192
@@ -21216,7 +21216,7 @@ msgid "Unfold the subtasks of #%d"
 msgstr ""
 
 #: packages/ui/src/components/ui/sub-tasks.tsx:228
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1166
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1165
 msgid "Failed to create subtask."
 msgstr ""
 
@@ -21225,7 +21225,7 @@ msgid "Add a subtask"
 msgstr ""
 
 #: packages/ui/src/components/ui/sub-tasks.tsx:271
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1202
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1201
 msgid "Subtask name"
 msgstr ""
 
@@ -21341,8 +21341,8 @@ msgid "Completed"
 msgstr ""
 
 #: packages/ui/src/components/ui/task.tsx:237
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:517
-#: packages/app/src/pages/workspace/home/blocks.tsx:481
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:516
+#: packages/app/src/pages/workspace/home/blocks.tsx:491
 msgid "in #%1$d %2$s"
 msgstr ""
 
@@ -21720,7 +21720,7 @@ msgstr ""
 #: packages/ui/src/components/ui/user.tsx:541
 #: packages/ui/src/components/ui/user.tsx:639
 #: packages/ui/src/components/ui/user.tsx:644
-#: packages/app/src/pages/workspace/docs/comments.tsx:346
+#: packages/app/src/pages/workspace/docs/comments.tsx:347
 #: packages/app/src/pages/workspace/chats/use-chat-names.ts:40
 msgid "Former member"
 msgstr ""

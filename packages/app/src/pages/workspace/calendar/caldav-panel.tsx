@@ -41,10 +41,10 @@ import {
 } from '@busypeople/ui/components/form';
 import { Label } from '@busypeople/ui/components/label';
 import { ReadOnlyNote } from '@busypeople/ui/components/read-only-note';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
@@ -62,7 +62,6 @@ import { Plus, TriangleAlert } from 'lucide-react';
  */
 export function CalDavPanel({ onLinkTab }: { onLinkTab?: () => void }) {
     const { __, __p, locale } = useI18N();
-    const ago = useRelativeTime();
     const { calendars: api } = useAPI();
     const { workspace } = useWorkspace();
     // A read-only workspace: app passwords listed and still working, none
@@ -380,22 +379,29 @@ export function CalDavPanel({ onLinkTab }: { onLinkTab?: () => void }) {
                                             'text-xs',
                                         )}
                                     >
-                                        {item.last_used_at
-                                            ? __(
-                                                  'Created on %s, last used %s.',
-                                                  formatDay(
-                                                      item.created_at,
-                                                      locale.luxonCode,
-                                                  ),
-                                                  ago(item.last_used_at),
-                                              )
-                                            : __(
-                                                  'Created on %s, never used yet.',
-                                                  formatDay(
-                                                      item.created_at,
-                                                      locale.luxonCode,
-                                                  ),
-                                              )}
+                                        {item.last_used_at ? (
+                                            <RelativeTime
+                                                at={item.last_used_at}
+                                                sentence={(ago) =>
+                                                    __(
+                                                        'Created on %s, last used %s.',
+                                                        formatDay(
+                                                            item.created_at,
+                                                            locale.luxonCode,
+                                                        ),
+                                                        ago,
+                                                    )
+                                                }
+                                            />
+                                        ) : (
+                                            __(
+                                                'Created on %s, never used yet.',
+                                                formatDay(
+                                                    item.created_at,
+                                                    locale.luxonCode,
+                                                ),
+                                            )
+                                        )}
                                     </span>
                                 </div>
                                 {!readOnly && (

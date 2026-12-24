@@ -16,12 +16,12 @@ import {
     CardHeader,
     CardTitle,
 } from '@busypeople/ui/components/card';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { UserAvatar } from '@busypeople/ui/components/user';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import {
     useMemberName,
     useMembers,
@@ -48,7 +48,6 @@ export function ActivityCard() {
     const { workspaces } = useAPI();
     const { workspace } = useWorkspace();
     const workspaceId = workspace?.id ?? '';
-    const ago = useRelativeTime();
     const memberName = useMemberName();
     // The past year's, read once and paged here: the server gives no
     // total, and a fixed range keeps the pages and their count stable.
@@ -228,7 +227,10 @@ export function ActivityCard() {
                                             'text-xs',
                                         )}
                                     >
-                                        {ago(a.at)}
+                                        <RelativeTime
+                                            at={a.at}
+                                            focusable={false}
+                                        />
                                     </span>
                                 </Link>
                             </li>
