@@ -14,6 +14,7 @@ import {
 } from '@busypeople/lib/error/service.error';
 import type { DocumentsReminderOutput } from '@busypeople/server/client/api';
 import { Button } from '@busypeople/ui/components/button';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@busypeople/ui/components/tabs';
 import {
@@ -28,7 +29,6 @@ import useAuth from '@busypeople/ui/hooks/auth/use';
 import useTimeZone from '@busypeople/ui/hooks/auth/use-time-zone';
 import useChats from '@busypeople/ui/hooks/chats/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRemindersVersion from '@busypeople/ui/hooks/reminders/use-version';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
@@ -331,8 +331,6 @@ const Reminders = () => {
                   .setLocale(luxon)
                   .toLocaleString(DateTime.DATETIME_MED_WITH_WEEKDAY)
             : '';
-    // How long ago an overdue one was due ("3 hours ago"), moving on.
-    const ago = useRelativeTime();
 
     const tabLabels: Record<Tab, string> = {
         done: __p('reminders', 'Done'),
@@ -558,17 +556,24 @@ const Reminders = () => {
                                                                 'font-medium',
                                                                 'text-destructive',
                                                             )}
-                                                            title={at(
-                                                                reminder.due_at,
-                                                            )}
                                                         >
-                                                            {__p(
-                                                                'reminder',
-                                                                'Due %s',
-                                                                ago(
-                                                                    reminder.due_at,
-                                                                ),
-                                                            )}
+                                                            <RelativeTime
+                                                                at={
+                                                                    reminder.due_at
+                                                                }
+                                                                focusable={
+                                                                    false
+                                                                }
+                                                                sentence={(
+                                                                    ago,
+                                                                ) =>
+                                                                    __p(
+                                                                        'reminder',
+                                                                        'Due %s',
+                                                                        ago,
+                                                                    )
+                                                                }
+                                                            />
                                                         </span>
                                                     ) : tab === 'done' ? (
                                                         __(

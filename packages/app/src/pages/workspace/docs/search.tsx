@@ -8,12 +8,12 @@ import {
     highlightWords,
     searchable,
 } from '@busypeople/lib/documents/search';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';
 import useDashboardPage from '@busypeople/ui/hooks/dashboard/use-page';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -44,7 +44,6 @@ function SearchResults({ query }: { query: string }) {
     const { __ } = useI18N();
     const { documents: api } = useAPI();
     const { workspace } = useWorkspace();
-    const ago = useRelativeTime();
     const workspaceId = workspace?.id ?? '';
     const results = useAPIQueryPaginated(
         (range) => api.documentsSearchGet(workspaceId, query, range),
@@ -131,7 +130,11 @@ function SearchResults({ query }: { query: string }) {
                                     'text-xs',
                                 )}
                             >
-                                {__('Edited %s', ago(d.updated_at))}
+                                <RelativeTime
+                                    at={d.updated_at}
+                                    focusable={false}
+                                    sentence={(ago) => __('Edited %s', ago)}
+                                />
                             </span>
                         </span>
                     </Link>

@@ -25,6 +25,7 @@ import {
 } from '@busypeople/ui/components/form';
 import { type IReaction, Reactions } from '@busypeople/ui/components/reactions';
 import { ReadOnlyNote } from '@busypeople/ui/components/read-only-note';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import {
     RichTextEditor,
     type RichTextEditorValue,
@@ -33,7 +34,6 @@ import { User, UserAvatar } from '@busypeople/ui/components/user';
 import { ViaAppBadges } from '@busypeople/ui/components/via-app-badge';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
@@ -253,8 +253,6 @@ function CommentItem({
     const canEdit = editable && !readOnly;
     const workspaceId = workspace?.id ?? '';
     const deleted = !!comment.deleted_at || !comment.content;
-    const ago = useRelativeTime();
-    const when = ago(comment.created_at);
     const reacts = canReact && !!onReact && !deleted && !readOnly;
 
     const remove = async () => {
@@ -316,7 +314,7 @@ function CommentItem({
                             />
                         </span>
                         <span className={cn('text-muted-foreground')}>
-                            {when}
+                            <RelativeTime at={comment.created_at} />
                             {comment.edited_at && !deleted
                                 ? ` · ${__('edited')}`
                                 : ''}

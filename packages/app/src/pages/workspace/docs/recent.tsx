@@ -4,11 +4,11 @@ import {
     documentPath,
     useDocs,
 } from '@busypeople/app/pages/workspace/docs/use-docs';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { ViaAppBadges } from '@busypeople/ui/components/via-app-badge';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -26,7 +26,6 @@ export function RecentPages() {
     const { documents: api } = useAPI();
     const { workspace } = useWorkspace();
     const { round } = useDocs();
-    const ago = useRelativeTime();
     const workspaceId = workspace?.id ?? '';
     const recent = useAPIQuery(
         () => api.documentsRecentGet(workspaceId),
@@ -105,7 +104,11 @@ export function RecentPages() {
                                     'text-xs',
                                 )}
                             >
-                                {__('Opened %s', ago(d.opened_at))}
+                                <RelativeTime
+                                    at={d.opened_at}
+                                    focusable={false}
+                                    sentence={(ago) => __('Opened %s', ago)}
+                                />
                             </span>
                         </Link>
                     </li>

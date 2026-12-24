@@ -16,11 +16,11 @@ import { Avatar } from '@busypeople/ui/components/avatar';
 import { Badge } from '@busypeople/ui/components/badge';
 import { Button } from '@busypeople/ui/components/button';
 import { CallHistory } from '@busypeople/ui/components/call-history';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useOAuthResourceName from '@busypeople/ui/hooks/oauth/use-resource-name';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
@@ -137,7 +137,6 @@ function ConnectedAppCard({
     const { oauth: api, serverURL } = useAPI();
     const { workspace } = useWorkspace();
     const { getLogger } = useLogger();
-    const relative = useRelativeTime();
     const [history, setHistory] = useState(false);
     const [failed, setFailed] = useState(false);
     const resourceName = useOAuthResourceName();
@@ -289,9 +288,11 @@ function ConnectedAppCard({
                     {__('Last used')}
                 </dt>
                 <dd>
-                    {grant.last_used_at
-                        ? relative(grant.last_used_at)
-                        : __p('connected-app-last-used', 'Never')}
+                    {grant.last_used_at ? (
+                        <RelativeTime at={grant.last_used_at} />
+                    ) : (
+                        __p('connected-app-last-used', 'Never')
+                    )}
                 </dd>
                 <dt className={cn('text-muted-foreground')}>
                     {__('Last 30 days')}

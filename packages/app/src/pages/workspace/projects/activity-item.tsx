@@ -25,13 +25,13 @@ import type {
     WorkspacesApi,
 } from '@busypeople/server/client/api';
 import { LabelChip } from '@busypeople/ui/components/label-chip';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Task } from '@busypeople/ui/components/task';
 import { User } from '@busypeople/ui/components/user';
 import { ViaAppBadge } from '@busypeople/ui/components/via-app-badge';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import type { GetFunc, GetNFunc } from '@busypeople/ui/hooks/i18n/context';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import { cn } from '@busypeople/ui/lib/utils';
 
 /** What a task left when moved under a parent: named since the server
@@ -418,7 +418,6 @@ interface IActivityItemProps {
 const ActivityItem = ({ item, projectId, workspaceId }: IActivityItemProps) => {
     const { __, __n } = useI18N();
     const texts = useStatusesActivityTexts();
-    const ago = useRelativeTime();
     const { projects: projectsApi, workspaces: workspacesApi } = useAPI();
     const { slug: projectSlug } = useCurrentProject();
     const { byId: milestoneById } = useProjectMilestones();
@@ -478,7 +477,7 @@ const ActivityItem = ({ item, projectId, workspaceId }: IActivityItemProps) => {
                 <span className={cn('text-muted-foreground')}>{note}</span>
             )}
             <span className={cn('text-muted-foreground', 'text-xs')}>
-                {ago(item.created_at)}
+                <RelativeTime at={item.created_at} />
             </span>
         </li>
     );

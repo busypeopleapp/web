@@ -24,6 +24,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@busypeople/ui/components/card';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { UserAvatar, UserHoverCard } from '@busypeople/ui/components/user';
 import { ViaAppBadges } from '@busypeople/ui/components/via-app-badge';
@@ -35,7 +36,6 @@ import useCalendars from '@busypeople/ui/hooks/calendars/use';
 import useCalendarEvents from '@busypeople/ui/hooks/calendars/use-calendar-events';
 import useChats from '@busypeople/ui/hooks/chats/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import {
     useMemberDisplayName,
     useMemberErased,
@@ -407,7 +407,6 @@ export function MyTasksCard() {
     const { __, __n, locale } = useI18N();
     const zone = useTimeZone();
     const { data, loading } = useMyTasks();
-    const ago = useRelativeTime();
     const today = DateTime.now().setZone(zone).startOf('day');
     const more = data ? data.total - data.list.length : 0;
     return (
@@ -441,19 +440,30 @@ export function MyTasksCard() {
                             key={task.id}
                             // Said as a due date, not only by its color.
                             note={
-                                due
-                                    ? late
-                                        ? __('Due %s', ago(due.toISO()!))
-                                        : dueToday
-                                          ? __('Due today')
-                                          : __(
-                                                'Due %s',
-                                                due.toLocaleString({
-                                                    day: 'numeric',
-                                                    month: 'short',
-                                                }),
-                                            )
-                                    : task.project.name
+                                due ? (
+                                    late ? (
+                                        <RelativeTime
+                                            at={due}
+                                            dateOnly
+                                            focusable={false}
+                                            sentence={(ago) =>
+                                                __('Due %s', ago)
+                                            }
+                                        />
+                                    ) : dueToday ? (
+                                        __('Due today')
+                                    ) : (
+                                        __(
+                                            'Due %s',
+                                            due.toLocaleString({
+                                                day: 'numeric',
+                                                month: 'short',
+                                            }),
+                                        )
+                                    )
+                                ) : (
+                                    task.project.name
+                                )
                             }
                             noteTone={late ? 'late' : undefined}
                             to={taskShortPath(task.number)}
@@ -549,7 +559,6 @@ export function RecentPagesCard({
     const { __ } = useI18N();
     const { documents: api } = useAPI();
     const { workspace } = useWorkspace();
-    const ago = useRelativeTime();
     const { data, loading } = useAPIQuery(
         () =>
             workspace
@@ -577,7 +586,7 @@ export function RecentPagesCard({
             {pages.map((d) => (
                 <Row
                     key={d.id}
-                    note={ago(d.updated_at)}
+                    note={<RelativeTime at={d.updated_at} focusable={false} />}
                     to={read ? readOnlyPath(d.id) : documentPath(d.id)}
                 >
                     {d.name || __('Untitled')}

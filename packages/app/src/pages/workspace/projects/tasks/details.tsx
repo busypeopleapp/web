@@ -75,6 +75,7 @@ import {
     type IParentCandidate,
     MoveUnderDialog,
 } from '@busypeople/ui/components/move-under-dialog';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { RichTextEditor } from '@busypeople/ui/components/rich-text-editor';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { User } from '@busypeople/ui/components/user';
@@ -88,7 +89,6 @@ import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useHeader from '@busypeople/ui/hooks/header/use';
 import type { GetFunc } from '@busypeople/ui/hooks/i18n/context';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import { useMemberDisplayName } from '@busypeople/ui/hooks/members/use-member';
 import type { Workspace } from '@busypeople/ui/hooks/workspace/context';
@@ -250,7 +250,6 @@ const TaskDetails = ({ taskId }: { taskId: string }) => {
     const { __, __n, __p, locale } = useI18N();
     // A mention's notification leads to its block.
     useBlockFocus();
-    const ago = useRelativeTime();
     const {
         project: currentProject,
         projectId: id,
@@ -668,7 +667,7 @@ const TaskDetails = ({ taskId }: { taskId: string }) => {
                             ) : (
                                 <span>{__('Created')}</span>
                             )}
-                            <span>{ago(task.created_at)}</span>
+                            <RelativeTime at={task.created_at} />
                             <ViaAppBadges
                                 className={cn('ml-1')}
                                 created={task.created_via_app}
@@ -1351,7 +1350,6 @@ const ActivitiesSection = ({
 }: IActivitiesSectionProps) => {
     const { __ } = useI18N();
     const statusesTexts = useStatusesActivityTexts();
-    const ago = useRelativeTime();
     const { projects: projectsApi } = useAPI();
     // Folded at first: the task's own content comes first.
     const [open, setOpen] = useState(false);
@@ -1515,7 +1513,9 @@ const ActivitiesSection = ({
                                                         'whitespace-nowrap',
                                                     )}
                                                 >
-                                                    {ago(item.created_at)}
+                                                    <RelativeTime
+                                                        at={item.created_at}
+                                                    />
                                                 </span>
                                                 {item.thread ? (
                                                     <Button

@@ -12,12 +12,12 @@ import {
     DialogTitle,
 } from '@busypeople/ui/components/dialog';
 import { EmojiText } from '@busypeople/ui/components/emoji';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { User, UserAvatar } from '@busypeople/ui/components/user';
 import { ViaAppBadge } from '@busypeople/ui/components/via-app-badge';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
@@ -64,7 +64,6 @@ function StateItem({
     const { __ } = useI18N();
     const { workspaces: api } = useAPI();
     const { workspace } = useWorkspace();
-    const ago = useRelativeTime();
     const now = state.markdown ?? '';
     const parts = previous
         ? diffWords(previous.markdown ?? '', now)
@@ -95,7 +94,7 @@ function StateItem({
                     />
                 </span>
                 <span className={cn('text-muted-foreground')}>
-                    {ago(state.created_at)}
+                    <RelativeTime at={state.created_at} />
                     {!previous ? ` · ${__('first version')}` : ''}
                 </span>
             </div>

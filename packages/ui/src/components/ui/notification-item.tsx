@@ -16,12 +16,12 @@ import {
     notificationTargets,
 } from '@busypeople/lib/notifications/kinds';
 import type { NotificationsNotificationOutput } from '@busypeople/server/client/api';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useCalls from '@busypeople/ui/hooks/calls/use';
 import useChats from '@busypeople/ui/hooks/chats/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import { useResolvedMemberName } from '@busypeople/ui/hooks/members/use-member';
 import usePageLocation from '@busypeople/ui/hooks/page-location/use';
 import useReference, {
@@ -362,8 +362,6 @@ function Row({
     const { linkComponent: Link } = useReferences();
     const sink = useContext(TextSinkContext);
     const unread = !notification.read_at;
-    const ago = useRelativeTime();
-    const when = ago(notification.created_at);
     useEffect(() => {
         sink?.(children, pending, href);
     }, [children, href, pending, sink]);
@@ -405,7 +403,10 @@ function Row({
             >
                 <span className={cn(unread && 'font-medium')}>{children}</span>
                 <span className={cn('text-muted-foreground', 'text-xs')}>
-                    {when}
+                    <RelativeTime
+                        at={notification.created_at}
+                        focusable={false}
+                    />
                 </span>
             </span>
         </>

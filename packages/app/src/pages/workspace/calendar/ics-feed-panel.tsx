@@ -28,10 +28,10 @@ import { Badge } from '@busypeople/ui/components/badge';
 import { Button } from '@busypeople/ui/components/button';
 import { CopyField } from '@busypeople/ui/components/copy-field';
 import { ReadOnlyNote } from '@busypeople/ui/components/read-only-note';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
@@ -193,7 +193,6 @@ export function IcsFeedPanel({ target }: { target: IFeedTarget }) {
     };
 
     const date = (iso: string) => formatDay(iso, locale.luxonCode);
-    const ago = useRelativeTime();
 
     const muted = cn('text-muted-foreground', 'text-sm');
 
@@ -272,16 +271,23 @@ export function IcsFeedPanel({ target }: { target: IFeedTarget }) {
                         </Badge>
                     )}
                     <p className={muted} data-slot="calendar-feed-status">
-                        {state.feed.last_used_at
-                            ? __(
-                                  'Link created on %s, last used %s.',
-                                  date(state.feed.created_at),
-                                  ago(state.feed.last_used_at),
-                              )
-                            : __(
-                                  'Link created on %s, never used yet.',
-                                  date(state.feed.created_at),
-                              )}
+                        {state.feed.last_used_at ? (
+                            <RelativeTime
+                                at={state.feed.last_used_at}
+                                sentence={(ago) =>
+                                    __(
+                                        'Link created on %s, last used %s.',
+                                        date(state.feed.created_at),
+                                        ago,
+                                    )
+                                }
+                            />
+                        ) : (
+                            __(
+                                'Link created on %s, never used yet.',
+                                date(state.feed.created_at),
+                            )
+                        )}
                     </p>
                     {!sync.off && (
                         <p className={muted}>

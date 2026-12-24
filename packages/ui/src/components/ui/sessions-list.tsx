@@ -15,13 +15,13 @@ import { Alert, AlertDescription } from '@busypeople/ui/components/alert';
 import { Badge } from '@busypeople/ui/components/badge';
 import { Button } from '@busypeople/ui/components/button';
 import { Card, CardContent } from '@busypeople/ui/components/card';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import { SessionNameForm } from '@busypeople/ui/components/session-name-form';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';
 import useRecentAuth from '@busypeople/ui/hooks/auth/use-recent-auth';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
@@ -89,7 +89,6 @@ function SessionsList() {
     const { getLogger } = useLogger();
     const { subscribe } = useRealtime();
     const { dialog: reauth, run } = useRecentAuth();
-    const relative = useRelativeTime();
     const [round, setRound] = React.useState(0);
     const [renaming, setRenaming] = React.useState(false);
     const refresh = React.useCallback(() => setRound((r) => r + 1), []);
@@ -130,6 +129,12 @@ function SessionsList() {
         DateTime.fromISO(iso)
             .setLocale(luxon)
             .toLocaleString(DateTime.DATETIME_MED);
+    const signedIn = (session: Session) =>
+        __(
+            'Signed in on %s, expires on %s',
+            when(session.created),
+            when(session.expires_at),
+        );
 
     const end = async (session: Session) => {
         try {
@@ -324,20 +329,29 @@ function SessionsList() {
                                             'text-muted-foreground',
                                             'text-xs',
                                         )}
-                                        title={__(
-                                            'Signed in on %s, expires on %s',
-                                            when(session.created),
-                                            when(session.expires_at),
-                                        )}
+                                        title={
+                                            session.current
+                                                ? signedIn(session)
+                                                : undefined
+                                        }
                                     >
-                                        {session.current
-                                            ? __('Active now')
-                                            : __(
-                                                  'Last active %s',
-                                                  relative(
-                                                      session.last_used_at,
-                                                  ),
-                                              )}
+                                        {session.current ? (
+                                            __('Active now')
+                                        ) : (
+                                            <RelativeTime
+                                                at={session.last_used_at}
+                                                sentence={(ago) =>
+                                                    __('Last active %s', ago)
+                                                }
+                                                tooltip={(exact) => (
+                                                    <>
+                                                        {exact}
+                                                        <br />
+                                                        {signedIn(session)}
+                                                    </>
+                                                )}
+                                            />
+                                        )}
                                     </span>
                                 </div>
                                 {session.current && !renaming && (

@@ -9,6 +9,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@busypeople/ui/components/dialog';
+import { RelativeTime } from '@busypeople/ui/components/relative-time';
 import {
     RichTextEditor,
     type RichTextEditorValue,
@@ -19,13 +20,11 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useRelativeTime from '@busypeople/ui/hooks/i18n/use-relative-time';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { RotateCcw } from 'lucide-react';
-import { DateTime } from 'luxon';
 import { toast } from 'sonner';
 
 /** Versions read at once. */
@@ -47,11 +46,10 @@ export function VersionsDialog({
     documentId: string;
     onOpenChange: (open: boolean) => void;
 }) {
-    const { __, __n, locale } = useI18N();
+    const { __, __n } = useI18N();
     const { documents: api } = useAPI();
     const { workspace } = useWorkspace();
     const { getLogger } = useLogger();
-    const ago = useRelativeTime();
     const workspaceId = workspace?.id ?? '';
     const [picked, setPicked] = useState<null | string>(null);
     const [restoring, setRestoring] = useState(false);
@@ -100,12 +98,6 @@ export function VersionsDialog({
             setRestoring(false);
         }
     };
-
-    const luxon = locale?.luxonCode ?? 'en-US';
-    const full = (iso: string) =>
-        DateTime.fromISO(iso)
-            .setLocale(luxon)
-            .toLocaleString(DateTime.DATETIME_MED_WITH_WEEKDAY);
 
     return (
         <Dialog open onOpenChange={onOpenChange}>
@@ -166,7 +158,6 @@ export function VersionsDialog({
 
                                             active && 'bg-accent',
                                         )}
-                                        title={full(v.created_at)}
                                         type="button"
                                         onClick={() => setPicked(v.id)}
                                     >
@@ -195,7 +186,10 @@ export function VersionsDialog({
                                                 'text-xs',
                                             )}
                                         >
-                                            {ago(v.created_at)}
+                                            <RelativeTime
+                                                at={v.created_at}
+                                                focusable={false}
+                                            />
                                             {changed > 0 &&
                                                 ` · ${__n(
                                                     '%d block changed',
