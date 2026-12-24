@@ -35,6 +35,11 @@ const insert = (at: number, text: string) => ({
     to: at,
 });
 
+/** A step inserting text, as sent. */
+interface ITextStep {
+    slice?: { content?: { text?: string }[] };
+}
+
 /**
  * The server of co-editing, in memory: it orders the steps (refusing
  * those not after the latest), keeps the versions, and tells the editors
@@ -57,6 +62,8 @@ class FakeServer {
     snapshot = { steps: 0, version: 1 };
     snapshotError: null | object = null;
     steps: { client_id: string; step: object; version: number }[] = [];
+    /** The latest step version said to the editors. */
+    told = 0;
     versions: { content: object; id: string; version: number }[] = [];
 
     constructor(content: object) {
@@ -189,6 +196,7 @@ class FakeServer {
     }
 
     tell(version: number) {
+        this.told = version;
         for (const document of ['d1', 'd1-b']) {
             for (const listener of this.listeners) {
                 listener({
@@ -198,6 +206,14 @@ class FakeServer {
                 } as unknown as IRealtimeFrame);
             }
         }
+    }
+
+    /** The text the steps insert, in order. */
+    typed(): string {
+        return (this.steps as { step: ITextStep }[])
+            .flatMap(({ step }) => step.slice?.content ?? [])
+            .map((node) => node.text ?? '')
+            .join('');
     }
 }
 
@@ -666,6 +682,19 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const snapshots = () =>
     server.posts.filter((p) => p.input.steps_version !== undefined);
 
+/**
+ * Waits for the server to hold all of a typed text, and to have answered.
+ * The status doesn't tell: it says "Saved" during a quick send, and between
+ * two sends of a text typed slowly.
+ */
+async function confirmed(text: string) {
+    await waitFor(() => {
+        expect(server.typed()).toBe(text);
+        // Said after the answer: the editor has it.
+        expect(server.told).toBe(server.steps.length);
+    });
+}
+
 /** Waits for the document loaded and its status said. */
 async function loaded(root: HTMLElement) {
     await within(root).findByText(/First version/);
@@ -720,13 +749,7 @@ export const SnapshotOnPageHide: Story = {
     play: async ({ canvasElement }) => {
         await loaded(canvasElement);
         await typeIn(canvasElement, ' edited');
-        await waitFor(() => expect(server.steps.length).toBeGreaterThan(0));
-        await waitFor(() =>
-            expect(shownStatus(canvasElement)).toHaveAttribute(
-                'data-status',
-                'saved',
-            ),
-        );
+        await confirmed(' edited');
         window.dispatchEvent(new PageTransitionEvent('pagehide'));
         await waitFor(() => expect(snapshots()).toHaveLength(1));
         const [sent] = snapshots();
@@ -743,13 +766,7 @@ export const SnapshotWhenHidden: Story = {
     play: async ({ canvasElement }) => {
         await loaded(canvasElement);
         await typeIn(canvasElement, ' edited');
-        await waitFor(() => expect(server.steps.length).toBeGreaterThan(0));
-        await waitFor(() =>
-            expect(shownStatus(canvasElement)).toHaveAttribute(
-                'data-status',
-                'saved',
-            ),
-        );
+        await confirmed(' edited');
         Object.defineProperty(document, 'visibilityState', {
             configurable: true,
             get: () => 'hidden',
