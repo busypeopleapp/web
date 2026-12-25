@@ -24,6 +24,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### translations
 - choose a workspace's default language in the web admin (#72) ([024964d](https://github.com/busypeopleapp/web/commit/024964dc95ae087febe0a6ae11e0916fa3956a74))
 
+### Fix
+
+#### app
+- keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
+
+#### lib
+- keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
+
+#### translations
+- keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
+
+#### ui
+- keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
+
 
 <a name="v1.15.0"></a>
 
