@@ -32,7 +32,7 @@ It's configured when the container starts:
 | `BUSYPEOPLE_API_URL`         | yes      | `https://api.example.com` | The API's origin (no path, no trailing slash). The realtime socket uses it too (`wss://`) |
 | `BUSYPEOPLE_APP_DOMAIN`      | yes      | `example.com`             | The app's domain. Workspaces are its subdomains (`acme.example.com`)                     |
 | `BUSYPEOPLE_EXTRA_ORIGINS`   | no       | `https://files.example.com` | Space-separated origins the app may also load images, media and data from (file storage on another domain) |
-| `BUSYPEOPLE_SFU_URL`         | no       | `wss://sfu.example.com`   | The calls' media server (SFU) origin, when it isn't on the API. Without it, calls can't connect to it (blocked by the Content-Security-Policy) |
+| `BUSYPEOPLE_SFU_URL`         | no       | `wss://sfu.example.com`   | Space-separated origins of the calls' media servers (SFUs), when they aren't on the API. Calls can't connect to one that isn't listed (blocked by the Content-Security-Policy). `wss://*.calls.example.com` allows every subdomain, but not `calls.example.com` itself |
 | `BUSYPEOPLE_CSP_REPORT_ONLY` | no       | `true`                    | Reports Content-Security-Policy violations in the browser console instead of blocking   |
 
 A missing or malformed value stops the container with a message saying which.

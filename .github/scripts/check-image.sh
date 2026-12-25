@@ -20,4 +20,13 @@ get /version.json && grep -q "\"version\":\"${VERSION}\"" /tmp/body
 grep -q "Cache-Control: no-cache" /tmp/headers
 get /e2ee-vault.html && grep -q 'frame-ancestors https://\*.example.com' /tmp/headers
 ! wget -q -O /dev/null http://127.0.0.1:8080/assets/missing.js
+# The policy written for a value of BUSYPEOPLE_SFU_URL.
+csp() { BUSYPEOPLE_SFU_URL="$1" BUSYPEOPLE_RUNTIME_DIR=/tmp/csp entrypoint.sh printenv BUSYPEOPLE_CSP 2>&1; }
+csp '' | grep -q 'connect-src [^;]* wss://api.example.com;'
+csp 'wss://sfu.example.com' | grep -q 'connect-src [^;]* wss://api.example.com wss://sfu.example.com;'
+csp 'wss://sfu.example.com:8443 wss://*.calls.example.com' | grep -q 'connect-src [^;]* wss://sfu.example.com:8443 wss://\*.calls.example.com;'
+# Refused, naming the wrong one.
+for bad in 'wss://*' 'https://sfu.example.com' 'wss://sfu.example.com/path' 'wss://sfu.*.example.com'; do
+  csp "wss://sfu.example.com $bad" | grep -qF "BUSYPEOPLE_SFU_URL: '$bad' isn't an origin"
+done
 echo "image OK"
