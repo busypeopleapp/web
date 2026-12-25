@@ -48,8 +48,13 @@ export interface ICallMediaOptions {
     access: CallAccess;
     /** `audio` calls publish no video section at all. */
     kind: 'audio' | 'video';
-    /** This tab's microphone and camera (null: listening only). */
-    local: MediaStream | null;
+    /**
+     * This tab's microphone and camera now (null: listening only), read at
+     * each connection: they may start later than the call.
+     */
+    local: () => MediaStream | null;
+    /** This tab's sources that are off (or on), told once in the room. */
+    muted?: Partial<Record<MediaSource, boolean>>;
     /** Stopped for good (not after `leave`). */
     /**
      * `endReason`: why the call ended, when it did (`ended`: the close
@@ -65,6 +70,8 @@ export interface ICallMediaOptions {
     onScreenTaken?: (by: { device: string; user: string }) => void;
     /** Reconnecting after a drop, or connected again. */
     onStatus: (status: 'connected' | 'reconnecting') => void;
+    /** The screen this tab shares already, when coming back into a call. */
+    screen?: MediaStreamTrack | null;
 }
 
 /** A media session in a call's room. */
@@ -148,8 +155,10 @@ class SfuSession implements ICallMediaSession {
     private drainTimer: ReturnType<typeof setTimeout> | undefined;
     // Reconnecting: since when, and how many tries.
     private droppedAt: null | number = null;
+    // In the room: the SFU refuses any other frame before `join`.
+    private joined = false;
     private joinTimer: ReturnType<typeof setTimeout> | undefined;
-    private readonly muted: Partial<Record<MediaSource, boolean>> = {};
+    private readonly muted: Partial<Record<MediaSource, boolean>>;
     private nextId = 0;
     private readonly options: ICallMediaOptions;
     private readonly pendingCandidates = {
@@ -163,7 +172,7 @@ class SfuSession implements ICallMediaSession {
     private readonly replies = new Map<number, (frame: Frame) => void>();
     // The screen this tab shares, and its section of the publish
     // connection (the second video section, after the camera).
-    private screenTrack: MediaStreamTrack | null = null;
+    private screenTrack: MediaStreamTrack | null;
     private screenTransceiver: RTCRtpTransceiver | null = null;
     private secondStarted = 0;
     // Frames sent this second, and those waiting for the next.
@@ -176,6 +185,8 @@ class SfuSession implements ICallMediaSession {
     constructor(options: ICallMediaOptions, token: string) {
         this.options = options;
         this.token = token;
+        this.muted = { ...options.muted };
+        this.screenTrack = options.screen ?? null;
         this.open();
     }
 
@@ -228,6 +239,8 @@ class SfuSession implements ICallMediaSession {
         // A new section, offered again; while reconnecting, the next
         // publish connection carries it.
         if (!pc) return;
+        // The room may still have it off, from an earlier share.
+        this.send({ muted: false, source: 'screen', type: 'mute' });
         this.addScreen(pc, track);
         await this.offer(pc, false);
     }
@@ -257,6 +270,7 @@ class SfuSession implements ICallMediaSession {
     }
 
     private closeConnections() {
+        this.joined = false;
         clearInterval(this.pingTimer);
         clearTimeout(this.joinTimer);
         clearTimeout(this.drainTimer);
@@ -278,7 +292,7 @@ class SfuSession implements ICallMediaSession {
     private async createPublish() {
         const pc = new RTCPeerConnection(this.iceConfig());
         this.publish = pc;
-        const local = this.options.local;
+        const local = this.options.local();
         const audio = local?.getAudioTracks()[0];
         this.audioTransceiver = pc.addTransceiver(audio ?? 'audio', {
             direction: 'sendonly',
@@ -492,19 +506,13 @@ class SfuSession implements ICallMediaSession {
                 this.emitRemote();
                 return;
             case 'screen_taken':
-                // Someone else shares now: stop sending, without telling
-                // (the SFU marked this screen muted).
-                this.screenTrack = null;
-                this.muted.screen = true;
-                void this.screenTransceiver?.sender
-                    .replaceTrack(null)
-                    .catch(() => undefined);
-                this.options.onScreenTaken?.({ device, user });
+                this.screenTaken({ device, user });
                 return;
         }
     }
 
     private onJoined(joined: Frame) {
+        this.joined = true;
         this.droppedAt = null;
         this.attempt = 0;
         this.remote.clear();
@@ -521,9 +529,16 @@ class SfuSession implements ICallMediaSession {
             () => this.send({ type: 'ping' }),
             PING_MS,
         );
-        // Muted while away: say so again.
+        // Someone else shared their screen while away: theirs stays.
+        const sharing = [...this.remote.values()].find(
+            (r) => r.muted.screen === false,
+        );
+        if (this.screenTrack && sharing) this.screenTaken(sharing);
+        // Turned off or on while away: said again, before the tracks.
         for (const [source, muted] of Object.entries(this.muted)) {
-            if (muted) this.send({ muted, source, type: 'mute' });
+            if (muted !== undefined) {
+                this.send({ muted, source, type: 'mute' });
+            }
         }
         this.createSubscribe();
         void this.createPublish();
@@ -576,8 +591,21 @@ class SfuSession implements ICallMediaSession {
         });
     }
 
-    // At most 50 frames a second: the rest wait for the next second.
+    // Someone else shares now: stop sending, without telling (the SFU
+    // marked this screen muted).
+    private screenTaken({ device, user }: { device: string; user: string }) {
+        this.screenTrack = null;
+        this.muted.screen = true;
+        void this.screenTransceiver?.sender
+            .replaceTrack(null)
+            .catch(() => undefined);
+        this.options.onScreenTaken?.({ device, user });
+    }
+
+    // At most 50 frames a second: the rest wait for the next second. Out
+    // of the room, nothing waits: joining tells what is on and off.
     private send(frame: Frame) {
+        if (!this.joined && frame.type !== 'join') return;
         this.queue.push(JSON.stringify(frame));
         this.drain();
     }

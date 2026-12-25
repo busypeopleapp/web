@@ -4829,53 +4829,53 @@ msgstr ""
 msgid "The call is full"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:205
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:212
 msgid "You joined it from another tab or window, which took it over."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:208
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:215
 msgid "The call continues elsewhere"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:212
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:219
 msgid ""
 "The workspace used up the call hours its plan includes this month. Calls are "
 "possible again next month, or ask an admin about a larger plan."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:220
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:227
 msgid "The call could not be joined"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:224
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:231
 msgid "Your invitation to this call was withdrawn."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:232
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:239
 msgid "Calls end after 12 hours."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:235
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:242
 msgid "%s, an admin, ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:239
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:246
 msgid "An admin ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:241
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:248
 msgid "It was ended for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:243
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:250
 msgid "%s ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:244
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:251
 msgid "Who started it ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:245
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:252
 msgid "The call ended"
 msgstr ""
 
@@ -7662,7 +7662,7 @@ msgid ""
 msgstr ""
 
 #: packages/app/src/pages/workspace/emoji/index.tsx:269
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:267
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:274
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:525
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:110
 #: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:209
@@ -15110,7 +15110,7 @@ msgid "Ended by an admin"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-call.tsx:96
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:215
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:222
 msgid "Monthly call hours used up"
 msgstr ""
 
@@ -16621,18 +16621,24 @@ msgstr ""
 msgid "The call is full. Try again when someone leaves."
 msgstr ""
 
-#: packages/ui/src/components/ui/guest-call.tsx:203
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:219
+#: packages/ui/src/components/ui/guest-call.tsx:202
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:205
+msgid "The connection to the call was lost. Join it again."
+msgstr ""
+
+#: packages/ui/src/components/ui/guest-call.tsx:205
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:226
 #: packages/app/src/pages/workspace/chats/chat.tsx:485
 msgid "The call could not be joined."
 msgstr ""
 
-#: packages/ui/src/components/ui/guest-call.tsx:205
+#: packages/ui/src/components/ui/guest-call.tsx:207
 msgid "You joined the call from another tab or window."
 msgstr ""
 
-#: packages/ui/src/components/ui/guest-call.tsx:207
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:225
+#: packages/ui/src/components/ui/guest-call.tsx:209
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:208
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:232
 msgid "You are no longer in the call"
 msgstr ""
 

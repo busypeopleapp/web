@@ -6,6 +6,7 @@ import {
     screenKey,
     sfuBackoff,
     sfuCloseAction,
+    tokenRetryWait,
 } from '@busypeople/lib/chats/sfu';
 
 import { describe, it } from 'vitest';
@@ -46,6 +47,17 @@ describe.concurrent('@busypeople/lib/chats/sfu', () => {
     it.concurrent('backs off, within the grace time', ({ expect }) => {
         expect([0, 1, 2, 3, 4].map(sfuBackoff)).toEqual([
             500, 1000, 2000, 4000, 4000,
+        ]);
+    });
+
+    it.concurrent('asks for a token again, then gives up', ({ expect }) => {
+        expect([1, 2, 3, 4, 5, 6].map(tokenRetryWait)).toEqual([
+            0,
+            500,
+            1000,
+            2000,
+            4000,
+            null,
         ]);
     });
 
