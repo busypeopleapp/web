@@ -38,14 +38,19 @@ const call: Call = {
 /** The media servers opened, newest last. */
 const sockets: FakeSocket[] = [];
 
-/** A media server that answers nothing, closed by the stories. */
+/** A frame of the media server's protocol. */
+type Frame = Record<string, unknown> & { type: string };
+
+/** A media server that answers what the stories tell it, and closes. */
 class FakeSocket {
     static readonly CLOSED = 3;
     static readonly OPEN = 1;
     onclose: ((e: { code: number; reason: string }) => void) | null = null;
-    onmessage: null | (() => void) = null;
+    onmessage: ((e: { data: string }) => void) | null = null;
     onopen: (() => void) | null = null;
     readyState = 0;
+    /** What this tab sent it. */
+    readonly sent: Frame[] = [];
 
     constructor() {
         sockets.push(this);
@@ -55,8 +60,12 @@ class FakeSocket {
         this.readyState = FakeSocket.CLOSED;
     }
 
-    send() {
-        // Nobody listens.
+    receive(frame: Frame) {
+        this.onmessage?.({ data: JSON.stringify(frame) });
+    }
+
+    send(data: string) {
+        this.sent.push(JSON.parse(data) as Frame);
     }
 }
 
@@ -73,7 +82,7 @@ const join = fn<ICallTransport<ITarget>['join']>();
 const leave = fn<ICallTransport<ITarget>['leave']>();
 const transport: ICallTransport<ITarget> = { join, leave };
 
-const Harness = () => {
+const Harness = ({ kind = 'audio' }: { kind?: 'audio' | 'video' }) => {
     const session = useCallSession<ITarget>({
         me: 'me',
         ready: true,
@@ -81,9 +90,9 @@ const Harness = () => {
         transport,
     });
     const enter = async () => {
-        const prepared = await session.prepare('audio', false);
+        const prepared = await session.prepare(kind, false);
         if (prepared) {
-            session.enter({ event: 'e1' }, 'audio', access, prepared);
+            session.enter({ event: 'e1' }, kind, access, prepared);
         }
     };
     return (
@@ -135,7 +144,9 @@ type Story = StoryObj<typeof Harness>;
 // The media server closes the call's socket.
 const closeWith = async (code: number, reason = '') => {
     await waitFor(() => expect(sockets.length).toBeGreaterThan(0));
-    sockets.at(-1)?.onclose?.({ code, reason });
+    const socket = sockets.at(-1);
+    socket?.close();
+    socket?.onclose?.({ code, reason });
 };
 
 /** A call that belongs to no chat: entered, its people named, left. */
@@ -198,6 +209,265 @@ export const RejoinRefused: Story = {
             await canvas.findByText('{"kind":"refused","message":""}'),
         ).toBeInTheDocument();
         await expect(canvas.queryByRole('region', { name: 'Call' })).toBeNull();
+    },
+};
+
+/** The room's server lets this tab in, with who is there already. */
+const letIn = async (nth: number, participants: unknown[] = []) => {
+    await waitFor(() => expect(sockets).toHaveLength(nth), { timeout: 6_000 });
+    const socket = sockets[nth - 1];
+    socket.readyState = FakeSocket.OPEN;
+    socket.onopen?.();
+    const [first] = socket.sent;
+    await expect(first.type).toBe('join');
+    socket.receive({ participants, re: first.id, type: 'joined' });
+    return socket;
+};
+
+/** Which sources a session was told are off. */
+const mutesOf = (socket: FakeSocket) =>
+    Object.fromEntries(
+        socket.sent
+            .filter((f) => f.type === 'mute')
+            .map((f) => [f.source, f.muted]),
+    );
+
+/** The video sections offered with a track: the camera, the screen. */
+const videosOf = (socket: FakeSocket) => {
+    const offer = socket.sent.filter((f) => f.type === 'publish_offer').at(-1);
+    return String(offer?.sdp ?? '')
+        .split('\r\nm=')
+        .filter((m) => m.startsWith('video') && m.includes('a=msid:')).length;
+};
+
+/** A microphone, a camera and a screen to share. */
+const withDevices = () => {
+    const media = navigator.mediaDevices;
+    const getDisplayMedia = media.getDisplayMedia.bind(media);
+    const audio = new AudioContext();
+    const picture = () => {
+        const canvas = document.createElement('canvas');
+        canvas.getContext('2d')?.fillRect(0, 0, 1, 1);
+        return canvas.captureStream(5);
+    };
+    // The meta's `beforeEach` puts the browser's own back.
+    media.getUserMedia = (wanted) =>
+        Promise.resolve(
+            wanted?.video
+                ? picture()
+                : audio.createMediaStreamDestination().stream,
+        );
+    const share = fn(() => Promise.resolve(picture()));
+    media.getDisplayMedia = share;
+    screenPrompt = share;
+    return () => {
+        media.getDisplayMedia = getDisplayMedia;
+        void audio.close();
+    };
+};
+let screenPrompt = fn(() => Promise.resolve(new MediaStream()));
+
+/**
+ * Its token refused while sharing a screen, muted: back in with the same
+ * screen, unasked, and still muted for the others.
+ */
+export const KeepsScreenAndMute: Story = {
+    args: { kind: 'video' },
+    beforeEach: withDevices,
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        const first = await letIn(1);
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Share your screen' }),
+        );
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Mute the microphone' }),
+        );
+        await waitFor(() => expect(videosOf(first)).toBe(2));
+        await expect(mutesOf(first)).toEqual({
+            audio: true,
+            screen: false,
+            video: false,
+        });
+
+        await closeWith(4401);
+        await expect(
+            await canvas.findByText('Reconnecting…'),
+        ).toBeInTheDocument();
+        // Turned off while away: told once back.
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Turn the camera off' }),
+        );
+        const second = await letIn(2);
+        await waitFor(() => expect(videosOf(second)).toBe(2));
+        await expect(mutesOf(second)).toEqual({
+            audio: true,
+            screen: false,
+            video: true,
+        });
+        await expect(screenPrompt).toHaveBeenCalledTimes(1);
+        await expect(
+            canvas.getByRole('button', { name: 'Stop sharing your screen' }),
+        ).toBeInTheDocument();
+        await userEvent.click(canvas.getByRole('button', { name: 'Leave' }));
+    },
+};
+
+/** Someone else shares by the time it is back: theirs stays. */
+export const ScreenTakenWhileAway: Story = {
+    args: { kind: 'video' },
+    beforeEach: withDevices,
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        await letIn(1);
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Share your screen' }),
+        );
+        await canvas.findByRole('button', { name: 'Stop sharing your screen' });
+
+        await closeWith(4401);
+        const second = await letIn(2, [
+            {
+                device: 'd1',
+                tracks: [{ muted: false, source: 'screen' }],
+                user: 'ada',
+            },
+        ]);
+        await expect(
+            await canvas.findByRole('button', { name: 'Share your screen' }),
+        ).toBeInTheDocument();
+        await waitFor(() => expect(videosOf(second)).toBe(1));
+        await expect(mutesOf(second).screen).toBe(true);
+        await userEvent.click(canvas.getByRole('button', { name: 'Leave' }));
+    },
+};
+
+/**
+ * Muted during a short cut: `join` is still the first frame (the server
+ * refuses any other), then the mute.
+ */
+export const MutedWhileReconnecting: Story = {
+    args: { kind: 'video' },
+    beforeEach: withDevices,
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        await letIn(1);
+        await closeWith(1006);
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Mute the microphone' }),
+        );
+        const second = await letIn(2);
+        await expect(join).not.toHaveBeenCalled();
+        await expect(mutesOf(second).audio).toBe(true);
+        await userEvent.click(canvas.getByRole('button', { name: 'Leave' }));
+    },
+};
+
+/** A microphone that only started during the call: sent after a cut too. */
+export const LateMicrophoneAfterACut: Story = {
+    play: async ({ canvas }) => {
+        // The microphone's section, with a track of this tab's stream.
+        const sendsAudio = (socket: FakeSocket) =>
+            socket.sent.some(
+                (f) =>
+                    f.type === 'publish_offer' &&
+                    /a=msid:[^-\s]/.test(String(f.sdp)),
+            );
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        const first = await letIn(1);
+        await waitFor(() =>
+            expect(first.sent.some((f) => f.type === 'publish_offer')).toBe(
+                true,
+            ),
+        );
+        await expect(sendsAudio(first)).toBe(false);
+
+        // Free again: the meta's `beforeEach` puts the browser's own back.
+        const audio = new AudioContext();
+        navigator.mediaDevices.getUserMedia = () =>
+            Promise.resolve(audio.createMediaStreamDestination().stream);
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Unmute the microphone' }),
+        );
+        await canvas.findByRole('button', { name: 'Mute the microphone' });
+        await closeWith(1006);
+        const second = await letIn(2);
+        await waitFor(() => expect(sendsAudio(second)).toBe(true));
+        await userEvent.click(canvas.getByRole('button', { name: 'Leave' }));
+        void audio.close();
+    },
+};
+
+/** Back in: the quality of each camera is asked again. */
+export const AsksQualityAgain: Story = {
+    play: async ({ canvas }) => {
+        // Ada's camera, as the server forwards it.
+        const ada = new RTCPeerConnection();
+        const stream = new MediaStream();
+        ada.addTransceiver('video', {
+            direction: 'sendonly',
+            streams: [stream],
+        });
+        const { sdp = '' } = await ada.createOffer();
+        ada.close();
+        const offer = {
+            sdp: sdp.replaceAll(stream.id, 'ada/d1'),
+            type: 'subscribe_offer',
+        };
+        const asked = (socket: FakeSocket) =>
+            socket.sent.filter((f) => f.type === 'layer');
+        const there = [{ device: 'd1', user: 'ada' }];
+
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        const first = await letIn(1, there);
+        first.receive(offer);
+        await waitFor(() => expect(asked(first)).toHaveLength(1));
+        await closeWith(4401);
+        const second = await letIn(2, there);
+        second.receive(offer);
+        await waitFor(() => expect(asked(second)).toHaveLength(1));
+        await expect(asked(second)[0]).toMatchObject({
+            device: 'd1',
+            quality: 'high',
+            user: 'ada',
+        });
+        await userEvent.click(canvas.getByRole('button', { name: 'Leave' }));
+    },
+};
+
+/** Its token refused each time: a few tries, then out, and said. */
+export const GivesUpWhenRefused: Story = {
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        for (let nth = 1; nth <= 6; nth++) {
+            await waitFor(() => expect(sockets).toHaveLength(nth), {
+                timeout: 6_000,
+            });
+            await closeWith(4401);
+        }
+        await expect(
+            await canvas.findByText('{"kind":"lost"}'),
+        ).toBeInTheDocument();
+        await expect(join).toHaveBeenCalledTimes(5);
+        await expect(leave).toHaveBeenCalledTimes(1);
+        await expect(sockets).toHaveLength(6);
+        await expect(canvas.queryByRole('region', { name: 'Call' })).toBeNull();
+    },
+};
+
+/** Left while waiting for the next try: nothing more is asked. */
+export const LeftWhileWaiting: Story = {
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        await closeWith(4401);
+        await waitFor(() => expect(sockets).toHaveLength(2));
+        await closeWith(4401);
+        await userEvent.click(canvas.getByRole('button', { name: 'Leave' }));
+        // Past the second try's wait.
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        await expect(join).toHaveBeenCalledTimes(1);
+        await expect(sockets).toHaveLength(2);
+        await expect(canvas.getByText('null')).toBeInTheDocument();
     },
 };
 

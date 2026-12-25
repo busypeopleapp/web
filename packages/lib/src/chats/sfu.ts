@@ -82,6 +82,21 @@ export function sfuBackoff(attempt: number): number {
     return Math.min(500 * 2 ** attempt, 4_000);
 }
 
+/** Connected this long, a session is steady: refusals count from none. */
+export const SFU_STEADY_MS = 10_000;
+/** Tokens refused in a row before giving up on the call. */
+const MAX_REFUSED_TOKENS = 5;
+
+/**
+ * How long to wait before asking for a new token, once `refused` (1, 2…)
+ * were in a row: at once the first time, then longer and longer. `null`:
+ * give up.
+ */
+export function tokenRetryWait(refused: number): null | number {
+    if (refused > MAX_REFUSED_TOKENS) return null;
+    return refused <= 1 ? 0 : sfuBackoff(refused - 2);
+}
+
 /** The video quality to receive of a tile: large high, thumbnails low. */
 export function layerFor(
     featured: boolean,

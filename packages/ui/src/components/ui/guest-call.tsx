@@ -198,6 +198,8 @@ function useNoticeText(notice: CallNotice | null): null | string {
             return __('The call ended.');
         case 'full':
             return __('The call is full. Try again when someone leaves.');
+        case 'lost':
+            return __('The connection to the call was lost. Join it again.');
         case 'quota':
         case 'refused':
             return __('The call could not be joined.');

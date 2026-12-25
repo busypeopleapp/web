@@ -11,7 +11,13 @@ import {
     deviceProblemOf,
     type IDeviceProblems,
 } from '@busypeople/lib/chats/media-problem';
-import { layerFor, screenKey, SELF_TILE } from '@busypeople/lib/chats/sfu';
+import {
+    layerFor,
+    screenKey,
+    SELF_TILE,
+    SFU_STEADY_MS,
+    tokenRetryWait,
+} from '@busypeople/lib/chats/sfu';
 import { describeError } from '@busypeople/lib/error/describe';
 import type {
     CallsrestCallAccessOutput as CallAccess,
@@ -101,6 +107,11 @@ interface IPrepared {
     backgroundFailed: boolean;
     choices: ICallSetup;
     deviceProblems: IDeviceProblems;
+}
+
+/** Whether a source is off; `undefined` without a track. */
+function isOff(tracks: MediaStreamTrack[] | undefined): boolean | undefined {
+    return tracks?.length ? !tracks[0].enabled : undefined;
 }
 
 /** How long "<name> is sharing their screen now" stays. */
@@ -261,6 +272,10 @@ export default function useCallSession<T extends object>({
     const media = React.useMemo(() => createCallMedia(), []);
     const session = React.useRef<ICallMediaSession | null>(null);
     const refreshTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+    // Waiting to get back into the call, its token refused.
+    const retryTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+    // The latest `connect`: an earlier one does nothing any more.
+    const connection = React.useRef<null | object>(null);
     const pinned = React.useRef<null | string>(null);
     const lastSpeaker = React.useRef<null | string>(null);
     // The quality asked for each remote camera, not to ask twice.
@@ -285,6 +300,8 @@ export default function useCallSession<T extends object>({
         // The call is over here: its sound.
         if (activeRef.current) sound('end');
         clearTimeout(refreshTimer.current);
+        clearTimeout(retryTimer.current);
+        connection.current = null;
         session.current?.leave();
         session.current = null;
         localRef.current?.stop();
@@ -350,7 +367,42 @@ export default function useCallSession<T extends object>({
     const connect = React.useCallback(
         (target: T, kind: CallKind, first: CallAccess) => {
             const callId = first.call.id;
-            const mine = () => activeRef.current?.call.id === callId;
+            const own = {};
+            connection.current = own;
+            const mine = () =>
+                connection.current === own &&
+                activeRef.current?.call.id === callId;
+
+            // Tokens refused in a row; none once a session was steady.
+            let refused = 0;
+            let connectedAt: null | number = null;
+            const disconnected = () => {
+                if (
+                    connectedAt !== null &&
+                    Date.now() - connectedAt >= SFU_STEADY_MS
+                ) {
+                    refused = 0;
+                }
+                connectedAt = null;
+            };
+
+            // Back into the call, by the API: a new token, and session.
+            const rejoin = async () => {
+                try {
+                    const access = await transport.join(target, callId, device);
+                    // Left meanwhile, or in it again.
+                    if (mine()) run(access);
+                } catch (err) {
+                    logger.warn(
+                        'could not get back into the call',
+                        describeError(err),
+                    );
+                    // Left meanwhile: nothing to say.
+                    if (!mine()) return;
+                    exit();
+                    setNotice(callRefusal(err));
+                }
+            };
 
             // A fresh token, this long before it expires.
             const scheduleRefresh = (access: CallAccess) => {
@@ -381,12 +433,10 @@ export default function useCallSession<T extends object>({
             };
 
             // Stopped for good: why decides what follows.
-            const onEnd = async (
-                reason: MediaEnd,
-                endReason?: CallEndReason,
-            ) => {
+            const onEnd = (reason: MediaEnd, endReason?: CallEndReason) => {
                 if (!mine()) return;
                 session.current = null;
+                disconnected();
                 switch (reason) {
                     case 'ended':
                         // Why, from the SFU; who, when the event comes
@@ -422,21 +472,33 @@ export default function useCallSession<T extends object>({
                             .catch(() => undefined);
                         return;
                     case 'token':
-                    case 'expired':
-                        // A new token, or back into the call, by the API.
-                        try {
-                            run(await transport.join(target, callId, device));
-                        } catch (err) {
-                            logger.warn(
-                                'could not get back into the call',
-                                describeError(err),
-                            );
-                            // Left meanwhile: nothing to say.
-                            if (!mine()) return;
+                    case 'expired': {
+                        const wait =
+                            reason === 'token' ? tokenRetryWait(++refused) : 0;
+                        if (wait === null) {
+                            // Refused each time: not asked for ever.
+                            logger.warn('call tokens refused, giving up');
                             exit();
-                            setNotice(callRefusal(err));
+                            setNotice({ kind: 'lost' });
+                            void transport
+                                .leave(target, callId, device)
+                                .catch(() => undefined);
+                            return;
                         }
+                        clearTimeout(refreshTimer.current);
+                        quietUntil.current = Infinity;
+                        setActive((a) =>
+                            a?.call.id === callId
+                                ? { ...a, reconnecting: true }
+                                : a,
+                        );
+                        clearTimeout(retryTimer.current);
+                        retryTimer.current = setTimeout(
+                            () => void rejoin(),
+                            wait,
+                        );
                         return;
+                    }
                     case 'failed':
                         setActive((a) =>
                             a?.call.id === callId
@@ -448,11 +510,23 @@ export default function useCallSession<T extends object>({
 
             const run = (access: CallAccess) => {
                 session.current?.leave();
+                // As this tab is now: coming back, its screen is still
+                // captured, and its microphone or camera may be off.
+                const now = activeRef.current;
+                const screen =
+                    now?.screen
+                        ?.getVideoTracks()
+                        .find((t) => t.readyState === 'live') ?? null;
                 session.current = media.connect({
                     access,
                     kind,
-                    local: activeRef.current?.local ?? null,
-                    onEnd: (reason, endReason) => void onEnd(reason, endReason),
+                    local: () => activeRef.current?.local ?? null,
+                    muted: {
+                        audio: isOff(now?.local?.getAudioTracks()),
+                        screen: !screen,
+                        video: isOff(now?.local?.getVideoTracks()),
+                    },
+                    onEnd,
                     onRemote: (remote) => setRemote(callId, remote),
                     onScreenTaken: ({ user: by }) => {
                         if (!mine()) return;
@@ -476,6 +550,11 @@ export default function useCallSession<T extends object>({
                         );
                     },
                     onStatus: (status) => {
+                        if (status === 'connected') {
+                            connectedAt = Date.now();
+                            // A new room to the SFU: asked again.
+                            layers.current.clear();
+                        } else disconnected();
                         // Those already there, or coming back: no sound.
                         quietUntil.current =
                             status === 'connected'
@@ -490,11 +569,16 @@ export default function useCallSession<T extends object>({
                                 : current,
                         );
                     },
+                    screen,
                 });
                 if (!session.current) {
                     setActive((current) =>
                         current?.call.id === callId
-                            ? { ...current, problem: 'unavailable' }
+                            ? {
+                                  ...current,
+                                  problem: 'unavailable',
+                                  reconnecting: false,
+                              }
                             : current,
                     );
                     return;
@@ -1028,7 +1112,9 @@ export default function useCallSession<T extends object>({
     React.useEffect(
         () => () => {
             clearTimeout(refreshTimer.current);
+            clearTimeout(retryTimer.current);
             clearTimeout(takenTimer.current);
+            connection.current = null;
             session.current?.leave();
             session.current = null;
             localRef.current?.stop();

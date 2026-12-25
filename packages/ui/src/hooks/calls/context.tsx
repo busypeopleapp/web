@@ -30,6 +30,7 @@ export type MediaProblem = 'failed' | 'unavailable';
  *   cut while going on);
  * - `ended`: someone else ended it for everyone (`by`, their id, when
  *   known; `event`: from its event), or it went on too long;
+ * - `lost`: its media server kept refusing to let them back in;
  * - `refused`: it couldn't be joined, or got back into (`message`, from
  *   the server);
  * - `revoked`: a guest whose access was withdrawn.
@@ -41,6 +42,7 @@ export type CallNotice =
           reason: 'admin' | 'event' | 'expired' | 'initiator';
       }
     | { kind: 'full' }
+    | { kind: 'lost' }
     | { kind: 'quota' }
     | { kind: 'refused'; message: string }
     | { kind: 'replaced' }

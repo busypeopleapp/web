@@ -200,6 +200,13 @@ export function CallLayer({
                     ),
                     title: __('The call is full'),
                 };
+            case 'lost':
+                return {
+                    text: __(
+                        'The connection to the call was lost. Join it again.',
+                    ),
+                    title: __('You are no longer in the call'),
+                };
             case 'replaced':
                 return {
                     text: __(
