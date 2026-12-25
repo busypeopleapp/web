@@ -10,8 +10,10 @@
 #   BUSYPEOPLE_EXTRA_ORIGINS   optional, space-separated origins the app may
 #                              also load images, media and data from (file
 #                              storage on another domain…)
-#   BUSYPEOPLE_SFU_URL         optional, the calls' media server (SFU) origin,
-#                              when not on the API: wss://sfu.example.com
+#   BUSYPEOPLE_SFU_URL         optional, space-separated origins of the calls'
+#                              media servers (SFUs), when not on the API:
+#                              wss://sfu.example.com, or with a wildcard
+#                              wss://*.calls.example.com
 #   BUSYPEOPLE_CSP_REPORT_ONLY optional, "true" to report policy violations
 #                              in the browser console instead of blocking
 set -eu
@@ -26,6 +28,9 @@ APP_DOMAIN="${BUSYPEOPLE_APP_DOMAIN:-}"
 EXTRA="${BUSYPEOPLE_EXTRA_ORIGINS:-}"
 SFU_URL="${BUSYPEOPLE_SFU_URL:-}"
 
+# The lists are split on spaces: their wildcards aren't file names.
+set -f
+
 # Strict checks: the values end up in a script and in headers.
 printf '%s' "$API_URL" | grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]+)?$' ||
 	fail "BUSYPEOPLE_API_URL must be an origin, like https://api.example.com (no path, no trailing slash); got '$API_URL'"
@@ -35,11 +40,13 @@ for origin in $EXTRA; do
 	printf '%s' "$origin" | grep -Eq '^https?://(\*\.)?[A-Za-z0-9.-]+(:[0-9]+)?$' ||
 		fail "BUSYPEOPLE_EXTRA_ORIGINS: '$origin' isn't an origin"
 done
-[ -z "$SFU_URL" ] || printf '%s' "$SFU_URL" | grep -Eq '^wss?://[A-Za-z0-9.-]+(:[0-9]+)?$' ||
-	fail "BUSYPEOPLE_SFU_URL must be an origin, like wss://sfu.example.com (no path, no trailing slash); got '$SFU_URL'"
+for origin in $SFU_URL; do
+	printf '%s' "$origin" | grep -Eq '^wss?://(\*\.)?[A-Za-z0-9.-]+(:[0-9]+)?$' ||
+		fail "BUSYPEOPLE_SFU_URL: '$origin' isn't an origin, like wss://sfu.example.com or wss://*.calls.example.com (no path, no trailing slash)"
+done
 
 # The realtime socket is on the API, over ws(s); the calls' signaling on
-# the SFU, which may be elsewhere.
+# the SFUs, which may be elsewhere.
 case "$API_URL" in
 https://*) API_WS="wss://${API_URL#https://}" ;;
 *) API_WS="ws://${API_URL#http://}" ;;
@@ -82,8 +89,9 @@ else
 	BUSYPEOPLE_CSP_HEADER=Content-Security-Policy
 fi
 
-# Collapses the spaces left by an empty BUSYPEOPLE_EXTRA_ORIGINS.
-BUSYPEOPLE_CSP=$(printf '%s' "$CSP" | tr -s ' ' | sed 's/ ;/;/g')
+# Collapses the spaces left by an empty list, and the line breaks of one
+# written on several lines.
+BUSYPEOPLE_CSP=$(printf '%s' "$CSP" | tr -s '[:space:]' ' ' | sed 's/ ;/;/g')
 BUSYPEOPLE_VAULT_CSP="$VAULT_CSP"
 export BUSYPEOPLE_CSP BUSYPEOPLE_CSP_HEADER BUSYPEOPLE_VAULT_CSP
 export BUSYPEOPLE_RUNTIME_DIR="$RUNTIME_DIR"
