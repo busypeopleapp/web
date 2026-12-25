@@ -35,6 +35,24 @@ export function readSource(trackId: string, kind: string): MediaSource {
 }
 
 /**
+ * The track id a session description gives a media section (`mid`), if it
+ * does. Unlike the browser's own `track.id`, which stays the first one the
+ * section had, it follows the section when it is reused for another track.
+ */
+export function readTrackId(
+    sdp: string | undefined,
+    mid: null | string,
+): string | undefined {
+    if (!sdp || mid === null) return undefined;
+    const section = sdp
+        .split(/\r?\nm=/)
+        .slice(1)
+        .map((s) => s.split(/\r?\n/))
+        .find((lines) => lines.includes(`a=mid:${mid}`));
+    return section?.find((line) => line.startsWith('a=msid:'))?.split(' ')[1];
+}
+
+/**
  * What a closed signaling socket means for the browser:
  * - `done`: it left (1000);
  * - `reconnect`: join again with the same device, within the grace time;
