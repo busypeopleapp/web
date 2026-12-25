@@ -7,7 +7,6 @@ import {
 import { applyCallEvent, shouldRing } from '@busypeople/lib/chats/calls';
 import type { IChatEvent } from '@busypeople/lib/chats/sync';
 import { describeError } from '@busypeople/lib/error/describe';
-import { getServiceErrorCode } from '@busypeople/lib/error/service.error';
 import type {
     CallsrestCallAccessOutput as CallAccess,
     CallsrestCallOutput as Call,
@@ -476,9 +475,10 @@ export default function CallsProvider({
                       ).data;
             } catch (err) {
                 discard();
-                // The quota said clearly; the caller shows other failures.
-                if (getServiceErrorCode(err) === 'PlanQuota') {
-                    say({ kind: 'quota' });
+                // These said clearly; the caller shows other failures.
+                const refusal = callRefusal(err);
+                if (refusal.kind !== 'refused') {
+                    say(refusal);
                     return;
                 }
                 throw err;

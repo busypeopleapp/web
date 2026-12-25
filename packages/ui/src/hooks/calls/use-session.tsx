@@ -57,6 +57,11 @@ const QUIET_AFTER_CONNECT_MS = 2_000;
 
 /** A fresh SFU token is asked for this long before the current expires. */
 const REFRESH_BEFORE_MS = 2 * 60_000;
+/** Between two tries of it that failed: 1 s, then longer, up to this. */
+const REFRESH_RETRY_MAX_MS = 20_000;
+function refreshRetryWait(failures: number): number {
+    return Math.min(1_000 * 2 ** failures, REFRESH_RETRY_MAX_MS);
+}
 /** A level above this makes someone the speaker of the large tile. */
 const SPEAKING_LEVEL = 20;
 
@@ -404,30 +409,43 @@ export default function useCallSession<T extends object>({
                 }
             };
 
-            // A fresh token, this long before it expires.
+            // A fresh token, this long before it expires; asked again until
+            // then when it can't be had. Past it, the media server closes
+            // the session, and `rejoin` says why it can't be back.
             const scheduleRefresh = (access: CallAccess) => {
                 clearTimeout(refreshTimer.current);
                 const expires = access.sfu
                     ? Date.parse(access.sfu.expires_at)
                     : NaN;
                 if (!Number.isFinite(expires)) return;
+                const refresh = async (failures: number) => {
+                    try {
+                        const fresh = await transport.join(
+                            target,
+                            callId,
+                            device,
+                        );
+                        if (!mine()) return;
+                        if (fresh.sfu) {
+                            session.current?.refresh(fresh.sfu.token);
+                        }
+                        scheduleRefresh(fresh);
+                    } catch (err) {
+                        logger.debug(
+                            'could not refresh the call token',
+                            describeError(err),
+                        );
+                        const wait = refreshRetryWait(failures);
+                        if (!mine() || Date.now() + wait >= expires) return;
+                        clearTimeout(refreshTimer.current);
+                        refreshTimer.current = setTimeout(
+                            () => void refresh(failures + 1),
+                            wait,
+                        );
+                    }
+                };
                 refreshTimer.current = setTimeout(
-                    () =>
-                        void transport
-                            .join(target, callId, device)
-                            .then((fresh) => {
-                                if (!mine()) return;
-                                if (fresh.sfu) {
-                                    session.current?.refresh(fresh.sfu.token);
-                                }
-                                scheduleRefresh(fresh);
-                            })
-                            .catch((err: unknown) =>
-                                logger.debug(
-                                    'could not refresh the call token',
-                                    describeError(err),
-                                ),
-                            ),
+                    () => void refresh(0),
                     Math.max(0, expires - Date.now() - REFRESH_BEFORE_MS),
                 );
             };

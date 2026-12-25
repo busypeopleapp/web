@@ -82,7 +82,14 @@ const join = fn<ICallTransport<ITarget>['join']>();
 const leave = fn<ICallTransport<ITarget>['leave']>();
 const transport: ICallTransport<ITarget> = { join, leave };
 
-const Harness = ({ kind = 'audio' }: { kind?: 'audio' | 'video' }) => {
+const Harness = ({
+    expiresIn,
+    kind = 'audio',
+}: {
+    /** How long its first token lasts, if not an hour. */
+    expiresIn?: number;
+    kind?: 'audio' | 'video';
+}) => {
     const session = useCallSession<ITarget>({
         me: 'me',
         ready: true,
@@ -92,7 +99,18 @@ const Harness = ({ kind = 'audio' }: { kind?: 'audio' | 'video' }) => {
     const enter = async () => {
         const prepared = await session.prepare(kind, false);
         if (prepared) {
-            session.enter({ event: 'e1' }, kind, access, prepared);
+            const first = expiresIn
+                ? ({
+                      ...access,
+                      sfu: {
+                          ...access.sfu,
+                          expires_at: new Date(
+                              Date.now() + expiresIn,
+                          ).toISOString(),
+                      },
+                  } as CallAccess)
+                : access;
+            session.enter({ event: 'e1' }, kind, first, prepared);
         }
     };
     return (
@@ -209,6 +227,49 @@ export const RejoinRefused: Story = {
             await canvas.findByText('{"kind":"refused","message":""}'),
         ).toBeInTheDocument();
         await expect(canvas.queryByRole('region', { name: 'Call' })).toBeNull();
+    },
+};
+
+/** The API's refusal when no media server can carry a call. */
+const noMediaServer = () =>
+    Object.assign(new Error('unavailable'), {
+        isAxiosError: true,
+        response: {
+            data: { message: 'No media server', type: 'NoMediaServer' },
+            status: 503,
+        },
+    });
+
+/** No media server left to come back on: out and said, not tried for ever. */
+export const RejoinWithoutServer: Story = {
+    play: async ({ canvas }) => {
+        join.mockRejectedValue(noMediaServer());
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        await closeWith(4401);
+        await expect(
+            await canvas.findByText('{"kind":"no_server"}'),
+        ).toBeInTheDocument();
+        await expect(canvas.queryByRole('region', { name: 'Call' })).toBeNull();
+        await expect(join).toHaveBeenCalledTimes(1);
+    },
+};
+
+/** A token that couldn't be refreshed is asked for again, still in the call. */
+export const RefreshRetried: Story = {
+    args: { expiresIn: 60_000 },
+    play: async ({ canvas }) => {
+        join.mockRejectedValueOnce(noMediaServer());
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        await waitFor(() => expect(join).toHaveBeenCalledTimes(2), {
+            timeout: 3_000,
+        });
+        await expect(
+            canvas.getByRole('region', { name: 'Call' }),
+        ).toBeInTheDocument();
+        await expect(canvas.getByText('null')).toBeInTheDocument();
+        // The fresh one lasts: nothing more is asked.
+        await new Promise((resolve) => setTimeout(resolve, 1_500));
+        await expect(join).toHaveBeenCalledTimes(2);
     },
 };
 

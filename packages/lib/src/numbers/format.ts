@@ -41,3 +41,20 @@ export function formatBytes(bytes: AnyNumber): string {
     if (abs < 1024 ** 5) return `${(b / 1024 ** 4).toFixed(1)} TB`;
     return `${(b / 1024 ** 5).toFixed(1)} PB`;
 }
+
+/**
+ * Formats a bit rate using decimal (1000-based) units, one decimal place from
+ * kilobits up.
+ *
+ * @example
+ *   formatBitRate(800)         // '800 bit/s'
+ *   formatBitRate(4_200_000)   // '4.2 Mbit/s'
+ *
+ * @param bits - The number of bits per second.
+ */
+export function formatBitRate(bits: number): string {
+    if (bits < 1000) return `${bits} bit/s`;
+    if (bits < 1000 ** 2) return `${(bits / 1000).toFixed(1)} kbit/s`;
+    if (bits < 1000 ** 3) return `${(bits / 1000 ** 2).toFixed(1)} Mbit/s`;
+    return `${(bits / 1000 ** 3).toFixed(1)} Gbit/s`;
+}

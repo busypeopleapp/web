@@ -42,7 +42,7 @@ const waiting: IGuestCall = { call: null, opens_at: null, state: 'waiting' };
 const refusal = (status: number, type: string) =>
     Object.assign(new Error('refused'), {
         isAxiosError: true,
-        response: { data: { type }, status },
+        response: { data: { message: 'refused', type }, status },
     });
 
 const getCall = fn<GuestsClient['getCall']>();
@@ -271,6 +271,24 @@ export const Full: Story = {
         await expect(
             await canvas.findByText(
                 'The call is full. Try again when someone leaves.',
+            ),
+        ).toBeVisible();
+        await expect(
+            canvas.getByRole('button', { name: 'Join the call' }),
+        ).toBeEnabled();
+    },
+};
+
+/** No media server can carry it: said, to try again later. */
+export const NoServer: Story = {
+    play: async ({ canvas }) => {
+        joinCall.mockRejectedValue(refusal(503, 'NoMediaServer'));
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Join the call' }),
+        );
+        await expect(
+            await canvas.findByText(
+                'No media server can take the call for now. Try again in a few minutes.',
             ),
         ).toBeVisible();
         await expect(

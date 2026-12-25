@@ -43,6 +43,7 @@ export type CallNotice =
       }
     | { kind: 'full' }
     | { kind: 'lost' }
+    | { kind: 'no_server' }
     | { kind: 'quota' }
     | { kind: 'refused'; message: string }
     | { kind: 'replaced' }

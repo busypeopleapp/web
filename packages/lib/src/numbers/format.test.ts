@@ -1,4 +1,8 @@
-import { formatBytes, formatShortNumber } from '@busypeople/lib/numbers/format';
+import {
+    formatBitRate,
+    formatBytes,
+    formatShortNumber,
+} from '@busypeople/lib/numbers/format';
 
 import { describe, it } from 'vitest';
 
@@ -86,5 +90,12 @@ describe.concurrent('@busypeople/lib/numbers/format', () => {
             expect(formatBytes(BigInt(1024))).toBe('1.0 KB');
             expect(formatBytes(BigInt(5 * 1024 ** 3))).toBe('5.0 GB');
         });
+    });
+
+    it.concurrent('formats bit rates in decimal units', ({ expect }) => {
+        expect(formatBitRate(0)).toBe('0 bit/s');
+        expect(formatBitRate(1500)).toBe('1.5 kbit/s');
+        expect(formatBitRate(4_200_000)).toBe('4.2 Mbit/s');
+        expect(formatBitRate(1_000_000_000)).toBe('1.0 Gbit/s');
     });
 });

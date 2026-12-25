@@ -16,70 +16,80 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:45
+#: packages/app/src/layouts/admin-dashboard.tsx:46
 #: packages/app/src/layouts/dashboard.tsx:529
 msgctxt "navigation"
 msgid "Settings"
 msgstr "Paramètres"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:52
+#: packages/app/src/layouts/admin-dashboard.tsx:53
 #: packages/app/src/layouts/dashboard.tsx:536
 msgctxt "navigation-utilities"
 msgid "Preferences"
 msgstr "Préférences"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:65
+#: packages/app/src/layouts/admin-dashboard.tsx:66
 #: packages/app/src/layouts/dashboard.tsx:570
 msgctxt "navigation-settings"
 msgid "Account"
 msgstr "Compte"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:84
+#: packages/app/src/layouts/admin-dashboard.tsx:85
 msgctxt "navigation"
 msgid "Instance"
 msgstr "Instance"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:91
+#: packages/app/src/layouts/admin-dashboard.tsx:92
 msgctxt "navigation-instance"
 msgid "Settings"
 msgstr "Paramètres"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:96
+#: packages/app/src/layouts/admin-dashboard.tsx:97
 msgctxt "navigation-instance"
 msgid "Plans"
 msgstr "Forfaits"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:101
+#: packages/app/src/layouts/admin-dashboard.tsx:102
 msgctxt "navigation-instance"
 msgid "Sign-in"
 msgstr "Connexion"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:104
+#: packages/app/src/layouts/admin-dashboard.tsx:105
 msgctxt "navigation-instance"
 msgid "General"
 msgstr "Général"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:111
+#: packages/app/src/layouts/admin-dashboard.tsx:112
 msgctxt "navigation-instance"
 msgid "Storages"
 msgstr "Stockages"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:114
+#: packages/app/src/layouts/admin-dashboard.tsx:115
 msgctxt "navigation-instance"
 msgid "Data"
 msgstr "Données"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:121
+#: packages/app/src/layouts/admin-dashboard.tsx:122
+msgctxt "navigation-instance"
+msgid "Call nodes"
+msgstr "Nœuds d’appel"
+
+#: packages/app/src/layouts/admin-dashboard.tsx:125
+msgctxt "navigation-instance"
+msgid "Calls"
+msgstr "Appels"
+
+#: packages/app/src/layouts/admin-dashboard.tsx:132
 msgctxt "navigation"
 msgid "Tenants"
 msgstr "Annuaire"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:129
+#: packages/app/src/layouts/admin-dashboard.tsx:140
 msgctxt "navigation-instance"
 msgid "Workspaces"
 msgstr "Espaces de travail"
 
-#: packages/app/src/layouts/admin-dashboard.tsx:135
+#: packages/app/src/layouts/admin-dashboard.tsx:146
 msgctxt "navigation-instance"
 msgid "Users"
 msgstr "Utilisateurs"
@@ -400,7 +410,7 @@ msgid "Your workspaces"
 msgstr "Vos espaces de travail"
 
 #: packages/app/src/pages/account/index.tsx:176
-#: packages/app/src/layouts/admin-dashboard.tsx:57
+#: packages/app/src/layouts/admin-dashboard.tsx:58
 #: packages/app/src/layouts/dashboard.tsx:541
 msgctxt "navigation-settings"
 msgid "Security"
@@ -425,6 +435,811 @@ msgid ""
 msgstr ""
 "Vous ne pouvez plus utiliser cet espace de travail. Si vous pensez que c’est "
 "une erreur, demandez à son administrateur."
+
+#: packages/app/src/pages/admin/call-nodes/badges.tsx:17
+msgctxt "call-node-health"
+msgid "Down"
+msgstr "Muet"
+
+#: packages/app/src/pages/admin/call-nodes/badges.tsx:18
+msgctxt "call-node-health"
+msgid "Lost"
+msgstr "Perdu"
+
+#: packages/app/src/pages/admin/call-nodes/badges.tsx:19
+msgctxt "call-node-health"
+msgid "Never connected"
+msgstr "Jamais connecté"
+
+#: packages/app/src/pages/admin/call-nodes/badges.tsx:20
+msgctxt "call-node-health"
+msgid "Up"
+msgstr "En ligne"
+
+#: packages/app/src/pages/admin/call-nodes/badges.tsx:33
+msgctxt "call-node-state"
+msgid "Draining"
+msgstr "Se vide"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:66
+msgid ""
+"It receives the sound and video of each person in a call, and sends them to "
+"the others."
+msgstr ""
+"Il reçoit le son et la vidéo de chaque personne d’un appel, et les envoie "
+"aux autres."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:69
+msgid ""
+"It relays the calls of devices whose network blocks a direct connection."
+msgstr ""
+"Il relaie les appels des appareils dont le réseau bloque une connexion "
+"directe."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:73
+#: packages/app/src/pages/admin/call-nodes/index.tsx:291
+msgctxt "call-node"
+msgid "Type"
+msgstr "Type"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:76
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:208
+msgid "SFU (media)"
+msgstr "SFU (média)"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:77
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:208
+msgid "TURN (relays)"
+msgstr "TURN (relais)"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:85
+msgid "This SFU won’t be used yet"
+msgstr "Ce SFU ne servira pas encore"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:88
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:368
+msgid ""
+"The SFU embedded in the server takes every call until SFU_EMBEDDED is turned "
+"off."
+msgstr ""
+"Le SFU intégré au serveur prend tous les appels tant que SFU_EMBEDDED est "
+"activé."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:104
+msgid ""
+"Where browsers connect: it must be reachable from the internet, and allowed "
+"by the web app (BUSYPEOPLE_SFU_URL)."
+msgstr ""
+"L’adresse où se connectent les navigateurs : elle doit être joignable depuis "
+"internet, et autorisée par l’application web (BUSYPEOPLE_SFU_URL)."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:107
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:479
+msgctxt "call-node"
+msgid "Address"
+msgstr "Adresse"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:115
+msgid "One a line, 8 at most, of this server only: turn: or turns: addresses."
+msgstr ""
+"Une par ligne, 8 au plus, de ce serveur uniquement : des adresses turn: ou "
+"turns:."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:118
+msgctxt "call-node"
+msgid "Addresses"
+msgstr "Adresses"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:129
+msgid "This node is in use"
+msgstr "Ce nœud est utilisé"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:131
+msgid ""
+"Those who join get the new address. Keep the previous one leading to the "
+"same server until its calls end."
+msgstr ""
+"Les personnes qui rejoignent un appel reçoivent la nouvelle adresse. Gardez "
+"l’ancienne vers le même serveur jusqu’à la fin de ses appels."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:142
+msgid ""
+"The most devices in its calls: what its bandwidth (about 4 Mbit/s each) and "
+"its UDP ports (2 each) allow. Lower it if a TURN server shares the host."
+msgstr ""
+"Le nombre maximal d’appareils dans ses appels, selon sa bande passante "
+"(environ 4 Mbit/s chacun) et ses ports UDP (2 chacun). Baissez-le si un "
+"serveur TURN partage la machine."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:145
+msgid ""
+"The most relays open at once: what its bandwidth and its UDP ports (1 each) "
+"allow."
+msgstr ""
+"Le nombre maximal de relais ouverts à la fois, selon sa bande passante et "
+"ses ports UDP (1 chacun)."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:151
+msgid "Capacity, in devices"
+msgstr "Capacité, en appareils"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:152
+msgid "Capacity, in relays"
+msgstr "Capacité, en relais"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:161
+msgid "Where it is, for information."
+msgstr "Où il se trouve, pour information."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:162
+msgctxt "call-node"
+msgid "Region"
+msgstr "Région"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:168
+msgid "It gets nothing until you activate it: time to check that it connects."
+msgstr ""
+"Il ne reçoit rien tant que vous ne le mettez pas en service : le temps de "
+"vérifier qu’il se connecte."
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:171
+msgid "Add it drained"
+msgstr "L’ajouter hors service"
+
+#: packages/app/src/pages/admin/call-nodes/form.tsx:185
+msgid "Add the node"
+msgstr "Ajouter le nœud"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:98
+#: packages/app/src/pages/admin/call-nodes/index.tsx:430
+msgid "Add a node"
+msgstr "Ajouter un nœud"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:99
+msgid "The servers that carry the calls, and their keys."
+msgstr "Les serveurs qui font passer les appels, et leurs clés."
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:100
+#: packages/app/src/pages/admin/call-nodes/index.tsx:334
+msgid "Call nodes"
+msgstr "Nœuds d’appel"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:106
+msgctxt "call-nodes-view"
+msgid "Nodes"
+msgstr "Nœuds"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:112
+msgctxt "call-nodes-view"
+msgid "Keys"
+msgstr "Clés"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:153
+msgid "Failed to load the call nodes."
+msgstr "Impossible de charger les nœuds d’appel."
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:166
+msgid "The last read failed: this may be out of date. Trying again…"
+msgstr ""
+"La dernière lecture a échoué : ces informations peuvent être dépassées. "
+"Nouvel essai…"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:175
+msgid ""
+"The SFU embedded in the server takes every call: the other SFUs aren’t used "
+"until SFU_EMBEDDED is turned off."
+msgstr ""
+"Le SFU intégré au serveur prend tous les appels : les autres SFU ne servent "
+"pas tant que SFU_EMBEDDED est activé."
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:242
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:104
+msgid "New node"
+msgstr "Nouveau nœud"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:282
+msgid "Search nodes"
+msgstr "Rechercher des nœuds"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:304
+msgctxt "call-nodes-filter"
+msgid "All"
+msgstr "Tous"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:321
+msgid "%d node"
+msgid_plural "%d nodes"
+msgstr[0] "%d nœud"
+msgstr[1] "%d nœuds"
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:375
+msgid "No nodes match."
+msgstr "Aucun nœud ne correspond."
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:419
+msgid ""
+"Nodes are the servers that carry the calls: SFUs for the sound and video, "
+"TURN servers for the devices whose network blocks a direct connection."
+msgstr ""
+"Les nœuds sont les serveurs qui font passer les appels : les SFU pour le son "
+"et la vidéo, les serveurs TURN pour les appareils dont le réseau bloque une "
+"connexion directe."
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:424
+msgid ""
+"Adding one here gives it a key. It doesn’t start a server: you start it on "
+"its host, with that key."
+msgstr ""
+"En ajouter un ici lui donne une clé. Cela ne démarre pas de serveur : vous "
+"le démarrez sur sa machine, avec cette clé."
+
+#: packages/app/src/pages/admin/call-nodes/index.tsx:506
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:224
+msgctxt "call-node"
+msgid "Embedded"
+msgstr "Intégré"
+
+#. devices in calls, over the capacity
+#: packages/app/src/pages/admin/call-nodes/index.tsx:525
+msgid "%1$d / %2$d devices"
+msgstr "%1$d / %2$d appareils"
+
+#. open relays, over the capacity
+#: packages/app/src/pages/admin/call-nodes/index.tsx:527
+msgid "%1$d / %2$d relays"
+msgstr "%1$d / %2$d relais"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:51
+msgid "Give up to 8 addresses that start with turn: or turns:"
+msgstr "Donnez jusqu’à 8 adresses qui commencent par turn: ou turns:"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:54
+msgid "Give an address that starts with wss:// or ws://"
+msgstr "Donnez une adresse qui commence par wss:// ou ws://"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:92
+msgid "Failed to add the node."
+msgstr "Impossible d’ajouter le nœud."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:107
+msgid ""
+"Adding a node here gives it a key. It doesn’t start a server: you start it "
+"on its host, with that key."
+msgstr ""
+"Ajouter un nœud ici lui donne une clé. Cela ne démarre pas de serveur : vous "
+"le démarrez sur sa machine, avec cette clé."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:189
+msgid "Failed to change the node."
+msgstr "Impossible de modifier le nœud."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:193
+msgid "Failed to replace the key."
+msgstr "Impossible de remplacer la clé."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:246
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:94
+msgid "Key of the node"
+msgstr "Clé du nœud"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:249
+msgid ""
+"A new key was made and isn’t used yet: the previous one works until the node "
+"connects with it."
+msgstr ""
+"Une nouvelle clé a été créée et ne sert pas encore : la précédente "
+"fonctionne jusqu’à ce que le nœud se connecte avec elle."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:253
+msgid ""
+"The node must restart to use another key, which ends its calls: drain it "
+"first."
+msgstr ""
+"Le nœud doit redémarrer pour changer de clé, ce qui termine ses appels : "
+"videz-le d’abord."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:256
+msgid ""
+"The node must restart to use another key, which cuts its relays: drain it "
+"first."
+msgstr ""
+"Le nœud doit redémarrer pour changer de clé, ce qui coupe ses relais : videz-"
+"le d’abord."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:263
+msgid "The current key works until the node connects with the new one."
+msgstr ""
+"La clé actuelle fonctionne jusqu’à ce que le nœud se connecte avec la "
+"nouvelle."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:266
+msgid "Replace the key of this node?"
+msgstr "Remplacer la clé de ce nœud ?"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:274
+msgid "Replace the key"
+msgstr "Remplacer la clé"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:279
+msgid ""
+"For a key that leaked. The current one stops working at once: the node is "
+"disconnected until it restarts with the new one."
+msgstr ""
+"Pour une clé qui a fuité. L’actuelle cesse aussitôt de fonctionner : le nœud "
+"est déconnecté jusqu’à ce qu’il redémarre avec la nouvelle."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:282
+msgid "Revoke the key of this node now?"
+msgstr "Révoquer la clé de ce nœud maintenant ?"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:292
+msgid "Replace and revoke now"
+msgstr "Remplacer et révoquer maintenant"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:304
+msgid "Put back in service"
+msgstr "Mettre en service"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:353
+msgid ""
+"This SFU runs inside the server, which registers it by itself: nothing to "
+"change here. It takes every new call, and the other SFUs aren’t used until "
+"SFU_EMBEDDED is turned off."
+msgstr ""
+"Ce SFU tourne dans le serveur, qui l’enregistre lui-même : rien à modifier "
+"ici. Il prend tous les nouveaux appels, et les autres SFU ne servent pas "
+"tant que SFU_EMBEDDED est activé."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:356
+msgid ""
+"This SFU runs inside the server, which registers it by itself: nothing to "
+"change here."
+msgstr ""
+"Ce SFU tourne dans le serveur, qui l’enregistre lui-même : rien à modifier "
+"ici."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:366
+msgid "This SFU isn’t used"
+msgstr "Ce SFU ne sert pas"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:377
+msgid "Two processes use the key of this node"
+msgstr "Deux processus utilisent la clé de ce nœud"
+
+#. %s is a moment, like "2 minutes ago"
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:385
+msgid ""
+"Last seen %s. Each one disconnects the other: stop one, or give it a node of "
+"its own."
+msgstr ""
+"Vu pour la dernière fois %s. Chacun déconnecte l’autre : arrêtez-en un, ou "
+"donnez-lui son propre nœud."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:397
+msgid "Waiting for the node"
+msgstr "En attente du nœud"
+
+#. %1$s and %2$s are names of environment variables
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:401
+msgid ""
+"It never connected. Start it on its host with %1$s and %2$s. If its key is "
+"lost, replace it."
+msgstr ""
+"Il ne s’est jamais connecté. Démarrez-le sur sa machine avec %1$s et %2$s. "
+"Si sa clé est perdue, remplacez-la."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:412
+msgid "The node is silent"
+msgstr "Le nœud ne répond plus"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:415
+msgid "Its calls go on for now. They end if it stays silent for 5 minutes."
+msgstr ""
+"Ses appels continuent pour l’instant. Ils se terminent s’il reste muet 5 "
+"minutes."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:418
+msgid "Devices no longer get its addresses until it is back."
+msgstr "Les appareils ne reçoivent plus ses adresses jusqu’à son retour."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:426
+msgid "The node is lost"
+msgstr "Le nœud est perdu"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:429
+msgid ""
+"It was silent for 5 minutes: its calls ended. It is used again if it comes "
+"back."
+msgstr ""
+"Il est resté muet 5 minutes : ses appels sont terminés. Il servira de "
+"nouveau s’il revient."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:432
+msgid "It was silent for 5 minutes. It is used again if it comes back."
+msgstr "Il est resté muet 5 minutes. Il servira de nouveau s’il revient."
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:448
+msgctxt "call-node"
+msgid "Devices"
+msgstr "Appareils"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:453
+msgctxt "call-node"
+msgid "Ongoing calls"
+msgstr "Appels en cours"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:457
+msgctxt "call-node"
+msgid "Relays"
+msgstr "Relais"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:463
+msgctxt "call-node"
+msgid "Bandwidth out"
+msgstr "Débit sortant"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:469
+msgctxt "call-node"
+msgid "CPU"
+msgstr "Processeur"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:473
+msgctxt "call-node"
+msgid "Measured"
+msgstr "Mesuré"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:487
+msgid "Public IPs"
+msgstr "IP publiques"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:493
+msgctxt "call-node"
+msgid "Version"
+msgstr "Version"
+
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:496
+msgctxt "call-node"
+msgid "Last seen"
+msgstr "Vu"
+
+#. %s is the name of a call server
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:72
+msgid "Key of %s"
+msgstr "Clé de %s"
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:77
+msgid ""
+"The server isn’t started from here: start it on its host with these "
+"variables."
+msgstr ""
+"Le serveur ne se démarre pas d’ici : démarrez-le sur sa machine avec ces "
+"variables."
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:80
+msgid "Restart the server on its host with these variables."
+msgstr "Redémarrez le serveur sur sa machine avec ces variables."
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:86
+msgid "Copy this key now"
+msgstr "Copiez cette clé maintenant"
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:88
+msgid "It won’t be shown again. If you lose it, replace it with a new one."
+msgstr ""
+"Elle ne sera plus affichée. Si vous la perdez, remplacez-la par une nouvelle."
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:108
+msgid "Variables to set on the host"
+msgstr "Variables à définir sur la machine"
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:130
+msgid ""
+"The previous key no longer works: the node stays disconnected until it "
+"restarts with this one."
+msgstr ""
+"La clé précédente ne fonctionne plus : le nœud reste déconnecté jusqu’à ce "
+"qu’il redémarre avec celle-ci."
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:137
+msgid "The node is up"
+msgstr "Le nœud est en ligne"
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:139
+msgid "It connected with this key."
+msgstr "Il s’est connecté avec cette clé."
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:157
+msgid "Waiting for the node to connect with this key…"
+msgstr "En attente de la connexion du nœud avec cette clé…"
+
+#: packages/app/src/pages/admin/call-nodes/key-dialog.tsx:162
+msgid "I saved the key"
+msgstr "J’ai conservé la clé"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:65
+msgid "Failed to rotate the key."
+msgstr "Impossible de renouveler la clé."
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:76
+msgid ""
+"For a key that leaked. Everyone in a call is cut for a moment, then comes "
+"back on their own."
+msgstr ""
+"Pour une clé qui a fuité. Toutes les personnes en appel sont coupées un "
+"instant, puis reviennent d’elles-mêmes."
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:79
+msgid ""
+"For a key that leaked. Every relay opened with it is cut within 10 minutes: "
+"those devices must find another path, or join their call again."
+msgstr ""
+"Pour une clé qui a fuité. Tous les relais ouverts avec elle sont coupés dans "
+"les 10 minutes : ces appareils doivent trouver un autre chemin, ou rejoindre "
+"leur appel à nouveau."
+
+#. %s is a list of names of call servers
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:86
+msgid ""
+"Disconnected now: %s. Nobody can join the calls of these nodes until they "
+"are back, and people already in them will lose them within the hour."
+msgstr ""
+"Déconnectés en ce moment : %s. Personne ne peut rejoindre les appels de ces "
+"nœuds avant leur retour, et les personnes qui y sont déjà les perdront dans "
+"l’heure."
+
+#. %s is a list of names of call servers
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:91
+msgid ""
+"Disconnected now: %s. These nodes keep accepting the old key until they are "
+"back."
+msgstr ""
+"Déconnectés en ce moment : %s. Ces nœuds acceptent l’ancienne clé jusqu’à "
+"leur retour."
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:99
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:112
+msgid "Room key"
+msgstr "Clé des appels"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:99
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:112
+msgid "TURN key"
+msgstr "Clé TURN"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:116
+msgid "Signs what lets a device into a call."
+msgstr "Signe ce qui permet à un appareil d’entrer dans un appel."
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:117
+msgid "Signs what lets a device open a relay."
+msgstr "Signe ce qui permet à un appareil d’ouvrir un relais."
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:123
+msgid ""
+"The setting calls.turn_secret is used instead: it doesn’t rotate. Empty it "
+"to let the server make and rotate its own key."
+msgstr ""
+"Le réglage calls.turn_secret est utilisé à la place : il ne se renouvelle "
+"pas. Videz-le pour que le serveur crée et renouvelle sa propre clé."
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:150
+msgid "Rotates by itself"
+msgstr "Se renouvelle le"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:158
+msgid "Previous key valid until"
+msgstr "Clé précédente valable jusqu’au"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:166
+msgid "Rotating"
+msgstr "Renouvellement en cours"
+
+#. %2$s is a list of names of call servers
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:170
+msgid "%1$d node doesn’t have the new key yet: %2$s."
+msgid_plural "%1$d nodes don’t have the new key yet: %2$s."
+msgstr[0] "%1$d nœud n’a pas encore la nouvelle clé : %2$s."
+msgstr[1] "%1$d nœuds n’ont pas encore la nouvelle clé : %2$s."
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:177
+msgid "The nodes have the new key: the previous one stops working soon."
+msgstr ""
+"Les nœuds ont la nouvelle clé : la précédente cessera bientôt de fonctionner."
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:191
+msgid ""
+"A new key replaces it, without cutting any call: the previous one works "
+"until every node has the new one, then an hour more."
+msgstr ""
+"Une nouvelle clé la remplace, sans couper d’appel : la précédente fonctionne "
+"jusqu’à ce que chaque nœud ait la nouvelle, puis une heure de plus."
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:195
+msgid "Rotate the room key?"
+msgstr "Renouveler la clé des appels ?"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:196
+msgid "Rotate the TURN key?"
+msgstr "Renouveler la clé TURN ?"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:204
+msgctxt "call-key"
+msgid "Rotate"
+msgstr "Renouveler"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:210
+msgid "Drop the old room keys now?"
+msgstr "Supprimer les anciennes clés des appels maintenant ?"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:211
+msgid "Drop the old TURN keys now?"
+msgstr "Supprimer les anciennes clés TURN maintenant ?"
+
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:219
+msgid "Rotate and drop the old keys"
+msgstr "Renouveler et supprimer les anciennes clés"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:50
+msgid ""
+"No other SFU takes new calls: nobody can start or join a new call until one "
+"does."
+msgstr ""
+"Aucun autre SFU ne prend de nouveaux appels : personne ne pourra lancer ni "
+"rejoindre un nouvel appel d’ici là."
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:53
+msgid ""
+"No other TURN node is up: devices that need a relay only have the TURN "
+"servers of calls.ice_urls, if there are any."
+msgstr ""
+"Aucun autre nœud TURN n’est disponible : les appareils qui ont besoin d’un "
+"relais n’ont plus que les serveurs TURN de calls.ice_urls, s’il y en a."
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:57
+msgid "It gets no new call. Those going on stay until they end."
+msgstr ""
+"Il ne reçoit plus de nouvel appel. Ceux en cours restent jusqu’à leur fin."
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:58
+msgid ""
+"Devices that join a call no longer get it. Its open relays stay until their "
+"devices leave."
+msgstr ""
+"Les appareils qui rejoignent un appel ne le reçoivent plus. Ses relais "
+"ouverts restent jusqu’au départ de leurs appareils."
+
+#. %s is a time of day
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:64
+msgid ""
+"Devices that just got its addresses may still be opening their relay: in use "
+"until %s at least."
+msgstr ""
+"Des appareils qui viennent de recevoir ses adresses ouvrent peut-être encore "
+"leur relais : utilisé jusqu’à %s au moins."
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:73
+msgid "%d call left."
+msgid_plural "%d calls left."
+msgstr[0] "Encore %d appel."
+msgstr[1] "Encore %d appels."
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:79
+msgid "%d relay left."
+msgid_plural "%d relays left."
+msgstr[0] "Encore %d relais."
+msgstr[1] "Encore %d relais."
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:89
+msgid "Take it out of service"
+msgstr "Le mettre hors service"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:96
+msgid "Drain it"
+msgstr "Le vider"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:107
+msgid "Drain this node?"
+msgstr "Vider ce nœud ?"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:115
+msgid "Drain"
+msgstr "Vider"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:126
+msgid "Wait for its calls to end"
+msgstr "Attendre la fin de ses appels"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:127
+msgid "Wait for its relays to close"
+msgstr "Attendre la fermeture de ses relais"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:136
+msgid "Stop its process, on its host"
+msgstr "Arrêter son processus, sur sa machine"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:141
+msgid "Delete it here"
+msgstr "Le supprimer ici"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:152
+msgid "Delete this node"
+msgstr "Supprimer ce nœud"
+
+#: packages/app/src/pages/admin/call-nodes/removal.tsx:166
+msgid "Delete now, without waiting"
+msgstr "Supprimer maintenant, sans attendre"
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:81
+msgid "Failed to delete the node."
+msgstr "Impossible de supprimer le nœud."
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:93
+msgid "This ends %d call for everyone in it."
+msgid_plural "This ends %d calls for everyone in them."
+msgstr[0] "Cela termine %d appel pour toutes les personnes qui y sont."
+msgstr[1] "Cela termine %d appels pour toutes les personnes qui y sont."
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:100
+msgid ""
+"This cuts %d relay: its device loses the sound and video of its call until "
+"it finds another path."
+msgid_plural ""
+"This cuts %d relays: their devices lose the sound and video of their calls "
+"until they find another path."
+msgstr[0] ""
+"Cela coupe %d relais : son appareil perd le son et la vidéo de son appel "
+"jusqu’à ce qu’il trouve un autre chemin."
+msgstr[1] ""
+"Cela coupe %d relais : leurs appareils perdent le son et la vidéo de leurs "
+"appels jusqu’à ce qu’ils trouvent un autre chemin."
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:106
+msgid ""
+"Devices that just got its addresses may be opening their relay: they would "
+"have to find another path."
+msgstr ""
+"Des appareils qui viennent de recevoir ses adresses ouvrent peut-être leur "
+"relais : ils devraient trouver un autre chemin."
+
+#. %s is the name of a call server
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:122
+msgid "%s is in use: delete it anyway?"
+msgstr "%s est utilisé : le supprimer quand même ?"
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:127
+msgid ""
+"It can no longer connect. This doesn’t stop its process: stop it on its host."
+msgstr ""
+"Il ne pourra plus se connecter. Cela n’arrête pas son processus : arrêtez-le "
+"sur sa machine."
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:134
+msgid "It would come back"
+msgstr "Il reviendrait"
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:136
+msgid ""
+"This node is listed in INIT_CALLS_NODES: the next “server init” creates it "
+"again. Take it out of that list too."
+msgstr ""
+"Ce nœud figure dans INIT_CALLS_NODES : le prochain « server init » le "
+"recréera. Retirez-le aussi de cette liste."
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:145
+msgid "It still knows the secret"
+msgstr "Il connaît toujours le secret"
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:148
+msgid ""
+"The TURN secret comes from the setting calls.turn_secret, so it isn’t "
+"replaced: change it if this server is no longer trusted."
+msgstr ""
+"Le secret TURN vient du réglage calls.turn_secret : il n’est donc pas "
+"remplacé. Changez-le si vous n’avez plus confiance en ce serveur."
+
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:173
+msgid "Delete anyway"
+msgstr "Supprimer quand même"
 
 #: packages/app/src/pages/admin/managed.tsx:17
 msgid "Managed by the SaaS"
@@ -2133,6 +2948,7 @@ msgstr "Ce slug est déjà utilisé."
 #: packages/app/src/pages/admin/storages/code-view.tsx:214
 #: packages/app/src/pages/admin/storages/inspector.tsx:211
 #: packages/app/src/pages/admin/plans/inspector.tsx:137
+#: packages/app/src/pages/admin/call-nodes/inspector.tsx:166
 msgid "Failed to save changes."
 msgstr "Impossible d’enregistrer les modifications."
 
@@ -3382,6 +4198,7 @@ msgstr "Aller aux membres"
 
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:273
 #: packages/app/src/pages/admin/workspaces/delete-dialog.tsx:174
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:171
 msgid "Deleting..."
 msgstr "Suppression…"
 
@@ -5107,6 +5924,7 @@ msgstr "Projets"
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:81
 #: packages/app/src/pages/admin/storages/inspector.tsx:418
 #: packages/app/src/pages/admin/plans/inspector.tsx:272
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:123
 msgid "Delete “%s”?"
 msgstr "Supprimer « %s » ?"
 
@@ -5288,17 +6106,21 @@ msgstr ""
 msgid "The call is full"
 msgstr "L’appel est complet"
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:212
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:215
+msgid "Calls are unavailable for now"
+msgstr "Les appels sont indisponibles pour le moment"
+
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:219
 msgid "You joined it from another tab or window, which took it over."
 msgstr ""
 "Vous l’avez rejoint depuis un autre onglet ou une autre fenêtre, qui l’a "
 "repris."
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:215
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:222
 msgid "The call continues elsewhere"
 msgstr "L’appel continue ailleurs"
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:219
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:226
 msgid ""
 "The workspace used up the call hours its plan includes this month. Calls are "
 "possible again next month, or ask an admin about a larger plan."
@@ -5307,39 +6129,39 @@ msgstr ""
 "mois-ci. Les appels redeviennent possibles le mois prochain, ou demandez un "
 "forfait plus grand à un administrateur."
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:227
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:234
 msgid "The call could not be joined"
 msgstr "Impossible de rejoindre l’appel"
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:231
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:238
 msgid "Your invitation to this call was withdrawn."
 msgstr "Votre invitation à cet appel a été retirée."
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:239
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:246
 msgid "Calls end after 12 hours."
 msgstr "Les appels s’arrêtent après 12 heures."
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:242
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:249
 msgid "%s, an admin, ended it for everyone."
 msgstr "%s, administrateur, l’a terminé pour tout le monde."
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:246
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:253
 msgid "An admin ended it for everyone."
 msgstr "Un administrateur l’a terminé pour tout le monde."
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:248
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:255
 msgid "It was ended for everyone."
 msgstr "Il a été terminé pour tout le monde."
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:250
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:257
 msgid "%s ended it for everyone."
 msgstr "%s l’a terminé pour tout le monde."
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:251
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:258
 msgid "Who started it ended it for everyone."
 msgstr "La personne qui l’a lancé l’a terminé pour tout le monde."
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:252
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:259
 msgid "The call ended"
 msgstr "L’appel est terminé"
 
@@ -8290,7 +9112,7 @@ msgstr ""
 "code ne pourra plus jamais être utilisé."
 
 #: packages/app/src/pages/workspace/emoji/index.tsx:269
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:274
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:281
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:525
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:110
 #: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:209
@@ -8331,6 +9153,7 @@ msgstr "Rechercher des groupes"
 #: packages/app/src/pages/workspace/groups/index.tsx:253
 #: packages/app/src/pages/admin/workspaces/index.tsx:333
 #: packages/app/src/pages/admin/storages/index.tsx:309
+#: packages/app/src/pages/admin/call-nodes/index.tsx:284
 msgid "Search by name…"
 msgstr "Rechercher par nom…"
 
@@ -10012,7 +10835,7 @@ msgstr "Supprimer mes données de cet espace de travail"
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:216
 #: packages/app/src/pages/admin/users/inspector.tsx:753
 #: packages/app/src/pages/account/index.tsx:163
-#: packages/app/src/layouts/admin-dashboard.tsx:62
+#: packages/app/src/layouts/admin-dashboard.tsx:63
 #: packages/app/src/layouts/dashboard.tsx:556
 msgctxt "navigation-settings"
 msgid "My exports"
@@ -10025,7 +10848,7 @@ msgstr "Aller sur BusyPeople"
 
 #: packages/app/src/pages/workspace/locked/locked.tsx:127
 #: packages/app/src/pages/account/index.tsx:185
-#: packages/app/src/layouts/admin-dashboard.tsx:71
+#: packages/app/src/layouts/admin-dashboard.tsx:72
 #: packages/app/src/layouts/dashboard.tsx:587
 #: packages/app/src/layouts/log-out-dialog.tsx:46
 msgid "Log out"
@@ -11299,6 +12122,7 @@ msgstr ""
 #: packages/app/src/pages/admin/users/inspector.tsx:1195
 #: packages/app/src/pages/admin/storages/inspector.tsx:283
 #: packages/app/src/pages/admin/plans/inspector.tsx:221
+#: packages/app/src/pages/admin/call-nodes/form.tsx:181
 msgid "Saving..."
 msgstr "Enregistrement…"
 
@@ -11649,6 +12473,7 @@ msgstr "Retirez-le de l’une des listes : %s"
 #: packages/app/src/pages/admin/users/inspector.tsx:431
 #: packages/app/src/pages/admin/storages/inspector.tsx:283
 #: packages/app/src/pages/admin/plans/inspector.tsx:221
+#: packages/app/src/pages/admin/call-nodes/form.tsx:184
 msgid "Creating..."
 msgstr "Création…"
 
@@ -12970,6 +13795,7 @@ msgstr "Créée par"
 #: packages/app/src/pages/admin/users/inspector.tsx:1524
 #: packages/app/src/pages/admin/storages/inspector.tsx:457
 #: packages/app/src/pages/admin/plans/inspector.tsx:246
+#: packages/app/src/pages/admin/call-nodes/keys-section.tsx:142
 msgid "Created"
 msgstr "Création"
 
@@ -14934,6 +15760,7 @@ msgstr "Application d’authentification"
 #: packages/app/src/pages/admin/storages/inspector.tsx:425
 #: packages/app/src/pages/admin/settings/inspector.tsx:284
 #: packages/app/src/pages/admin/plans/inspector.tsx:288
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:161
 #: packages/app/src/layouts/log-out-dialog.tsx:39
 msgid "Cancel"
 msgstr "Annuler"
@@ -15338,6 +16165,7 @@ msgstr "Partager avec l’espace de travail"
 #: packages/app/src/pages/admin/storages/inspector.tsx:430
 #: packages/app/src/pages/admin/plans/inspector.tsx:212
 #: packages/app/src/pages/admin/plans/inspector.tsx:293
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:174
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -16089,7 +16917,7 @@ msgid "Ended by an admin"
 msgstr "Terminé par un administrateur"
 
 #: packages/ui/src/components/ui/chat-call.tsx:96
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:222
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:229
 msgid "Monthly call hours used up"
 msgstr "Heures d’appel du mois épuisées"
 
@@ -16329,6 +17157,7 @@ msgstr "Modifier le message"
 #: packages/app/src/pages/admin/storages/inspector.tsx:282
 #: packages/app/src/pages/admin/settings/inspector.tsx:272
 #: packages/app/src/pages/admin/plans/inspector.tsx:220
+#: packages/app/src/pages/admin/call-nodes/form.tsx:182
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -17068,6 +17897,7 @@ msgid "Last 30 days"
 msgstr "30 derniers jours"
 
 #: packages/ui/src/components/ui/connected-apps.tsx:301
+#: packages/app/src/pages/admin/call-nodes/index.tsx:531
 msgid "%d call"
 msgid_plural "%d calls"
 msgstr[0] "%d appel"
@@ -17351,6 +18181,7 @@ msgstr ""
 #: packages/app/src/pages/admin/storages/index.tsx:176
 #: packages/app/src/pages/admin/storages/inspector.tsx:395
 #: packages/app/src/pages/admin/plans/index.tsx:130
+#: packages/app/src/pages/admin/call-nodes/index.tsx:151
 #: packages/app/src/pages/account/index.tsx:106
 msgid "Error"
 msgstr "Erreur"
@@ -17655,19 +18486,26 @@ msgstr "L’appel est complet. Réessayez quand quelqu’un partira."
 msgid "The connection to the call was lost. Join it again."
 msgstr "La connexion à l’appel a été perdue. Rejoignez-le à nouveau."
 
-#: packages/ui/src/components/ui/guest-call.tsx:205
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:226
+#: packages/ui/src/components/ui/guest-call.tsx:204
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:212
+msgid "No media server can take the call for now. Try again in a few minutes."
+msgstr ""
+"Aucun serveur média ne peut prendre l’appel pour le moment. Réessayez dans "
+"quelques minutes."
+
+#: packages/ui/src/components/ui/guest-call.tsx:209
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:233
 #: packages/app/src/pages/workspace/chats/chat.tsx:485
 msgid "The call could not be joined."
 msgstr "L’appel n’a pas pu être rejoint."
 
-#: packages/ui/src/components/ui/guest-call.tsx:207
+#: packages/ui/src/components/ui/guest-call.tsx:211
 msgid "You joined the call from another tab or window."
 msgstr "Vous avez rejoint l’appel depuis un autre onglet ou une autre fenêtre."
 
-#: packages/ui/src/components/ui/guest-call.tsx:209
+#: packages/ui/src/components/ui/guest-call.tsx:213
 #: packages/app/src/pages/workspace/chats/call-layer.tsx:208
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:232
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:239
 msgid "You are no longer in the call"
 msgstr "Vous n’êtes plus dans l’appel"
 
@@ -18410,6 +19248,7 @@ msgstr "Affiché sur le bouton de connexion."
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:184
 #: packages/app/src/pages/admin/storages/inspector.tsx:339
 #: packages/app/src/pages/admin/plans/form.tsx:131
+#: packages/app/src/pages/admin/call-nodes/form.tsx:96
 msgid "Name"
 msgstr "Nom"
 
@@ -22899,7 +23738,7 @@ msgstr "Chargement…"
 msgid "No member found."
 msgstr "Aucun membre trouvé."
 
-#: packages/ui/src/hooks/calls/provider.tsx:344
+#: packages/ui/src/hooks/calls/provider.tsx:343
 #: packages/ui/src/hooks/calls/provider.tsx:693
 #: packages/ui/src/components/ui/incoming-call.tsx:212
 msgid "Incoming call"
@@ -23098,6 +23937,13 @@ msgstr "En dehors des heures de travail : les appels sont indisponibles."
 #: packages/ui/src/lib/rich-text-files.ts:104
 msgid "The file exceeds the maximum upload size of %s."
 msgstr "Le fichier dépasse la taille maximale d’envoi de %s."
+
+#~ msgid ""
+#~ "No other TURN node is up: devices that need a relay may not connect to "
+#~ "their calls."
+#~ msgstr ""
+#~ "Aucun autre nœud TURN n’est en service : les appareils qui ont besoin "
+#~ "d’un relais risquent de ne pas pouvoir se connecter à leurs appels."
 
 #~ msgid "Workspace name, slug, and description."
 #~ msgstr "Nom, slug et description de l’espace de travail."
