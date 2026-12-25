@@ -16,13 +16,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 
 #### api
+- manage the SFU and TURN nodes of the calls in the web admin (#75) ([344d2a1](https://github.com/busypeopleapp/web/commit/344d2a1a9c562e51e675d5c66c4afcffba91294d))
 - choose a workspace's default language in the web admin (#72) ([024964d](https://github.com/busypeopleapp/web/commit/024964dc95ae087febe0a6ae11e0916fa3956a74))
 
 #### app
+- manage the SFU and TURN nodes of the calls in the web admin (#75) ([344d2a1](https://github.com/busypeopleapp/web/commit/344d2a1a9c562e51e675d5c66c4afcffba91294d))
 - choose a workspace's default language in the web admin (#72) ([024964d](https://github.com/busypeopleapp/web/commit/024964dc95ae087febe0a6ae11e0916fa3956a74))
 
+#### lib
+- manage the SFU and TURN nodes of the calls in the web admin (#75) ([344d2a1](https://github.com/busypeopleapp/web/commit/344d2a1a9c562e51e675d5c66c4afcffba91294d))
+
 #### translations
+- manage the SFU and TURN nodes of the calls in the web admin (#75) ([344d2a1](https://github.com/busypeopleapp/web/commit/344d2a1a9c562e51e675d5c66c4afcffba91294d))
 - choose a workspace's default language in the web admin (#72) ([024964d](https://github.com/busypeopleapp/web/commit/024964dc95ae087febe0a6ae11e0916fa3956a74))
+
+#### ui
+- manage the SFU and TURN nodes of the calls in the web admin (#75) ([344d2a1](https://github.com/busypeopleapp/web/commit/344d2a1a9c562e51e675d5c66c4afcffba91294d))
 
 ### Fix
 
