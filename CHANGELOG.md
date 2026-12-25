@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
 
 #### lib
+- show the camera and shared screen in the right tiles when back in a call (#76) ([28f38e0](https://github.com/busypeopleapp/web/commit/28f38e0ec0200e8748a0adfdbbabffc03ee9d727))
 - keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
 
 #### tooling
@@ -48,6 +49,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
 
 #### ui
+- show the camera and shared screen in the right tiles when back in a call (#76) ([28f38e0](https://github.com/busypeopleapp/web/commit/28f38e0ec0200e8748a0adfdbbabffc03ee9d727))
 - keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
 
 #### web
