@@ -32,11 +32,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### lib
 - keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
 
+#### tooling
+- allow several SFU addresses in the Content-Security-Policy (#74) ([91ff75b](https://github.com/busypeopleapp/web/commit/91ff75bc86d0a9c1c4de7d3b63dc0741969a9b9e))
+
 #### translations
 - keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
 
 #### ui
 - keep the shared screen and mute state when back in a call (#73) ([0035da0](https://github.com/busypeopleapp/web/commit/0035da00f80dfcdfa1bf80664012c49541200d0d))
+
+#### web
+- allow several SFU addresses in the Content-Security-Policy (#74) ([91ff75b](https://github.com/busypeopleapp/web/commit/91ff75bc86d0a9c1c4de7d3b63dc0741969a9b9e))
 
 
 <a name="v1.15.0"></a>
