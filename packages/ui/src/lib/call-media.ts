@@ -4,6 +4,7 @@ import {
     participantKey,
     readSource,
     readStreamId,
+    readTrackId,
     SFU_GRACE_MS,
     SFU_MAX_FRAMES_PER_SECOND,
     SFU_PROTOCOL,
@@ -339,7 +340,13 @@ class SfuSession implements ICallMediaSession {
             const who = readStreamId(e.streams[0]?.id);
             if (!who) return;
             const entry = this.upsert(who.user, who.device);
-            const source = readSource(e.track.id, e.track.kind);
+            // As the SFU names it now: it reuses the sections of those who
+            // left, whose track keeps its first id here.
+            const source = readSource(
+                readTrackId(pc.remoteDescription?.sdp, e.transceiver.mid) ??
+                    e.track.id,
+                e.track.kind,
+            );
             // A shared screen: a tile of its own.
             if (source === 'screen') {
                 entry.screen = new MediaStream([e.track]);

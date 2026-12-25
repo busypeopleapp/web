@@ -3,6 +3,7 @@ import {
     participantKey,
     readSource,
     readStreamId,
+    readTrackId,
     screenKey,
     sfuBackoff,
     sfuCloseAction,
@@ -28,6 +29,29 @@ describe.concurrent('@busypeople/lib/chats/sfu', () => {
         expect(readSource('screen', 'video')).toBe('screen');
         expect(readSource('{random}', 'audio')).toBe('audio');
         expect(readSource('{random}', 'video')).toBe('video');
+    });
+
+    it.concurrent('reads the track id of a media section', ({ expect }) => {
+        const sdp = [
+            'v=0',
+            'a=msid-semantic: WMS *',
+            'm=video 9 UDP/TLS/RTP/SAVPF 96',
+            'a=mid:1',
+            'a=msid:u1/tab-1 screen',
+            'm=video 9 UDP/TLS/RTP/SAVPF 96',
+            'a=mid:10',
+            'a=msid:u1/tab-1 video',
+            'm=video 9 UDP/TLS/RTP/SAVPF 96',
+            'a=mid:2',
+            'a=inactive',
+            '',
+        ].join('\r\n');
+        expect(readTrackId(sdp, '1')).toBe('screen');
+        expect(readTrackId(sdp, '10')).toBe('video');
+        expect(readTrackId(sdp, '2')).toBeUndefined();
+        expect(readTrackId(sdp, '3')).toBeUndefined();
+        expect(readTrackId(sdp, null)).toBeUndefined();
+        expect(readTrackId(undefined, '1')).toBeUndefined();
     });
 
     it.concurrent('knows what a close code means', ({ expect }) => {

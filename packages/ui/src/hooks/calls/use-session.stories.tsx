@@ -301,6 +301,52 @@ const videosOf = (socket: FakeSocket) => {
         .filter((m) => m.startsWith('video') && m.includes('a=msid:')).length;
 };
 
+/**
+ * The media server's side of what this tab receives from Ada: two video
+ * sections, offered again with other sources, as it reuses those of
+ * someone who left. A browser keeps the first track id of each.
+ */
+const forwards = (socket: FakeSocket) => {
+    const pc = new RTCPeerConnection();
+    const sections = [
+        pc.addTransceiver('video', { direction: 'sendonly' }),
+        pc.addTransceiver('video', { direction: 'sendonly' }),
+    ];
+    const offer = async (sources: ('screen' | 'video')[]) => {
+        sections.forEach((section, at) => {
+            section.direction = sources[at] ? 'sendonly' : 'inactive';
+        });
+        await pc.setLocalDescription(await pc.createOffer());
+        // Without a track to send, the browser names none: named here.
+        const [head, ...media] = pc.localDescription!.sdp.split('\r\nm=');
+        const sdp = media.map((section, at) => {
+            const bare = section.replace(/\r\na=(msid|ssrc)[^\r]*/g, '');
+            return sources[at]
+                ? `${bare.trimEnd()}\r\na=msid:ada/d1 ${sources[at]}`
+                : bare.trimEnd();
+        });
+        const answers = () =>
+            socket.sent.filter((f) => f.type === 'subscribe_answer');
+        const before = answers().length;
+        socket.receive({
+            sdp: `${[head, ...sdp].join('\r\nm=')}\r\n`,
+            type: 'subscribe_offer',
+        });
+        await waitFor(() => expect(answers()).toHaveLength(before + 1));
+        await pc.setRemoteDescription({
+            sdp: String(answers().at(-1)?.sdp),
+            type: 'answer',
+        });
+    };
+    return { close: () => pc.close(), offer };
+};
+
+/** The browser's id of the video a tile shows. */
+const shownIn = (tile: HTMLElement) => {
+    const stream = tile.querySelector('video')?.srcObject;
+    return (stream as MediaStream | null)?.getVideoTracks()[0]?.id;
+};
+
 /** A microphone, a camera and a screen to share. */
 const withDevices = () => {
     const media = navigator.mediaDevices;
@@ -513,6 +559,38 @@ export const GivesUpWhenRefused: Story = {
         await expect(leave).toHaveBeenCalledTimes(1);
         await expect(sockets).toHaveLength(6);
         await expect(canvas.queryByRole('region', { name: 'Call' })).toBeNull();
+    },
+};
+
+/**
+ * Someone back in the call, their screen now where their camera was, and
+ * the other way round: each still shown in its own tile.
+ */
+export const SourcesSwapped: Story = {
+    args: { kind: 'video' },
+    play: async ({ canvas }) => {
+        const ada = { device: 'd1', user: 'ada' };
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        const socket = await letIn(1, [{ ...ada, tracks: [] }]);
+        const sfu = forwards(socket);
+        try {
+            await sfu.offer(['video', 'screen']);
+            const screen = () =>
+                canvas.findByRole('button', { name: 'Ada’s screen' });
+            const camera = () => canvas.findByRole('button', { name: 'Ada' });
+            await expect(shownIn(await screen())).toBe('screen');
+            await expect(shownIn(await camera())).toBe('video');
+            // Away for too long, then back.
+            socket.receive({ ...ada, type: 'participant_left' });
+            await sfu.offer([]);
+            socket.receive({ ...ada, type: 'participant_joined' });
+            await sfu.offer(['screen', 'video']);
+            // The sections are the same two, by their first ids.
+            await expect(shownIn(await screen())).toBe('video');
+            await expect(shownIn(await camera())).toBe('screen');
+        } finally {
+            sfu.close();
+        }
     },
 };
 
