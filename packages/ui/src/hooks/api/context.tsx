@@ -3,6 +3,7 @@ import React from 'react';
 import {
     AuthApi,
     CalendarsApi,
+    CallsApi,
     ChatsApi,
     DocumentsApi,
     E2eeApi,
@@ -33,6 +34,8 @@ export interface IAPIValue {
      * Chats API.
      */
     calendars: CalendarsApi;
+    /** The servers of the calls (SFU, TURN) and their keys, for instance admins. */
+    calls: CallsApi;
     chats: ChatsApi;
     /** Documents: pages, folders, links, versions, descriptions. */
     documents: DocumentsApi;

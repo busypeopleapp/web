@@ -38,6 +38,10 @@ export const adminRoutes: RouteObject[] = [
                 path: '/instance/storages/:id',
             },
             {
+                ...lazy(() => import('@busypeople/app/pages/admin/call-nodes')),
+                path: '/instance/nodes',
+            },
+            {
                 ...lazy(() => import('@busypeople/app/pages/admin/plans/new')),
                 path: '/instance/new/plan',
             },

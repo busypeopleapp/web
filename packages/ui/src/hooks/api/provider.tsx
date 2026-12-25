@@ -33,6 +33,7 @@ import { ILocale } from '@busypeople/locales/types/locale';
 import {
     AuthApi,
     CalendarsApi,
+    CallsApi,
     ChatsApi,
     DocumentsApi,
     E2eeApi,
@@ -278,6 +279,7 @@ export default function Provider({
         return {
             auth: create(AuthApi),
             calendars: create(CalendarsApi),
+            calls: create(CallsApi),
             chats: create(ChatsApi),
             documents: create(DocumentsApi),
             e2ee: create(E2eeApi),

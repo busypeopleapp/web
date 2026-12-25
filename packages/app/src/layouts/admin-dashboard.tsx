@@ -29,6 +29,7 @@ import {
     Store,
     Users,
     LockKeyhole,
+    PhoneCall,
 } from 'lucide-react';
 
 const AdminDashboardLayoutRoute = () => {
@@ -112,6 +113,16 @@ const AdminDashboardLayoutRoute = () => {
                         },
                     ],
                     title: __p('navigation-instance', 'Data'),
+                },
+                {
+                    items: [
+                        {
+                            href: '/instance/nodes',
+                            icon: PhoneCall,
+                            label: __p('navigation-instance', 'Call nodes'),
+                        },
+                    ],
+                    title: __p('navigation-instance', 'Calls'),
                 },
             ],
         },

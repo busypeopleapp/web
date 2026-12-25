@@ -207,6 +207,13 @@ export function CallLayer({
                     ),
                     title: __('You are no longer in the call'),
                 };
+            case 'no_server':
+                return {
+                    text: __(
+                        'No media server can take the call for now. Try again in a few minutes.',
+                    ),
+                    title: __('Calls are unavailable for now'),
+                };
             case 'replaced':
                 return {
                     text: __(

@@ -200,6 +200,10 @@ function useNoticeText(notice: CallNotice | null): null | string {
             return __('The call is full. Try again when someone leaves.');
         case 'lost':
             return __('The connection to the call was lost. Join it again.');
+        case 'no_server':
+            return __(
+                'No media server can take the call for now. Try again in a few minutes.',
+            );
         case 'quota':
         case 'refused':
             return __('The call could not be joined.');

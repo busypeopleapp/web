@@ -1,6 +1,7 @@
 import {
     AuthApi,
     CalendarsApi,
+    CallsApi,
     ChatsApi,
     DocumentsApi,
     E2eeApi,
@@ -27,6 +28,7 @@ import type { IAPIValue } from '@busypeople/ui/hooks/api/context';
 export default {
     auth: new AuthApi(),
     calendars: new CalendarsApi(),
+    calls: new CallsApi(),
     chats: new ChatsApi(),
     documents: new DocumentsApi(),
     e2ee: new E2eeApi(),

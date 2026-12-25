@@ -5,14 +5,22 @@ import {
 } from '@busypeople/lib/error/service.error';
 import type { CallNotice } from '@busypeople/ui/hooks/calls/context';
 
-/** Why joining failed, to say: the quota, or the server's message. */
+/**
+ * Why joining failed, to say: the quota, no media server to carry the call
+ * for now, or the server's message.
+ */
 export function callRefusal(err: unknown): CallNotice {
-    return getServiceErrorCode(err) === 'PlanQuota'
-        ? { kind: 'quota' }
-        : {
-              kind: 'refused',
-              message: getServiceError(err)?.message ?? '',
-          };
+    switch (getServiceErrorCode(err)) {
+        case 'NoMediaServer':
+            return { kind: 'no_server' };
+        case 'PlanQuota':
+            return { kind: 'quota' };
+        default:
+            return {
+                kind: 'refused',
+                message: getServiceError(err)?.message ?? '',
+            };
+    }
 }
 
 /**
