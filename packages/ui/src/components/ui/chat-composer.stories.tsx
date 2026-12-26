@@ -124,6 +124,7 @@ const bot = (
     bot: {
         added_at: '2026-12-01T00:00:00Z',
         added_by: null,
+        can_join_calls: false,
         can_message: true,
         description: '',
         documentation_url: '',

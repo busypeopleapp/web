@@ -196,6 +196,7 @@ export function usePaletteSearch(
                                   undefined,
                                   undefined,
                                   undefined,
+                                  undefined,
                                   options,
                               )
                               .then((r) => r.data.list),

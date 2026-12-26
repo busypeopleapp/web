@@ -755,6 +755,7 @@ export function TeamCard({
                       undefined,
                       // People only: bots aren't team mates.
                       'person',
+                      undefined,
                       user ? [user.id] : undefined,
                   )
                 : Promise.resolve({ data: null }),
