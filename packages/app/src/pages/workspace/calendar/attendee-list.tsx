@@ -4,6 +4,7 @@ import {
 } from '@busypeople/app/pages/workspace/calendar/schema';
 import type { CalendarsEventOutput as CalendarEvent } from '@busypeople/server/client/api';
 import { Badge } from '@busypeople/ui/components/badge';
+import { BotBadge } from '@busypeople/ui/components/bot-badge';
 import { Button } from '@busypeople/ui/components/button';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
@@ -52,7 +53,9 @@ export function AttendeeList({
         <ul className={cn('flex', 'flex-col', 'gap-1')}>
             {users.map((user) => {
                 const member = members[user];
-                const answer = answerOf(event, user, occurrence);
+                const bot = member?.kind === 'bot';
+                // A bot is there or not: it answers nothing.
+                const answer = bot ? null : answerOf(event, user, occurrence);
                 return (
                     <li
                         className={cn(
@@ -73,6 +76,7 @@ export function AttendeeList({
                         >
                             <span className={cn('truncate')}>
                                 {memberName(member)}
+                                {bot && <BotBadge className={cn('ml-1.5')} />}
                             </span>
                             {answer?.comment && (
                                 <span

@@ -57,6 +57,7 @@ import { Tabs, TabsList, TabsTrigger } from '@busypeople/ui/components/tabs';
 import { TaskPopover } from '@busypeople/ui/components/task-popover';
 import useCalendarEvents from '@busypeople/ui/hooks/calendars/use-calendar-events';
 import useProjectEvents from '@busypeople/ui/hooks/calendars/use-project-events';
+import useCallableBots from '@busypeople/ui/hooks/calls/use-callable-bots';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useWorkHours from '@busypeople/ui/hooks/work-hours/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
@@ -183,7 +184,14 @@ export function CalendarBoard({
     const ids = calendars.map((c) => c.id);
     const events = useCalendarEvents(ids, from, to);
     const deleting = useDeleteEvent(events.refresh);
-    const rescheduling = useRescheduleEvent(events.refresh, events.byCalendar);
+    // The bots invited to events: not people, so in no count.
+    const { bots } = useCallableBots();
+    const isBot = (id: string) => !!bots?.some((b) => b.user_id === id);
+    const rescheduling = useRescheduleEvent(
+        events.refresh,
+        events.byCalendar,
+        isBot,
+    );
     const projectItems = useProjectEvents(
         projects.map((p) => p.id),
         from,
@@ -298,7 +306,7 @@ export function CalendarBoard({
                     const placed = rescheduling.placed(o);
                     const guests = guestCounts([
                         ...answersFor(
-                            o.details.attendees,
+                            o.details.attendees?.filter((a) => !isBot(a.user)),
                             o.details.occurrence_answers,
                             o.recurrence_id ?? o.start,
                         ),

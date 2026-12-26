@@ -55,7 +55,12 @@ const same = (a: Occurrence, b: Occurrence) =>
  * once saved, back where it was if cancelled or refused. Render `dialogs`
  * once.
  */
-export function useRescheduleEvent(onMoved: () => void, data: unknown) {
+export function useRescheduleEvent(
+    onMoved: () => void,
+    data: unknown,
+    /** Whether an attendee is a bot: it isn't asked again. */
+    isBot: (user: string) => boolean,
+) {
     const { __ } = useI18N();
     const { calendars: api } = useAPI();
     const { workspace } = useWorkspace();
@@ -125,7 +130,7 @@ export function useRescheduleEvent(onMoved: () => void, data: unknown) {
         setPlaced(next);
         if (
             !next.told &&
-            (next.o.details?.attendees?.length ||
+            (next.o.details?.attendees?.some((a) => !isBot(a.user)) ||
                 next.o.details?.external_attendees?.length)
         ) {
             setConfirming(next);

@@ -14,6 +14,7 @@ import type {
     CalendarsOccurrenceOutput as Occurrence,
 } from '@busypeople/server/client/api';
 import { Badge } from '@busypeople/ui/components/badge';
+import { BotBadge } from '@busypeople/ui/components/bot-badge';
 import { Button } from '@busypeople/ui/components/button';
 import { EventCall } from '@busypeople/ui/components/event-call';
 import {
@@ -151,12 +152,16 @@ function Peek({
     // Those invited by email: one answer for all of a series.
     const external =
         (event ? event.external_attendees : details?.external_attendees) ?? [];
-    const everyone = [...attendees, ...external];
     const organizer = event?.created_by ?? details?.created_by ?? null;
     const people = useMembers(workspacesAPI, workspace?.id ?? '', [
         ...(organizer ? [organizer] : []),
         ...attendees.map((a) => a.user),
     ]);
+    // A bot is shown, not counted: it answers nothing.
+    const isBot = (id: string) => people[id]?.kind === 'bot';
+    const bots = attendees.filter((a) => isBot(a.user));
+    const persons = attendees.filter((a) => !isBot(a.user));
+    const everyone = [...persons, ...external];
     const counts = guestCounts(everyone);
     const declined = everyone.filter((a) => a.answer === 'declined').length;
     const waiting = everyone.length - counts.yes - counts.maybe - declined;
@@ -284,7 +289,7 @@ function Peek({
                     {details.description}
                 </p>
             )}
-            {everyone.length > 0 && (
+            {everyone.length + bots.length > 0 && (
                 <section
                     aria-label={__('Attendees')}
                     className={cn('flex', 'flex-col', 'gap-1.5', 'text-sm')}
@@ -387,7 +392,7 @@ function Peek({
                                 </span>
                             </li>
                         )}
-                        {attendees.map((a) => (
+                        {persons.map((a) => (
                             <Attendee
                                 answer={a.answer}
                                 answerLabel={answerLabel(a.answer)}
@@ -405,6 +410,11 @@ function Peek({
                                 key={a.id}
                                 name={a.email}
                             />
+                        ))}
+                        {bots.map((a) => (
+                            <li key={a.user}>
+                                {nameOf(a.user)} <BotBadge />
+                            </li>
                         ))}
                     </ul>
                 </section>
