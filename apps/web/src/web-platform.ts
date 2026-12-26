@@ -6,6 +6,7 @@ import {
     parseAppHost,
     workspaceOrigin,
 } from '@busypeople/lib/domains/hosts';
+import type { ILicence } from '@busypeople/lib/licences/types';
 import { deviceNotificationsOn } from '@busypeople/lib/notifications/device';
 import { webConfig } from '@busypeople/web/config';
 import { APP_VERSION } from '@busypeople/web/version';
@@ -25,6 +26,13 @@ export function webPlatform(): IPlatform {
     return platform;
 }
 
+/** The licences of what the app ships, listed by the build. */
+async function loadLicences(): Promise<ILicence[]> {
+    const response = await fetch('/licences.json');
+    if (!response.ok) throw new Error(`/licences.json: ${response.status}`);
+    return (await response.json()) as ILicence[];
+}
+
 function makeWebPlatform(appDomain: string): IPlatform {
     return {
         appDomain: appDomain,
@@ -33,6 +41,7 @@ function makeWebPlatform(appDomain: string): IPlatform {
             `${adminOrigin(appDomain, window.location)}${path}`,
         kind: 'web',
         leave: (url) => window.location.replace(url),
+        licences: loadLicences,
         // Only once the user turned them on in their preferences (which asks
         // the browser), and not off since.
         notify: ({ body, path, title }) => {

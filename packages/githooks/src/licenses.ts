@@ -53,6 +53,8 @@ export const LICENSE_OVERRIDES: Readonly<Record<string, string>> = {
     'tslib@2.9.1': '0BSD',
 };
 
+const LICENSE_TEXTS_DIR = join(import.meta.dirname, 'license-texts');
+
 /**
  * The license texts, in `license-texts/`, of the packages that ship none:
  * their licenses ask for a copy. Taken from the package's README or its
@@ -174,9 +176,7 @@ function licenseFiles(pkg: IPackageLicense): string[] {
               .map((file) => join(dir, file))
         : [];
     const text = LICENSE_TEXTS[pkg.name];
-    return files.length === 0 && text
-        ? [join(import.meta.dirname, 'license-texts', text)]
-        : files;
+    return files.length === 0 && text ? [join(LICENSE_TEXTS_DIR, text)] : files;
 }
 
 /** The packages without a license text to ship, as `name@versions`. */
@@ -186,101 +186,120 @@ export function withoutText(packages: IPackageLicense[]): string[] {
         .map((pkg) => `${pkg.name}@${pkg.versions.join(', ')}`);
 }
 
-function packageSection(pkg: IPackageLicense): string {
-    const dir = pkg.paths[0];
-    let homepage = '';
+/** A shipped package and its licence: `ILicence` of `@busypeople/lib`. */
+export interface ILicence {
+    licence: string;
+    /** What BusyPeople changed in it; empty: nothing. */
+    modification: string;
+    name: string;
+    /** Empty when unknown. */
+    source: string;
+    /** Empty when it ships none (`withoutText` lists those). */
+    text: string;
+    version: string;
+}
+
+/** The site or repository of a package, from its manifest. */
+function packageSource(dir: string): string {
     try {
         const manifest = JSON.parse(
             readFileSync(join(dir, 'package.json'), 'utf-8'),
         ) as { homepage?: string; repository?: string | { url?: string } };
-        homepage =
+        return (
             manifest.homepage ??
             (typeof manifest.repository === 'string'
                 ? manifest.repository
-                : (manifest.repository?.url ?? ''));
-    } catch {
-        // No readable manifest: keep the section without a homepage.
-    }
-    const files = licenseFiles(pkg);
-    const lines = [
-        `## ${pkg.name} ${pkg.versions.join(', ')}`,
-        '',
-        `License: ${effectiveLicense(pkg)}`,
-    ];
-    if (homepage) {
-        lines.push(`Source: ${homepage}`);
-    }
-    if (MODIFICATIONS[pkg.name]) {
-        lines.push(MODIFICATIONS[pkg.name]);
-    }
-    lines.push('');
-    if (files.length === 0) {
-        lines.push(
-            'The package ships no license file; it is distributed under the license above.',
-            '',
+                : (manifest.repository?.url ?? ''))
         );
+    } catch {
+        // No readable manifest: no source.
+        return '';
     }
-    for (const file of files) {
-        lines.push('```', readFileSync(file, 'utf-8').trimEnd(), '```', '');
-    }
-    return lines.join('\n');
 }
 
 /** Third-party data copied in the sources: no package brings its license. */
 interface IBundledData {
     license: string;
-    /** Its license file, from the repository root. */
+    /** Its license, in `license-texts/`. */
     licenseFile: string;
     name: string;
     source: string;
 }
 
-/** The third-party data the web app ships. */
+/** The third-party data the pages ship, in the web app and the desktop's. */
 export const BUNDLED_DATA: IBundledData[] = [
     {
         license: 'Apache-2.0',
-        licenseFile:
-            'packages/ui/src/assets/call-effects/MEDIAPIPE_LICENSE.txt',
+        licenseFile: 'mediapipe.txt',
         name: 'MediaPipe models (face detection and selfie segmentation)',
         source: 'https://ai.google.dev/edge/mediapipe/solutions/vision',
     },
     {
         license: 'MIT',
-        licenseFile: 'packages/lib/src/e2ee/common-passwords/LICENSE',
+        licenseFile: 'seclists.txt',
         name: 'SecLists (the most common passwords)',
         source: 'https://github.com/danielmiessler/SecLists',
     },
 ];
 
-function dataSection(data: IBundledData): string {
+const readTexts = (files: string[]) =>
+    files.map((file) => readFileSync(file, 'utf-8').trimEnd()).join('\n\n');
+
+/**
+ * What an app rendering the pages ships, from npm: its packages (as
+ * `pnpm licenses list --prod --json` gives them), then the pages' data. The
+ * desktop app adds its Go modules to it.
+ */
+export function licenceList(
+    packages: IPackageLicense[],
+    data: IBundledData[] = BUNDLED_DATA,
+): ILicence[] {
     return [
-        `## ${data.name}`,
+        ...packages.map((pkg) => ({
+            licence: effectiveLicense(pkg),
+            modification: MODIFICATIONS[pkg.name] ?? '',
+            name: pkg.name,
+            source: packageSource(pkg.paths[0]),
+            text: readTexts(licenseFiles(pkg)),
+            version: pkg.versions.join(', '),
+        })),
+        ...data.map(({ license, licenseFile, name, source }) => ({
+            licence: license,
+            modification: '',
+            name,
+            source,
+            text: readTexts([join(LICENSE_TEXTS_DIR, licenseFile)]),
+            version: '',
+        })),
+    ];
+}
+
+function section(licence: ILicence): string {
+    const { modification, name, source, text, version } = licence;
+    return [
+        `## ${name} ${version}`.trimEnd(),
         '',
-        `License: ${data.license}`,
-        `Source: ${data.source}`,
+        `License: ${licence.licence}`,
+        ...(source ? [`Source: ${source}`] : []),
+        ...(modification ? [modification] : []),
         '',
-        '```',
-        readFileSync(
-            join(repositoryRoot(), data.licenseFile),
-            'utf-8',
-        ).trimEnd(),
-        '```',
+        ...(text
+            ? ['```', text, '```']
+            : [
+                  'The package ships no license file; it is distributed under the license above.',
+              ]),
         '',
     ].join('\n');
 }
 
 /** The third-party notice shipped with the web app. */
-export function thirdPartyNotice(
-    packages: IPackageLicense[],
-    data: IBundledData[] = BUNDLED_DATA,
-): string {
+export function thirdPartyNotice(licences: ILicence[]): string {
     return [
         '# Third-party licenses',
         '',
         'The BusyPeople web app bundles the following packages and data. Each keeps its own license.',
         '',
-        ...packages.map(packageSection),
-        ...data.map(dataSection),
+        ...licences.map(section),
     ].join('\n');
 }
 
@@ -309,17 +328,28 @@ function main(): void {
         );
         process.exit(1);
     }
+    if (command === 'json') {
+        process.stdout.write(JSON.stringify(licenceList(packages)));
+        return;
+    }
     if (command === 'save' && out) {
         const path = join(repositoryRoot(), out);
         mkdirSync(dirname(path), { recursive: true });
-        writeFileSync(path, thirdPartyNotice(packages), 'utf-8');
+        const licences = licenceList(packages);
+        writeFileSync(path, thirdPartyNotice(licences), 'utf-8');
+        // Read by the app's Licenses page.
+        writeFileSync(
+            join(dirname(path), 'licences.json'),
+            JSON.stringify(licences),
+            'utf-8',
+        );
         process.stdout.write(
-            `>> Saved ${packages.length} third-party licenses into ${out}\n`,
+            `>> Saved ${packages.length} third-party licenses into ${out} and licences.json\n`,
         );
         return;
     }
     process.stderr.write(
-        'usage: licenses check | licenses save <path from the repository root>\n',
+        'usage: licenses check | licenses json | licenses save <path from the repository root>\n',
     );
     process.exit(1);
 }

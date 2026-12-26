@@ -17,19 +17,19 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #: packages/app/src/layouts/admin-dashboard.tsx:46
-#: packages/app/src/layouts/dashboard.tsx:529
+#: packages/app/src/layouts/dashboard.tsx:530
 msgctxt "navigation"
 msgid "Settings"
 msgstr "Paramètres"
 
 #: packages/app/src/layouts/admin-dashboard.tsx:53
-#: packages/app/src/layouts/dashboard.tsx:536
+#: packages/app/src/layouts/dashboard.tsx:537
 msgctxt "navigation-utilities"
 msgid "Preferences"
 msgstr "Préférences"
 
 #: packages/app/src/layouts/admin-dashboard.tsx:66
-#: packages/app/src/layouts/dashboard.tsx:570
+#: packages/app/src/layouts/dashboard.tsx:576
 msgctxt "navigation-settings"
 msgid "Account"
 msgstr "Compte"
@@ -94,150 +94,150 @@ msgctxt "navigation-instance"
 msgid "Users"
 msgstr "Utilisateurs"
 
-#: packages/app/src/layouts/dashboard.tsx:367
+#: packages/app/src/layouts/dashboard.tsx:368
 msgctxt "navigation-workspace"
 msgid "More in this group"
 msgstr "Plus dans ce groupe"
 
-#: packages/app/src/layouts/dashboard.tsx:386
+#: packages/app/src/layouts/dashboard.tsx:387
 msgctxt "navigation-workspace"
 msgid "All projects"
 msgstr "Tous les projets"
 
-#: packages/app/src/layouts/dashboard.tsx:392
+#: packages/app/src/layouts/dashboard.tsx:393
 msgctxt "navigation-workspace"
 msgid "Project groups"
 msgstr "Groupes de projets"
 
-#: packages/app/src/layouts/dashboard.tsx:398
+#: packages/app/src/layouts/dashboard.tsx:399
 msgctxt "navigation-workspace"
 msgid "Create project"
 msgstr "Créer un projet"
 
-#: packages/app/src/layouts/dashboard.tsx:410
+#: packages/app/src/layouts/dashboard.tsx:411
 #: packages/app/src/layouts/palette/use-palette-host.tsx:787
 msgctxt "navigation-workspace"
 msgid "Projects"
 msgstr "Projets"
 
-#: packages/app/src/layouts/dashboard.tsx:418
+#: packages/app/src/layouts/dashboard.tsx:419
 msgctxt "navigation-workspace"
 msgid "Other projects"
 msgstr "Autres projets"
 
-#: packages/app/src/layouts/dashboard.tsx:422
+#: packages/app/src/layouts/dashboard.tsx:423
 msgctxt "navigation-workspace"
 msgid "My Projects"
 msgstr "Mes projets"
 
-#: packages/app/src/layouts/dashboard.tsx:442
+#: packages/app/src/layouts/dashboard.tsx:443
 msgctxt "navigation-workspace"
 msgid "Archived (%s)"
 msgstr "Archivés (%s)"
 
-#: packages/app/src/layouts/dashboard.tsx:457
-#: packages/app/src/layouts/dashboard.tsx:486
+#: packages/app/src/layouts/dashboard.tsx:458
+#: packages/app/src/layouts/dashboard.tsx:487
 msgctxt "navigation"
 msgid "Overview"
 msgstr "Vue d’ensemble"
 
-#: packages/app/src/layouts/dashboard.tsx:464
+#: packages/app/src/layouts/dashboard.tsx:465
 msgctxt "navigation"
 msgid "Home"
 msgstr "Accueil"
 
-#: packages/app/src/layouts/dashboard.tsx:476
+#: packages/app/src/layouts/dashboard.tsx:477
 msgctxt "navigation"
 msgid "Inbox"
 msgstr "Boîte de réception"
 
-#: packages/app/src/layouts/dashboard.tsx:483
+#: packages/app/src/layouts/dashboard.tsx:484
 msgctxt "navigation"
 msgid "My reminders"
 msgstr "Mes rappels"
 
-#: packages/app/src/layouts/dashboard.tsx:496
+#: packages/app/src/layouts/dashboard.tsx:497
 #: packages/app/src/layouts/palette/use-palette-host.tsx:410
 msgctxt "navigation-workspace"
 msgid "Documents"
 msgstr "Documents"
 
-#: packages/app/src/layouts/dashboard.tsx:546
+#: packages/app/src/layouts/dashboard.tsx:547
 msgctxt "navigation-settings"
 msgid "Encryption"
 msgstr "Chiffrement"
 
-#: packages/app/src/layouts/dashboard.tsx:551
+#: packages/app/src/layouts/dashboard.tsx:552
 msgctxt "navigation-settings"
 msgid "Calls"
 msgstr "Appels"
 
-#: packages/app/src/layouts/dashboard.tsx:561
+#: packages/app/src/layouts/dashboard.tsx:562
 msgctxt "navigation-settings"
 msgid "Connected apps"
 msgstr "Applications connectées"
 
-#: packages/app/src/layouts/dashboard.tsx:577
+#: packages/app/src/layouts/dashboard.tsx:583
 msgctxt "navigation-settings"
 msgid "Custom emoji"
 msgstr "Emoji personnalisés"
 
-#: packages/app/src/layouts/dashboard.tsx:580
+#: packages/app/src/layouts/dashboard.tsx:586
 msgctxt "navigation-settings"
 msgid "Workspace"
 msgstr "Espace de travail"
 
-#: packages/app/src/layouts/dashboard.tsx:602
+#: packages/app/src/layouts/dashboard.tsx:608
 msgctxt "navigation"
 msgid "Workspace"
 msgstr "Espace de travail"
 
-#: packages/app/src/layouts/dashboard.tsx:610
+#: packages/app/src/layouts/dashboard.tsx:616
 msgctxt "navigation-workspace-admin"
 msgid "Settings"
 msgstr "Réglages"
 
-#: packages/app/src/layouts/dashboard.tsx:619
+#: packages/app/src/layouts/dashboard.tsx:625
 msgctxt "navigation-workspace-admin"
 msgid "Members"
 msgstr "Membres"
 
-#: packages/app/src/layouts/dashboard.tsx:628
+#: packages/app/src/layouts/dashboard.tsx:634
 msgctxt "navigation-workspace-admin"
 msgid "External people"
 msgstr "Personnes externes"
 
-#: packages/app/src/layouts/dashboard.tsx:637
+#: packages/app/src/layouts/dashboard.tsx:643
 msgctxt "navigation-workspace-admin"
 msgid "Groups"
 msgstr "Groupes"
 
-#: packages/app/src/layouts/dashboard.tsx:646
+#: packages/app/src/layouts/dashboard.tsx:652
 msgctxt "navigation-workspace-admin"
 msgid "Integrations"
 msgstr "Intégrations"
 
-#: packages/app/src/layouts/dashboard.tsx:655
+#: packages/app/src/layouts/dashboard.tsx:661
 msgctxt "navigation-workspace-admin"
 msgid "Pages to read first"
 msgstr "À lire en premier"
 
-#: packages/app/src/layouts/dashboard.tsx:661
+#: packages/app/src/layouts/dashboard.tsx:667
 msgctxt "navigation-workspace-admin"
 msgid "Workspace"
 msgstr "Espace de travail"
 
-#: packages/app/src/layouts/dashboard.tsx:669
+#: packages/app/src/layouts/dashboard.tsx:675
 msgctxt "navigation-workspace-admin"
 msgid "Domains"
 msgstr "Domaines"
 
-#: packages/app/src/layouts/dashboard.tsx:678
+#: packages/app/src/layouts/dashboard.tsx:684
 msgctxt "navigation-workspace-admin"
 msgid "Identity providers"
 msgstr "Fournisseurs d’identité"
 
-#: packages/app/src/layouts/dashboard.tsx:684
+#: packages/app/src/layouts/dashboard.tsx:690
 msgctxt "navigation-workspace-admin"
 msgid "Sign-in"
 msgstr "Connexion"
@@ -411,7 +411,7 @@ msgstr "Vos espaces de travail"
 
 #: packages/app/src/pages/account/index.tsx:176
 #: packages/app/src/layouts/admin-dashboard.tsx:58
-#: packages/app/src/layouts/dashboard.tsx:541
+#: packages/app/src/layouts/dashboard.tsx:542
 msgctxt "navigation-settings"
 msgid "Security"
 msgstr "Sécurité"
@@ -1173,13 +1173,13 @@ msgstr "Supprimer maintenant, sans attendre"
 msgid "Failed to delete the node."
 msgstr "Impossible de supprimer le nœud."
 
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:93
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:95
 msgid "This ends %d call for everyone in it."
 msgid_plural "This ends %d calls for everyone in them."
 msgstr[0] "Cela termine %d appel pour toutes les personnes qui y sont."
 msgstr[1] "Cela termine %d appels pour toutes les personnes qui y sont."
 
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:100
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:102
 msgid ""
 "This cuts %d relay: its device loses the sound and video of its call until "
 "it finds another path."
@@ -1193,7 +1193,7 @@ msgstr[1] ""
 "Cela coupe %d relais : leurs appareils perdent le son et la vidéo de leurs "
 "appels jusqu’à ce qu’ils trouvent un autre chemin."
 
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:106
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:108
 msgid ""
 "Devices that just got its addresses may be opening their relay: they would "
 "have to find another path."
@@ -1202,22 +1202,22 @@ msgstr ""
 "relais : ils devraient trouver un autre chemin."
 
 #. %s is the name of a call server
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:122
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:124
 msgid "%s is in use: delete it anyway?"
 msgstr "%s est utilisé : le supprimer quand même ?"
 
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:127
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:129
 msgid ""
 "It can no longer connect. This doesn’t stop its process: stop it on its host."
 msgstr ""
 "Il ne pourra plus se connecter. Cela n’arrête pas son processus : arrêtez-le "
 "sur sa machine."
 
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:134
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:136
 msgid "It would come back"
 msgstr "Il reviendrait"
 
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:136
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:138
 msgid ""
 "This node is listed in INIT_CALLS_NODES: the next “server init” creates it "
 "again. Take it out of that list too."
@@ -1225,11 +1225,11 @@ msgstr ""
 "Ce nœud figure dans INIT_CALLS_NODES : le prochain « server init » le "
 "recréera. Retirez-le aussi de cette liste."
 
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:145
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:147
 msgid "It still knows the secret"
 msgstr "Il connaît toujours le secret"
 
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:148
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:150
 msgid ""
 "The TURN secret comes from the setting calls.turn_secret, so it isn’t "
 "replaced: change it if this server is no longer trusted."
@@ -1237,7 +1237,7 @@ msgstr ""
 "Le secret TURN vient du réglage calls.turn_secret : il n’est donc pas "
 "remplacé. Changez-le si vous n’avez plus confiance en ce serveur."
 
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:173
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:175
 msgid "Delete anyway"
 msgstr "Supprimer quand même"
 
@@ -3649,7 +3649,7 @@ msgstr ""
 
 #: packages/app/src/pages/common/connected-apps.tsx:26
 #: packages/app/src/pages/common/connected-apps.tsx:32
-#: packages/app/src/pages/common/preferences/more.tsx:58
+#: packages/app/src/pages/common/preferences/more.tsx:59
 msgid "Connected apps"
 msgstr "Applications connectées"
 
@@ -4198,7 +4198,7 @@ msgstr "Aller aux membres"
 
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:273
 #: packages/app/src/pages/admin/workspaces/delete-dialog.tsx:174
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:171
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:173
 msgid "Deleting..."
 msgstr "Suppression…"
 
@@ -4326,6 +4326,19 @@ msgstr ""
 #: packages/app/src/pages/common/exports/use-request-export.ts:54
 msgid "Your export could not be asked for. Try again."
 msgstr "Impossible de demander votre export. Réessayez."
+
+#: packages/app/src/pages/common/licences.tsx:28
+#: packages/app/src/pages/common/preferences/more.tsx:62
+msgid "The open source packages BusyPeople is made with, and their licenses."
+msgstr ""
+"Les paquets open source avec lesquels BusyPeople est fait, et leurs licences."
+
+#: packages/app/src/pages/common/licences.tsx:31
+#: packages/app/src/pages/common/preferences/more.tsx:67
+#: packages/app/src/layouts/dashboard.tsx:567
+msgctxt "navigation-settings"
+msgid "Licenses"
+msgstr "Licences"
 
 #: packages/app/src/pages/common/mfa-enrollment.tsx:29
 msgid "Add a second factor"
@@ -4644,7 +4657,7 @@ msgid "How BusyPeople looks, speaks and reaches you."
 msgstr "L'apparence de BusyPeople, sa langue et comment il vous contacte."
 
 #: packages/app/src/pages/common/preferences/index.tsx:42
-#: packages/app/src/pages/common/preferences/more.tsx:32
+#: packages/app/src/pages/common/preferences/more.tsx:33
 msgid "Preferences"
 msgstr "Préférences"
 
@@ -4670,7 +4683,7 @@ msgid "Language and region"
 msgstr "Langue et région"
 
 #: packages/app/src/pages/common/preferences/index.tsx:62
-#: packages/app/src/pages/common/preferences/more.tsx:62
+#: packages/app/src/pages/common/preferences/more.tsx:71
 msgid "More settings"
 msgstr "Autres réglages"
 
@@ -4680,28 +4693,28 @@ msgctxt "preferences-section"
 msgid "Danger zone"
 msgstr "Zone sensible"
 
-#: packages/app/src/pages/common/preferences/more.tsx:27
+#: packages/app/src/pages/common/preferences/more.tsx:28
 msgid "Your picture, name, appearance, language and region."
 msgstr "Votre photo, votre nom, l’apparence, la langue et la région."
 
-#: packages/app/src/pages/common/preferences/more.tsx:35
+#: packages/app/src/pages/common/preferences/more.tsx:36
 msgid "Camera, microphone, background and sounds."
 msgstr "Caméra, micro, arrière-plan et sons."
 
-#: packages/app/src/pages/common/preferences/more.tsx:41
+#: packages/app/src/pages/common/preferences/more.tsx:42
 msgid "Your second factors, recovery codes and trusted browsers."
 msgstr ""
 "Vos seconds facteurs, codes de récupération et navigateurs de confiance."
 
-#: packages/app/src/pages/common/preferences/more.tsx:49
+#: packages/app/src/pages/common/preferences/more.tsx:50
 msgid "Your devices and your key backup."
 msgstr "Vos appareils et la sauvegarde de vos clés."
 
-#: packages/app/src/pages/common/preferences/more.tsx:55
+#: packages/app/src/pages/common/preferences/more.tsx:56
 msgid "The AI apps you allowed to use this workspace."
 msgstr "Les applications d’IA autorisées à utiliser cet espace de travail."
 
-#: packages/app/src/pages/common/preferences/more.tsx:128
+#: packages/app/src/pages/common/preferences/more.tsx:137
 msgid "BusyPeople %s"
 msgstr "BusyPeople %s"
 
@@ -4811,7 +4824,7 @@ msgstr "Comment vous confirmez votre identité à la connexion."
 
 #: packages/app/src/pages/common/security.tsx:38
 #: packages/app/src/pages/common/security.tsx:67
-#: packages/app/src/pages/common/preferences/more.tsx:46
+#: packages/app/src/pages/common/preferences/more.tsx:47
 msgid "Security"
 msgstr "Sécurité"
 
@@ -5924,7 +5937,7 @@ msgstr "Projets"
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:81
 #: packages/app/src/pages/admin/storages/inspector.tsx:418
 #: packages/app/src/pages/admin/plans/inspector.tsx:272
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:123
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:125
 msgid "Delete “%s”?"
 msgstr "Supprimer « %s » ?"
 
@@ -9703,7 +9716,7 @@ msgid "Finish setting up"
 msgstr "Terminer la configuration"
 
 #: packages/app/src/pages/workspace/home/today.tsx:74
-#: packages/app/src/layouts/dashboard.tsx:567
+#: packages/app/src/layouts/dashboard.tsx:573
 msgid "Restart setup"
 msgstr "Recommencer la configuration"
 
@@ -10516,7 +10529,7 @@ msgstr "Envois"
 
 #: packages/app/src/pages/workspace/integrations/page.tsx:270
 #: packages/app/src/pages/common/calls.tsx:17
-#: packages/app/src/pages/common/preferences/more.tsx:38
+#: packages/app/src/pages/common/preferences/more.tsx:39
 msgid "Calls"
 msgstr "Appels"
 
@@ -10836,7 +10849,7 @@ msgstr "Supprimer mes données de cet espace de travail"
 #: packages/app/src/pages/admin/users/inspector.tsx:753
 #: packages/app/src/pages/account/index.tsx:163
 #: packages/app/src/layouts/admin-dashboard.tsx:63
-#: packages/app/src/layouts/dashboard.tsx:556
+#: packages/app/src/layouts/dashboard.tsx:557
 msgctxt "navigation-settings"
 msgid "My exports"
 msgstr "Mes exports"
@@ -10849,7 +10862,7 @@ msgstr "Aller sur BusyPeople"
 #: packages/app/src/pages/workspace/locked/locked.tsx:127
 #: packages/app/src/pages/account/index.tsx:185
 #: packages/app/src/layouts/admin-dashboard.tsx:72
-#: packages/app/src/layouts/dashboard.tsx:587
+#: packages/app/src/layouts/dashboard.tsx:593
 #: packages/app/src/layouts/log-out-dialog.tsx:46
 msgid "Log out"
 msgstr "Se déconnecter"
@@ -14639,7 +14652,7 @@ msgstr "Ce qui a changé récemment dans votre équipe."
 
 #: packages/app/src/pages/workspace/pulse/pulse.tsx:70
 #: packages/app/src/pages/workspace/pulse/welcome-dialog.tsx:81
-#: packages/app/src/layouts/dashboard.tsx:469
+#: packages/app/src/layouts/dashboard.tsx:470
 msgctxt "navigation"
 msgid "Pulse"
 msgstr "Pulse"
@@ -15760,7 +15773,7 @@ msgstr "Application d’authentification"
 #: packages/app/src/pages/admin/storages/inspector.tsx:425
 #: packages/app/src/pages/admin/settings/inspector.tsx:284
 #: packages/app/src/pages/admin/plans/inspector.tsx:288
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:161
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:163
 #: packages/app/src/layouts/log-out-dialog.tsx:39
 msgid "Cancel"
 msgstr "Annuler"
@@ -16165,7 +16178,7 @@ msgstr "Partager avec l’espace de travail"
 #: packages/app/src/pages/admin/storages/inspector.tsx:430
 #: packages/app/src/pages/admin/plans/inspector.tsx:212
 #: packages/app/src/pages/admin/plans/inspector.tsx:293
-#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:174
+#: packages/app/src/pages/admin/call-nodes/remove-dialog.tsx:176
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -18989,7 +19002,7 @@ msgstr ""
 "l’application (aussi appelée URL de rappel ou de réponse)."
 
 #: packages/ui/src/components/ui/identity-providers.tsx:686
-#: packages/app/src/pages/common/preferences/more.tsx:52
+#: packages/app/src/pages/common/preferences/more.tsx:53
 #: packages/app/src/pages/common/encryption/index.tsx:100
 msgid "Encryption"
 msgstr "Chiffrement"
@@ -19921,6 +19934,71 @@ msgstr "Rechercher…"
 #: packages/ui/src/components/ui/label-value-picker.tsx:406
 msgid "No value matches."
 msgstr "Aucune valeur ne correspond."
+
+#: packages/ui/src/components/ui/licence-list.tsx:42
+msgctxt "licenses"
+msgid "Desktop application"
+msgstr "Application de bureau"
+
+#: packages/ui/src/components/ui/licence-list.tsx:43
+msgctxt "licenses"
+msgid "Server"
+msgstr "Serveur"
+
+#: packages/ui/src/components/ui/licence-list.tsx:44
+msgctxt "licenses"
+msgid "Web application"
+msgstr "Application web"
+
+#: packages/ui/src/components/ui/licence-list.tsx:151
+msgid "License of %s"
+msgstr "Licence de %s"
+
+#: packages/ui/src/components/ui/licence-list.tsx:184
+#: packages/ui/src/components/ui/licence-list.tsx:258
+msgid "All licenses"
+msgstr "Toutes les licences"
+
+#: packages/ui/src/components/ui/licence-list.tsx:186
+msgid "%d license"
+msgid_plural "%d licenses"
+msgstr[0] "%d licence"
+msgstr[1] "%d licences"
+
+#: packages/ui/src/components/ui/licence-list.tsx:199
+msgid "Filter by license: %s"
+msgstr "Filtrer par licence : %s"
+
+#: packages/ui/src/components/ui/licence-list.tsx:212
+msgid "Filter by license"
+msgstr "Filtrer par licence"
+
+#: packages/ui/src/components/ui/licence-list.tsx:330
+msgid "These licenses could not be loaded: %s."
+msgstr "Impossible de charger ces licences : %s."
+
+#: packages/ui/src/components/ui/licence-list.tsx:339
+msgid "Search the packages"
+msgstr "Rechercher dans les paquets"
+
+#: packages/ui/src/components/ui/licence-list.tsx:340
+msgid "Package or license"
+msgstr "Paquet ou licence"
+
+#: packages/ui/src/components/ui/licence-list.tsx:357
+msgctxt "licenses"
+msgid "Included in"
+msgstr "Inclus dans"
+
+#: packages/ui/src/components/ui/licence-list.tsx:385
+msgid "%d package"
+msgid_plural "%d packages"
+msgstr[0] "%d paquet"
+msgstr[1] "%d paquets"
+
+#: packages/ui/src/components/ui/licence-list.tsx:395
+msgid "Packages"
+msgstr "Paquets"
 
 #: packages/ui/src/components/ui/linked-accounts.tsx:103
 #: packages/ui/src/components/ui/linked-accounts.tsx:246
@@ -23937,6 +24015,22 @@ msgstr "En dehors des heures de travail : les appels sont indisponibles."
 #: packages/ui/src/lib/rich-text-files.ts:104
 msgid "The file exceeds the maximum upload size of %s."
 msgstr "Le fichier dépasse la taille maximale d’envoi de %s."
+
+#~ msgid "What the app you are using includes."
+#~ msgstr "Ce que contient l’application que vous utilisez."
+
+#~ msgctxt "licenses"
+#~ msgid "This app"
+#~ msgstr "Cette application"
+
+#~ msgid "What the server you are connected to includes."
+#~ msgstr "Ce que contient le serveur auquel vous êtes connecté."
+
+#~ msgid "The licenses could not be loaded."
+#~ msgstr "Impossible de charger les licences."
+
+#~ msgid "Search the packages: %s"
+#~ msgstr "Rechercher dans les paquets : %s"
 
 #~ msgid ""
 #~ "No other TURN node is up: devices that need a relay may not connect to "

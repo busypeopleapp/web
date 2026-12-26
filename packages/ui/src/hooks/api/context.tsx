@@ -12,6 +12,7 @@ import {
     GuestsApi,
     HomeApi,
     IntegrationsApi,
+    LicencesApi,
     NotificationsApi,
     OauthApi,
     ProjectsApi,
@@ -57,6 +58,7 @@ export interface IAPIValue {
      * The workspace's integrations, for its admins.
      */
     integrations: IntegrationsApi;
+    licences: LicencesApi;
     /**
      * The user's notifications.
      */

@@ -84,6 +84,7 @@ import {
     Plug,
     Plus,
     RotateCcw,
+    Scale,
     Rows3,
     Settings,
     ShieldCheck,
@@ -559,6 +560,11 @@ const DashboardContent = ({
                         href: '/preferences/connected-apps',
                         icon: Plug,
                         label: __p('navigation-settings', 'Connected apps'),
+                    },
+                    {
+                        href: '/licences',
+                        icon: Scale,
+                        label: __p('navigation-settings', 'Licenses'),
                     },
                     {
                         // Home starts it over, and shows it.

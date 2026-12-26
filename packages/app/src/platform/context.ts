@@ -2,6 +2,7 @@ import React from 'react';
 import type { createBrowserRouter, RouteObject } from 'react-router';
 
 import type { AppHost } from '@busypeople/lib/domains/hosts';
+import type { ILicence } from '@busypeople/lib/licences/types';
 import type {
     ICallElsewhere,
     ICallRinging,
@@ -106,6 +107,15 @@ export interface IPlatform {
      * @param url - The address (see `instanceURL`).
      */
     leave: (url: string) => void;
+    /**
+     * The third-party packages the app ships, with their licences, for the
+     * Licenses page: everything in it, the pages' packages at the versions
+     * it bundles and its own (the desktop's Go modules, Wails…). Called
+     * when the page opens. The server's are not its business. Keep the same
+     * function from one render to the next: another one loads them again.
+     * Absent: the page doesn't list them.
+     */
+    licences?: () => Promise<ILicence[]>;
     /**
      * Shows a notification of the system, when the user allowed them;
      * nothing otherwise.

@@ -219,7 +219,8 @@ This project is licensed under the [MIT License](LICENSE.md).
 
 Third-party packages keep their own license. `pnpm build` collects the license
 texts and `NOTICE` files of every package the web app ships into
-`apps/web/dist/THIRD_PARTY_LICENSES.md`, so the tag build artifact carries them.
+`apps/web/dist/THIRD_PARTY_LICENSES.md`, so the tag build artifact carries them,
+and into `licences.json` next to it, which the app's Licenses page shows.
 `pnpm lint` and CI fail on forbidden, restricted (GPL, AGPL, LGPL) or unknown
 dependency licenses; reciprocal ones (MPL) are allowed. The rules and the
 reviewed exceptions are in [`packages/githooks/src/licenses.ts`](packages/githooks/src/licenses.ts).
