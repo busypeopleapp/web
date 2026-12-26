@@ -17,12 +17,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
 
 #### documentation
+- publish the image for arm64 too (#79) ([5b05aad](https://github.com/busypeopleapp/web/commit/5b05aad8b76e788f3521f8185594ee4abacf244c))
 - list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
 
 #### lib
 - list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
 
 #### tooling
+- publish the image for arm64 too (#79) ([5b05aad](https://github.com/busypeopleapp/web/commit/5b05aad8b76e788f3521f8185594ee4abacf244c))
 - list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
 
 #### translations
@@ -32,6 +34,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
 
 #### web
+- publish the image for arm64 too (#79) ([5b05aad](https://github.com/busypeopleapp/web/commit/5b05aad8b76e788f3521f8185594ee4abacf244c))
 - list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
 
 ### Fix
