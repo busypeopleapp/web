@@ -1,8 +1,8 @@
 # A release (tag v1.2.3, made by the release workflow): generate, build the
 # app with the tag as its version, then the image is built from it, checked
 # and published on GitHub's container registry, ghcr.io/busypeopleapp/web:
-# pushed by commit, checked, then tagged like the git tag and latest, by
-# image.yml. When the Staging image workflow already built the same code, the
+# for amd64 and arm64, checked, then tagged by commit, like the git tag and
+# latest, by image.yml. When the Staging image workflow already built the same code, the
 # image is that one, with the version set
 # (.github/scripts/release-from-next.sh). The tag's GitHub release keeps the built app (web-v1.2.3.tar.gz) and the tag's
 # section of the changelog. The npm packages are published at the tag's

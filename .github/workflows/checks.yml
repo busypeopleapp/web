@@ -45,7 +45,7 @@ jobs:
           files=$(git diff --name-only "$BASE"...HEAD)
           printf '%s\n' "$files"
           code='\.(ts|tsx|mts|mjs|js|mdx|html|css|po|pot|golden|txt|json)$|^packages/server/openapi\.yaml$|^pnpm-(lock|workspace)\.yaml$|^\.(nvmrc|prettierrc|editorconfig)$'
-          image='^apps/web/docker/|^apps/web/\.dockerignore$'
+          image='^apps/web/docker/|^apps/web/\.dockerignore$|^\.github/workflows/(checks|image)\.yml$'
           echo "code=$(printf '%s\n' "$files" | grep -qE "$code" && echo true || echo false)" >> "$GITHUB_OUTPUT"
           echo "image=$(printf '%s\n' "$files" | grep -qE "$image" && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
@@ -121,7 +121,10 @@ jobs:
   image:
     needs: [changes, generate]
     if: needs.changes.outputs.image == 'true'
-    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/pnpm
@@ -134,7 +137,7 @@ jobs:
         env:
           BUSYPEOPLE_VERSION: pr-${{ github.event.pull_request.number }}
       - run: |
-          docker build --platform linux/amd64 --file apps/web/docker/Dockerfile \
+          docker build --platform "linux/${{ matrix.arch }}" --file apps/web/docker/Dockerfile \
             --build-arg VERSION="pr-${{ github.event.pull_request.number }}" \
             --build-arg REVISION="${{ github.sha }}" apps/web
 
