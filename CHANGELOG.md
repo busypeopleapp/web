@@ -8,6 +8,32 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Feat
+
+#### api
+- list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
+
+#### app
+- list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
+
+#### documentation
+- list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
+
+#### lib
+- list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
+
+#### tooling
+- list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
+
+#### translations
+- list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
+
+#### ui
+- list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
+
+#### web
+- list third-party licenses (#78) ([bfda7b8](https://github.com/busypeopleapp/web/commit/bfda7b8af54c0775b839b778429febb91ca1a2f4))
+
 ### Fix
 
 #### lib
