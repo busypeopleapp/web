@@ -179,6 +179,19 @@ export interface ICallRinging {
     title: string;
 }
 
+/** Where a call belongs: its chat, or its calendar event. */
+export type ICallPlace =
+    | { chatId: string; event?: undefined }
+    | { chatId?: undefined; event: IEventCallTarget };
+
+/** A bot to invite to a call. */
+export interface IBotInvitation {
+    /** Its member. */
+    bot: string;
+    /** A project the call is about, told to the bot when it sees it. */
+    project?: null | string;
+}
+
 /** The call this tab is in: the chat `chatId`'s, or a calendar event's. */
 export interface IActiveCall extends ICallInSession {
     chatId?: string;
@@ -257,6 +270,16 @@ export interface ICallsValue extends ICallSessionValue {
     dismiss: () => void;
     /** A call ringing for the user here, if any. */
     incoming: Call | null;
+    /**
+     * Invites a bot to a call, the user in it or not; rejects when it
+     * can't. `projectHidden`: the bot doesn't see the project, which it
+     * wasn't told of.
+     */
+    inviteBot: (
+        place: ICallPlace,
+        callId: string,
+        invitation: IBotInvitation,
+    ) => Promise<{ projectHidden: boolean }>;
     /** Joins a chat's call, or starts one. */
     join: (chatId: string, kind: CallKind) => Promise<void>;
     /**
@@ -268,6 +291,15 @@ export interface ICallsValue extends ICallSessionValue {
     ongoing: ReadonlyMap<string, Call>;
     /** Reads a chat's ongoing call (on opening it). */
     refresh: (chatId: string) => void;
+    /**
+     * Removes a bot (its `id` in the call's bots) from a call, or its
+     * invitation; the user in the call or not. Rejects when it can't.
+     */
+    removeBot: (
+        place: ICallPlace,
+        callId: string,
+        bot: string,
+    ) => Promise<void>;
 }
 
 const CallsContext = React.createContext<ICallsValue>(defaultValue);

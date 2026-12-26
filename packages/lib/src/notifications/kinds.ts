@@ -16,6 +16,7 @@ export const KNOWN_NOTIFICATION_KINDS = [
     'calendar.invitation',
     'calendar.answer',
     'calendar.guest_waiting',
+    'call.bot_not_joined',
     'member.picture_set',
     'member.picture_removed',
     'emoji.deleted',

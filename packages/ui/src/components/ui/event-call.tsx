@@ -4,10 +4,13 @@ import {
     type IEventCallTarget,
     isSameEventCall,
 } from '@busypeople/lib/calendars/event-call';
+import { callBots } from '@busypeople/lib/chats/call-bots';
 import { callPeople } from '@busypeople/lib/chats/calls';
 import { Button } from '@busypeople/ui/components/button';
+import { CallBotLines } from '@busypeople/ui/components/call-bot-lines';
 import useTimeZone from '@busypeople/ui/hooks/auth/use-time-zone';
 import useCalls from '@busypeople/ui/hooks/calls/use';
+import useCallBotActions from '@busypeople/ui/hooks/calls/use-call-bot-actions';
 import useEventCall from '@busypeople/ui/hooks/calls/use-event-call';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useCallsClosed from '@busypeople/ui/hooks/work-hours/use-calls-closed';
@@ -37,6 +40,9 @@ function EventCall({ onJoin, organizer, target, title }: IEventCallProps) {
     const { active, joinEvent } = useCalls();
     const closed = useCallsClosed();
     const status = useEventCall(target);
+    const { remove } = useCallBotActions();
+    // Removed here: gone at once, before the call is read again.
+    const [removed, setRemoved] = React.useState<readonly string[]>([]);
     if (!status) return null;
 
     const { call, state } = status;
@@ -90,6 +96,25 @@ function EventCall({ onJoin, organizer, target, title }: IEventCallProps) {
                 />
                 <span>{text}</span>
             </p>
+            {call && !inside && (
+                <CallBotLines
+                    bots={callBots(call).filter((b) => !removed.includes(b.id))}
+                    onRemove={
+                        call.can_remove_bot
+                            ? (bot) =>
+                                  void remove(
+                                      { event: target },
+                                      call.id,
+                                      bot,
+                                  ).then((done) => {
+                                      if (done) {
+                                          setRemoved((ids) => [...ids, bot.id]);
+                                      }
+                                  })
+                            : undefined
+                    }
+                />
+            )}
             {open && !inside && (
                 <>
                     <Button

@@ -188,6 +188,8 @@ export function NotificationItem({
                     onOpen={onOpen}
                 />
             );
+        case 'call.bot_not_joined':
+            return <BotNotJoined notification={notification} onOpen={onOpen} />;
         case 'member.picture_removed':
         case 'member.picture_set':
             return (
@@ -273,6 +275,39 @@ function IntegrationNotice({ notification, onOpen }: INotificationItemProps) {
             onOpen={onOpen}
         >
             {text}
+        </Row>
+    );
+}
+
+/**
+ * A bot the user invited to a call didn't join it in time. Opens the call's
+ * chat, or its event: where it can be invited again.
+ */
+function BotNotJoined({ notification, onOpen }: INotificationItemProps) {
+    const { __ } = useI18N();
+    const { href } = useReferences();
+    const location = usePageLocation();
+    const { data } = notification;
+    const chat = notificationTarget(data, 'chat');
+    const event = notificationTarget(data, 'event');
+    const name = notificationTarget(data, 'name');
+    return (
+        <Row
+            href={
+                chat
+                    ? href('message', '', {
+                          chat: { id: chat, kind: '', visibility: '' },
+                      })
+                    : event
+                      ? eventPeekHref(location, event)
+                      : null
+            }
+            notification={notification}
+            onOpen={onOpen}
+        >
+            {name
+                ? __('%s did not join the call you invited it to', name)
+                : __('A bot did not join the call you invited it to')}
         </Row>
     );
 }

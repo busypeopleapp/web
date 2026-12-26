@@ -197,7 +197,6 @@ function CallBot({
     onAnswer: (answer: ConsentAnswer) => void;
     onRemove?: () => void;
 }) {
-    const { __ } = useI18N();
     const box = React.useRef<HTMLElement>(null);
     // "Later": the request folded into a line. Changing one's mind: open.
     const [folded, setFolded] = React.useState(false);
@@ -254,29 +253,7 @@ function CallBot({
                         nameOf={nameOf}
                     />
                 </div>
-                {onRemove && (
-                    <Button
-                        confirmOnClick={
-                            bot.state === 'invited'
-                                ? undefined
-                                : {
-                                      message: __(
-                                          'It stops getting any audio at once. You can invite it again.',
-                                      ),
-                                      title: __(
-                                          'Remove %s from the call?',
-                                          bot.name,
-                                      ),
-                                  }
-                        }
-                        size="sm"
-                        type="button"
-                        variant="outline"
-                        onClick={onRemove}
-                    >
-                        {bot.state === 'invited' ? __('Cancel') : __('Remove')}
-                    </Button>
-                )}
+                {onRemove && <RemoveCallBot bot={bot} onRemove={onRemove} />}
             </div>
             {consent &&
                 (open ? (
@@ -304,6 +281,43 @@ function CallBot({
                     />
                 ))}
         </section>
+    );
+}
+
+/** Removes a bot from a call once confirmed, or cancels its invitation. */
+function RemoveCallBot({
+    bot,
+    onRemove,
+}: {
+    bot: ICallBot;
+    onRemove: () => void;
+}) {
+    const { __ } = useI18N();
+    const invited = bot.state === 'invited';
+    return (
+        <Button
+            aria-label={
+                invited
+                    ? __('Cancel the invitation of %s', bot.name)
+                    : __('Remove %s', bot.name)
+            }
+            confirmOnClick={
+                invited
+                    ? undefined
+                    : {
+                          message: __(
+                              'It stops getting any audio at once. You can invite it again.',
+                          ),
+                          title: __('Remove %s from the call?', bot.name),
+                      }
+            }
+            size="sm"
+            type="button"
+            variant="outline"
+            onClick={onRemove}
+        >
+            {invited ? __('Cancel') : __('Remove')}
+        </Button>
     );
 }
 
@@ -603,4 +617,4 @@ function OwnAnswer({
     );
 }
 
-export { CallBots };
+export { CallBots, RemoveCallBot };

@@ -8,7 +8,10 @@ import { readBotLeft } from '@busypeople/lib/chats/call-bots';
 import { applyCallEvent, shouldRing } from '@busypeople/lib/chats/calls';
 import type { IChatEvent } from '@busypeople/lib/chats/sync';
 import { describeError } from '@busypeople/lib/error/describe';
-import { getServiceErrorCode } from '@busypeople/lib/error/service.error';
+import {
+    getServiceErrorCode,
+    isNotFoundError,
+} from '@busypeople/lib/error/service.error';
 import type {
     CallsrestCallAccessOutput as CallAccess,
     CallsrestCallOutput as Call,
@@ -19,7 +22,9 @@ import useAuth from '@busypeople/ui/hooks/auth/use';
 import CallsContext, {
     type CallKind,
     type IActiveCall,
+    type IBotInvitation,
     type ICallElsewhere,
+    type ICallPlace,
     type ICallRinging,
     type ICallsValue,
     type IEventCall,
@@ -143,6 +148,25 @@ export default function CallsProvider({
     // Calls the user dismissed here: they ring no more.
     const dismissed = React.useRef(new Set<string>());
 
+    /** A call as the API gives it now; `null`: over, or another one. */
+    const readCall = React.useCallback(
+        async (place: ICallPlace, callId: string): Promise<Call | null> => {
+            if (!workspaceId) throw new Error('no workspace');
+            const call = place.event
+                ? (
+                      await calendarsAPI.calendarsEventsIdCallGet(
+                          workspaceId,
+                          place.event.event,
+                          place.event.occurrence,
+                      )
+                  ).data.call
+                : (await api.chatsIdCallsCurrentGet(workspaceId, place.chatId))
+                      .data;
+            return call?.id === callId ? call : null;
+        },
+        [api, calendarsAPI, workspaceId],
+    );
+
     // The call this tab is in, through its chat's or its event's routes.
     const transport = React.useMemo<ICallTransport<CallPlace>>(
         () => ({
@@ -190,24 +214,7 @@ export default function CallsProvider({
                     ).data.list;
                 },
                 isGone: (err) => getServiceErrorCode(err) === 'ConsentBotGone',
-                read: async (place, callId) => {
-                    if (!workspaceId) throw new Error('no workspace');
-                    const call = place.event
-                        ? (
-                              await calendarsAPI.calendarsEventsIdCallGet(
-                                  workspaceId,
-                                  place.event.event,
-                                  place.event.occurrence,
-                              )
-                          ).data.call
-                        : (
-                              await api.chatsIdCallsCurrentGet(
-                                  workspaceId,
-                                  place.chatId,
-                              )
-                          ).data;
-                    return call?.id === callId ? call : null;
-                },
+                read: readCall,
             },
             end: async (place, callId) => {
                 if (!workspaceId) return;
@@ -265,7 +272,7 @@ export default function CallsProvider({
                 );
             },
         }),
-        [api, calendarsAPI, workspaceId],
+        [api, calendarsAPI, readCall, workspaceId],
     );
     const onEnter = React.useCallback((place: CallPlace, call: Call) => {
         if (place.event) return;
@@ -402,6 +409,85 @@ export default function CallsProvider({
             timers.forEach(clearTimeout);
         };
     }, [calendarsAPI, current, logger, subscribe, update, workspaceId]);
+
+    /** Keeps a call as the API just gave it, wherever it's shown. */
+    const keep = React.useCallback(
+        (place: ICallPlace, call: Call) => {
+            const { chatId } = place;
+            if (chatId && !call.ended_at) {
+                setOngoing((calls) =>
+                    applyCallEvent(calls, chatId, {
+                        data: call,
+                        type: 'call.updated',
+                    }),
+                );
+            }
+            update(call, false);
+        },
+        [update],
+    );
+
+    const inviteBot = React.useCallback(
+        async (
+            place: ICallPlace,
+            callId: string,
+            { bot, project }: IBotInvitation,
+        ) => {
+            if (!workspaceId) throw new Error('no workspace');
+            const input = project ? { bot, project } : { bot };
+            const { data } = place.event
+                ? await calendarsAPI.calendarsEventsIdCallBotsPost(
+                      workspaceId,
+                      place.event.event,
+                      input,
+                      place.event.occurrence,
+                  )
+                : await api.chatsIdCallsCallIdBotsPost(
+                      workspaceId,
+                      place.chatId,
+                      callId,
+                      input,
+                  );
+            keep(place, data.call);
+            return { projectHidden: data.project_hidden };
+        },
+        [api, calendarsAPI, keep, workspaceId],
+    );
+
+    const removeBot = React.useCallback(
+        async (place: ICallPlace, callId: string, bot: string) => {
+            if (!workspaceId) throw new Error('no workspace');
+            try {
+                await (place.event
+                    ? calendarsAPI.calendarsEventsIdCallBotsBotDelete(
+                          workspaceId,
+                          place.event.event,
+                          bot,
+                          place.event.occurrence,
+                      )
+                    : api.chatsIdCallsCallIdBotsBotDelete(
+                          workspaceId,
+                          place.chatId,
+                          callId,
+                          bot,
+                      ));
+            } catch (err) {
+                // Gone already: as asked.
+                if (!isNotFoundError(err)) throw err;
+            }
+            // Read again: what the user may do now isn't in the events.
+            try {
+                const call = await readCall(place, callId);
+                if (call) keep(place, call);
+            } catch (err) {
+                logger.debug(
+                    'could not read a call whose bot was removed',
+                    describeError(err),
+                );
+            }
+        },
+        [api, calendarsAPI, keep, logger, readCall, workspaceId],
+    );
 
     // Ringing: the ringtone and a blinking tab title (in a page: a platform
     // without one, React Native, has no title to blink).
@@ -805,6 +891,7 @@ export default function CallsProvider({
             dismiss,
             end,
             incoming,
+            inviteBot,
             join,
             joinEvent,
             leave,
@@ -812,6 +899,7 @@ export default function CallsProvider({
             ongoing,
             pin,
             refresh,
+            removeBot,
             screenSharing,
             setBackground,
             setCentered,
@@ -836,6 +924,7 @@ export default function CallsProvider({
             dismiss,
             end,
             incoming,
+            inviteBot,
             join,
             joinEvent,
             leave,
@@ -843,6 +932,7 @@ export default function CallsProvider({
             ongoing,
             pin,
             refresh,
+            removeBot,
             screenSharing,
             setBackground,
             setCentered,

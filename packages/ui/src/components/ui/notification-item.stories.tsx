@@ -984,3 +984,41 @@ export const ExportFailed: Story = {
         ).toHaveAttribute('href', '/exports');
     },
 };
+
+/** A bot invited to a chat's call didn't join: opens the chat. */
+export const BotNotJoined: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: { bot: 'bot1', call: 'c1', chat: 'general', name: 'Minutes' },
+            id: 'n-bot',
+            kind: 'call.bot_not_joined',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Minutes did not join the call you invited it to/,
+            }),
+        ).toHaveAttribute('href', '/chats/general');
+    },
+};
+
+/** The same in an event's call: opens the event. */
+export const BotNotJoinedAnEvent: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: { bot: 'bot1', call: 'c1', event: 'e1', name: 'Minutes' },
+            id: 'n-bot-event',
+            kind: 'call.bot_not_joined',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(canvas.getByRole('link').getAttribute('href')).toMatch(
+            /event=e1/,
+        );
+    },
+};

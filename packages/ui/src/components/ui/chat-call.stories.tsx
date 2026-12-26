@@ -155,3 +155,24 @@ export const ReadOnlyWorkspace: Story = {
         );
     },
 };
+
+/** A bot took part: named, apart from the people and their number. */
+export const WithABot: Story = {
+    args: {
+        bots: ['Minutes'],
+        payload: {
+            bots: ['bot1'],
+            call: 'c',
+            duration_s: 12 * 60,
+            kind: 'video',
+            people: ['a', 'b'],
+            state: '',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByText('Video call · 12 min · 2 people'),
+        ).toBeVisible();
+        await expect(canvas.getByText('With the bot Minutes')).toBeVisible();
+    },
+};

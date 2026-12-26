@@ -15,11 +15,14 @@ import { Phone, PhoneMissed, PhoneOff, Video } from 'lucide-react';
  * ended, when someone or the quota ended it.
  */
 export function ChatCallMessage({
+    bots = [],
     endedBy,
     joinBlocked,
     onJoin,
     payload,
 }: {
+    /** The names of the bots that took part (`payload.bots`). */
+    bots?: string[];
     /** The name of who ended it (`payload.ended_by`), when known. */
     endedBy?: string;
     /** Why it can't be joined right now: Join is disabled, saying it. */
@@ -28,7 +31,7 @@ export function ChatCallMessage({
     onJoin?: () => void;
     payload: ICallPayload;
 }) {
-    const { __, __n } = useI18N();
+    const { __, __n, locale } = useI18N();
     // A read-only workspace: the call shows, it can't be joined.
     const { readOnly } = useWorkspaceState();
     const blocked = readOnly ? __('This workspace is read-only.') : joinBlocked;
@@ -119,6 +122,20 @@ export function ChatCallMessage({
             />
             <span className={cn('flex', 'flex-1', 'flex-col', 'text-sm')}>
                 {text}
+                {bots.length > 0 && (
+                    <span
+                        className={cn(
+                            'text-muted-foreground',
+                            'text-xs',
+                            'wrap-anywhere',
+                        )}
+                    >
+                        {__(
+                            'With the bot %s',
+                            new Intl.ListFormat(locale.luxonCode).format(bots),
+                        )}
+                    </span>
+                )}
                 {why && (
                     <span
                         className={cn(

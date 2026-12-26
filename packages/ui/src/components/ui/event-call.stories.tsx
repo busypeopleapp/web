@@ -20,7 +20,7 @@ import WorkspaceContext, {
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DateTime } from 'luxon';
-import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const target = { event: 'e1', occurrence: '2026-12-17T09:00:00Z' };
 const soon = DateTime.now().plus({ hours: 2 });
@@ -48,6 +48,7 @@ const read = fn((_workspace: string, _event: string, _occurrence?: string) =>
     now ? Promise.resolve({ data: now }) : Promise.reject(new Error('no call')),
 );
 const joinEvent = fn(() => Promise.resolve());
+const removeBot = fn(() => Promise.resolve());
 
 const api = { calendarsEventsIdCallGet: read } as unknown as CalendarsApi;
 
@@ -56,6 +57,7 @@ const meta: Meta<typeof EventCall> = {
     beforeEach: () => {
         read.mockClear();
         joinEvent.mockClear();
+        removeBot.mockClear();
     },
     component: EventCall,
     decorators: [
@@ -85,6 +87,7 @@ const meta: Meta<typeof EventCall> = {
                                 active: (parameters.active ??
                                     null) as IActiveCall | null,
                                 joinEvent,
+                                removeBot,
                             }}
                         >
                             <div style={{ width: 300 }}>
@@ -206,5 +209,72 @@ export const NoCall: Story = {
     play: async ({ canvas }) => {
         await waitFor(() => expect(read).toHaveBeenCalled());
         await expect(canvas.queryByRole('region')).toBeNull();
+    },
+};
+
+/** A call with a bot, which the event's creator may remove or not. */
+const withBot = (can_remove_bot: boolean, state = 'listening') => {
+    const read = status('ongoing', ['a', 'b']);
+    return {
+        ...read,
+        call: {
+            ...read.call,
+            bots: [
+                {
+                    id: 'b1',
+                    integration: 'i1',
+                    invited_at: soon.toISO(),
+                    name: 'Minutes',
+                    state,
+                    user: 'bot1',
+                },
+            ],
+            can_remove_bot,
+        } as unknown as EventCallOutput['call'],
+    };
+};
+
+/**
+ * A bot in it: apart from the people counted; the event's creator removes
+ * it without being in the call.
+ */
+export const WithABot: Story = {
+    beforeEach: () => {
+        now = withBot(true);
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            await canvas.findByText('2 people in the call'),
+        ).toBeVisible();
+        await expect(canvas.getByText('It is in the call.')).toBeVisible();
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Remove Minutes' }),
+        );
+        const dialog = within(await screen.findByRole('alertdialog'));
+        await expect(removeBot).not.toHaveBeenCalled();
+        await userEvent.click(dialog.getByRole('button', { name: 'Confirm' }));
+        await waitFor(() =>
+            expect(removeBot).toHaveBeenCalledWith(
+                { event: target },
+                'c1',
+                'b1',
+            ),
+        );
+        await waitFor(() => expect(canvas.queryByText('Minutes')).toBeNull());
+    },
+};
+
+/** Someone else sees the bot, and can't remove it. */
+export const WithABotNotTheirs: Story = {
+    beforeEach: () => {
+        now = withBot(false, 'invited');
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            await canvas.findByText('Waiting for it to join…'),
+        ).toBeVisible();
+        await expect(
+            canvas.queryByRole('button', { name: /Minutes/ }),
+        ).toBeNull();
     },
 };

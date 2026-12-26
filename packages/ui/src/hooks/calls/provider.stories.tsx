@@ -58,7 +58,20 @@ const readCurrent = fn((): Promise<{ data: unknown; status: number }> =>
     Promise.reject(Object.assign(new Error('none'), { response: {} })),
 );
 const declineChat = fn(() => Promise.resolve({ data: {} }));
+// The call with its bot, as the API answers an invitation.
+const botCall = {
+    ...call,
+    bots: [{ id: 'b1', name: 'Minutes', state: 'invited', user: 'bot1' }],
+    can_invite_bot: false,
+    can_remove_bot: true,
+};
+const inviteChatBot = fn(() =>
+    Promise.resolve({ data: { call: botCall, project_hidden: true } }),
+);
+const removeChatBot = fn(() => Promise.resolve({ data: undefined }));
 const api = {
+    chatsIdCallsCallIdBotsBotDelete: removeChatBot,
+    chatsIdCallsCallIdBotsPost: inviteChatBot,
     chatsIdCallsCallIdDeclinePost: declineChat,
     chatsIdCallsCallIdJoinPost: joinChat,
     chatsIdCallsCallIdLeavePost: () => Promise.resolve({ data: {} }),
@@ -1164,4 +1177,92 @@ export const EndedWhileAway: Story = {
         );
     },
     render: () => <KnownCalls />,
+};
+
+/** What is known of a chat's call and its bot, by someone out of it. */
+const OutsideHarness = () => {
+    const calls = useCalls();
+    const known = calls.ongoing.get('general');
+    const [hidden, setHidden] = React.useState(false);
+    return (
+        <>
+            <p>
+                {known?.bots?.length ?? 0} bot, remove:{' '}
+                {String(!!known?.can_remove_bot)}, invite:{' '}
+                {String(!!known?.can_invite_bot)}, hidden: {String(hidden)}
+            </p>
+            <button
+                type="button"
+                onClick={() =>
+                    void calls
+                        .inviteBot({ chatId: 'general' }, 'call-1', {
+                            bot: 'bot1',
+                            project: 'p1',
+                        })
+                        .then((r) => setHidden(r.projectHidden))
+                }
+            >
+                Invite
+            </button>
+            <button
+                type="button"
+                onClick={() =>
+                    void calls.removeBot({ chatId: 'general' }, 'call-1', 'b1')
+                }
+            >
+                Remove
+            </button>
+        </>
+    );
+};
+
+/**
+ * Inviting a bot to a chat's call and removing it, without being in the
+ * call: what the user may do next comes from the API at once, no event
+ * needed. A bot gone meanwhile is as good as removed.
+ */
+export const BotFromOutside: Story = {
+    beforeEach: () => {
+        inviteChatBot.mockClear();
+        removeChatBot.mockClear();
+        return () => readCurrent.mockReset();
+    },
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Invite' }));
+        await expect(
+            await canvas.findByText(
+                '1 bot, remove: true, invite: false, hidden: true',
+            ),
+        ).toBeVisible();
+        await expect(inviteChatBot).toHaveBeenCalledWith(
+            'w1',
+            'general',
+            'call-1',
+            { bot: 'bot1', project: 'p1' },
+        );
+        readCurrent.mockResolvedValue({
+            data: { ...call, bots: [], can_invite_bot: true },
+            status: 200,
+        });
+        removeChatBot.mockRejectedValueOnce(
+            Object.assign(new Error('gone'), {
+                isAxiosError: true,
+                response: {
+                    data: { message: 'gone', type: 'NotFound' },
+                    status: 404,
+                },
+            }),
+        );
+        await userEvent.click(canvas.getByRole('button', { name: 'Remove' }));
+        await expect(
+            await canvas.findByText(/^0 bot, remove: false, invite: true/),
+        ).toBeVisible();
+        await expect(removeChatBot).toHaveBeenCalledWith(
+            'w1',
+            'general',
+            'call-1',
+            'b1',
+        );
+    },
+    render: () => <OutsideHarness />,
 };

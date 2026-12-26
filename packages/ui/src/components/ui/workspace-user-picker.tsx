@@ -56,11 +56,6 @@ interface IWorkspaceUserPickerProps {
      */
     admin?: boolean;
     /**
-     * Offers only the bots that can be invited to a call (a workspace
-     * search only); none from an older server, which doesn't say.
-     */
-    canJoinCalls?: boolean;
-    /**
      * Additional CSS class names applied to the input.
      */
     className?: string;
@@ -182,7 +177,6 @@ function MemberNames({ member, query }: { member: Member; query: string }) {
  */
 function WorkspaceUserPicker({
     admin,
-    canJoinCalls,
     className,
     disabled,
     exclude,
@@ -259,7 +253,7 @@ function WorkspaceUserPicker({
                           notInProjectGroup,
                           notInChat,
                           kind,
-                          canJoinCalls || undefined,
+                          undefined,
                           excluded
                               ? excluded.split(',').slice(0, 100)
                               : undefined,
@@ -276,10 +270,6 @@ function WorkspaceUserPicker({
                         setResults(
                             res.data.list
                                 .filter((m) => !left.has(m.user_id))
-                                .filter(
-                                    (m: Member) =>
-                                        !canJoinCalls || m.bot?.can_join_calls,
-                                )
                                 // A project search can't filter them.
                                 .filter(
                                     (m: Member) =>
@@ -313,7 +303,6 @@ function WorkspaceUserPicker({
         };
     }, [
         admin,
-        canJoinCalls,
         excluded,
         kind,
         notInChat,
