@@ -15,7 +15,7 @@ The web app of BusyPeople, an open source workspace for teams that you can host 
 
 This repository holds the web app and its shared packages. It needs the API server, which is in [`busypeopleapp/server`](https://github.com/busypeopleapp/server).
 
-- **Run your own instance:** [deploy the server](https://github.com/busypeopleapp/server/blob/main/deployments/compose/README.md), then [the web app](apps/web/DEPLOYMENT.md).
+- **Run your own instance:** follow the server's [Docker Compose example](https://github.com/busypeopleapp/server/blob/main/deployments/compose/README.md), which runs the web app too. To run the web app's image on its own, see [Deploying the web app](apps/web/DEPLOYMENT.md).
 - **Develop:** follow [Getting Started](#getting-started), then read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Structure

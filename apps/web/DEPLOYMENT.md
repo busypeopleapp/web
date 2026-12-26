@@ -2,6 +2,8 @@
 
 The web app ships as a Docker image: the static site served by Caddy, over plain HTTP on port 8080, as a non-root user, for any domain: it holds no host or domain of its own. A front proxy on the host handles TLS, HSTS and the domains, and routes the API to the server.
 
+To run all of BusyPeople on one host, follow the server's [Docker Compose example](https://github.com/busypeopleapp/server/blob/main/deployments/compose/README.md) instead: it has this image, the server and one Caddy in front of both. This page is for running the web app's image elsewhere, or behind your own proxy. Only one proxy can hold ports 80 and 443 of a host: don't add the one below to a host that runs that example.
+
 ```
 browser ──https──▶ front Caddy (host) ──▶ web image :8080   example.com, *.example.com
                                       └──▶ API server        api.example.com
@@ -17,13 +19,13 @@ browser ──https──▶ front Caddy (host) ──▶ web image :8080   exam
 
 ## The image
 
-Published by the `Publish` workflow of each release tag (`vX.Y.Z`), public on GitHub's container registry:
+Published by the `Publish` workflow of each release tag (`vX.Y.Z`), public on GitHub's container registry, for amd64 and arm64 (Docker pulls the host's):
 
 | Tag                                  | What                                      |
 |--------------------------------------|-------------------------------------------|
 | `ghcr.io/busypeopleapp/web:vX.Y.Z`   | A release, once its image check passed    |
 | `ghcr.io/busypeopleapp/web:latest`   | The last release                          |
-| `ghcr.io/busypeopleapp/web:<commit>` | Every built image, checked or not         |
+| `ghcr.io/busypeopleapp/web:<commit>` | A release, by its commit                  |
 
 It's configured when the container starts:
 
@@ -50,18 +52,12 @@ Every page gets a strict Content-Security-Policy (scripts from the app only), `n
 
 ## Running it
 
-Log in to the registry once, with a deploy token that has `read_registry`:
-
-```sh
-docker login <registry>
-```
-
-Then, with `docker compose` (`compose.yaml`):
+The image is public: no login. With `docker compose` (`compose.yaml`):
 
 ```yaml
 services:
   web:
-    image: <registry>/<project>/web:vX.Y.Z
+    image: ghcr.io/busypeopleapp/web:vX.Y.Z
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"
@@ -88,7 +84,7 @@ services:
 
 ## The front proxy
 
-Workspaces are subdomains, so the app needs a wildcard certificate, which Let's Encrypt only issues through a DNS challenge. Caddy needs your DNS provider's module for it: build it with [xcaddy](https://github.com/caddyserver/xcaddy) (`xcaddy build --with github.com/caddy-dns/<provider>`), or download it with the module from [caddyserver.com/download](https://caddyserver.com/download).
+Workspaces are subdomains. With one wildcard certificate for them all, which Let's Encrypt only issues through a DNS challenge, Caddy needs your DNS provider's module: build it with [xcaddy](https://github.com/caddyserver/xcaddy) (`xcaddy build --with github.com/caddy-dns/<provider>`), or download it with the module from [caddyserver.com/download](https://caddyserver.com/download).
 
 ```caddyfile
 {
@@ -113,6 +109,8 @@ example.com, *.example.com {
 }
 ```
 
+Without a DNS provider's module, Caddy can make one certificate per workspace instead, the first time someone opens it: see the [Caddyfile of the server's example](https://github.com/busypeopleapp/server/blob/main/deployments/compose/Caddyfile).
+
 The API must accept requests from `https://*.example.com` (CORS, `admin.example.com` included) and from `https://example.com` (the bare app domain reads the public settings to find where to send its visitors). The app domain must match the server's own configuration (`common.app_domain`).
 
 ## Releases and updates
@@ -133,7 +131,3 @@ docker run --rm -p 8080:8080 \
     -e BUSYPEOPLE_APP_DOMAIN=example.com \
     busypeople-web
 ```
-
-## The CI runner
-
-The image is built with [Kaniko](https://github.com/osscontainertools/kaniko) (the maintained fork): no Docker daemon, no privileged runner and no user namespaces, so it runs on a default Docker runner.
