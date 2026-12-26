@@ -29,6 +29,12 @@ const CONSUMER_TOOLS = {
     ],
 } as const;
 
+/**
+ * Must not be in the consumer's build: where MediaPipe's original code sends
+ * usage statistics (see packages/ui/scripts/patch-mediapipe.ts).
+ */
+const FORBIDDEN_HOST = 'odml.pa.googleapis.com';
+
 /** The consumer's own files: the app's root, rendered with a platform. */
 const CONSUMER_FILES: Readonly<Record<string, string>> = {
     'index.html': `<!doctype html>
@@ -103,8 +109,8 @@ type Manifest = {
  * from npm, and type-checks and builds it, with no tsconfig `paths` or Vite
  * alias pointing at their sources: catches exports that miss a file, and
  * the dependencies (types, stylesheets) a package needs but only declares
- * for its own development. Needs `pnpm generate` and the network. Run by
- * the CI's checks.
+ * for its own development. The build must not hold `FORBIDDEN_HOST` either.
+ * Needs `pnpm generate` and the network. Run by the CI's checks.
  */
 function main(): void {
     const root = git('rev-parse', '--show-toplevel').trim();
@@ -118,9 +124,24 @@ function main(): void {
     run(app, 'pnpm', 'install', '--no-frozen-lockfile');
     run(app, 'pnpm', 'exec', 'tsc', '--noEmit', '-p', '.');
     run(app, 'pnpm', 'exec', 'vite', 'build', '--logLevel', 'warn');
+    checkBuild(join(app, 'dist'));
 
     rmSync(dir, { force: true, recursive: true });
     process.stdout.write('>> The packed packages build in a consumer\n');
+}
+
+/** Fails when a built file holds `FORBIDDEN_HOST`. */
+function checkBuild(dist: string): void {
+    const found = readdirSync(dist, { recursive: true, withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) => join(entry.parentPath, entry.name))
+        .filter((path) => readFileSync(path).includes(FORBIDDEN_HOST));
+    if (found.length === 0) {
+        return;
+    }
+    process.stderr.write(found.map((path) => `${path}\n`).join(''));
+    process.stderr.write(`>> These built files contact ${FORBIDDEN_HOST}\n`);
+    process.exit(1);
 }
 
 /** Packs every published package of packages/: name → tarball. */

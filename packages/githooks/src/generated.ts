@@ -9,6 +9,8 @@ const GENERATED_GLOBS = [
     'packages/server/src/zod/**',
     'packages/locales/src/generated/**',
     'packages/ui/src/assets/call-effects/*.tflite',
+    'packages/ui/src/assets/call-effects/*.mjs',
+    'packages/ui/src/assets/call-effects/MEDIAPIPE_NOTICE.txt',
     '**/dist/**',
     '**/storybook-static/**',
     '**/coverage/**',

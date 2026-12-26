@@ -67,9 +67,14 @@ let segmenter: null | Promise<ISegmenter> = null;
 /** The face detector (about 230 KB), loaded the first time it is needed. */
 let faceDetector: null | Promise<FaceDetector> = null;
 
+/**
+ * MediaPipe: its code without the usage statistics it sends to Google (see
+ * `scripts/patch-mediapipe.ts`), never `@mediapipe/tasks-vision` itself,
+ * and its WebAssembly.
+ */
 async function runtime() {
     const [vision, loader, binary] = await Promise.all([
-        import('@mediapipe/tasks-vision'),
+        import('@busypeople/ui/assets/call-effects/vision_bundle.mjs'),
         import('@mediapipe/tasks-vision/vision_wasm_internal.js?url'),
         import('@mediapipe/tasks-vision/vision_wasm_internal.wasm?url'),
     ]);

@@ -3,7 +3,9 @@ import {
     disallowed,
     effectiveLicense,
     isAllowed,
+    LICENSE_TEXTS,
     thirdPartyNotice,
+    withoutText,
 } from '@busypeople/githooks/licenses';
 
 import { describe, it } from 'vitest';
@@ -71,12 +73,43 @@ describe('@busypeople/githooks/licenses', () => {
         });
     });
 
+    describe.concurrent('withoutText', () => {
+        it.concurrent('lists the packages without a text', ({ expect }) => {
+            expect(
+                withoutText([pkg('jed', 'MIT'), pkg('unknown', 'MIT')]),
+            ).toEqual(['unknown@1.0.0']);
+        });
+
+        it.concurrent('has every text it names', ({ expect }) => {
+            for (const name of Object.keys(LICENSE_TEXTS)) {
+                expect(thirdPartyNotice([pkg(name, 'MIT')])).toContain(
+                    'Copyright',
+                );
+            }
+        });
+    });
+
     describe.concurrent('thirdPartyNotice', () => {
         it.concurrent('has one section per package', ({ expect }) => {
             const notice = thirdPartyNotice([pkg('a', 'MIT'), pkg('b', 'ISC')]);
             expect(notice).toContain('## a 1.0.0\n\nLicense: MIT');
             expect(notice).toContain('## b 1.0.0\n\nLicense: ISC');
             expect(notice).toContain('ships no license file');
+        });
+
+        it.concurrent('adds the text a package lacks', ({ expect }) => {
+            const notice = thirdPartyNotice([pkg('jed', 'MIT')]);
+            expect(notice).toContain('Copyright JS Foundation');
+            expect(notice).toContain('Copyright (c) Alexandru Marasteanu');
+            expect(notice).not.toContain('ships no license file');
+        });
+
+        it.concurrent('says which packages are modified', ({ expect }) => {
+            expect(
+                thirdPartyNotice([
+                    pkg('@mediapipe/tasks-vision', 'Apache-2.0'),
+                ]),
+            ).toContain('Modified by BusyPeople');
         });
 
         it.concurrent('has the license of the bundled data', ({ expect }) => {

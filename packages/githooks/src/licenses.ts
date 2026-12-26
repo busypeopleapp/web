@@ -53,6 +53,29 @@ export const LICENSE_OVERRIDES: Readonly<Record<string, string>> = {
     'tslib@2.9.1': '0BSD',
 };
 
+/**
+ * The license texts, in `license-texts/`, of the packages that ship none:
+ * their licenses ask for a copy. Taken from the package's README or its
+ * repository.
+ */
+export const LICENSE_TEXTS: Readonly<Record<string, string>> = {
+    '@react-three/fiber': 'react-three-fiber.txt',
+    'agent-base': 'agent-base.txt',
+    fastdom: 'fastdom.txt',
+    'https-proxy-agent': 'https-proxy-agent.txt',
+    // With the license of the sprintf() it includes.
+    jed: 'jed.txt',
+    'react-compiler-runtime': 'react.txt',
+    'react-remove-scroll-bar': 'react-remove-scroll-bar.txt',
+    strictdom: 'strictdom.txt',
+};
+
+/** The packages shipped modified, and how: Apache-2.0 asks to say so. */
+const MODIFICATIONS: Readonly<Record<string, string>> = {
+    '@mediapipe/tasks-vision':
+        'Modified by BusyPeople: the usage statistics are removed.',
+};
+
 /** A production dependency of the web app, as listed by pnpm. */
 export interface IPackageLicense {
     license: string;
@@ -141,6 +164,28 @@ export function disallowed(packages: IPackageLicense[]): string[] {
 
 const LICENSE_FILE = /^(licen[cs]e|copying|notice)(\.|-|$)/i;
 
+/** The license texts of a package: its own files, else `LICENSE_TEXTS`. */
+function licenseFiles(pkg: IPackageLicense): string[] {
+    const dir = pkg.paths[0];
+    const files = existsSync(dir)
+        ? readdirSync(dir)
+              .filter((file) => LICENSE_FILE.test(file))
+              .sort()
+              .map((file) => join(dir, file))
+        : [];
+    const text = LICENSE_TEXTS[pkg.name];
+    return files.length === 0 && text
+        ? [join(import.meta.dirname, 'license-texts', text)]
+        : files;
+}
+
+/** The packages without a license text to ship, as `name@versions`. */
+export function withoutText(packages: IPackageLicense[]): string[] {
+    return packages
+        .filter((pkg) => licenseFiles(pkg).length === 0)
+        .map((pkg) => `${pkg.name}@${pkg.versions.join(', ')}`);
+}
+
 function packageSection(pkg: IPackageLicense): string {
     const dir = pkg.paths[0];
     let homepage = '';
@@ -156,11 +201,7 @@ function packageSection(pkg: IPackageLicense): string {
     } catch {
         // No readable manifest: keep the section without a homepage.
     }
-    const files = existsSync(dir)
-        ? readdirSync(dir)
-              .filter((file) => LICENSE_FILE.test(file))
-              .sort()
-        : [];
+    const files = licenseFiles(pkg);
     const lines = [
         `## ${pkg.name} ${pkg.versions.join(', ')}`,
         '',
@@ -168,6 +209,9 @@ function packageSection(pkg: IPackageLicense): string {
     ];
     if (homepage) {
         lines.push(`Source: ${homepage}`);
+    }
+    if (MODIFICATIONS[pkg.name]) {
+        lines.push(MODIFICATIONS[pkg.name]);
     }
     lines.push('');
     if (files.length === 0) {
@@ -177,12 +221,7 @@ function packageSection(pkg: IPackageLicense): string {
         );
     }
     for (const file of files) {
-        lines.push(
-            '```',
-            readFileSync(join(dir, file), 'utf-8').trimEnd(),
-            '```',
-            '',
-        );
+        lines.push('```', readFileSync(file, 'utf-8').trimEnd(), '```', '');
     }
     return lines.join('\n');
 }
@@ -198,6 +237,13 @@ interface IBundledData {
 
 /** The third-party data the web app ships. */
 export const BUNDLED_DATA: IBundledData[] = [
+    {
+        license: 'Apache-2.0',
+        licenseFile:
+            'packages/ui/src/assets/call-effects/MEDIAPIPE_LICENSE.txt',
+        name: 'MediaPipe models (face detection and selfie segmentation)',
+        source: 'https://ai.google.dev/edge/mediapipe/solutions/vision',
+    },
     {
         license: 'MIT',
         licenseFile: 'packages/lib/src/e2ee/common-passwords/LICENSE',
@@ -244,6 +290,15 @@ function main(): void {
     if (command === 'check') {
         process.stdout.write('>> Checking third-party licenses\n');
         const bad = disallowed(packages);
+        const missing = withoutText(packages);
+        if (missing.length > 0) {
+            process.stderr.write(missing.map((line) => `${line}\n`).join(''));
+            process.stderr.write(
+                '>> No license text in these packages. Add it to packages/githooks/src/license-texts/,\n' +
+                    '   from their README or repository, and to LICENSE_TEXTS (packages/githooks/src/licenses.ts).\n',
+            );
+            process.exitCode = 1;
+        }
         if (bad.length === 0) {
             return;
         }

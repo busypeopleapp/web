@@ -32,6 +32,9 @@
             "types",
             "duplicates",
             "files"
+        ],
+        "packages/ui/src/assets/call-effects/*.mjs": [
+            "exports"
         ]
     },
     "includeEntryExports": true,
