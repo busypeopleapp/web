@@ -109,11 +109,18 @@ of its package only: no tsconfig `paths` or Vite alias helps there.
   expression, one allowed side of an `OR` is enough and every side of an
   `AND` must be allowed. A package without a precise SPDX identifier gets a
   `LICENSE_OVERRIDES` entry for its exact version, only after reading its
-  license file.
+  license file. It also fails on a package that ships no license text: add
+  its text, from its README or repository, to `src/license-texts/` and
+  `LICENSE_TEXTS`.
 - **`pnpm licenses:save`** (run by `pnpm build`) writes
   `apps/web/dist/THIRD_PARTY_LICENSES.md` with each package's license, source
   and license or `NOTICE` files, and those of the data copied in the sources
-  (`BUNDLED_DATA`: add an entry, with its license file, for any new one).
+  (`BUNDLED_DATA`: add an entry, with its license in `src/license-texts/`,
+  for any new one). It writes the same list in `licences.json`, for the
+  app's Licenses page.
+- **`licenceList()`** makes that list from any `pnpm licenses list --prod
+  --json`: the desktop app calls it for its own packages, and adds its Go
+  modules.
 
 A package's `devDependencies` are not shipped: keep test and build tools out
 of `dependencies`, or they are checked and listed as shipped code.

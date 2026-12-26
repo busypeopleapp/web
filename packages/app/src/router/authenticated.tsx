@@ -42,6 +42,10 @@ export const authenticatedRoutes: RouteObject[] = [
                 path: '/preferences/connected-apps',
             },
             {
+                ...lazy(() => import('@busypeople/app/pages/common/licences')),
+                path: '/licences',
+            },
+            {
                 ...lazy(
                     () =>
                         import('@busypeople/app/pages/workspace/calendar/index'),

@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { execFile } from 'node:child_process';
 import path from 'path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vite';
@@ -47,6 +48,35 @@ function discoveryFile(version: string): Plugin {
             });
         },
         name: 'busypeople-discovery',
+    };
+}
+
+/**
+ * Serves `/licences.json`, the licences of what the app ships (the Licenses
+ * page), in development. `pnpm build` writes it in `dist` once built
+ * (`licenses:save`).
+ */
+function licencesFile(): Plugin {
+    return {
+        configureServer(server) {
+            server.middlewares.use('/licences.json', (_req, res, next) => {
+                const script = path.resolve(
+                    import.meta.dirname,
+                    '../../packages/githooks/src/licenses.ts',
+                );
+                execFile(
+                    process.execPath,
+                    [script, 'json'],
+                    { maxBuffer: 64 * 1024 * 1024 },
+                    (error, stdout) => {
+                        if (error) return next(error);
+                        res.setHeader('Content-Type', 'application/json');
+                        res.end(stdout);
+                    },
+                );
+            });
+        },
+        name: 'busypeople-licences',
     };
 }
 
@@ -116,6 +146,7 @@ export default defineConfig({
         react(),
         tailwindcss(),
         discoveryFile(builtVersion()),
+        licencesFile(),
         versionFile(builtVersion()),
     ],
     resolve: {

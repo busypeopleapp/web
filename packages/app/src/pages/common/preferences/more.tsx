@@ -9,6 +9,7 @@ import {
     ArrowRight,
     LockKeyhole,
     Plug,
+    Scale,
     ShieldCheck,
     SlidersHorizontal,
     Video,
@@ -19,7 +20,7 @@ import {
  * each: all but the one shown; then the version running.
  */
 export function MoreSettingsSection() {
-    const { __ } = useI18N();
+    const { __, __p } = useI18N();
     const { version } = usePlatform();
     const { pathname } = useLocation();
     const links = [
@@ -56,6 +57,14 @@ export function MoreSettingsSection() {
             href: '/preferences/connected-apps',
             icon: Plug,
             label: __('Connected apps'),
+        },
+        {
+            description: __(
+                'The open source packages BusyPeople is made with, and their licenses.',
+            ),
+            href: '/licences',
+            icon: Scale,
+            label: __p('navigation-settings', 'Licenses'),
         },
     ].filter((link) => link.href !== pathname);
     return (

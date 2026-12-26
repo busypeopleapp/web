@@ -3,6 +3,7 @@ import {
     disallowed,
     effectiveLicense,
     isAllowed,
+    licenceList,
     LICENSE_TEXTS,
     thirdPartyNotice,
     withoutText,
@@ -82,23 +83,25 @@ describe('@busypeople/githooks/licenses', () => {
 
         it.concurrent('has every text it names', ({ expect }) => {
             for (const name of Object.keys(LICENSE_TEXTS)) {
-                expect(thirdPartyNotice([pkg(name, 'MIT')])).toContain(
-                    'Copyright',
-                );
+                expect(
+                    thirdPartyNotice(licenceList([pkg(name, 'MIT')])),
+                ).toContain('Copyright');
             }
         });
     });
 
     describe.concurrent('thirdPartyNotice', () => {
         it.concurrent('has one section per package', ({ expect }) => {
-            const notice = thirdPartyNotice([pkg('a', 'MIT'), pkg('b', 'ISC')]);
+            const notice = thirdPartyNotice(
+                licenceList([pkg('a', 'MIT'), pkg('b', 'ISC')]),
+            );
             expect(notice).toContain('## a 1.0.0\n\nLicense: MIT');
             expect(notice).toContain('## b 1.0.0\n\nLicense: ISC');
             expect(notice).toContain('ships no license file');
         });
 
         it.concurrent('adds the text a package lacks', ({ expect }) => {
-            const notice = thirdPartyNotice([pkg('jed', 'MIT')]);
+            const notice = thirdPartyNotice(licenceList([pkg('jed', 'MIT')]));
             expect(notice).toContain('Copyright JS Foundation');
             expect(notice).toContain('Copyright (c) Alexandru Marasteanu');
             expect(notice).not.toContain('ships no license file');
@@ -106,14 +109,14 @@ describe('@busypeople/githooks/licenses', () => {
 
         it.concurrent('says which packages are modified', ({ expect }) => {
             expect(
-                thirdPartyNotice([
-                    pkg('@mediapipe/tasks-vision', 'Apache-2.0'),
-                ]),
+                thirdPartyNotice(
+                    licenceList([pkg('@mediapipe/tasks-vision', 'Apache-2.0')]),
+                ),
             ).toContain('Modified by BusyPeople');
         });
 
         it.concurrent('has the license of the bundled data', ({ expect }) => {
-            const notice = thirdPartyNotice([]);
+            const notice = thirdPartyNotice(licenceList([]));
             expect(notice).toContain(
                 '## SecLists (the most common passwords)\n\nLicense: MIT',
             );
