@@ -4,9 +4,11 @@ import {
     isSameEventCall,
     readEventCallChange,
 } from '@busypeople/lib/calendars/event-call';
+import { readBotLeft } from '@busypeople/lib/chats/call-bots';
 import { applyCallEvent, shouldRing } from '@busypeople/lib/chats/calls';
 import type { IChatEvent } from '@busypeople/lib/chats/sync';
 import { describeError } from '@busypeople/lib/error/describe';
+import { getServiceErrorCode } from '@busypeople/lib/error/service.error';
 import type {
     CallsrestCallAccessOutput as CallAccess,
     CallsrestCallOutput as Call,
@@ -144,6 +146,69 @@ export default function CallsProvider({
     // The call this tab is in, through its chat's or its event's routes.
     const transport = React.useMemo<ICallTransport<CallPlace>>(
         () => ({
+            bots: {
+                answer: async (place, callId, bot, answer) => {
+                    if (!workspaceId) throw new Error('no workspace');
+                    if (place.event) {
+                        return (
+                            await calendarsAPI.calendarsEventsIdCallBotsBotConsentPut(
+                                workspaceId,
+                                place.event.event,
+                                bot,
+                                { answer },
+                                place.event.occurrence,
+                            )
+                        ).data;
+                    }
+                    return (
+                        await api.chatsIdCallsCallIdBotsBotConsentPut(
+                            workspaceId,
+                            place.chatId,
+                            callId,
+                            bot,
+                            { answer },
+                        )
+                    ).data;
+                },
+                consents: async (place, callId) => {
+                    if (!workspaceId) throw new Error('no workspace');
+                    if (place.event) {
+                        return (
+                            await calendarsAPI.calendarsEventsIdCallConsentGet(
+                                workspaceId,
+                                place.event.event,
+                                place.event.occurrence,
+                            )
+                        ).data.list;
+                    }
+                    return (
+                        await api.chatsIdCallsCallIdConsentGet(
+                            workspaceId,
+                            place.chatId,
+                            callId,
+                        )
+                    ).data.list;
+                },
+                isGone: (err) => getServiceErrorCode(err) === 'ConsentBotGone',
+                read: async (place, callId) => {
+                    if (!workspaceId) throw new Error('no workspace');
+                    const call = place.event
+                        ? (
+                              await calendarsAPI.calendarsEventsIdCallGet(
+                                  workspaceId,
+                                  place.event.event,
+                                  place.event.occurrence,
+                              )
+                          ).data.call
+                        : (
+                              await api.chatsIdCallsCurrentGet(
+                                  workspaceId,
+                                  place.chatId,
+                              )
+                          ).data;
+                    return call?.id === callId ? call : null;
+                },
+            },
             end: async (place, callId) => {
                 if (!workspaceId) return;
                 if (place.event) {
@@ -213,8 +278,10 @@ export default function CallsProvider({
     }, []);
     const {
         active: inSession,
+        answerBot,
         backgroundsSupported,
         cancelSetup,
+        clearBotLeft,
         clearNotice,
         confirmSetup,
         current,
@@ -277,7 +344,11 @@ export default function CallsProvider({
             setIncoming((known) =>
                 rings ? (known ?? call) : known?.id === call.id ? null : known,
             );
-            update(call, !!call.ended_at || event.type === 'call.ended');
+            update(
+                call,
+                !!call.ended_at || event.type === 'call.ended',
+                readBotLeft(call),
+            );
         });
     }, [current, me, ring, subscribe, update, workspaceId]);
 
@@ -315,7 +386,9 @@ export default function CallsProvider({
                     event.occurrence,
                 )
                 .then(({ data }) => {
-                    if (data.call) update(data.call, false);
+                    if (data.call) {
+                        update(data.call, false, change.botLeft);
+                    }
                 })
                 .catch((err: unknown) =>
                     logger.debug(
@@ -722,8 +795,10 @@ export default function CallsProvider({
         () => ({
             active,
             answer,
+            answerBot,
             backgroundsSupported,
             cancelSetup,
+            clearBotLeft,
             clearNotice,
             confirmSetup,
             decline,
@@ -751,9 +826,11 @@ export default function CallsProvider({
         [
             active,
             answer,
+            answerBot,
             backgroundsSupported,
             cancelSetup,
             confirmSetup,
+            clearBotLeft,
             clearNotice,
             decline,
             dismiss,

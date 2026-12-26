@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { callBots, type ICallBot } from '@busypeople/lib/chats/call-bots';
 import { callGuests } from '@busypeople/lib/chats/calls';
 import { screenKey } from '@busypeople/lib/chats/sfu';
 import { Button } from '@busypeople/ui/components/button';
@@ -8,6 +9,7 @@ import {
     type IBuiltinBackgroundItem,
     type ICustomBackgrounds,
 } from '@busypeople/ui/components/call-backgrounds';
+import { CallBots } from '@busypeople/ui/components/call-bots';
 import { CallDevicesMenu } from '@busypeople/ui/components/call-devices-menu';
 import { CallPanel } from '@busypeople/ui/components/call-panel';
 import { CallSetupDialog } from '@busypeople/ui/components/call-setup-dialog';
@@ -51,6 +53,12 @@ interface ICallViewProps {
     nameOf: (user: string) => string;
     /** Ends it for everyone; absent when the user may not. */
     onEnd?: () => void;
+    /**
+     * Invites a bot that didn't join again; absent when the user may not.
+     */
+    onInviteBot?: (bot: ICallBot) => void;
+    /** Removes a bot, or its invitation; absent when the user may not. */
+    onRemoveBot?: (bot: ICallBot) => void;
     /** The call's chat, beside the video; absent: none. */
     side?: React.ReactNode;
     /** Messages in the call's chat. */
@@ -74,6 +82,8 @@ export function CallView({
     me,
     nameOf,
     onEnd,
+    onInviteBot,
+    onRemoveBot,
     side,
     sideCount,
     title,
@@ -143,6 +153,19 @@ export function CallView({
             />
             {active && (
                 <CallPanel
+                    bots={
+                        <CallBots
+                            bots={callBots(active.call)}
+                            consents={active.consents}
+                            left={active.botLeft}
+                            me={me}
+                            nameOf={nameOf}
+                            onAnswer={calls.answerBot}
+                            onClearLeft={calls.clearBotLeft}
+                            onInviteAgain={onInviteBot}
+                            onRemove={onRemoveBot}
+                        />
+                    }
                     camera={active.camera}
                     chat={title}
                     controls={

@@ -1,9 +1,14 @@
 /** The API for people outside the workspace. */
-import { getServiceError } from '@busypeople/lib/error/service.error';
+import type { ConsentAnswer } from '@busypeople/lib/chats/bot-consents';
+import {
+    getServiceError,
+    getServiceErrorCode,
+} from '@busypeople/lib/error/service.error';
 import type { IGuestCall } from '@busypeople/lib/guests/call';
 import { CLIENT_HEADER } from '@busypeople/lib/http/client-header';
 import {
     type CallsrestCallAccessOutput,
+    type CallsrestConsentOutput,
     GuestApi,
     type GuestApprovalOutput,
     type GuestCodeSentOutput,
@@ -52,6 +57,8 @@ export type IGuestSession = GuestNewSessionOutput;
 
 /**
  * Why a guest's request failed:
+ * - `bot_gone`: the bot asking for their audio left;
+ * - `not_in_call`: they aren't in the call (any more);
  * - `call_early`: the event's call isn't open yet;
  * - `call_ended`: the call is over;
  * - `call_full`: it has as many people as it can take;
@@ -71,6 +78,7 @@ export type IGuestSession = GuestNewSessionOutput;
  * - `failed`: anything else (network, server).
  */
 export type GuestFailure =
+    | 'bot_gone'
     | 'call_early'
     | 'call_ended'
     | 'call_full'
@@ -84,6 +92,7 @@ export type GuestFailure =
     | 'expired'
     | 'failed'
     | 'invalid_link'
+    | 'not_in_call'
     | 'off'
     | 'revoked'
     | 'session_over'
@@ -92,6 +101,8 @@ export type GuestFailure =
 
 /** The failures with an error type of their own. */
 const FAILURE_TYPES: Readonly<Record<string, GuestFailure>> = {
+    ConsentBotGone: 'bot_gone',
+    ConsentNotInCall: 'not_in_call',
     EventCallNotOpen: 'call_early',
     EventChanged: 'changed',
     EventClosed: 'closed',
@@ -152,6 +163,15 @@ export function guestNoteError(error: unknown): null | string {
     return getServiceError(error)?.fields?.note?.join(' ') || null;
 }
 
+/**
+ * Whether a refusal says itself what it is, rather than by its status: an
+ * unnamed 404 says that the link is wrong, but not everywhere.
+ */
+export function isNamedGuestFailure(error: unknown): boolean {
+    const type = getServiceErrorCode(error);
+    return !!type && Object.hasOwn(FAILURE_TYPES, type);
+}
+
 /** Reads why a request of {@link GuestsClient} failed. */
 export function guestFailure(error: unknown): GuestFailure {
     if (!axios.isAxiosError(error) || !error.response) return 'failed';
@@ -199,6 +219,23 @@ export class GuestsClient {
         );
     }
 
+    /** Lets a bot of the call have their audio, or not. */
+    async answerBot(
+        token: string,
+        session: string,
+        bot: string,
+        answer: ConsentAnswer,
+    ): Promise<CallsrestConsentOutput> {
+        const { data } = await this.api.guestCallBotsBotConsentPut(
+            token,
+            bot,
+            { answer },
+            session,
+            { headers: this.common() },
+        );
+        return data;
+    }
+
     /** Records an answer: the event with it. */
     async answerEvent(
         token: string,
@@ -241,6 +278,17 @@ export class GuestsClient {
             { headers: this.common(), responseType: 'blob' },
         );
         return data as unknown as Blob;
+    }
+
+    /** What the bots of the call ask, and their answers. */
+    async getBotConsents(
+        token: string,
+        session: string,
+    ): Promise<CallsrestConsentOutput[]> {
+        const { data } = await this.api.guestCallConsentGet(token, session, {
+            headers: this.common(),
+        });
+        return data.list;
     }
 
     /** Where the link's call stands, and who is in it. */

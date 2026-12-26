@@ -1,3 +1,4 @@
+import { withBotRights } from '@busypeople/lib/chats/call-bots';
 import type { CallsrestCallOutput as Call } from '@busypeople/server/client/api';
 
 /**
@@ -33,6 +34,8 @@ export function readEndReason(value: unknown): CallEndReason {
 
 /** How a call message's call went (its payload, kept up to date). */
 export interface ICallPayload {
+    /** The bots that took part, apart from `people` (their members' ids). */
+    bots?: string[];
     call: string;
     /** Its length, once over. */
     duration_s?: number;
@@ -132,7 +135,10 @@ export function applyCallEvent(
         case 'call.updated': {
             const call = event.data as Call;
             if (call.ended_at) return without(calls, chatId);
-            return new Map(calls).set(chatId, call);
+            return new Map(calls).set(
+                chatId,
+                withBotRights(calls.get(chatId), call),
+            );
         }
         case 'call.ended':
             return without(calls, chatId);

@@ -2,6 +2,11 @@ import React from 'react';
 
 import type { IEventCallTarget } from '@busypeople/lib/calendars/event-call';
 import type {
+    ConsentAnswer,
+    IBotConsent,
+} from '@busypeople/lib/chats/bot-consents';
+import type { BotLeftReason, ICallBot } from '@busypeople/lib/chats/call-bots';
+import type {
     CallBackground,
     ICallSetup,
     ICallVolumes,
@@ -71,16 +76,29 @@ export interface ICallSetupState {
     local: MediaStream | null;
 }
 
+/** A bot that left the call the user is in. */
+export interface ICallBotLeft {
+    bot: ICallBot;
+    reason: BotLeftReason;
+}
+
 /** The call this tab is in, wherever it belongs. */
 export interface ICallInSession {
     /** The background behind the user's camera. */
     background: CallBackground;
     /** The background couldn't run in this browser (none is shown). */
     backgroundFailed: boolean;
+    /** The bot that just left the call, until cleared or another comes. */
+    botLeft: ICallBotLeft | null;
     call: Call;
     camera: boolean;
     /** The camera follows the face, head and neck centered. */
     centered: boolean;
+    /**
+     * What each bot that joined asks the user, and their answer (none for
+     * one only invited).
+     */
+    consents: IBotConsent[];
     /**
      * Why the camera or the microphone couldn't start, each (it still
      * hears and sees); turning it on tries again.
@@ -172,12 +190,19 @@ export interface ICallSessionValue {
     /** The call this tab is in, if any. */
     active: ICallInSession | null;
     /**
+     * Lets a bot of the call have the user's audio, or not, on all their
+     * devices (see the call's `consents`).
+     */
+    answerBot: (bot: string, answer: ConsentAnswer) => void;
+    /**
      * Backgrounds (blur, images) can run here: a computer's browser that
      * can stream a canvas.
      */
     backgroundsSupported: boolean;
     /** Leaves the setup without starting or answering the call. */
     cancelSetup: () => void;
+    /** The bot that left was seen (see the call's `botLeft`). */
+    clearBotLeft: () => void;
     clearNotice: () => void;
     /** Starts or answers the call with the setup's choices. */
     confirmSetup: (remember: boolean) => void;

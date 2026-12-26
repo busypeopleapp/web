@@ -6,8 +6,10 @@ const unavailable = () => Promise.reject(new Error('no calls provider'));
 export default {
     active: null,
     answer: unavailable,
+    answerBot: () => undefined,
     backgroundsSupported: false,
     cancelSetup: () => undefined,
+    clearBotLeft: () => undefined,
     clearNotice: () => undefined,
     confirmSetup: () => undefined,
     decline: unavailable,

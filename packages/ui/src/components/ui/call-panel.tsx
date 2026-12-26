@@ -218,6 +218,11 @@ function PersonTile({
 }
 
 interface ICallPanelProps {
+    /**
+     * The integrations' bots in the call, apart from people, and what they
+     * ask the user.
+     */
+    bots?: React.ReactNode;
     camera: boolean;
     /** The chat's name, opening it. */
     chat: React.ReactNode;
@@ -291,6 +296,7 @@ function elapsed(from: string, now: number): string {
  * corner to corner. Or the page itself, when the call is all there is.
  */
 export function CallPanel({
+    bots,
     camera,
     chat,
     controls,
@@ -414,9 +420,12 @@ export function CallPanel({
                     : expanded
                       ? cn('inset-0', 'sm:inset-4', 'sm:rounded-lg')
                       : cn(
+                            'max-h-[calc(100dvh-2rem)]',
                             'max-w-[calc(100vw-2rem)]',
+                            'overflow-y-auto',
                             'rounded-lg',
                             'w-80',
+
                             CORNER_CLASSES[corner],
                         ),
             )}
@@ -832,6 +841,7 @@ export function CallPanel({
                     )}
                 </p>
             )}
+            {bots}
             <div className={cn('flex', 'flex-wrap', 'gap-2')}>
                 <Button
                     aria-label={

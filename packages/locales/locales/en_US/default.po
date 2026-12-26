@@ -5011,11 +5011,6 @@ msgstr ""
 msgid "Busy only"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/home.tsx:318
-#: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:311
-msgid "Show less"
-msgstr ""
-
 #: packages/app/src/pages/workspace/calendar/home.tsx:319
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:312
 msgid "Show %d more"
@@ -8659,25 +8654,25 @@ msgstr ""
 msgid "%s · from %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:777
+#: packages/app/src/pages/workspace/home/blocks.tsx:778
 #: packages/app/src/pages/admin/settings/inspector.tsx:342
 msgid "Everyone"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:783
+#: packages/app/src/pages/workspace/home/blocks.tsx:784
 msgid "Hover someone to see their time and when you’re both free"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:785
+#: packages/app/src/pages/workspace/home/blocks.tsx:786
 msgid "You’re the first one here."
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:787
+#: packages/app/src/pages/workspace/home/blocks.tsx:788
 #: packages/app/src/pages/workspace/home/meet-team.tsx:136
 msgid "Your team"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:829
+#: packages/app/src/pages/workspace/home/blocks.tsx:830
 #: packages/app/src/pages/workspace/home/meet-team.tsx:198
 msgid "Message"
 msgstr ""
@@ -8937,12 +8932,6 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/home/today-card.tsx:306
 msgid "Invited by %s"
-msgstr ""
-
-#: packages/app/src/pages/workspace/home/today-card.tsx:311
-#: packages/app/src/pages/workspace/calendar/answer-panel.tsx:124
-#: packages/app/src/pages/workspace/calendar/invitations-card.tsx:196
-msgid "Accept"
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/today-card.tsx:348
@@ -14670,6 +14659,8 @@ msgstr ""
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:332
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:433
 #: packages/ui/src/components/ui/button.tsx:121
+#: packages/ui/src/components/ui/call-bots.tsx:277
+#: packages/ui/src/components/ui/call-bots.tsx:504
 #: packages/ui/src/components/ui/call-setup-dialog.tsx:174
 #: packages/ui/src/components/ui/camera-capture.tsx:165
 #: packages/ui/src/components/ui/command-palette.tsx:265
@@ -15142,6 +15133,217 @@ msgstr ""
 msgid "Loading"
 msgstr ""
 
+#: packages/ui/src/components/ui/call-bots.tsx:91
+msgid "%s did not join the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:93
+msgid "%s left the call: its integration was turned off or removed."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:98
+msgid "%s left the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:100
+msgid "%s was removed from the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:110
+msgid ""
+"%s joined the call and asks for your audio. It gets nothing until you accept."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:118
+msgid "%s was invited to the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:120
+msgid "%s lost its connection."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:121
+msgid "%s is listening."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:154
+msgid "Invite again"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:158
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1288
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:524
+#: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:111
+#: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:114
+msgid "Dismiss"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:263
+msgid "It stops getting any audio at once. You can invite it again."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:266
+msgid "Remove %s from the call?"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:277
+#: packages/ui/src/components/ui/chat-uploads.tsx:133
+#: packages/ui/src/components/ui/external-attendees.tsx:210
+#: packages/ui/src/components/ui/identity-providers.tsx:814
+#: packages/ui/src/components/ui/reference-chip.tsx:191
+#: packages/ui/src/components/ui/second-factors.tsx:361
+#: packages/ui/src/components/ui/verified-domains.tsx:350
+#: packages/app/src/pages/workspace/members/members-card.tsx:284
+#: packages/app/src/pages/workspace/integrations/page.tsx:322
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:63
+#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:104
+#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:106
+#: packages/app/src/pages/admin/users/inspector.tsx:1382
+msgid "Remove"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:326
+msgid "Invited by you."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:327
+msgid "Invited by %s."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:334
+msgid "Waiting for it to join…"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:336
+msgid "It lost its connection and hears nobody. It may come back."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:340
+msgid "It is in the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:341
+msgid "It is in the call but hears nobody."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:344
+#: packages/ui/src/components/ui/reactions.tsx:89
+msgid "you"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:347
+msgid "%d other person"
+msgid_plural "%d other people"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:349
+msgid "It is listening. It gets the audio of: %s."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:408
+msgid "Do you let %s get your audio?"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:412
+msgid "It says why it joined:"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:435
+#: packages/app/src/pages/workspace/calendar/home.tsx:318
+#: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:311
+msgid "Show less"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:435
+msgid "Read more"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:453
+msgid "Its privacy terms (%s)"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:461
+msgid ""
+"If you refuse, you stay in the call as before. It may still hear you through "
+"the microphone of someone near you who accepted. Your answer holds for all "
+"your devices, in this call only, and you can change it at any time."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:487
+#: packages/app/src/pages/workspace/home/today-card.tsx:311
+#: packages/app/src/pages/workspace/calendar/answer-panel.tsx:124
+#: packages/app/src/pages/workspace/calendar/invitations-card.tsx:196
+msgid "Accept"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:496
+msgctxt "call-bot"
+msgid "Refuse"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:504
+msgctxt "call-bot"
+msgid "Later"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:530
+msgid ""
+"Your answer could not be recorded: %s does not get your audio. Try again."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:534
+msgid ""
+"Your new answer could not be recorded: %s does not get your audio. Try again."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:539
+msgid "Recording your answer…"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:543
+msgctxt "call-bot"
+msgid "Stopping…"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:545
+msgid "Stopped: %s does not get your audio."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:548
+msgid "You let %s get your audio."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:550
+msgid "%s does not get your audio."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:551
+msgid "%s waits for your answer. It does not get your audio."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:566
+msgid ""
+"Your audio may still go to %s: the connection to the servers fails. Mute "
+"your microphone or leave the call to be sure. We keep trying."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:587
+msgid "Stop my audio"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:597
+#: packages/ui/src/components/ui/incoming-call.tsx:181
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:324
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:434
+msgid "Answer"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:598
+#: packages/ui/src/components/ui/guest-event.tsx:301
+msgid "Change my answer"
+msgstr ""
+
 #: packages/ui/src/components/ui/call-device-fields.tsx:49
 #: packages/ui/src/components/ui/call-devices-menu.tsx:148
 msgid "System default"
@@ -15393,15 +15595,15 @@ msgstr ""
 msgid "Full screen"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:389
+#: packages/ui/src/components/ui/call-panel.tsx:395
 msgid "This call has no audio or video: the media server is not set up."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:393
+#: packages/ui/src/components/ui/call-panel.tsx:399
 msgid "Audio and video could not connect. Leave the call and join it again."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:401
+#: packages/ui/src/components/ui/call-panel.tsx:407
 #: packages/ui/src/components/ui/chat-call.tsx:67
 #: packages/ui/src/components/ui/chat-message.tsx:565
 #: packages/ui/src/components/ui/event-call.tsx:72
@@ -15409,121 +15611,121 @@ msgstr ""
 msgid "Call"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:447
+#: packages/ui/src/components/ui/call-panel.tsx:456
 msgid "Open the call chat (%d message)"
 msgid_plural "Open the call chat (%d messages)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:453
-#: packages/ui/src/components/ui/call-panel.tsx:457
+#: packages/ui/src/components/ui/call-panel.tsx:462
+#: packages/ui/src/components/ui/call-panel.tsx:466
 msgid "Open the call chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:491
-#: packages/ui/src/components/ui/call-panel.tsx:493
+#: packages/ui/src/components/ui/call-panel.tsx:500
+#: packages/ui/src/components/ui/call-panel.tsx:502
 msgid "Move to another corner"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:512
-#: packages/ui/src/components/ui/call-panel.tsx:517
+#: packages/ui/src/components/ui/call-panel.tsx:521
+#: packages/ui/src/components/ui/call-panel.tsx:526
 msgid "Hide the chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:512
-#: packages/ui/src/components/ui/call-panel.tsx:517
+#: packages/ui/src/components/ui/call-panel.tsx:521
+#: packages/ui/src/components/ui/call-panel.tsx:526
 msgid "Show the chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:530
-#: packages/ui/src/components/ui/call-panel.tsx:537
+#: packages/ui/src/components/ui/call-panel.tsx:539
+#: packages/ui/src/components/ui/call-panel.tsx:546
 msgid "Shrink the call"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:531
-#: packages/ui/src/components/ui/call-panel.tsx:538
+#: packages/ui/src/components/ui/call-panel.tsx:540
+#: packages/ui/src/components/ui/call-panel.tsx:547
 msgid "Expand the call"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:579
-#: packages/ui/src/components/ui/call-panel.tsx:587
-#: packages/ui/src/components/ui/call-panel.tsx:634
-#: packages/ui/src/components/ui/call-panel.tsx:648
+#: packages/ui/src/components/ui/call-panel.tsx:588
+#: packages/ui/src/components/ui/call-panel.tsx:596
+#: packages/ui/src/components/ui/call-panel.tsx:643
+#: packages/ui/src/components/ui/call-panel.tsx:657
 #: packages/app/src/pages/workspace/reminders/new-reminder-dialog.tsx:153
 #: packages/app/src/pages/workspace/members/index.tsx:526
 #: packages/app/src/pages/workspace/members/inspector.tsx:274
 msgid "You"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:692
+#: packages/ui/src/components/ui/call-panel.tsx:701
 msgid "Call chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:719
+#: packages/ui/src/components/ui/call-panel.tsx:728
 msgid "Chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:788
+#: packages/ui/src/components/ui/call-panel.tsx:797
 msgid "Your browser blocks the sound of the call."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:791
+#: packages/ui/src/components/ui/call-panel.tsx:800
 msgid "Turn on sound"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:798
+#: packages/ui/src/components/ui/call-panel.tsx:807
 msgid "You are sharing your screen."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:811
+#: packages/ui/src/components/ui/call-panel.tsx:820
 msgid "Reconnecting…"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:830
+#: packages/ui/src/components/ui/call-panel.tsx:839
 msgid ""
 "Calls are encrypted to the server, not end to end, unlike this chat’s "
 "messages."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:839
+#: packages/ui/src/components/ui/call-panel.tsx:849
 msgid "Mute the microphone"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:840
+#: packages/ui/src/components/ui/call-panel.tsx:850
 msgid "Unmute the microphone"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:858
+#: packages/ui/src/components/ui/call-panel.tsx:868
 msgid "Turn the camera off"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:859
+#: packages/ui/src/components/ui/call-panel.tsx:869
 msgid "Turn the camera on"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:879
-#: packages/ui/src/components/ui/call-panel.tsx:886
+#: packages/ui/src/components/ui/call-panel.tsx:889
+#: packages/ui/src/components/ui/call-panel.tsx:896
 msgid "Stop sharing your screen"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:880
-#: packages/ui/src/components/ui/call-panel.tsx:887
+#: packages/ui/src/components/ui/call-panel.tsx:890
+#: packages/ui/src/components/ui/call-panel.tsx:897
 msgid "Share your screen"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:900
+#: packages/ui/src/components/ui/call-panel.tsx:910
 msgid "Everyone leaves the call."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:901
+#: packages/ui/src/components/ui/call-panel.tsx:911
 msgid "End the call for everyone?"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:909
+#: packages/ui/src/components/ui/call-panel.tsx:919
 msgid "End for everyone"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:919
+#: packages/ui/src/components/ui/call-panel.tsx:929
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:767
 #: packages/app/src/pages/workspace/docs/unsent-dialog.tsx:68
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:267
@@ -15680,22 +15882,22 @@ msgstr ""
 msgid "Listen to “%s”"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-view.tsx:159
-#: packages/ui/src/components/ui/call-view.tsx:161
+#: packages/ui/src/components/ui/call-view.tsx:182
+#: packages/ui/src/components/ui/call-view.tsx:184
 msgid "Volume"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-view.tsx:187
-#: packages/ui/src/components/ui/call-view.tsx:189
+#: packages/ui/src/components/ui/call-view.tsx:210
+#: packages/ui/src/components/ui/call-view.tsx:212
 #: packages/app/src/pages/common/call-settings.tsx:280
 msgid "Background"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-view.tsx:223
+#: packages/ui/src/components/ui/call-view.tsx:246
 msgid "%s is now sharing their screen."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-view.tsx:233
+#: packages/ui/src/components/ui/call-view.tsx:256
 msgid "%s’s screen"
 msgstr ""
 
@@ -15860,57 +16062,57 @@ msgstr ""
 msgid "Monthly call hours used up"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:372
+#: packages/ui/src/components/ui/chat-composer.tsx:373
 msgid "Notifies every member"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:378
+#: packages/ui/src/components/ui/chat-composer.tsx:379
 msgid "Notifies the members online"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:594
+#: packages/ui/src/components/ui/chat-composer.tsx:595
 msgid "Replying to"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:607
-#: packages/ui/src/components/ui/chat-composer.tsx:609
+#: packages/ui/src/components/ui/chat-composer.tsx:608
+#: packages/ui/src/components/ui/chat-composer.tsx:610
 msgid "Cancel the quote"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:654
+#: packages/ui/src/components/ui/chat-composer.tsx:655
 msgid "The voice message could not be sent."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:666
-#: packages/ui/src/components/ui/chat-composer.tsx:668
+#: packages/ui/src/components/ui/chat-composer.tsx:667
+#: packages/ui/src/components/ui/chat-composer.tsx:669
 #: packages/app/src/pages/workspace/emoji/add-dialog.tsx:247
 #: packages/app/src/pages/workspace/emoji/index.tsx:67
 #: packages/app/src/pages/workspace/emoji/index.tsx:145
 msgid "Add an emoji"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:711
-#: packages/ui/src/components/ui/chat-composer.tsx:715
+#: packages/ui/src/components/ui/chat-composer.tsx:712
+#: packages/ui/src/components/ui/chat-composer.tsx:716
 msgid "Record a voice message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:734
+#: packages/ui/src/components/ui/chat-composer.tsx:735
 msgid "Waiting for the files to upload…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:761
+#: packages/ui/src/components/ui/chat-composer.tsx:762
 msgid "%1$d / %2$d characters"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:780
+#: packages/ui/src/components/ui/chat-composer.tsx:781
 msgid "Commands"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:782
+#: packages/ui/src/components/ui/chat-composer.tsx:783
 msgid "People to mention"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:783
+#: packages/ui/src/components/ui/chat-composer.tsx:784
 #: packages/ui/src/components/ui/rich-text-editor-menus.tsx:222
 msgid "Emoji"
 msgstr ""
@@ -16449,21 +16651,6 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:1237
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:582
 msgid "Remove %s"
-msgstr ""
-
-#: packages/ui/src/components/ui/chat-uploads.tsx:133
-#: packages/ui/src/components/ui/external-attendees.tsx:210
-#: packages/ui/src/components/ui/identity-providers.tsx:814
-#: packages/ui/src/components/ui/reference-chip.tsx:191
-#: packages/ui/src/components/ui/second-factors.tsx:361
-#: packages/ui/src/components/ui/verified-domains.tsx:350
-#: packages/app/src/pages/workspace/members/members-card.tsx:284
-#: packages/app/src/pages/workspace/integrations/page.tsx:322
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:63
-#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:104
-#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:106
-#: packages/app/src/pages/admin/users/inspector.tsx:1382
-msgid "Remove"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-voice-recorder.tsx:81
@@ -17558,10 +17745,6 @@ msgstr ""
 msgid "Your answer: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/guest-event.tsx:301
-msgid "Change my answer"
-msgstr ""
-
 #: packages/ui/src/components/ui/guest-event.tsx:318
 msgid "Your answer so far: %s"
 msgstr ""
@@ -18284,12 +18467,6 @@ msgstr ""
 msgid "Answer with video"
 msgstr ""
 
-#: packages/ui/src/components/ui/incoming-call.tsx:181
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:324
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:434
-msgid "Answer"
-msgstr ""
-
 #: packages/ui/src/components/ui/incoming-call.tsx:191
 #: packages/app/src/pages/workspace/home/today-card.tsx:313
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:126
@@ -18726,53 +18903,53 @@ msgctxt "licenses"
 msgid "Web application"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:151
+#: packages/ui/src/components/ui/licence-list.tsx:155
 msgid "License of %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:184
-#: packages/ui/src/components/ui/licence-list.tsx:258
+#: packages/ui/src/components/ui/licence-list.tsx:188
+#: packages/ui/src/components/ui/licence-list.tsx:257
 msgid "All licenses"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:186
+#: packages/ui/src/components/ui/licence-list.tsx:190
 msgid "%d license"
 msgid_plural "%d licenses"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:199
+#: packages/ui/src/components/ui/licence-list.tsx:198
 msgid "Filter by license: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:212
+#: packages/ui/src/components/ui/licence-list.tsx:211
 msgid "Filter by license"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:330
+#: packages/ui/src/components/ui/licence-list.tsx:329
 msgid "These licenses could not be loaded: %s."
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:339
+#: packages/ui/src/components/ui/licence-list.tsx:338
 msgid "Search the packages"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:340
+#: packages/ui/src/components/ui/licence-list.tsx:339
 msgid "Package or license"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:357
+#: packages/ui/src/components/ui/licence-list.tsx:360
 msgctxt "licenses"
 msgid "Included in"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:385
+#: packages/ui/src/components/ui/licence-list.tsx:388
 msgid "%d package"
 msgid_plural "%d packages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:395
+#: packages/ui/src/components/ui/licence-list.tsx:398
 msgid "Packages"
 msgstr ""
 
@@ -20203,10 +20380,6 @@ msgstr ""
 msgid "Camera, reading a QR code"
 msgstr ""
 
-#: packages/ui/src/components/ui/reactions.tsx:89
-msgid "you"
-msgstr ""
-
 #: packages/ui/src/components/ui/reactions.tsx:99
 msgid "%1$s reacted with %2$s"
 msgstr ""
@@ -21631,13 +21804,6 @@ msgstr ""
 msgid "Show the toolbar"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1288
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:524
-#: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:111
-#: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:114
-msgid "Dismiss"
-msgstr ""
-
 #: packages/ui/src/components/ui/second-factors.tsx:127
 msgid "The second factor could not be removed."
 msgstr ""
@@ -22427,37 +22593,37 @@ msgstr ""
 msgid "An invitation"
 msgstr ""
 
-#: packages/ui/src/components/ui/workspace-user-picker.tsx:366
+#: packages/ui/src/components/ui/workspace-user-picker.tsx:378
 msgid "Search workspace member..."
 msgstr ""
 
-#: packages/ui/src/components/ui/workspace-user-picker.tsx:398
+#: packages/ui/src/components/ui/workspace-user-picker.tsx:410
 msgid "Loading..."
 msgstr ""
 
-#: packages/ui/src/components/ui/workspace-user-picker.tsx:409
+#: packages/ui/src/components/ui/workspace-user-picker.tsx:421
 msgid "No member found."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:343
-#: packages/ui/src/hooks/calls/provider.tsx:693
+#: packages/ui/src/hooks/calls/provider.tsx:416
+#: packages/ui/src/hooks/calls/provider.tsx:766
 #: packages/ui/src/components/ui/incoming-call.tsx:212
 msgid "Incoming call"
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:673
+#: packages/ui/src/hooks/calls/provider.tsx:746
 #: packages/ui/src/components/ui/guest-call.tsx:57
 #: packages/ui/src/components/ui/notification-item.tsx:50
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:690
 msgid "Someone"
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:692
+#: packages/ui/src/hooks/calls/provider.tsx:765
 #: packages/ui/src/components/ui/incoming-call.tsx:211
 msgid "Incoming video call"
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:701
+#: packages/ui/src/hooks/calls/provider.tsx:774
 msgid "%1$s in %2$s"
 msgstr ""
 

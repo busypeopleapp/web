@@ -1,3 +1,8 @@
+import type { CutReply } from '@busypeople/lib/chats/bot-consents';
+import {
+    type IBotLeft,
+    readBotLeftReason,
+} from '@busypeople/lib/chats/call-bots';
 import { type CallEndReason, readEndReason } from '@busypeople/lib/chats/calls';
 import {
     type MediaSource,
@@ -56,6 +61,11 @@ export interface ICallMediaOptions {
     local: () => MediaStream | null;
     /** This tab's sources that are off (or on), told once in the room. */
     muted?: Partial<Record<MediaSource, boolean>>;
+    /**
+     * Something changed for a bot of the call: what the API says of it and
+     * of who it hears is to be read again. `left`: it is gone, and why.
+     */
+    onBotsChanged?: (left: IBotLeft | null) => void;
     /** Stopped for good (not after `leave`). */
     /**
      * `endReason`: why the call ended, when it did (`ended`: the close
@@ -81,6 +91,15 @@ export interface ICallMediaSession {
     leave: () => void;
     /** A fresh token for the same room and device. */
     refresh: (token: string) => void;
+    /**
+     * Stops this person's audio to a bot, on all their devices, with the
+     * last number known of their answers. `null`: not in the room, or its
+     * server doesn't take it (see `takesRefusals`).
+     */
+    refuseAudio: (
+        bot: string,
+        answerNumber: number,
+    ) => null | Promise<CutReply>;
     /** Which quality to receive of someone's camera. */
     setLayer: (
         user: string,
@@ -102,6 +121,8 @@ export interface ICallMediaSession {
      * the screen from whoever shared it in the call.
      */
     shareScreen: (track: MediaStreamTrack | null) => Promise<void>;
+    /** The room's server takes `refuseAudio`. */
+    readonly takesRefusals: boolean;
 }
 
 /** How a call's audio and video travel: through the SFU the API names. */
@@ -149,6 +170,7 @@ function preferVideoCodecs(transceiver: RTCRtpTransceiver) {
 
 /** One connection to a call's room, reconnecting within the grace time. */
 class SfuSession implements ICallMediaSession {
+    readonly takesRefusals: boolean;
     private attempt = 0;
     // The microphone's and camera's sections of the publish connection.
     private audioTransceiver: null | RTCRtpTransceiver = null;
@@ -186,6 +208,7 @@ class SfuSession implements ICallMediaSession {
     constructor(options: ICallMediaOptions, token: string) {
         this.options = options;
         this.token = token;
+        this.takesRefusals = !!options.access.sfu?.refuse_audio;
         this.muted = { ...options.muted };
         this.screenTrack = options.screen ?? null;
         this.open();
@@ -201,6 +224,22 @@ class SfuSession implements ICallMediaSession {
     refresh(token: string) {
         this.token = token;
         this.send({ token, type: 'refresh' });
+    }
+
+    refuseAudio(bot: string, answerNumber: number) {
+        if (!this.takesRefusals || !this.joined) return null;
+        return this.request({
+            answer_number: answerNumber,
+            bot,
+            type: 'refuse_audio',
+        }).then((reply): CutReply | Promise<never> => {
+            if (reply.type === 'audio_refused') {
+                return Number(reply.answer_number) || 0;
+            }
+            if (reply.code === 'unknown_bot') return 'unknown_bot';
+            // Not taken (too many frames…): as no reply, asked again.
+            return new Promise<never>(() => undefined);
+        });
     }
 
     setLayer(user: string, device: string, quality: 'high' | 'low' | 'medium') {
@@ -511,6 +550,16 @@ class SfuSession implements ICallMediaSession {
             case 'participant_left':
                 this.remote.delete(participantKey(user, device));
                 this.emitRemote();
+                return;
+            case 'bots_changed':
+                this.options.onBotsChanged?.(
+                    typeof frame.reason === 'string'
+                        ? {
+                              id: String(frame.bot),
+                              reason: readBotLeftReason(frame.reason),
+                          }
+                        : null,
+                );
                 return;
             case 'screen_taken':
                 this.screenTaken({ device, user });
