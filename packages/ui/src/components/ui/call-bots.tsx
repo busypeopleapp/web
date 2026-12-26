@@ -556,7 +556,7 @@ function OwnAnswer({
             case 'stopping':
                 return __p('call-bot', 'Stopping…');
             case 'stopped':
-                return __('Stopped: %s does not get your audio.', name);
+                return __('Confirmed: %s does not get your audio.', name);
             default:
                 return answer === 'accepted'
                     ? __('You let %s get your audio.', name)

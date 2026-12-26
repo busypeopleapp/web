@@ -250,7 +250,7 @@ export const Stopped: Story = {
     },
     play: async ({ canvas }) => {
         await expect(
-            canvas.getByText('Stopped: Minutes does not get your audio.'),
+            canvas.getByText('Confirmed: Minutes does not get your audio.'),
         ).toBeVisible();
         await expect(canvas.getByText(/hears nobody/)).toBeVisible();
     },
@@ -291,7 +291,11 @@ export const Invited: Story = {
     },
     play: async ({ args, canvas }) => {
         await expect(canvas.getByText(/Waiting for it to join/)).toBeVisible();
-        await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
+        await userEvent.click(
+            canvas.getByRole('button', {
+                name: 'Cancel the invitation of Minutes',
+            }),
+        );
         await expect(args.onRemove).toHaveBeenCalled();
     },
 };

@@ -15354,7 +15354,7 @@ msgid "Stopping…"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-bots.tsx:559
-msgid "Stopped: %s does not get your audio."
+msgid "Confirmed: %s does not get your audio."
 msgstr ""
 
 #: packages/ui/src/components/ui/call-bots.tsx:562

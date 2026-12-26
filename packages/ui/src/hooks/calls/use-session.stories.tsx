@@ -754,7 +754,7 @@ export const BotRefusedWithoutAPI: Story = {
         });
         await expect(
             await canvas.findByText(
-                'Stopped: Minutes does not get your audio.',
+                'Confirmed: Minutes does not get your audio.',
             ),
         ).toBeVisible();
         // The API is still asked, until it records it.

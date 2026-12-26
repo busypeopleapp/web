@@ -8488,7 +8488,9 @@ msgstr "Votre accès : %s"
 msgid ""
 "Only the workspace admins see this folder; each integration’s folder has its "
 "own access."
-msgstr "Seuls les administrateurs de l’espace de travail voient ce dossier ; le dossier de chaque intégration a ses propres accès."
+msgstr ""
+"Seuls les administrateurs de l’espace de travail voient ce dossier ; le "
+"dossier de chaque intégration a ses propres accès."
 
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:302
 msgid ""
@@ -16424,8 +16426,8 @@ msgid "Stopping…"
 msgstr "Arrêt en cours…"
 
 #: packages/ui/src/components/ui/call-bots.tsx:559
-msgid "Stopped: %s does not get your audio."
-msgstr "Arrêté : %s ne reçoit pas votre audio."
+msgid "Confirmed: %s does not get your audio."
+msgstr "Confirmé : %s ne reçoit pas votre audio."
 
 #: packages/ui/src/components/ui/call-bots.tsx:562
 msgid "You let %s get your audio."
@@ -18464,13 +18466,17 @@ msgstr "%s écrit cette page en direct"
 
 #: packages/ui/src/components/ui/document.tsx:577
 msgid "You are editing it at the same time: your changes may be lost."
-msgstr "Vous la modifiez en même temps : vos modifications peuvent être perdues."
+msgstr ""
+"Vous la modifiez en même temps : vos modifications peuvent être perdues."
 
 #: packages/ui/src/components/ui/document.tsx:581
 msgid ""
 "It updates by itself, and you can edit it once it is finished. If you edit "
 "it now, your changes may be lost."
-msgstr "Elle se met à jour toute seule, et vous pourrez la modifier une fois terminée. Si vous la modifiez maintenant, vos modifications peuvent être perdues."
+msgstr ""
+"Elle se met à jour toute seule, et vous pourrez la modifier une fois "
+"terminée. Si vous la modifiez maintenant, vos modifications peuvent être "
+"perdues."
 
 #: packages/ui/src/components/ui/document.tsx:584
 msgid "It updates by itself."
