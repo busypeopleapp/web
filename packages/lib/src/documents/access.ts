@@ -78,3 +78,11 @@ export function toAccessInput(entries: IAccessEntry[]): IAccessEntryInput[] {
             : {}),
     }));
 }
+
+/**
+ * A folder that holds nothing but the folders the server keeps in it: the
+ * projects' and the integrations' roots. Nothing is added to it.
+ */
+export function holdsSystemFolders(folder: { system?: null | string }) {
+    return folder.system === 'projects' || folder.system === 'integrations';
+}

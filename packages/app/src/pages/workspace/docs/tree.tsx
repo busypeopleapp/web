@@ -1,5 +1,6 @@
 import {
     createContext,
+    createElement,
     useCallback,
     useContext,
     useEffect,
@@ -13,6 +14,7 @@ import { useDocsActions } from '@busypeople/app/pages/workspace/docs/actions-con
 import { DocsItemMenu } from '@busypeople/app/pages/workspace/docs/item-menu';
 import {
     documentItem,
+    folderIcon,
     folderItem,
 } from '@busypeople/app/pages/workspace/docs/items';
 import {
@@ -27,7 +29,10 @@ import {
 } from '@busypeople/app/pages/workspace/docs/use-docs';
 import { useFavorites } from '@busypeople/app/pages/workspace/docs/use-favorites';
 import debounce from '@busypeople/lib/async/debounce';
-import { hasAccess } from '@busypeople/lib/documents/access';
+import {
+    hasAccess,
+    holdsSystemFolders,
+} from '@busypeople/lib/documents/access';
 import {
     type DropPosition,
     dropPosition,
@@ -68,8 +73,6 @@ import {
     ChevronRight,
     FilePlus,
     FileText,
-    Folder,
-    FolderKanban,
     FileUp,
     FolderPlus,
     LibraryBig,
@@ -906,8 +909,10 @@ function TreeFolder({
     const { readOnly } = useWorkspaceState();
     const open = expanded.has(folder.id);
     const href = folderPath(folder.id);
-    const Icon = folder.system ? FolderKanban : Folder;
-    const canAddInto = !folder.read_only && hasAccess(folder.access, 'edit');
+    const canAddInto =
+        !folder.read_only &&
+        !holdsSystemFolders(folder) &&
+        hasAccess(folder.access, 'edit');
     const movable =
         !folder.system &&
         !folder.read_only &&
@@ -971,13 +976,13 @@ function TreeFolder({
                     )}
                     to={href}
                 >
-                    <Icon
-                        className={cn(
+                    {createElement(folderIcon(folder), {
+                        className: cn(
                             'shrink-0',
                             'size-4',
                             'text-muted-foreground',
-                        )}
-                    />
+                        ),
+                    })}
                     <span className={cn('truncate')}>{folderName(folder)}</span>
                     {folder.restricted && (
                         <Lock

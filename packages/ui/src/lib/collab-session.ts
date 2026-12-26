@@ -335,6 +335,14 @@ export class CollabSession {
     }
 
     /**
+     * Written live by an integration, which starts co-editing again:
+     * followed, but for changes on their way (their answer says so).
+     */
+    restarted(): void {
+        if (this.view && !this.pending) this.reset([]);
+    }
+
+    /**
      * The user's selection in the document as the server has it (their
      * unsent changes taken out): others place it in theirs by its version.
      */

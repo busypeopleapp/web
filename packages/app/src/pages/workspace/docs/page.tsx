@@ -914,6 +914,7 @@ const DocsPage = () => {
                                 'shadow-none',
                             )}
                             key={current.id}
+                            live={current.live}
                             placeholder={
                                 canEdit
                                     ? __(

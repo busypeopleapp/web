@@ -136,7 +136,7 @@ export const HEADING_LEVELS = [1, 2, 3] as const;
  * from extensions. The server keeps it across versions: comments and
  * history hang off it.
  */
-const BLOCK_ID_ATTR = 'busypeople.id';
+export const BLOCK_ID_ATTR = 'busypeople.id';
 
 const BLOCK_ID_PLUGIN_KEY = new PluginKey('blockId');
 

@@ -63,6 +63,12 @@ describe('itemActions', () => {
             'access',
             'copy-link',
         ]);
+        // The roots hold only the folders the server keeps in them.
+        for (const system of ['projects', 'integrations']) {
+            expect(
+                itemActions({ ...page('manage'), kind: 'folder', system }),
+            ).toEqual(['access', 'copy-link']);
+        }
         expect(
             itemActions({ ...page('manage'), kind: 'folder', readOnly: true }),
         ).toEqual(['access', 'copy-link']);

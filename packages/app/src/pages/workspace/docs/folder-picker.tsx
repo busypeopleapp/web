@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
+import { folderIcon } from '@busypeople/app/pages/workspace/docs/items';
 import {
     ROOT_TARGET,
     targetSchema,
     type TargetValues,
 } from '@busypeople/app/pages/workspace/docs/schema';
 import { useFolderName } from '@busypeople/app/pages/workspace/docs/use-docs';
-import { hasAccess } from '@busypeople/lib/documents/access';
+import {
+    hasAccess,
+    holdsSystemFolders,
+} from '@busypeople/lib/documents/access';
 import { setServiceErrors } from '@busypeople/lib/form/set-service-errors';
 import type { DocumentsTreeOutput } from '@busypeople/server/client/api';
 import {
@@ -32,7 +36,7 @@ import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ChevronRight, Folder, FolderKanban, Library } from 'lucide-react';
+import { ChevronRight, Library } from 'lucide-react';
 
 /** A folder as the tree lists it. */
 type TreeFolderItem = DocumentsTreeOutput['folders'][number];
@@ -245,6 +249,7 @@ function PickerFolder({
     const [open, setOpen] = useState(false);
     const pickable =
         !folder.read_only &&
+        !holdsSystemFolders(folder) &&
         hasAccess(folder.access, 'edit') &&
         !disabled?.has(folder.id);
 
@@ -253,7 +258,7 @@ function PickerFolder({
             <PickerRow
                 depth={depth}
                 disabled={!pickable}
-                icon={folder.system ? FolderKanban : Folder}
+                icon={folderIcon(folder)}
                 label={folderName(folder)}
                 open={folder.has_children ? open : undefined}
                 selected={value === folder.id}

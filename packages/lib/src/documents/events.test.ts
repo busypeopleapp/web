@@ -21,6 +21,13 @@ describe('documentEventTargets', () => {
         });
     });
 
+    it('reads nothing again at each save of a page written live', () => {
+        const targets = (type: string) =>
+            documentEventTargets({ data: { document: 'd' }, type }).items;
+        expect(targets('live.saved')).toEqual([]);
+        expect(targets('live.ended')).toEqual(['d']);
+    });
+
     it('reads tag and property changes', () => {
         expect(
             documentEventTargets({ data: {}, type: 'labels.changed' }),

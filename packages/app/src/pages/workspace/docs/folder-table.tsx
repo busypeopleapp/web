@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { DocsItemMenu } from '@busypeople/app/pages/workspace/docs/item-menu';
 import {
     documentItem,
+    folderIcon,
     folderItem,
 } from '@busypeople/app/pages/workspace/docs/items';
 import {
@@ -38,7 +39,7 @@ import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
-import { FileText, Folder, FolderKanban, Link2, Lock } from 'lucide-react';
+import { FileText, Link2, Lock } from 'lucide-react';
 import { DateTime } from 'luxon';
 
 /** A page listed. */
@@ -241,7 +242,7 @@ export function FolderTable({
                 <tbody className={cn('[&_tr:last-child_td]:border-b-0')}>
                     {shownFolders.map((folder) => {
                         const name = folderName(folder);
-                        const Icon = folder.system ? FolderKanban : Folder;
+                        const Icon = folderIcon(folder);
                         return (
                             <tr
                                 className={cn('group/row', 'hover:bg-muted/40')}

@@ -7341,7 +7341,7 @@ msgstr "%s n’a pas pu être mis à la corbeille."
 #: packages/app/src/pages/workspace/docs/actions.tsx:245
 #: packages/app/src/pages/workspace/docs/actions.tsx:291
 #: packages/app/src/pages/workspace/docs/parts.tsx:232
-#: packages/app/src/pages/workspace/docs/tree.tsx:193
+#: packages/app/src/pages/workspace/docs/tree.tsx:196
 msgid "A folder with this name is already there."
 msgstr "Un dossier porte déjà ce nom ici."
 
@@ -7754,34 +7754,34 @@ msgstr "Télécharger"
 msgid "More ways to export"
 msgstr "Autres façons d’exporter"
 
-#: packages/app/src/pages/workspace/docs/folder-picker.tsx:122
+#: packages/app/src/pages/workspace/docs/folder-picker.tsx:126
 msgid "Folder"
 msgstr "Dossier"
 
-#: packages/app/src/pages/workspace/docs/folder-picker.tsx:260
-#: packages/app/src/pages/workspace/docs/tree.tsx:943
+#: packages/app/src/pages/workspace/docs/folder-picker.tsx:265
+#: packages/app/src/pages/workspace/docs/tree.tsx:948
 msgid "Close folder"
 msgstr "Fermer le dossier"
 
-#: packages/app/src/pages/workspace/docs/folder-picker.tsx:260
-#: packages/app/src/pages/workspace/docs/tree.tsx:943
+#: packages/app/src/pages/workspace/docs/folder-picker.tsx:265
+#: packages/app/src/pages/workspace/docs/tree.tsx:948
 msgid "Open folder"
 msgstr "Ouvrir le dossier"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:174
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:175
 msgid "No page matches these filters."
 msgstr "Aucune page ne correspond à ces filtres."
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:175
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:176
 msgid "This folder is empty."
 msgstr "Ce dossier est vide."
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:217
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:218
 msgctxt "docs-column"
 msgid "Name"
 msgstr "Nom"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:219
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:220
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:112
 #: packages/app/src/pages/workspace/docs/properties/filters.tsx:125
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:171
@@ -7789,64 +7789,64 @@ msgctxt "document-property"
 msgid "Status"
 msgstr "Statut"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:223
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:224
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:204
 msgctxt "document-property"
 msgid "Review"
 msgstr "Relecture"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:226
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:227
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:410
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:213
 msgctxt "document-property"
 msgid "Reviewers"
 msgstr "Relecteurs"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:229
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:230
 msgctxt "docs-column"
 msgid "Created by"
 msgstr "Créé par"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:231
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:232
 msgctxt "docs-column"
 msgid "Edited"
 msgstr "Modifiée"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:235
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:236
 msgctxt "docs-column"
 msgid "Actions"
 msgstr "Actions"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:272
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:273
 msgctxt "docs-kind"
 msgid "Folder"
 msgstr "Dossier"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:319
-#: packages/app/src/pages/workspace/docs/tree.tsx:1100
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:320
+#: packages/app/src/pages/workspace/docs/tree.tsx:1105
 msgid "Linked here"
 msgstr "Liée ici"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:368
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:369
 msgid "Due since %s"
 msgstr "À relire depuis le %s"
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:376
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:377
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:376
 msgid "%d reviewer"
 msgid_plural "%d reviewers"
 msgstr[0] "%d relecteur"
 msgstr[1] "%d relecteurs"
 
-#: packages/app/src/pages/workspace/docs/folder.tsx:123
+#: packages/app/src/pages/workspace/docs/folder.tsx:127
 msgid "The folder could not be loaded."
 msgstr "Le dossier n'a pas pu être chargé."
 
-#: packages/app/src/pages/workspace/docs/folder.tsx:160
+#: packages/app/src/pages/workspace/docs/folder.tsx:164
 msgid "Share"
 msgstr "Partager"
 
-#: packages/app/src/pages/workspace/docs/folder.tsx:194
+#: packages/app/src/pages/workspace/docs/folder.tsx:198
 msgid "This project is archived: its folder can't change."
 msgstr "Ce projet est archivé : son dossier ne peut plus changer."
 
@@ -7960,25 +7960,25 @@ msgstr "Plus d’actions"
 #: packages/app/src/pages/workspace/docs/index.tsx:127
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:97
 #: packages/app/src/pages/workspace/docs/parts.tsx:236
-#: packages/app/src/pages/workspace/docs/tree.tsx:294
+#: packages/app/src/pages/workspace/docs/tree.tsx:297
 msgid "New folder"
 msgstr "Nouveau dossier"
 
 #: packages/app/src/pages/workspace/docs/index.tsx:134
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:91
-#: packages/app/src/pages/workspace/docs/tree.tsx:301
+#: packages/app/src/pages/workspace/docs/tree.tsx:304
 msgid "Import a page…"
 msgstr "Importer une page…"
 
 #: packages/app/src/pages/workspace/docs/index.tsx:139
-#: packages/app/src/pages/workspace/docs/tree.tsx:337
+#: packages/app/src/pages/workspace/docs/tree.tsx:340
 msgctxt "document-labels"
 msgid "Manage labels"
 msgstr "Gérer les étiquettes"
 
 #: packages/app/src/pages/workspace/docs/index.tsx:159
 #: packages/app/src/pages/workspace/docs/parts.tsx:68
-#: packages/app/src/pages/workspace/docs/tree.tsx:249
+#: packages/app/src/pages/workspace/docs/tree.tsx:252
 #: packages/app/src/layouts/palette/use-palette-host.tsx:489
 msgid "All documents"
 msgstr "Tous les documents"
@@ -8142,7 +8142,7 @@ msgstr "Historique des versions"
 
 #: packages/app/src/pages/workspace/docs/page.tsx:636
 #: packages/app/src/pages/workspace/docs/page.tsx:832
-#: packages/app/src/pages/workspace/docs/page.tsx:1006
+#: packages/app/src/pages/workspace/docs/page.tsx:1007
 msgid "Page details"
 msgstr "Détails de la page"
 
@@ -8203,7 +8203,7 @@ msgstr "Commentaires (%d)"
 msgid "This page is in the trash."
 msgstr "Cette page est dans la corbeille."
 
-#: packages/app/src/pages/workspace/docs/page.tsx:919
+#: packages/app/src/pages/workspace/docs/page.tsx:920
 msgid "Write something, or type / for blocks…"
 msgstr "Écrivez quelque chose, ou tapez / pour les blocs…"
 
@@ -8460,31 +8460,37 @@ msgstr "« %s »"
 msgid "Type 2 letters or more in the search box, in the sidebar."
 msgstr "Tapez au moins 2 lettres dans la recherche, dans la barre latérale."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:223
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:227
 msgid "The access could not be saved."
 msgstr "Les accès n'ont pas pu être enregistrés."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:252
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:256
 msgid "Access to %s"
 msgstr "Accès à %s"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:255
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:259
 msgid "Who can see this page, and what they can do."
 msgstr "Qui peut voir cette page, et ce qu’ils peuvent y faire."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:256
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:260
 msgid "Who can see this folder and what it holds, and what they can do."
 msgstr "Qui peut voir ce dossier et son contenu, et ce qu’ils peuvent y faire."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:265
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:269
 msgid "The access could not be loaded."
 msgstr "Les accès n'ont pas pu être chargés."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:280
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:284
 msgid "Your access: %s"
 msgstr "Votre accès : %s"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:294
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:299
+msgid ""
+"Only the workspace admins see this folder; each integration’s folder has its "
+"own access."
+msgstr "Seuls les administrateurs de l’espace de travail voient ce dossier ; le dossier de chaque intégration a ses propres accès."
+
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:302
 msgid ""
 "Anyone in at least one project sees this folder; each project folder has its "
 "own access."
@@ -8492,153 +8498,162 @@ msgstr ""
 "Toute personne membre d’au moins un projet voit ce dossier ; chaque dossier "
 "de projet a ses propres accès."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:308
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:314
 msgid "A project's folder always has its own access."
 msgstr "Le dossier d’un projet a toujours ses propres accès."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:311
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:318
+msgid "An integration’s folder always has its own access."
+msgstr "Le dossier d’une intégration a toujours ses propres accès."
+
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:321
 msgid ""
 "Only the people listed here have access, not those of the folder it's in."
 msgstr ""
 "Seules les personnes listées ici y ont accès, pas celles du dossier parent."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:325
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:335
 msgid "People with access"
 msgstr "Personnes ayant accès"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:334
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:345
+msgctxt "share-source"
+msgid "Integration"
+msgstr "Intégration"
+
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:349
 msgctxt "share-source"
 msgid "Project"
 msgstr "Projet"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:335
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:350
 msgctxt "share-source"
 msgid "Project link"
 msgstr "Lien au projet"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:370
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:385
 msgid "Remove access"
 msgstr "Retirer l'accès"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:393
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:408
 msgid "No one is given access here."
 msgstr "Aucun accès n'est donné ici."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:415
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:430
 msgid "Inherited"
 msgstr "Hérités"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:422
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:437
 #: packages/app/src/pages/workspace/calendar/invitations-card.tsx:188
 msgid "From %s"
 msgstr "De %s"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:428
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:443
 msgid "a parent folder"
 msgstr "un dossier parent"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:446
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:461
 msgid "Save access"
 msgstr "Enregistrer les accès"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:484
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:499
 msgctxt "share-level"
 msgid "Can comment"
 msgstr "Peut commenter"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:486
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:501
 msgctxt "share-level"
 msgid "Can edit"
 msgstr "Peut modifier"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:488
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:503
 msgctxt "share-level"
 msgid "Can manage"
 msgstr "Peut gérer"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:490
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:505
 msgctxt "share-level"
 msgid "Can view"
 msgstr "Peut voir"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:548
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:706
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:563
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:721
 msgid "Participants of %s"
 msgstr "Participants de %s"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:550
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:565
 msgid "A group"
 msgstr "Un groupe"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:552
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:690
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:567
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:705
 msgid "Admins of %s"
 msgstr "Administrateurs de %s"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:552
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:554
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:567
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:569
 msgid "a project"
 msgstr "un projet"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:554
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:678
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:569
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:693
 msgid "Members of %s"
 msgstr "Membres de %s"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:556
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:633
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:571
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:648
 msgid "Workspace admins"
 msgstr "Administrateurs de l'espace de travail"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:558
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:616
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:573
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:631
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:184
 msgid "Everyone in the workspace"
 msgstr "Tout l’espace de travail"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:681
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:696
 msgid "%s admin"
 msgid_plural "%s admins"
 msgstr[0] "%s administrateur"
 msgstr[1] "%s administrateurs"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:733
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:748
 msgid "Give access to"
 msgstr "Donner l'accès à"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:749
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:764
 msgid "Search members, groups, projects or chats…"
 msgstr "Rechercher des membres, groupes, projets ou discussions…"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:770
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:785
 msgid "Matches"
 msgstr "Résultats"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:834
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:849
 msgid "No match."
 msgstr "Aucun résultat."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:891
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:906
 msgid "The owner could not be added."
 msgstr "Le propriétaire n'a pas pu être ajouté."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:892
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:907
 msgid "The owner could not be removed."
 msgstr "Le propriétaire n'a pas pu être retiré."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:902
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:917
 msgid "Owners"
 msgstr "Propriétaires"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:904
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:919
 msgid "Owners can always manage the page."
 msgstr "Les propriétaires peuvent toujours gérer la page."
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:924
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:939
 msgid "Remove owner"
 msgstr "Retirer le propriétaire"
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:938
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:953
 msgid "Add an owner…"
 msgstr "Ajouter un propriétaire…"
 
@@ -8716,7 +8731,7 @@ msgstr "Partir de"
 #: packages/app/src/pages/workspace/docs/trash.tsx:78
 #: packages/app/src/pages/workspace/docs/trash.tsx:256
 #: packages/app/src/pages/workspace/docs/trash.tsx:286
-#: packages/app/src/pages/workspace/docs/tree.tsx:351
+#: packages/app/src/pages/workspace/docs/tree.tsx:354
 #: packages/app/src/layouts/palette/use-palette-host.tsx:507
 msgid "Trash"
 msgstr "Corbeille"
@@ -8848,11 +8863,11 @@ msgstr[1] "supprimé définitivement dans %d jours"
 msgid "Delete for good"
 msgstr "Supprimer définitivement"
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:194
+#: packages/app/src/pages/workspace/docs/tree.tsx:197
 msgid "%s could not be moved."
 msgstr "%s n'a pas pu être déplacé."
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:269
+#: packages/app/src/pages/workspace/docs/tree.tsx:272
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:245
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:452
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:701
@@ -8860,35 +8875,35 @@ msgstr "%s n'a pas pu être déplacé."
 msgid "Workspace"
 msgstr "Espace de travail"
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:275
-#: packages/app/src/pages/workspace/docs/tree.tsx:277
+#: packages/app/src/pages/workspace/docs/tree.tsx:278
+#: packages/app/src/pages/workspace/docs/tree.tsx:280
 msgid "New page or folder"
 msgstr "Nouvelle page ou nouveau dossier"
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:399
+#: packages/app/src/pages/workspace/docs/tree.tsx:402
 msgid "Search the pages"
 msgstr "Rechercher dans les pages"
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:470
-#: packages/app/src/pages/workspace/docs/tree.tsx:484
+#: packages/app/src/pages/workspace/docs/tree.tsx:473
+#: packages/app/src/pages/workspace/docs/tree.tsx:487
 msgid "Favorites"
 msgstr "Favoris"
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:684
+#: packages/app/src/pages/workspace/docs/tree.tsx:687
 msgid "Could not load this folder."
 msgstr "Ce dossier n'a pas pu être chargé."
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:699
+#: packages/app/src/pages/workspace/docs/tree.tsx:702
 msgid "No documents yet."
 msgstr "Aucun document pour le moment."
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:798
-#: packages/app/src/pages/workspace/docs/tree.tsx:818
+#: packages/app/src/pages/workspace/docs/tree.tsx:801
+#: packages/app/src/pages/workspace/docs/tree.tsx:821
 msgid "Shared with me"
 msgstr "Partagés avec moi"
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:995
-#: packages/app/src/pages/workspace/docs/tree.tsx:998
+#: packages/app/src/pages/workspace/docs/tree.tsx:1000
+#: packages/app/src/pages/workspace/docs/tree.tsx:1003
 msgid "New page in %s"
 msgstr "Nouvelle page dans %s"
 
@@ -8909,6 +8924,11 @@ msgstr ""
 msgctxt "documents-folder"
 msgid "Projects"
 msgstr "Projets"
+
+#: packages/app/src/pages/workspace/docs/use-docs.ts:64
+msgctxt "documents-folder"
+msgid "Integrations"
+msgstr "Intégrations"
 
 #: packages/app/src/pages/workspace/docs/use-favorites.ts:47
 msgid "The page could not be removed from your favorites."
@@ -11124,10 +11144,10 @@ msgstr[1] "%s bots"
 #: packages/app/src/pages/workspace/members/index.tsx:399
 #: packages/app/src/pages/workspace/groups/index.tsx:374
 #: packages/app/src/pages/workspace/groups/inspector.tsx:276
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:620
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:654
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:635
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:669
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:697
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:684
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:712
 msgid "%s member"
 msgid_plural "%s members"
 msgstr[0] "%s membre"
@@ -11237,8 +11257,8 @@ msgstr ""
 "gardent les leurs."
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:446
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:364
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:759
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:379
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:774
 msgid "Access"
 msgstr "Accès"
 
@@ -12502,10 +12522,10 @@ msgid "Create"
 msgstr "Créer"
 
 #: packages/app/src/pages/workspace/projects/documents-card.tsx:106
-#: packages/app/src/pages/workspace/docs/folder-picker.tsx:148
+#: packages/app/src/pages/workspace/docs/folder-picker.tsx:152
 #: packages/app/src/pages/workspace/docs/header.tsx:34
 #: packages/app/src/pages/workspace/docs/index.tsx:92
-#: packages/app/src/pages/workspace/docs/tree.tsx:219
+#: packages/app/src/pages/workspace/docs/tree.tsx:222
 #: packages/app/src/pages/admin/plans/form.tsx:97
 msgid "Documents"
 msgstr "Documents"
@@ -12516,11 +12536,11 @@ msgstr "Son dossier et les pages qui lui sont liées."
 
 #: packages/app/src/pages/workspace/projects/documents-card.tsx:126
 #: packages/app/src/pages/workspace/home/today.tsx:82
-#: packages/app/src/pages/workspace/docs/folder.tsx:168
+#: packages/app/src/pages/workspace/docs/folder.tsx:172
 #: packages/app/src/pages/workspace/docs/index.tsx:107
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:95
 #: packages/app/src/pages/workspace/docs/templates.tsx:279
-#: packages/app/src/pages/workspace/docs/tree.tsx:288
+#: packages/app/src/pages/workspace/docs/tree.tsx:291
 msgid "New page"
 msgstr "Nouvelle page"
 
@@ -12627,7 +12647,7 @@ msgstr ""
 "carte et changez son statut."
 
 #: packages/app/src/pages/workspace/projects/kanban/column.tsx:250
-#: packages/app/src/pages/workspace/docs/tree.tsx:857
+#: packages/app/src/pages/workspace/docs/tree.tsx:860
 msgid "Show more"
 msgstr "Afficher plus"
 
@@ -13817,7 +13837,7 @@ msgstr "Aucune description."
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:475
 #: packages/app/src/pages/workspace/docs/page.tsx:622
 #: packages/app/src/pages/workspace/docs/page.tsx:824
-#: packages/app/src/pages/workspace/docs/page.tsx:977
+#: packages/app/src/pages/workspace/docs/page.tsx:978
 msgid "Comments"
 msgstr "Commentaires"
 
@@ -15730,7 +15750,7 @@ msgstr "Application d’authentification"
 #: packages/app/src/pages/workspace/emoji/index.tsx:247
 #: packages/app/src/pages/workspace/docs/approvals.tsx:302
 #: packages/app/src/pages/workspace/docs/parts.tsx:179
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:444
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:459
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:204
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:319
 #: packages/app/src/pages/workspace/chats/poll-dialog.tsx:214
@@ -16287,7 +16307,7 @@ msgstr "Retirer %s de l’appel ?"
 #: packages/ui/src/components/ui/chat-uploads.tsx:133
 #: packages/ui/src/components/ui/external-attendees.tsx:210
 #: packages/ui/src/components/ui/identity-providers.tsx:814
-#: packages/ui/src/components/ui/reference-chip.tsx:191
+#: packages/ui/src/components/ui/reference-chip.tsx:192
 #: packages/ui/src/components/ui/second-factors.tsx:361
 #: packages/ui/src/components/ui/verified-domains.tsx:350
 #: packages/app/src/pages/workspace/members/members-card.tsx:284
@@ -18334,42 +18354,42 @@ msgstr ""
 "Les nouvelles notifications s’affichent hors de la page quand vous êtes dans "
 "un autre onglet ou une autre application."
 
-#: packages/ui/src/components/ui/document.tsx:148
+#: packages/ui/src/components/ui/document.tsx:163
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:680
 msgid "Saving…"
 msgstr "Enregistrement…"
 
-#: packages/ui/src/components/ui/document.tsx:150
+#: packages/ui/src/components/ui/document.tsx:165
 #: packages/app/src/pages/workspace/chats/chat.tsx:520
 msgid "Offline"
 msgstr "Hors ligne"
 
-#: packages/ui/src/components/ui/document.tsx:151
+#: packages/ui/src/components/ui/document.tsx:166
 msgid "Saved"
 msgstr "Enregistré"
 
-#: packages/ui/src/components/ui/document.tsx:175
+#: packages/ui/src/components/ui/document.tsx:190
 msgid "Your changes are sent once the connection is back."
 msgstr "Vos modifications seront envoyées dès le retour de la connexion."
 
-#: packages/ui/src/components/ui/document.tsx:216
+#: packages/ui/src/components/ui/document.tsx:231
 msgid "Your changes were not saved"
 msgstr "Vos modifications n'ont pas été enregistrées"
 
-#: packages/ui/src/components/ui/document.tsx:219
+#: packages/ui/src/components/ui/document.tsx:234
 msgid "The document holds something it may not: %s. Remove it to save again."
 msgstr ""
 "Le document contient quelque chose qui n’y est pas autorisé : %s. Retirez-le "
 "pour enregistrer à nouveau."
 
-#: packages/ui/src/components/ui/document.tsx:223
+#: packages/ui/src/components/ui/document.tsx:238
 msgid "The document holds something it may not. Remove it to save again."
 msgstr ""
 "Le document contient quelque chose qui n’y est pas autorisé. Retirez-le pour "
 "enregistrer à nouveau."
 
-#: packages/ui/src/components/ui/document.tsx:231
-#: packages/ui/src/components/ui/document.tsx:249
+#: packages/ui/src/components/ui/document.tsx:246
+#: packages/ui/src/components/ui/document.tsx:264
 #: packages/app/src/pages/workspace/settings/index.tsx:310
 #: packages/app/src/pages/workspace/projects/activities.tsx:197
 #: packages/app/src/pages/workspace/projects/admin.tsx:406
@@ -18421,7 +18441,7 @@ msgstr ""
 msgid "Error"
 msgstr "Erreur"
 
-#: packages/ui/src/components/ui/document.tsx:233
+#: packages/ui/src/components/ui/document.tsx:248
 msgid ""
 "Something in the document can't be used: a file or a linked task may have "
 "been deleted, or a file comes from a chat. Remove it and save again."
@@ -18430,9 +18450,35 @@ msgstr ""
 "liée a peut-être été supprimé, ou un fichier vient d'une discussion. Retirez-"
 "le et enregistrez à nouveau."
 
-#: packages/ui/src/components/ui/document.tsx:251
+#: packages/ui/src/components/ui/document.tsx:266
 msgid "Failed to load document."
 msgstr "Impossible de charger le document."
+
+#: packages/ui/src/components/ui/document.tsx:560
+msgid "An integration"
+msgstr "Une intégration"
+
+#: packages/ui/src/components/ui/document.tsx:572
+msgid "%s is writing this page live"
+msgstr "%s écrit cette page en direct"
+
+#: packages/ui/src/components/ui/document.tsx:577
+msgid "You are editing it at the same time: your changes may be lost."
+msgstr "Vous la modifiez en même temps : vos modifications peuvent être perdues."
+
+#: packages/ui/src/components/ui/document.tsx:581
+msgid ""
+"It updates by itself, and you can edit it once it is finished. If you edit "
+"it now, your changes may be lost."
+msgstr "Elle se met à jour toute seule, et vous pourrez la modifier une fois terminée. Si vous la modifiez maintenant, vos modifications peuvent être perdues."
+
+#: packages/ui/src/components/ui/document.tsx:584
+msgid "It updates by itself."
+msgstr "Elle se met à jour toute seule."
+
+#: packages/ui/src/components/ui/document.tsx:594
+msgid "Edit anyway"
+msgstr "Modifier quand même"
 
 #: packages/ui/src/components/ui/domains-input.tsx:97
 #: packages/ui/src/components/ui/verified-domains.tsx:141
@@ -18480,13 +18526,17 @@ msgstr "Aucun emoji personnalisé pour l’instant."
 msgid ""
 "The bot is invited each time the call starts. It gets the audio only of the "
 "people who accept."
-msgstr "Le bot est invité à chaque début de l’appel. Il ne reçoit que l’audio des personnes qui acceptent."
+msgstr ""
+"Le bot est invité à chaque début de l’appel. Il ne reçoit que l’audio des "
+"personnes qui acceptent."
 
 #: packages/ui/src/components/ui/event-bot-field.tsx:43
 msgid ""
 "This event has no call: the bot will do nothing. Add a call, or remove the "
 "bot."
-msgstr "Cet événement n’a pas d’appel : le bot ne fera rien. Ajoutez un appel, ou retirez le bot."
+msgstr ""
+"Cet événement n’a pas d’appel : le bot ne fera rien. Ajoutez un appel, ou "
+"retirez le bot."
 
 #: packages/ui/src/components/ui/event-bot-field.tsx:55
 #: packages/ui/src/components/ui/event-bot-field.tsx:58
@@ -18903,7 +18953,7 @@ msgid "Answers can’t be sent for now."
 msgstr "Les réponses ne peuvent pas être envoyées pour le moment."
 
 #: packages/ui/src/components/ui/guest-event.tsx:200
-#: packages/ui/src/components/ui/reference-chip.tsx:243
+#: packages/ui/src/components/ui/reference-chip.tsx:248
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:452
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:831
 msgid "Untitled event"
@@ -18953,7 +19003,7 @@ msgstr "Confirmer ma réponse"
 #: packages/ui/src/components/ui/notification-item.tsx:625
 #: packages/ui/src/components/ui/notification-item.tsx:773
 #: packages/ui/src/components/ui/notification-item.tsx:810
-#: packages/ui/src/components/ui/reference-chip.tsx:221
+#: packages/ui/src/components/ui/reference-chip.tsx:222
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:331
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:961
 #: packages/ui/src/components/ui/workspace-guests.tsx:335
@@ -18964,7 +19014,7 @@ msgstr "Confirmer ma réponse"
 #: packages/app/src/pages/workspace/home/blocks.tsx:592
 #: packages/app/src/pages/workspace/home/where-to-start.tsx:112
 #: packages/app/src/pages/workspace/docs/backlinks.tsx:82
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:293
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:294
 #: packages/app/src/pages/workspace/docs/page.tsx:389
 #: packages/app/src/pages/workspace/docs/recent.tsx:93
 #: packages/app/src/pages/workspace/docs/search.tsx:121
@@ -18972,8 +19022,8 @@ msgstr "Confirmer ma réponse"
 #: packages/app/src/pages/workspace/docs/start-here-editor.tsx:428
 #: packages/app/src/pages/workspace/docs/templates.tsx:270
 #: packages/app/src/pages/workspace/docs/trash.tsx:91
-#: packages/app/src/pages/workspace/docs/tree.tsx:488
-#: packages/app/src/pages/workspace/docs/tree.tsx:1042
+#: packages/app/src/pages/workspace/docs/tree.tsx:491
+#: packages/app/src/pages/workspace/docs/tree.tsx:1047
 #: packages/app/src/layouts/palette/use-palette-host.tsx:815
 msgid "Untitled"
 msgstr "Sans titre"
@@ -19798,13 +19848,17 @@ msgstr "Les bots n’ont pas pu être chargés."
 msgid ""
 "No bot of this workspace can join calls. A workspace admin can add an "
 "integration that does."
-msgstr "Aucun bot de cet espace de travail ne peut rejoindre les appels. Un administrateur peut ajouter une intégration qui le permet."
+msgstr ""
+"Aucun bot de cet espace de travail ne peut rejoindre les appels. Un "
+"administrateur peut ajouter une intégration qui le permet."
 
 #: packages/ui/src/components/ui/invite-bot.tsx:160
 msgid ""
 "Everyone in the call is told, and asked: it gets the audio only of those who "
 "accept."
-msgstr "Chaque personne de l’appel est prévenue, et consultée : il ne reçoit que l’audio de celles qui acceptent."
+msgstr ""
+"Chaque personne de l’appel est prévenue, et consultée : il ne reçoit que "
+"l’audio de celles qui acceptent."
 
 #: packages/ui/src/components/ui/invite-bot.tsx:175
 msgid "Pick a bot…"
@@ -19903,7 +19957,7 @@ msgstr "Appuyez sur ? n’importe où pour les revoir."
 #: packages/app/src/pages/workspace/project-groups/labels.tsx:104
 #: packages/app/src/pages/workspace/project-groups/overview.tsx:134
 #: packages/app/src/pages/workspace/labels/settings.tsx:235
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:221
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:222
 #: packages/app/src/pages/workspace/docs/labels.tsx:20
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:198
 msgctxt "labels"
@@ -20191,7 +20245,7 @@ msgid "Search values"
 msgstr "Rechercher des valeurs"
 
 #: packages/ui/src/components/ui/label-value-picker.tsx:323
-#: packages/app/src/pages/workspace/docs/tree.tsx:406
+#: packages/app/src/pages/workspace/docs/tree.tsx:409
 msgid "Search…"
 msgstr "Rechercher…"
 
@@ -20826,7 +20880,7 @@ msgid "Reminder: %s in %s"
 msgstr "Rappel : %s dans %s"
 
 #: packages/ui/src/components/ui/notification-item.tsx:846
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:548
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:563
 msgid "a chat"
 msgstr "une discussion"
 
@@ -21897,55 +21951,55 @@ msgstr "Copié"
 msgid "Copy"
 msgstr "Copier"
 
-#: packages/ui/src/components/ui/reference-chip.tsx:89
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:261
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:315
-#: packages/app/src/pages/workspace/docs/tree.tsx:984
-#: packages/app/src/pages/workspace/docs/tree.tsx:1110
+#: packages/ui/src/components/ui/reference-chip.tsx:90
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:262
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:325
+#: packages/app/src/pages/workspace/docs/tree.tsx:989
+#: packages/app/src/pages/workspace/docs/tree.tsx:1115
 msgid "Restricted"
 msgstr "Restreint"
 
-#: packages/ui/src/components/ui/reference-chip.tsx:98
+#: packages/ui/src/components/ui/reference-chip.tsx:99
 msgctxt "reference"
 msgid "Deleted"
 msgstr "Supprimé"
 
-#: packages/ui/src/components/ui/reference-chip.tsx:222
-#: packages/ui/src/components/ui/reference-chip.tsx:232
+#: packages/ui/src/components/ui/reference-chip.tsx:223
+#: packages/ui/src/components/ui/reference-chip.tsx:237
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:1001
 msgctxt "reference"
 msgid "In the trash"
 msgstr "Dans la corbeille"
 
-#: packages/ui/src/components/ui/reference-chip.tsx:242
+#: packages/ui/src/components/ui/reference-chip.tsx:247
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:830
 msgctxt "reference"
 msgid "Busy"
 msgstr "Occupé"
 
-#: packages/ui/src/components/ui/reference-chip.tsx:244
+#: packages/ui/src/components/ui/reference-chip.tsx:249
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:856
 msgctxt "reference"
 msgid "Cancelled"
 msgstr "Annulé"
 
-#: packages/ui/src/components/ui/reference-chip.tsx:255
+#: packages/ui/src/components/ui/reference-chip.tsx:260
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:203
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:736
 msgid "A message"
 msgstr "Un message"
 
-#: packages/ui/src/components/ui/reference-chip.tsx:267
+#: packages/ui/src/components/ui/reference-chip.tsx:272
 msgid "A member"
 msgstr "Un membre"
 
-#: packages/ui/src/components/ui/reference-chip.tsx:268
+#: packages/ui/src/components/ui/reference-chip.tsx:273
 msgctxt "reference"
 msgid "Removed"
 msgstr "Retiré"
 
-#: packages/ui/src/components/ui/reference-chip.tsx:280
-#: packages/ui/src/components/ui/reference-chip.tsx:290
+#: packages/ui/src/components/ui/reference-chip.tsx:285
+#: packages/ui/src/components/ui/reference-chip.tsx:295
 #: packages/ui/src/components/ui/task.tsx:188
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:99
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:395
@@ -24119,7 +24173,9 @@ msgstr "Ce bot ne peut pas rejoindre les appels."
 msgid ""
 "Bots can’t join this call. They can join those of channels, topics and "
 "events."
-msgstr "Les bots ne peuvent pas rejoindre cet appel. Ils peuvent rejoindre ceux des canaux, des sujets et des événements."
+msgstr ""
+"Les bots ne peuvent pas rejoindre cet appel. Ils peuvent rejoindre ceux des "
+"canaux, des sujets et des événements."
 
 #: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:34
 #: packages/ui/src/components/ui/guest-call.tsx:204
@@ -24139,7 +24195,8 @@ msgstr "Cela n’a pas fonctionné. Réessayez."
 
 #: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:76
 msgid "%s was invited, but it doesn’t see the project: it wasn’t told of it."
-msgstr "%s a été invité, mais il n’a pas accès au projet : il n’en a pas été informé."
+msgstr ""
+"%s a été invité, mais il n’a pas accès au projet : il n’en a pas été informé."
 
 #: packages/ui/src/hooks/calls/use-device-problem-text.tsx:18
 msgid ""
@@ -24249,7 +24306,7 @@ msgstr "Utilisateur supprimé"
 
 #: packages/ui/src/hooks/members/use-member.tsx:430
 #: packages/ui/src/components/ui/notification-item.tsx:49
-#: packages/ui/src/components/ui/reference-chip.tsx:94
+#: packages/ui/src/components/ui/reference-chip.tsx:95
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:689
 #: packages/ui/src/components/ui/user.tsx:541
 #: packages/ui/src/components/ui/user.tsx:639

@@ -27,7 +27,10 @@ import {
     useDocs,
     useFolderName,
 } from '@busypeople/app/pages/workspace/docs/use-docs';
-import { hasAccess } from '@busypeople/lib/documents/access';
+import {
+    hasAccess,
+    holdsSystemFolders,
+} from '@busypeople/lib/documents/access';
 import { isNotFoundError } from '@busypeople/lib/error/service.error';
 import { Button } from '@busypeople/ui/components/button';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
@@ -108,6 +111,7 @@ const DocsFolder = () => {
         !readOnly &&
         !!current &&
         !current.read_only &&
+        !holdsSystemFolders(current) &&
         hasAccess(current.access, 'edit');
 
     // The page draws its own header; the title names the window.
