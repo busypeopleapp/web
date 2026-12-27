@@ -8,17 +8,16 @@ const RANGE = 'items=0-99';
 
 /**
  * The workspace's bots that can be invited to a call, by name; read while
- * `enabled`. `null` until read. None on an older server, which doesn't say
+ * `enabled`. `null` until read, or when they can't be. None on an older server, which doesn't say
  * which ones can.
  */
 export default function useCallableBots(enabled = true): {
     bots: Member[] | null;
-    failed: boolean;
 } {
     const { workspaces: api } = useAPI();
     const { workspace } = useWorkspace();
     const workspaceId = workspace?.id;
-    const { data, error } = useAPIQuery(
+    const { data } = useAPIQuery(
         () =>
             enabled && workspaceId
                 ? api.workspacesMembersGet(
@@ -41,6 +40,5 @@ export default function useCallableBots(enabled = true): {
     );
     return {
         bots: data?.list.filter((m) => m.bot?.can_join_calls) ?? null,
-        failed: !!error && !data,
     };
 }

@@ -1,207 +1,115 @@
 import * as React from 'react';
-import { useForm, useWatch } from 'react-hook-form';
 
-import { projectsByName } from '@busypeople/lib/projects/groups';
-import { zChatsPostCallBotInput } from '@busypeople/server/zod/zod.gen';
-import { Alert, AlertDescription } from '@busypeople/ui/components/alert';
 import { Button } from '@busypeople/ui/components/button';
 import {
-    Form,
-    FormField,
-    FormRootError,
-    FormSelect,
-    FormSubmit,
-} from '@busypeople/ui/components/form';
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from '@busypeople/ui/components/popover';
-import { ProjectPicker } from '@busypeople/ui/components/project-picker';
-import { Skeleton } from '@busypeople/ui/components/skeleton';
-import useAPI from '@busypeople/ui/hooks/api/use';
-import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
-import type { IBotInvitation } from '@busypeople/ui/hooks/calls/context';
-import { useCallBotFailure } from '@busypeople/ui/hooks/calls/use-call-bot-actions';
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuRadioGroup,
+    DropdownMenuRadioItem,
+    DropdownMenuTrigger,
+} from '@busypeople/ui/components/dropdown-menu';
 import useCallableBots from '@busypeople/ui/hooks/calls/use-callable-bots';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import { useMemberDisplayName } from '@busypeople/ui/hooks/members/use-member';
-import useWorkspace from '@busypeople/ui/hooks/workspace/use';
+import useStorage from '@busypeople/ui/hooks/storage/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Bot } from 'lucide-react';
-import * as z from 'zod';
+import { Bot, ChevronDown } from 'lucide-react';
 
-const LOGGER = '@busypeople/ui/components/invite-bot';
-
-// An empty project: none.
-const schema = z.object({
-    bot: zChatsPostCallBotInput.shape.bot,
-    project: z.union([z.literal(''), z.uuid()]),
-});
-type InviteBotValues = z.infer<typeof schema>;
-
-interface IInviteBotProps {
-    /** Invites it (`name`, as said); a rejection is said on the form. */
-    onInvite: (name: string, invitation: IBotInvitation) => Promise<void>;
-}
+/** Where the bot last chosen in the workspace is kept, on this device. */
+const CHOICE_KEY = 'calls.bot';
 
 /**
- * "Invite a bot", in a call, for those who may: one of the workspace's bots
- * that can join calls, and the project the call is about if any.
+ * "Invite <bot>", in a call, for those who may: invites the bot last chosen
+ * on this device, else the first one. Its menu lists the workspace's bots
+ * that can join calls, to choose another one: that invites nobody yet.
+ * Nothing while none is known to.
  */
-function InviteBot({ onInvite }: IInviteBotProps) {
+function InviteBot({
+    onInvite,
+}: {
+    /** Invites it (`name`, as said); done, or its failure said, once settled. */
+    onInvite: (bot: string, name: string) => Promise<unknown>;
+}) {
     const { __ } = useI18N();
-    const [open, setOpen] = React.useState(false);
-    return (
-        <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-                <Button type="button" variant="outline">
-                    <Bot />
-                    {__('Invite a bot')}
-                </Button>
-            </PopoverTrigger>
-            <PopoverContent
-                aria-label={__('Invite a bot')}
-                className={cn(
-                    'flex',
-                    'flex-col',
-                    'gap-3',
-                    'max-h-[min(70vh,36rem)]',
-                    'overflow-y-auto',
-                    'w-80',
-                )}
-                collisionPadding={16}
-                data-slot="invite-bot"
-                side="top"
-            >
-                <InviteForm
-                    onInvite={async (name, invitation) => {
-                        await onInvite(name, invitation);
-                        setOpen(false);
-                    }}
-                />
-            </PopoverContent>
-        </Popover>
-    );
-}
-
-function InviteForm({ onInvite }: IInviteBotProps) {
-    const { __, __p, locale } = useI18N();
-    const { projects: api } = useAPI();
-    const { workspace } = useWorkspace();
-    const workspaceId = workspace?.id;
+    const store = useStorage();
     const nameOf = useMemberDisplayName();
-    const failure = useCallBotFailure();
-    const { bots, failed } = useCallableBots();
-    const { data } = useAPIQuery(
-        () =>
-            workspaceId
-                ? api.projectsMyGet(workspaceId)
-                : Promise.resolve({ data: null }),
-        [api, workspaceId],
-        LOGGER,
+    const { bots } = useCallableBots();
+    const [chosen, setChosen] = React.useState(() =>
+        store.get<string>(CHOICE_KEY),
     );
-    const projects = projectsByName(
-        (data?.list ?? []).filter((p) => !p.archived_at),
-        locale.luxonCode,
-    );
-    const form = useForm<InviteBotValues>({
-        defaultValues: { bot: '', project: '' },
-        resolver: zodResolver(schema),
-    });
-    // The only one there is: picked already.
-    const only = bots?.length === 1 ? bots[0]!.user_id : null;
-    React.useEffect(() => {
-        if (only && !form.getValues('bot')) form.setValue('bot', only);
-    }, [form, only]);
-    const picked = useWatch({ control: form.control, name: 'bot' });
-    const summary = bots?.find((b) => b.user_id === picked)?.bot?.summary;
+    const [inviting, setInviting] = React.useState(false);
+    // The one chosen may be gone, or no longer able to.
+    const bot = bots?.find((b) => b.user_id === chosen) ?? bots?.[0];
+    if (!bots || !bot) return null;
 
-    const onSubmit = async ({ bot, project }: InviteBotValues) => {
-        const member = bots?.find((b) => b.user_id === bot);
+    const choose = (id: string) => {
+        setChosen(id);
+        store.set(CHOICE_KEY, id, null);
+    };
+    const invite = async () => {
+        setInviting(true);
         try {
-            await onInvite(member ? nameOf(member) : '', {
-                bot,
-                project: project || null,
-            });
-        } catch (err) {
-            form.setError('root', { message: failure(err) });
+            await onInvite(bot.user_id, nameOf(bot));
+        } finally {
+            setInviting(false);
         }
     };
 
-    if (failed) {
-        return (
-            <Alert variant="destructive">
-                <AlertDescription>
-                    {__('The bots could not be loaded.')}
-                </AlertDescription>
-            </Alert>
-        );
-    }
-    if (!bots) return <Skeleton className={cn('h-24', 'w-full')} />;
-    if (!bots.length) {
-        return (
-            <p className={cn('text-sm')}>
-                {__(
-                    'No bot of this workspace can join calls. A workspace admin can add an integration that does.',
-                )}
-            </p>
-        );
-    }
     return (
-        <Form
-            className={cn('flex', 'flex-col', 'gap-3')}
-            form={form}
-            onSubmit={onSubmit}
-        >
-            <p className={cn('text-muted-foreground', 'text-xs')}>
-                {__(
-                    'Everyone in the call is told, and asked: it gets the audio only of those who accept.',
-                )}
-            </p>
-            <FormRootError />
-            <FormSelect
-                control={form.control}
-                controlClassName={cn('w-full')}
-                description={summary || undefined}
-                label={__p('member-kind', 'Bot')}
-                name="bot"
-                options={bots.map((b) => ({
-                    label: nameOf(b),
-                    value: b.user_id,
-                }))}
-                placeholder={__('Pick a bot…')}
-                required
-            />
-            {projects.length > 0 && (
-                <FormField
-                    control={form.control}
-                    description={__(
-                        'The bot is told which project the call is about, if it sees it.',
+        <div className={cn('flex', 'max-w-full')} data-slot="invite-bot">
+            <Button
+                className={cn('min-w-0', 'rounded-r-none')}
+                disabled={inviting}
+                type="button"
+                variant="outline"
+                onClick={() => void invite()}
+            >
+                <Bot />
+                <span className={cn('max-w-40', 'truncate')}>
+                    {__('Invite %s', nameOf(bot))}
+                </span>
+            </Button>
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button
+                        aria-label={__('Choose the bot to invite')}
+                        className={cn('-ml-px', 'px-2', 'rounded-l-none')}
+                        disabled={inviting}
+                        type="button"
+                        variant="outline"
+                    >
+                        <ChevronDown />
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                    align="end"
+                    className={cn(
+                        'max-h-[min(50vh,24rem)]',
+                        'max-w-72',
+                        'overflow-y-auto',
                     )}
-                    label={__('Project (optional)')}
-                    name="project"
+                    collisionPadding={16}
+                    side="top"
                 >
-                    {({ field, id, invalid }) => (
-                        <ProjectPicker
-                            id={id}
-                            invalid={invalid}
-                            projects={[
-                                { id: '', name: __('No project') },
-                                ...projects,
-                            ]}
-                            value={field.value}
-                            onValueChange={field.onChange}
-                        />
-                    )}
-                </FormField>
-            )}
-            <div>
-                <FormSubmit size="sm">{__p('call-bot', 'Invite')}</FormSubmit>
-            </div>
-        </Form>
+                    <DropdownMenuRadioGroup
+                        value={bot.user_id}
+                        onValueChange={choose}
+                    >
+                        {bots.map((b) => (
+                            <DropdownMenuRadioItem
+                                key={b.user_id}
+                                value={b.user_id}
+                            >
+                                <span className={cn('min-w-0', 'truncate')}>
+                                    {nameOf(b)}
+                                </span>
+                            </DropdownMenuRadioItem>
+                        ))}
+                    </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+            </DropdownMenu>
+        </div>
     );
 }
 

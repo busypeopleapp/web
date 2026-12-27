@@ -184,14 +184,6 @@ export type ICallPlace =
     | { chatId: string; event?: undefined }
     | { chatId?: undefined; event: IEventCallTarget };
 
-/** A bot to invite to a call. */
-export interface IBotInvitation {
-    /** Its member. */
-    bot: string;
-    /** A project the call is about, told to the bot when it sees it. */
-    project?: null | string;
-}
-
 /** The call this tab is in: the chat `chatId`'s, or a calendar event's. */
 export interface IActiveCall extends ICallInSession {
     chatId?: string;
@@ -271,15 +263,14 @@ export interface ICallsValue extends ICallSessionValue {
     /** A call ringing for the user here, if any. */
     incoming: Call | null;
     /**
-     * Invites a bot to a call, the user in it or not; rejects when it
-     * can't. `projectHidden`: the bot doesn't see the project, which it
-     * wasn't told of.
+     * Invites a bot (its member) to a call, the user in it or not; rejects
+     * when it can't.
      */
     inviteBot: (
         place: ICallPlace,
         callId: string,
-        invitation: IBotInvitation,
-    ) => Promise<{ projectHidden: boolean }>;
+        bot: string,
+    ) => Promise<void>;
     /** Joins a chat's call, or starts one. */
     join: (chatId: string, kind: CallKind) => Promise<void>;
     /**

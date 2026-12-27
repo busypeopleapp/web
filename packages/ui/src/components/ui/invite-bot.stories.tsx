@@ -1,11 +1,12 @@
+import { storageKey } from '@busypeople/lib/storage/Storage';
 import type {
-    ProjectsApi,
     WorkspacesApi,
     WorkspacesWorkspaceMemberOutput as Member,
 } from '@busypeople/server/client/api';
 import { InviteBot } from '@busypeople/ui/components/invite-bot';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
+import StorageProvider from '@busypeople/ui/hooks/storage/provider';
 import WorkspaceContext, {
     type Workspace,
 } from '@busypeople/ui/hooks/workspace/context';
@@ -15,7 +16,6 @@ import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const MINUTES = '01a2b296-2ab5-777f-9890-61b12257ae01';
 const COACH = '01a2b296-2ab5-777f-9890-61b12257ae02';
-const PROJECT = '01a2b296-2ab5-777f-9890-61b12257ae03';
 
 const bot = (user_id: string, name: string, can_join_calls = true) =>
     ({
@@ -31,23 +31,15 @@ const bot = (user_id: string, name: string, can_join_calls = true) =>
     }) as unknown as Member;
 
 const members = fn();
-const projects = fn();
-
-const refusal = (type: string) =>
-    Object.assign(new Error(type), {
-        isAxiosError: true,
-        response: { data: { message: 'raw', type }, status: 409 },
-    });
 
 const meta: Meta<typeof InviteBot> = {
-    args: { onInvite: fn(() => Promise.resolve()) },
+    args: { onInvite: fn(() => Promise.resolve(true)) },
     beforeEach: () => {
         members.mockReset().mockResolvedValue({
             data: { list: [bot(MINUTES, 'Minutes'), bot(COACH, 'Coach')] },
         });
-        projects.mockReset().mockResolvedValue({
-            data: { list: [{ id: PROJECT, name: 'Website' }] },
-        });
+        localStorage.removeItem(storageKey('calls.bot'));
+        return () => localStorage.removeItem(storageKey('calls.bot'));
     },
     component: InviteBot,
     decorators: [
@@ -55,9 +47,6 @@ const meta: Meta<typeof InviteBot> = {
             <APIContext.Provider
                 value={{
                     ...apiDefault,
-                    projects: {
-                        projectsMyGet: projects,
-                    } as unknown as ProjectsApi,
                     ready: true,
                     workspaces: {
                         workspacesMembersGet: members,
@@ -70,9 +59,11 @@ const meta: Meta<typeof InviteBot> = {
                         workspace: { id: 'w1' } as Workspace,
                     }}
                 >
-                    <div style={{ height: 460, paddingTop: 420 }}>
-                        <Story />
-                    </div>
+                    <StorageProvider>
+                        <div style={{ height: 240, paddingTop: 180 }}>
+                            <Story />
+                        </div>
+                    </StorageProvider>
                 </WorkspaceContext.Provider>
             </APIContext.Provider>
         ),
@@ -83,48 +74,46 @@ const meta: Meta<typeof InviteBot> = {
 export default meta;
 type Story = StoryObj<typeof InviteBot>;
 
-const openForm = async () => {
-    await userEvent.click(screen.getByRole('button', { name: 'Invite a bot' }));
-    return within(await screen.findByRole('dialog'));
-};
-const pick = async (form: ReturnType<typeof within>, name: string) => {
-    await userEvent.click(await form.findByRole('combobox', { name: /Bot/ }));
-    await userEvent.click(await screen.findByRole('option', { name }));
+const main = (name: string) =>
+    screen.findByRole('button', { name: `Invite ${name}` });
+const openMenu = async () => {
+    await userEvent.click(
+        await screen.findByRole('button', { name: 'Choose the bot to invite' }),
+    );
+    return within(await screen.findByRole('menu'));
 };
 
-/** The bot and the project, sent; the form closes. */
-export const Invite: Story = {
-    play: async ({ args }) => {
-        const form = await openForm();
-        await pick(form, 'Minutes');
-        await waitFor(() =>
-            expect(
-                form.getByText('Minutes writes a summary of your calls.'),
-            ).toBeVisible(),
-        );
+/**
+ * The first bot, until another is chosen: that invites nobody, a click on
+ * the button does. The choice is there the next time.
+ */
+export const Choose: Story = {
+    play: async ({ args, mount }) => {
+        await mount();
+        await main('Minutes');
         // Asked for the bots that can join calls only.
         const asked = members.mock.lastCall as unknown[];
         await expect(asked.slice(10, 12)).toEqual(['bot', true]);
+
+        const menu = await openMenu();
+        await expect(
+            menu.getByRole('menuitemradio', { name: 'Minutes' }),
+        ).toBeChecked();
         await userEvent.click(
-            await form.findByRole('button', { name: /Project \(optional\)/ }),
+            menu.getByRole('menuitemradio', { name: 'Coach' }),
         );
-        await userEvent.click(
-            await screen.findByRole('option', { name: 'Website' }),
-        );
-        await userEvent.click(
-            await form.findByRole('button', { name: 'Invite' }),
-        );
-        await waitFor(() =>
-            expect(args.onInvite).toHaveBeenCalledWith('Minutes', {
-                bot: MINUTES,
-                project: PROJECT,
-            }),
-        );
-        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+        await main('Coach');
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        await expect(args.onInvite).not.toHaveBeenCalled();
+
+        await mount();
+        await userEvent.click(await main('Coach'));
+        await expect(args.onInvite).toHaveBeenCalledOnce();
+        await expect(args.onInvite).toHaveBeenCalledWith(COACH, 'Coach');
     },
 };
 
-/** The only bot there is: picked already; no project. */
+/** Only one can join: the same button, its menu listing that one. */
 export const OnlyOne: Story = {
     beforeEach: () => {
         members.mockResolvedValue({
@@ -133,72 +122,65 @@ export const OnlyOne: Story = {
                 list: [bot(MINUTES, 'Minutes'), bot(COACH, 'Coach', false)],
             },
         });
-        projects.mockResolvedValue({ data: { list: [] } });
     },
     play: async ({ args }) => {
-        const form = await openForm();
-        await expect(
-            await form.findByRole('combobox', { name: /Bot/ }),
-        ).toHaveTextContent('Minutes');
-        await userEvent.click(
-            await form.findByRole('button', { name: 'Invite' }),
-        );
-        await waitFor(() =>
-            expect(args.onInvite).toHaveBeenCalledWith('Minutes', {
-                bot: MINUTES,
-                project: null,
-            }),
-        );
+        const menu = await openMenu();
+        await expect(menu.getAllByRole('menuitemradio')).toHaveLength(1);
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        await userEvent.click(await main('Minutes'));
+        await expect(args.onInvite).toHaveBeenCalledWith(MINUTES, 'Minutes');
     },
 };
 
-/** A refusal is said on the form, which stays. */
-export const AlreadyOne: Story = {
-    args: {
-        onInvite: fn(() => Promise.reject(refusal('BotAlreadyInCall'))),
+/** The one chosen can't join calls any more: the first one instead. */
+export const ChoiceGone: Story = {
+    beforeEach: () => {
+        localStorage.setItem(
+            storageKey('calls.bot'),
+            JSON.stringify({ strValue: JSON.stringify('gone') }),
+        );
     },
     play: async () => {
-        const form = await openForm();
-        await pick(form, 'Coach');
-        await userEvent.click(
-            await form.findByRole('button', { name: 'Invite' }),
-        );
-        await waitFor(() =>
-            expect(
-                form.getByText(
-                    'This call has a bot already. Remove it to invite another one.',
-                ),
-            ).toBeVisible(),
-        );
+        await expect(await main('Minutes')).toBeEnabled();
     },
 };
 
-/** No bot can join calls: said, and who can change that. */
+/** Being invited: not twice. */
+export const Inviting: Story = {
+    args: { onInvite: fn(() => new Promise<boolean>(() => undefined)) },
+    play: async () => {
+        const button = await main('Minutes');
+        await userEvent.click(button);
+        await waitFor(() => expect(button).toBeDisabled());
+    },
+};
+
+/** The bots read, or not: no button. */
+const expectNoButton = async () => {
+    await waitFor(() => expect(members).toHaveBeenCalled());
+    await Promise.allSettled(
+        members.mock.results.map((r) => r.value as Promise<unknown>),
+    );
+    // Rendered with the answer.
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await expect(screen.queryByRole('button', { name: /^Invite/ })).toBeNull();
+};
+
+/** No bot can join calls (one can't): nothing to invite, no button. */
 export const NoBot: Story = {
     beforeEach: () => {
-        members.mockResolvedValue({ data: { list: [] } });
+        members.mockResolvedValue({
+            data: { list: [bot(COACH, 'Coach', false)] },
+        });
     },
-    play: async () => {
-        const form = await openForm();
-        await waitFor(() =>
-            expect(
-                form.getByText(/^No bot of this workspace can join calls/),
-            ).toBeVisible(),
-        );
-    },
+    play: expectNoButton,
 };
 
-/** The bots couldn't be read. */
+/** The bots couldn't be read: none known to be able to join, no button. */
 export const Failed: Story = {
     beforeEach: () => {
         members.mockRejectedValue(new Error('down'));
     },
-    play: async () => {
-        const form = await openForm();
-        await waitFor(() =>
-            expect(
-                form.getByText('The bots could not be loaded.'),
-            ).toBeVisible(),
-        );
-    },
+    play: expectNoButton,
 };

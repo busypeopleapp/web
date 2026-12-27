@@ -22,7 +22,6 @@ import useAuth from '@busypeople/ui/hooks/auth/use';
 import CallsContext, {
     type CallKind,
     type IActiveCall,
-    type IBotInvitation,
     type ICallElsewhere,
     type ICallPlace,
     type ICallRinging,
@@ -428,28 +427,22 @@ export default function CallsProvider({
     );
 
     const inviteBot = React.useCallback(
-        async (
-            place: ICallPlace,
-            callId: string,
-            { bot, project }: IBotInvitation,
-        ) => {
+        async (place: ICallPlace, callId: string, bot: string) => {
             if (!workspaceId) throw new Error('no workspace');
-            const input = project ? { bot, project } : { bot };
             const { data } = place.event
                 ? await calendarsAPI.calendarsEventsIdCallBotsPost(
                       workspaceId,
                       place.event.event,
-                      input,
+                      { bot },
                       place.event.occurrence,
                   )
                 : await api.chatsIdCallsCallIdBotsPost(
                       workspaceId,
                       place.chatId,
                       callId,
-                      input,
+                      { bot },
                   );
             keep(place, data.call);
-            return { projectHidden: data.project_hidden };
         },
         [api, calendarsAPI, keep, workspaceId],
     );

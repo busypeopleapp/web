@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import { cn } from '@busypeople/ui/lib/utils';
 
+import { Check } from 'lucide-react';
 import { DropdownMenu as DropdownMenuPrimitive } from 'radix-ui';
 
 /** A menu opened from a button: actions on something. */
@@ -88,6 +89,58 @@ function DropdownMenuItem({
     );
 }
 
+/** One choice among several (`DropdownMenuRadioItem`). */
+function DropdownMenuRadioGroup(
+    props: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>,
+) {
+    return (
+        <DropdownMenuPrimitive.RadioGroup
+            data-slot="dropdown-menu-radio-group"
+            {...props}
+        />
+    );
+}
+
+/** A choice, ticked when it's the one made. */
+function DropdownMenuRadioItem({
+    children,
+    className,
+    ...props
+}: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem>) {
+    return (
+        <DropdownMenuPrimitive.RadioItem
+            className={cn(
+                'cursor-default',
+                'data-disabled:opacity-50',
+                'data-disabled:pointer-events-none',
+                'flex',
+                'focus:bg-accent',
+                'gap-2',
+                'items-center',
+                'outline-none',
+                'pl-8',
+                'pr-2',
+                'py-1.5',
+                'relative',
+                'rounded-sm',
+                'select-none',
+                'text-sm',
+
+                className,
+            )}
+            data-slot="dropdown-menu-radio-item"
+            {...props}
+        >
+            <DropdownMenuPrimitive.ItemIndicator
+                className={cn('absolute', 'left-2')}
+            >
+                <Check className={cn('size-4')} />
+            </DropdownMenuPrimitive.ItemIndicator>
+            {children}
+        </DropdownMenuPrimitive.RadioItem>
+    );
+}
+
 function DropdownMenuSeparator({
     className,
     ...props
@@ -112,6 +165,8 @@ export {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuRadioGroup,
+    DropdownMenuRadioItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 };

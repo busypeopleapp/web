@@ -5161,63 +5161,63 @@ msgstr ""
 msgid "Warm lights"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:230
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:212
 msgid "It has as many people as it can take. Try again when someone leaves."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:233
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:215
 msgid "The call is full"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:247
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:229
 msgid "Calls are unavailable for now"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:251
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:233
 msgid "You joined it from another tab or window, which took it over."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:254
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:236
 msgid "The call continues elsewhere"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:258
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:240
 msgid "The workspace used up the call hours its plan includes this month. Calls are possible again next month, or ask an admin about a larger plan."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:266
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:248
 msgid "The call could not be joined"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:270
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:252
 msgid "Your invitation to this call was withdrawn."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:278
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:260
 msgid "Calls end after 12 hours."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:281
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:263
 msgid "%s, an admin, ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:285
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:267
 msgid "An admin ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:287
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:269
 msgid "It was ended for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:289
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:271
 msgid "%s ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:290
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:272
 msgid "Who started it ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:291
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:273
 msgid "The call ended"
 msgstr ""
 
@@ -7931,7 +7931,7 @@ msgid "Its reactions are removed, and messages show :%s: as text. This shortcode
 msgstr ""
 
 #: packages/app/src/pages/workspace/emoji/index.tsx:269
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:313
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:295
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:525
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:110
 #: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:214
@@ -8658,94 +8658,94 @@ msgstr ""
 msgid "Verify a domain"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:143
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:153
 msgid "The workspace has as many integrations as it may. Remove one first."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:171
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:181
 msgid "This manifest is invalid."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:181
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:191
 msgid "The manifest couldn’t be fetched from this URL."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:190
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:200
 msgid "This integration is already added."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:195
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:205
 msgid "The manifest couldn’t be checked."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:244
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:254
 msgid "The integration couldn’t be added."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:264
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:274
 #: packages/app/src/pages/workspace/integrations/index.tsx:80
 #: packages/app/src/pages/workspace/integrations/index.tsx:179
 msgid "Add an integration"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:267
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:277
 msgid "Check what it asks for. Once added, its bot joins the workspace, and you finish its setup on its site."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:270
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:280
 msgid "Paste the URL of the integration’s manifest, as its developer gives it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:293
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:303
 msgid "The manifest changed since you checked it: here it is as it is now."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:385
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:397
 #: packages/app/src/pages/workspace/integrations/overview.tsx:191
 msgid "What it may read and write"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:397
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:409
 msgid "Only what its bot can see: public projects and channels, and the private ones people add it to."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:406
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:418
 #: packages/app/src/pages/workspace/integrations/overview.tsx:200
 msgid "What it is told about"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:416
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:428
 msgid "Sent to %s by webhook."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:420
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:432
 msgid "It connects to BusyPeople to receive them: nothing is sent to its site."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:431
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:443
 msgid "Next, you’ll go to %s to finish its setup."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:453
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:465
 #: packages/app/src/pages/common/auth-callback.tsx:395
 #: packages/app/src/pages/common/security.tsx:58
 #: packages/app/src/pages/common/exports/index.tsx:251
 msgid "Back"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:460
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:472
 msgid "Add and set up"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:487
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:499
 msgid "Manifest URL"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:496
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:508
 msgid "Problems found in the manifest"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:526
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:538
 msgctxt "integration-add"
 msgid "Check"
 msgstr ""
@@ -9249,57 +9249,57 @@ msgstr ""
 msgid "Its bot leaves the workspace and it stops receiving events. What it wrote stays, shown as written by a removed bot."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:50
+#: packages/app/src/pages/workspace/integrations/parts.tsx:51
 msgctxt "integration-state"
 msgid "Active"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:56
+#: packages/app/src/pages/workspace/integrations/parts.tsx:57
 msgctxt "integration-state"
 msgid "Setup to finish"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:62
+#: packages/app/src/pages/workspace/integrations/parts.tsx:63
 msgctxt "integration-state"
 msgid "Update to approve"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:68
+#: packages/app/src/pages/workspace/integrations/parts.tsx:69
 msgctxt "integration-state"
 msgid "Webhooks paused"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:74
+#: packages/app/src/pages/workspace/integrations/parts.tsx:75
 msgctxt "integration-state"
 msgid "Stopped"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:87
+#: packages/app/src/pages/workspace/integrations/parts.tsx:88
 msgid "Integrations are turned off on this BusyPeople instance. Its administrators can turn them on."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:94
+#: packages/app/src/pages/workspace/integrations/parts.tsx:95
 msgid "The workspace’s plan doesn’t include integrations."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:99
+#: packages/app/src/pages/workspace/integrations/parts.tsx:100
 msgid "Integrations are turned off in this workspace’s settings."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:105
+#: packages/app/src/pages/workspace/integrations/parts.tsx:106
 msgid "Integrations are turned off."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:126
+#: packages/app/src/pages/workspace/integrations/parts.tsx:127
 msgid "No access to the workspace’s data."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:155
+#: packages/app/src/pages/workspace/integrations/parts.tsx:156
 msgctxt "integration-scope"
 msgid "New"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:182
+#: packages/app/src/pages/workspace/integrations/parts.tsx:183
 msgid "No events."
 msgstr ""
 
@@ -14033,7 +14033,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/sprints/current-card.tsx:268
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:323
 #: packages/app/src/pages/workspace/members/inspector.tsx:436
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:523
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:535
 #: packages/app/src/pages/workspace/groups/inspector.tsx:266
 #: packages/app/src/pages/workspace/emoji/index.tsx:247
 #: packages/app/src/pages/workspace/docs/approvals.tsx:302
@@ -14257,7 +14257,6 @@ msgid "Removed bot"
 msgstr ""
 
 #: packages/ui/src/components/ui/bot-badge.tsx:37
-#: packages/ui/src/components/ui/invite-bot.tsx:169
 #: packages/app/src/pages/admin/users/index.tsx:469
 msgctxt "member-kind"
 msgid "Bot"
@@ -15401,7 +15400,7 @@ msgid "Ended by an admin"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-call.tsx:99
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:261
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:243
 msgid "Monthly call hours used up"
 msgstr ""
 
@@ -16906,12 +16905,12 @@ msgid "The call is full. Try again when someone leaves."
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-call.tsx:202
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:237
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:219
 msgid "The connection to the call was lost. Join it again."
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-call.tsx:209
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:265
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:247
 #: packages/app/src/pages/workspace/chats/chat.tsx:496
 msgid "The call could not be joined."
 msgstr ""
@@ -16921,8 +16920,8 @@ msgid "You joined the call from another tab or window."
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-call.tsx:213
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:240
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:271
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:222
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:253
 msgid "You are no longer in the call"
 msgstr ""
 
@@ -17793,42 +17792,12 @@ msgstr ""
 msgid "Contact your instance administrators"
 msgstr ""
 
-#: packages/ui/src/components/ui/invite-bot.tsx:62
-#: packages/ui/src/components/ui/invite-bot.tsx:66
-msgid "Invite a bot"
+#: packages/ui/src/components/ui/invite-bot.tsx:70
+msgid "Invite %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/invite-bot.tsx:138
-msgid "The bots could not be loaded."
-msgstr ""
-
-#: packages/ui/src/components/ui/invite-bot.tsx:147
-msgid "No bot of this workspace can join calls. A workspace admin can add an integration that does."
-msgstr ""
-
-#: packages/ui/src/components/ui/invite-bot.tsx:160
-msgid "Everyone in the call is told, and asked: it gets the audio only of those who accept."
-msgstr ""
-
-#: packages/ui/src/components/ui/invite-bot.tsx:175
-msgid "Pick a bot…"
-msgstr ""
-
-#: packages/ui/src/components/ui/invite-bot.tsx:181
-msgid "The bot is told which project the call is about, if it sees it."
-msgstr ""
-
-#: packages/ui/src/components/ui/invite-bot.tsx:184
-msgid "Project (optional)"
-msgstr ""
-
-#: packages/ui/src/components/ui/invite-bot.tsx:192
-msgid "No project"
-msgstr ""
-
-#: packages/ui/src/components/ui/invite-bot.tsx:202
-msgctxt "call-bot"
-msgid "Invite"
+#: packages/ui/src/components/ui/invite-bot.tsx:76
+msgid "Choose the bot to invite"
 msgstr ""
 
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:87
@@ -21835,25 +21804,25 @@ msgstr ""
 msgid "No member found."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:502
-#: packages/ui/src/hooks/calls/provider.tsx:852
+#: packages/ui/src/hooks/calls/provider.tsx:495
+#: packages/ui/src/hooks/calls/provider.tsx:845
 #: packages/ui/src/components/ui/incoming-call.tsx:212
 msgid "Incoming call"
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:832
+#: packages/ui/src/hooks/calls/provider.tsx:825
 #: packages/ui/src/components/ui/guest-call.tsx:57
 #: packages/ui/src/components/ui/notification-item.tsx:50
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:690
 msgid "Someone"
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:851
+#: packages/ui/src/hooks/calls/provider.tsx:844
 #: packages/ui/src/components/ui/incoming-call.tsx:211
 msgid "Incoming video call"
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:860
+#: packages/ui/src/hooks/calls/provider.tsx:853
 msgid "%1$s in %2$s"
 msgstr ""
 
@@ -21865,34 +21834,30 @@ msgstr ""
 msgid "This workspace is read-only."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:24
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:21
 msgid "This call has a bot already. Remove it to invite another one."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:28
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:25
 msgid "This bot can’t join calls."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:30
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:27
 msgid "Bots can’t join this call. They can join those of channels, topics and events."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:34
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:31
 #: packages/ui/src/components/ui/guest-call.tsx:204
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:244
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:226
 msgid "No media server can take the call for now. Try again in a few minutes."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:38
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:35
 msgid "You are not allowed to invite or remove a bot in this call."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:44
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:41
 msgid "It didn’t work. Try again."
-msgstr ""
-
-#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:76
-msgid "%s was invited, but it doesn’t see the project: it wasn’t told of it."
 msgstr ""
 
 #: packages/ui/src/hooks/calls/use-device-problem-text.tsx:18

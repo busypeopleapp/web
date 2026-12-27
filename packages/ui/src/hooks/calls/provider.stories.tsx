@@ -66,7 +66,7 @@ const botCall = {
     can_remove_bot: true,
 };
 const inviteChatBot = fn(() =>
-    Promise.resolve({ data: { call: botCall, project_hidden: true } }),
+    Promise.resolve({ data: { call: botCall, project_hidden: false } }),
 );
 const removeChatBot = fn(() => Promise.resolve({ data: undefined }));
 const api = {
@@ -1183,23 +1183,21 @@ export const EndedWhileAway: Story = {
 const OutsideHarness = () => {
     const calls = useCalls();
     const known = calls.ongoing.get('general');
-    const [hidden, setHidden] = React.useState(false);
     return (
         <>
             <p>
                 {known?.bots?.length ?? 0} bot, remove:{' '}
                 {String(!!known?.can_remove_bot)}, invite:{' '}
-                {String(!!known?.can_invite_bot)}, hidden: {String(hidden)}
+                {String(!!known?.can_invite_bot)}
             </p>
             <button
                 type="button"
                 onClick={() =>
-                    void calls
-                        .inviteBot({ chatId: 'general' }, 'call-1', {
-                            bot: 'bot1',
-                            project: 'p1',
-                        })
-                        .then((r) => setHidden(r.projectHidden))
+                    void calls.inviteBot(
+                        { chatId: 'general' },
+                        'call-1',
+                        'bot1',
+                    )
                 }
             >
                 Invite
@@ -1230,15 +1228,13 @@ export const BotFromOutside: Story = {
     play: async ({ canvas }) => {
         await userEvent.click(canvas.getByRole('button', { name: 'Invite' }));
         await expect(
-            await canvas.findByText(
-                '1 bot, remove: true, invite: false, hidden: true',
-            ),
+            await canvas.findByText('1 bot, remove: true, invite: false'),
         ).toBeVisible();
         await expect(inviteChatBot).toHaveBeenCalledWith(
             'w1',
             'general',
             'call-1',
-            { bot: 'bot1', project: 'p1' },
+            { bot: 'bot1' },
         );
         readCurrent.mockResolvedValue({
             data: { ...call, bots: [], can_invite_bot: true },

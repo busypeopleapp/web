@@ -42,8 +42,6 @@ import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { callOthers } from '@busypeople/ui/lib/call-people';
 import { cn } from '@busypeople/ui/lib/utils';
 
-import { toast } from 'sonner';
-
 /**
  * How many replies a message's thread has (the call's chat), kept up as
  * replies come; 0 without a message.
@@ -196,25 +194,9 @@ export function CallLayer({
         : active?.chatId
           ? { chatId: active.chatId }
           : null;
-    // The project last given with a bot, for "Invite again".
-    const botProjects = React.useRef(new Map<string, null | string>());
     const inviteBot =
         active?.call.can_invite_bot && place
-            ? async (
-                  botName: string,
-                  invitation: { bot: string; project?: null | string },
-              ) => {
-                  botProjects.current.set(
-                      invitation.bot,
-                      invitation.project ?? null,
-                  );
-                  await botActions.invite(
-                      place,
-                      active.call.id,
-                      botName,
-                      invitation,
-                  );
-              }
+            ? (bot: string) => botActions.invite(place, active.call.id, bot)
             : undefined;
     const replies = useThreadReplies(
         active?.chatId,
@@ -408,16 +390,7 @@ export function CallLayer({
                     ))
                 }
                 onEnd={canEnd ? () => void calls.end() : undefined}
-                onInviteBot={
-                    inviteBot &&
-                    ((bot) =>
-                        void inviteBot(bot.name, {
-                            bot: bot.user,
-                            project: botProjects.current.get(bot.user),
-                        }).catch((err: unknown) =>
-                            toast.error(botActions.failure(err)),
-                        ))
-                }
+                onInviteBot={inviteBot && ((bot) => void inviteBot(bot.user))}
                 onRemoveBot={
                     active?.call.can_remove_bot && place
                         ? (bot) =>
