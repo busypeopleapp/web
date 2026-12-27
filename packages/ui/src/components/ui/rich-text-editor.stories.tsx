@@ -879,6 +879,69 @@ export const EditedPageLink: Story = {
     },
 };
 
+/**
+ * A page that starts with a link, or a table: nothing over it as it opens,
+ * its toolbar once the user is in it.
+ */
+const quietUntilUsed = (slot: string, inside: string): Story['play'] =>
+    async function ({ canvasElement }) {
+        const doc = canvasElement.ownerDocument;
+        const toolbar = () => doc.querySelector(`[data-slot="${slot}"]`);
+        const start = () =>
+            canvasElement.querySelector<HTMLElement>(`.tiptap ${inside}`);
+        await waitFor(() => expect(start()).not.toBeNull());
+        // Time for a toolbar to come by itself.
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        await expect(toolbar()).toBeNull();
+        // At its place: a click without one is taken as in the page's corner,
+        // before the table.
+        const target = start()!;
+        const box = target.getBoundingClientRect();
+        await userEvent.pointer({
+            coords: { clientX: box.left + 5, clientY: box.top + 5 },
+            keys: '[MouseLeft]',
+            target,
+        });
+        await waitFor(() => expect(toolbar()).toBeVisible());
+    };
+
+export const StartsWithALink: Story = {
+    ...linked,
+    play: quietUntilUsed('rich-text-editor-link-toolbar', 'a'),
+};
+
+export const StartsWithATable: Story = {
+    args: {
+        value: {
+            content: [
+                {
+                    content: [
+                        {
+                            content: [
+                                {
+                                    content: [
+                                        {
+                                            content: [
+                                                { text: 'Cell', type: 'text' },
+                                            ],
+                                            type: 'paragraph',
+                                        },
+                                    ],
+                                    type: 'tableCell',
+                                },
+                            ],
+                            type: 'tableRow',
+                        },
+                    ],
+                    type: 'table',
+                },
+            ],
+            type: 'doc',
+        },
+    },
+    play: quietUntilUsed('rich-text-editor-table-toolbar', 'td p'),
+};
+
 /** Every block gets its own id, nested ones too. */
 export const NestedBlocksGetIds: Story = {
     play: async function ({ args, canvasElement }) {

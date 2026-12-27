@@ -463,9 +463,21 @@ export function BlockSelectionToolbar({
     );
 }
 
+type ShowProps = Parameters<NonNullable<BubbleMenuProps['shouldShow']>>[0];
+
+/**
+ * The user is in the text, or in the menu itself. Until then the caret is
+ * only where a page opens, at its start: no menu for what's there.
+ */
+const inUse = ({ element, view }: Pick<ShowProps, 'element' | 'view'>) =>
+    view.hasFocus() || element.contains(element.ownerDocument.activeElement);
+
 /** The caret in a link, nothing selected, in an editable editor. */
-const showInLink: BubbleMenuProps['shouldShow'] = ({ editor, from, to }) =>
-    editor.isEditable && from === to && editor.isActive('link');
+const showInLink = ({ editor, element, from, to, view }: ShowProps) =>
+    editor.isEditable &&
+    from === to &&
+    editor.isActive('link') &&
+    inUse({ element, view });
 
 /**
  * Under a link the caret is in: its address and "Open", a click on the link
@@ -1094,8 +1106,8 @@ export function FixedToolbar({
 const CURRENT_TABLE_OPTIONS = { placement: 'top-start' as const };
 
 /** While the cursor is in a table. */
-const showInTable: BubbleMenuProps['shouldShow'] = ({ editor }) =>
-    editor.isEditable && editor.isActive('table');
+const showInTable = ({ editor, element, view }: ShowProps) =>
+    editor.isEditable && editor.isActive('table') && inUse({ element, view });
 
 /**
  * The toolbar of the table the cursor is in, above the table (never over
