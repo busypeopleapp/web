@@ -14000,8 +14000,8 @@ msgstr ""
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:332
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:433
 #: packages/ui/src/components/ui/button.tsx:121
-#: packages/ui/src/components/ui/call-bots.tsx:319
-#: packages/ui/src/components/ui/call-bots.tsx:518
+#: packages/ui/src/components/ui/call-bots.tsx:322
+#: packages/ui/src/components/ui/call-bots.tsx:521
 #: packages/ui/src/components/ui/call-setup-dialog.tsx:174
 #: packages/ui/src/components/ui/camera-capture.tsx:165
 #: packages/ui/src/components/ui/command-palette.tsx:265
@@ -14468,7 +14468,7 @@ msgid "Bots in the call"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-bot-lines.tsx:37
-#: packages/ui/src/components/ui/call-bots.tsx:348
+#: packages/ui/src/components/ui/call-bots.tsx:351
 msgid "Waiting for it to join…"
 msgstr ""
 
@@ -14477,11 +14477,12 @@ msgid "It lost its connection."
 msgstr ""
 
 #: packages/ui/src/components/ui/call-bot-lines.tsx:40
-#: packages/ui/src/components/ui/call-bots.tsx:354
+#: packages/ui/src/components/ui/call-bots.tsx:357
 msgid "It is in the call."
 msgstr ""
 
 #: packages/ui/src/components/ui/call-bots.tsx:91
+#: packages/ui/src/components/ui/call-bots.tsx:100
 msgid "%s did not join the call."
 msgstr ""
 
@@ -14489,35 +14490,35 @@ msgstr ""
 msgid "%s left the call: its integration was turned off or removed."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:98
+#: packages/ui/src/components/ui/call-bots.tsx:101
 msgid "%s left the call."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:100
+#: packages/ui/src/components/ui/call-bots.tsx:103
 msgid "%s was removed from the call."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:110
+#: packages/ui/src/components/ui/call-bots.tsx:113
 msgid "%s joined the call and asks for your audio. It gets nothing until you accept."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:118
+#: packages/ui/src/components/ui/call-bots.tsx:121
 msgid "%s was invited to the call."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:120
+#: packages/ui/src/components/ui/call-bots.tsx:123
 msgid "%s lost its connection."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:121
+#: packages/ui/src/components/ui/call-bots.tsx:124
 msgid "%s is listening."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:154
+#: packages/ui/src/components/ui/call-bots.tsx:157
 msgid "Invite again"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:158
+#: packages/ui/src/components/ui/call-bots.tsx:161
 #: packages/ui/src/components/ui/rich-text-editor.tsx:1288
 #: packages/app/src/pages/workspace/projects/kanban/board.tsx:524
 #: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:111
@@ -14525,11 +14526,11 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:301
+#: packages/ui/src/components/ui/call-bots.tsx:304
 msgid "Cancel the invitation of %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:302
+#: packages/ui/src/components/ui/call-bots.tsx:305
 #: packages/ui/src/components/ui/chat-uploads.tsx:130
 #: packages/ui/src/components/ui/domains-input.tsx:107
 #: packages/ui/src/components/ui/external-attendees.tsx:208
@@ -14541,15 +14542,15 @@ msgstr ""
 msgid "Remove %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:308
+#: packages/ui/src/components/ui/call-bots.tsx:311
 msgid "It stops getting any audio at once. You can invite it again."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:311
+#: packages/ui/src/components/ui/call-bots.tsx:314
 msgid "Remove %s from the call?"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:319
+#: packages/ui/src/components/ui/call-bots.tsx:322
 #: packages/ui/src/components/ui/chat-uploads.tsx:133
 #: packages/ui/src/components/ui/external-attendees.tsx:210
 #: packages/ui/src/components/ui/identity-providers.tsx:814
@@ -14565,129 +14566,129 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:340
+#: packages/ui/src/components/ui/call-bots.tsx:343
 msgid "Invited by you."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:341
+#: packages/ui/src/components/ui/call-bots.tsx:344
 msgid "Invited by %s."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:350
+#: packages/ui/src/components/ui/call-bots.tsx:353
 msgid "It lost its connection and hears nobody. It may come back."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:355
+#: packages/ui/src/components/ui/call-bots.tsx:358
 msgid "It is in the call but hears nobody."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:358
+#: packages/ui/src/components/ui/call-bots.tsx:361
 #: packages/ui/src/components/ui/reactions.tsx:89
 msgid "you"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:361
+#: packages/ui/src/components/ui/call-bots.tsx:364
 msgid "%d other person"
 msgid_plural "%d other people"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:363
+#: packages/ui/src/components/ui/call-bots.tsx:366
 msgid "It is listening. It gets the audio of: %s."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:422
+#: packages/ui/src/components/ui/call-bots.tsx:425
 msgid "Do you let %s get your audio?"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:426
+#: packages/ui/src/components/ui/call-bots.tsx:429
 msgid "It says why it joined:"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:449
+#: packages/ui/src/components/ui/call-bots.tsx:452
 #: packages/app/src/pages/workspace/calendar/home.tsx:318
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:311
 msgid "Show less"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:449
+#: packages/ui/src/components/ui/call-bots.tsx:452
 msgid "Read more"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:467
+#: packages/ui/src/components/ui/call-bots.tsx:470
 msgid "Its privacy terms (%s)"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:475
+#: packages/ui/src/components/ui/call-bots.tsx:478
 msgid "If you refuse, you stay in the call as before. It may still hear you through the microphone of someone near you who accepted. Your answer holds for all your devices, in this call only, and you can change it at any time."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:501
+#: packages/ui/src/components/ui/call-bots.tsx:504
 #: packages/app/src/pages/workspace/home/today-card.tsx:311
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:124
 #: packages/app/src/pages/workspace/calendar/invitations-card.tsx:196
 msgid "Accept"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:510
+#: packages/ui/src/components/ui/call-bots.tsx:513
 msgctxt "call-bot"
 msgid "Refuse"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:518
+#: packages/ui/src/components/ui/call-bots.tsx:521
 msgctxt "call-bot"
 msgid "Later"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:544
+#: packages/ui/src/components/ui/call-bots.tsx:547
 msgid "Your answer could not be recorded: %s does not get your audio. Try again."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:548
+#: packages/ui/src/components/ui/call-bots.tsx:551
 msgid "Your new answer could not be recorded: %s does not get your audio. Try again."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:553
+#: packages/ui/src/components/ui/call-bots.tsx:556
 msgid "Recording your answer…"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:557
+#: packages/ui/src/components/ui/call-bots.tsx:560
 msgctxt "call-bot"
 msgid "Stopping…"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:559
+#: packages/ui/src/components/ui/call-bots.tsx:562
 msgid "Confirmed: %s does not get your audio."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:562
+#: packages/ui/src/components/ui/call-bots.tsx:565
 msgid "You let %s get your audio."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:564
+#: packages/ui/src/components/ui/call-bots.tsx:567
 msgid "%s does not get your audio."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:565
+#: packages/ui/src/components/ui/call-bots.tsx:568
 msgid "%s waits for your answer. It does not get your audio."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:580
+#: packages/ui/src/components/ui/call-bots.tsx:583
 msgid "Your audio may still go to %s: the connection to the servers fails. Mute your microphone or leave the call to be sure. We keep trying."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:601
+#: packages/ui/src/components/ui/call-bots.tsx:604
 msgid "Stop my audio"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:611
+#: packages/ui/src/components/ui/call-bots.tsx:614
 #: packages/ui/src/components/ui/incoming-call.tsx:181
 #: packages/app/src/pages/workspace/calendar/calendar-board.tsx:332
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:444
 msgid "Answer"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-bots.tsx:612
+#: packages/ui/src/components/ui/call-bots.tsx:615
 #: packages/ui/src/components/ui/guest-event.tsx:301
 msgid "Change my answer"
 msgstr ""
@@ -14928,7 +14929,7 @@ msgid "Microphone level"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-panel.tsx:132
-#: packages/ui/src/components/ui/notification-item.tsx:585
+#: packages/ui/src/components/ui/notification-item.tsx:611
 #: packages/ui/src/components/ui/page-decision.tsx:128
 msgid "%s (external)"
 msgstr ""
@@ -17110,12 +17111,12 @@ msgid "Confirm my answer"
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-page.tsx:97
-#: packages/ui/src/components/ui/notification-item.tsx:502
-#: packages/ui/src/components/ui/notification-item.tsx:546
-#: packages/ui/src/components/ui/notification-item.tsx:582
-#: packages/ui/src/components/ui/notification-item.tsx:625
-#: packages/ui/src/components/ui/notification-item.tsx:773
-#: packages/ui/src/components/ui/notification-item.tsx:810
+#: packages/ui/src/components/ui/notification-item.tsx:528
+#: packages/ui/src/components/ui/notification-item.tsx:572
+#: packages/ui/src/components/ui/notification-item.tsx:608
+#: packages/ui/src/components/ui/notification-item.tsx:651
+#: packages/ui/src/components/ui/notification-item.tsx:799
+#: packages/ui/src/components/ui/notification-item.tsx:836
 #: packages/ui/src/components/ui/reference-chip.tsx:222
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:331
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:961
@@ -18573,231 +18574,239 @@ msgstr ""
 msgid "See all notifications"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:66
+#: packages/ui/src/components/ui/notification-item.tsx:67
 msgid "a task you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:67
+#: packages/ui/src/components/ui/notification-item.tsx:68
 msgid "a deleted task"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:68
+#: packages/ui/src/components/ui/notification-item.tsx:69
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:273
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:499
 msgid "#%1$d %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:241
+#: packages/ui/src/components/ui/notification-item.tsx:242
 msgid "%s asks for more access: approve its update"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:242
+#: packages/ui/src/components/ui/notification-item.tsx:243
 msgid "An integration asks for more access: approve its update"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:246
+#: packages/ui/src/components/ui/notification-item.tsx:247
 msgid "The manifest of %s can’t be read"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:247
+#: packages/ui/src/components/ui/notification-item.tsx:248
 msgid "An integration’s manifest can’t be read"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:251
+#: packages/ui/src/components/ui/notification-item.tsx:252
 msgid "%s changed its terms, privacy policy, license or publisher"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:255
+#: packages/ui/src/components/ui/notification-item.tsx:256
 msgid "An integration changed its terms, privacy policy, license or publisher"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:261
+#: packages/ui/src/components/ui/notification-item.tsx:262
 msgid "The webhook of %s failed for a day and was paused"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:262
+#: packages/ui/src/components/ui/notification-item.tsx:263
 msgid "An integration’s webhook failed for a day and was paused"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:309
+#: packages/ui/src/components/ui/notification-item.tsx:317
+msgid "%s refused to join the call you invited it to"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:318
+msgid "A bot refused to join the call you invited it to"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:320
 msgid "%s did not join the call you invited it to"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:310
+#: packages/ui/src/components/ui/notification-item.tsx:321
 msgid "A bot did not join the call you invited it to"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:324
+#: packages/ui/src/components/ui/notification-item.tsx:335
 msgid "Your data export failed"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:325
+#: packages/ui/src/components/ui/notification-item.tsx:336
 msgid "Your data export is ready"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:349
+#: packages/ui/src/components/ui/notification-item.tsx:360
 msgid "%s removed your profile picture"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:350
+#: packages/ui/src/components/ui/notification-item.tsx:361
 msgid "Your profile picture was removed"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:352
+#: packages/ui/src/components/ui/notification-item.tsx:363
 msgid "%s changed your profile picture"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:353
+#: packages/ui/src/components/ui/notification-item.tsx:364
 msgid "Your profile picture was changed"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:372
+#: packages/ui/src/components/ui/notification-item.tsx:383
 msgid "%s deleted your emoji :%s:"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:499
+#: packages/ui/src/components/ui/notification-item.tsx:525
 msgid "a deleted document"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:501
+#: packages/ui/src/components/ui/notification-item.tsx:527
 msgid "a document you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:508
+#: packages/ui/src/components/ui/notification-item.tsx:534
 msgid "%s mentioned you in a task"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:510
+#: packages/ui/src/components/ui/notification-item.tsx:536
 msgid "%s mentioned you in a milestone"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:512
+#: packages/ui/src/components/ui/notification-item.tsx:538
 msgid "%s mentioned you in a comment"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:513
+#: packages/ui/src/components/ui/notification-item.tsx:539
 msgid "%s mentioned you in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:543
-#: packages/ui/src/components/ui/notification-item.tsx:579
-#: packages/ui/src/components/ui/notification-item.tsx:622
-#: packages/ui/src/components/ui/notification-item.tsx:807
+#: packages/ui/src/components/ui/notification-item.tsx:569
+#: packages/ui/src/components/ui/notification-item.tsx:605
+#: packages/ui/src/components/ui/notification-item.tsx:648
+#: packages/ui/src/components/ui/notification-item.tsx:833
 msgid "a deleted page"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:545
-#: packages/ui/src/components/ui/notification-item.tsx:581
-#: packages/ui/src/components/ui/notification-item.tsx:624
-#: packages/ui/src/components/ui/notification-item.tsx:809
+#: packages/ui/src/components/ui/notification-item.tsx:571
+#: packages/ui/src/components/ui/notification-item.tsx:607
+#: packages/ui/src/components/ui/notification-item.tsx:650
+#: packages/ui/src/components/ui/notification-item.tsx:835
 msgid "a page you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:560
+#: packages/ui/src/components/ui/notification-item.tsx:586
 msgid "%s updated %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:602
+#: packages/ui/src/components/ui/notification-item.tsx:628
 msgid "%s asked for changes to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:603
+#: packages/ui/src/components/ui/notification-item.tsx:629
 #: packages/app/src/pages/workspace/pulse/activity.tsx:106
 msgid "%s approved %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:643
+#: packages/ui/src/components/ui/notification-item.tsx:669
 msgid "%s commented in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:689
+#: packages/ui/src/components/ui/notification-item.tsx:715
 msgid "%1$s assigned you %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:691
+#: packages/ui/src/components/ui/notification-item.tsx:717
 msgid "%1$s assigned you %2$d task in %3$s"
 msgid_plural "%1$s assigned you %2$d tasks in %3$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:699
+#: packages/ui/src/components/ui/notification-item.tsx:725
 msgid "%1$s assigned you %2$d task"
 msgid_plural "%1$s assigned you %2$d tasks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:743
+#: packages/ui/src/components/ui/notification-item.tsx:769
 msgid "%1$s mentioned you in a comment on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:745
+#: packages/ui/src/components/ui/notification-item.tsx:771
 msgid "%1$s commented on %2$s, assigned to you"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:747
+#: packages/ui/src/components/ui/notification-item.tsx:773
 msgid "%1$s commented on %2$s, which you created"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:749
+#: packages/ui/src/components/ui/notification-item.tsx:775
 msgid "%1$s replied in a thread you follow on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:754
+#: packages/ui/src/components/ui/notification-item.tsx:780
 msgid "%1$s commented on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:770
+#: packages/ui/src/components/ui/notification-item.tsx:796
 msgid "A deleted page was due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:772
+#: packages/ui/src/components/ui/notification-item.tsx:798
 msgid "A page you can't see is due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:773
+#: packages/ui/src/components/ui/notification-item.tsx:799
 msgid "%s is due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:822
+#: packages/ui/src/components/ui/notification-item.tsx:848
 msgid "Reminder: %s in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:846
+#: packages/ui/src/components/ui/notification-item.tsx:872
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:563
 msgid "a chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:849
-#: packages/ui/src/components/ui/notification-item.tsx:1043
+#: packages/ui/src/components/ui/notification-item.tsx:875
+#: packages/ui/src/components/ui/notification-item.tsx:1069
 msgid "%s reminds you: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:851
+#: packages/ui/src/components/ui/notification-item.tsx:877
 msgid "%s reminds you about a message"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:852
+#: packages/ui/src/components/ui/notification-item.tsx:878
 msgid "%s reminds you, from %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:854
-#: packages/ui/src/components/ui/notification-item.tsx:1044
+#: packages/ui/src/components/ui/notification-item.tsx:880
+#: packages/ui/src/components/ui/notification-item.tsx:1070
 msgid "Reminder: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:856
+#: packages/ui/src/components/ui/notification-item.tsx:882
 msgid "Reminder about a message"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:857
+#: packages/ui/src/components/ui/notification-item.tsx:883
 msgid "Reminder from %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:893
+#: packages/ui/src/components/ui/notification-item.tsx:919
 msgid "a deleted event"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:895
+#: packages/ui/src/components/ui/notification-item.tsx:921
 #: packages/app/src/pages/workspace/home/blocks.tsx:385
 #: packages/app/src/pages/workspace/home/today-card.tsx:248
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:48
@@ -18805,31 +18814,31 @@ msgstr ""
 msgid "(No title)"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:927
+#: packages/ui/src/components/ui/notification-item.tsx:953
 msgid "%s invited you to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:952
+#: packages/ui/src/components/ui/notification-item.tsx:978
 msgid "%s on %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:962
+#: packages/ui/src/components/ui/notification-item.tsx:988
 msgid "%s accepted %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:964
+#: packages/ui/src/components/ui/notification-item.tsx:990
 msgid "%s declined %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:965
+#: packages/ui/src/components/ui/notification-item.tsx:991
 msgid "%s answered maybe to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:997
+#: packages/ui/src/components/ui/notification-item.tsx:1023
 msgid "A guest"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:1019
+#: packages/ui/src/components/ui/notification-item.tsx:1045
 msgid "%s is waiting in the call of %s"
 msgstr ""
 
@@ -21812,7 +21821,7 @@ msgstr ""
 
 #: packages/ui/src/hooks/calls/provider.tsx:825
 #: packages/ui/src/components/ui/guest-call.tsx:57
-#: packages/ui/src/components/ui/notification-item.tsx:50
+#: packages/ui/src/components/ui/notification-item.tsx:51
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:690
 msgid "Someone"
 msgstr ""
@@ -21939,7 +21948,7 @@ msgid "Deleted user"
 msgstr ""
 
 #: packages/ui/src/hooks/members/use-member.tsx:430
-#: packages/ui/src/components/ui/notification-item.tsx:49
+#: packages/ui/src/components/ui/notification-item.tsx:50
 #: packages/ui/src/components/ui/reference-chip.tsx:95
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:689
 #: packages/ui/src/components/ui/user.tsx:541

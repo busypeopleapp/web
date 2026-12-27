@@ -95,7 +95,10 @@ function CallBots({
                     name,
                 );
             case 'left':
-                return __('%s left the call.', name);
+                // It never joined: it refused. Why is for who invited it.
+                return left.bot.state === 'invited'
+                    ? __('%s did not join the call.', name)
+                    : __('%s left the call.', name);
             default:
                 return __('%s was removed from the call.', name);
         }

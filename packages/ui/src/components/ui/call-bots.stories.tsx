@@ -327,6 +327,47 @@ export const DidNotJoin: Story = {
     },
 };
 
+/** It refused before joining: said, and never invited again from there. */
+export const LeftWhileInvited: Story = {
+    args: {
+        bots: [],
+        consents: [],
+        left: {
+            bot: bot({ joined_at: null, state: 'invited' }),
+            reason: 'left',
+        },
+        onInviteAgain: fn(),
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getAllByText('Minutes did not join the call.')[0],
+        ).toHaveAttribute('aria-live', 'polite');
+        await expect(canvas.queryByText(/left the call/)).toBeNull();
+        await expect(
+            canvas.queryByRole('button', { name: 'Invite again' }),
+        ).toBeNull();
+    },
+};
+
+/** It joined, then left by itself. */
+export const LeftAfterJoining: Story = {
+    args: {
+        bots: [],
+        consents: [],
+        left: { bot: bot(), reason: 'left' },
+        onInviteAgain: fn(),
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getAllByText('Minutes left the call.')[0],
+        ).toHaveAttribute('aria-live', 'polite');
+        await expect(canvas.queryByText(/did not join/)).toBeNull();
+        await expect(
+            canvas.queryByRole('button', { name: 'Invite again' }),
+        ).toBeNull();
+    },
+};
+
 /** Removed: said, politely, and it can be dismissed. */
 export const Removed: Story = {
     args: { bots: [], consents: [], left: { bot: bot(), reason: 'removed' } },

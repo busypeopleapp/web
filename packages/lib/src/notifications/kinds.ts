@@ -58,6 +58,27 @@ export function notificationGuest(
     return typeof guest?.name === 'string' && guest.name ? guest.name : null;
 }
 
+/**
+ * A text of a notification's data written in several languages
+ * (`{"en_US": "…", "fr_FR": "…"}`): in `locale`, else in `en_US`, with the
+ * one it's in; null without either, or for anything else.
+ */
+export function notificationText(
+    data: Record<string, unknown> | undefined,
+    key: string,
+    locale: string,
+): null | { locale: string; text: string } {
+    const texts = data?.[key];
+    if (typeof texts !== 'object' || texts === null) return null;
+    for (const code of [locale, 'en_US']) {
+        const text = (texts as Record<string, unknown>)[code];
+        if (typeof text === 'string' && text.trim()) {
+            return { locale: code, text: text.trim() };
+        }
+    }
+    return null;
+}
+
 /** The id a notification's data names under `key`, if any. */
 export function notificationTarget(
     data: Record<string, unknown> | undefined,

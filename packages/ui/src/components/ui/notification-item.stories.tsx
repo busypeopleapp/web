@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from 'react';
+import { type ComponentType, type ReactNode, useEffect } from 'react';
 
 import type {
     CalendarsApi,
@@ -16,6 +16,8 @@ import CalendarsContext from '@busypeople/ui/hooks/calendars/context';
 import calendarsDefault from '@busypeople/ui/hooks/calendars/default';
 import CallsContext from '@busypeople/ui/hooks/calls/context';
 import callsDefault from '@busypeople/ui/hooks/calls/default';
+import I18NProvider from '@busypeople/ui/hooks/i18n/provider';
+import useI18N from '@busypeople/ui/hooks/i18n/use';
 import PageLocationContext from '@busypeople/ui/hooks/page-location/context';
 import ReferencesContext from '@busypeople/ui/hooks/references/context';
 import referencesDefault from '@busypeople/ui/hooks/references/default';
@@ -985,6 +987,39 @@ export const ExportFailed: Story = {
     },
 };
 
+/** A bot that refused the invitation to a chat's call, its reason if any. */
+const refusal = (reason?: unknown): Notification => ({
+    ...mention('page'),
+    actor: null,
+    data: {
+        bot: 'bot1',
+        call: 'c1',
+        chat: 'general',
+        name: 'Minutes',
+        refused: true,
+        ...(reason !== undefined && { reason }),
+    },
+    id: 'n-bot-refused',
+    kind: 'call.bot_not_joined',
+});
+
+/** Switches a story to French. */
+function InFrench({ children }: { children: ReactNode }) {
+    const { setLocale } = useI18N();
+    useEffect(() => {
+        setLocale('fr_FR');
+    }, [setLocale]);
+    return children;
+}
+
+const inFrench = (Story: ComponentType) => (
+    <I18NProvider>
+        <InFrench>
+            <Story />
+        </InFrench>
+    </I18NProvider>
+);
+
 /** A bot invited to a chat's call didn't join: opens the chat. */
 export const BotNotJoined: Story = {
     args: {
@@ -1021,4 +1056,119 @@ export const BotNotJoinedAnEvent: Story = {
             /event=e1/,
         );
     },
+};
+
+/** It refused, without saying why: opens the chat too. */
+export const BotRefused: Story = {
+    args: { notification: refusal() },
+    play: async ({ canvas, canvasElement }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /^Minutes refused to join the call you invited it to/,
+            }),
+        ).toHaveAttribute('href', '/chats/general');
+        await expect(canvasElement.querySelector('[lang]')).toBeNull();
+    },
+};
+
+/** It said why, in the user's language. */
+export const BotRefusedWithAReason: Story = {
+    args: {
+        notification: refusal({
+            en_US: 'I am not set up in this workspace yet.',
+            fr_FR: 'Je ne suis pas encore configuré dans cet espace de travail.',
+        }),
+    },
+    decorators: [inFrench],
+    play: async ({ canvas }) => {
+        await expect(
+            await canvas.findByText(
+                'Je ne suis pas encore configuré dans cet espace de travail.',
+                undefined,
+                { timeout: 5_000 },
+            ),
+        ).toHaveAttribute('lang', 'fr-FR');
+        await expect(
+            canvas.getByText(
+                'Minutes a refusé de rejoindre l’appel auquel vous l’avez invité',
+            ),
+        ).toBeVisible();
+        await expect(canvas.queryByText(/I am not set up/)).toBeNull();
+    },
+};
+
+/** It said why in English only: marked as such, for a user in French. */
+export const BotRefusedInEnglishOnly: Story = {
+    args: {
+        notification: refusal({
+            en_US: 'I am not set up in this workspace yet.',
+        }),
+    },
+    decorators: [inFrench],
+    play: async ({ canvas }) => {
+        await canvas.findByText(/^Minutes a refusé/, undefined, {
+            timeout: 5_000,
+        });
+        await expect(
+            canvas.getByText('I am not set up in this workspace yet.'),
+        ).toHaveAttribute('lang', 'en-US');
+    },
+};
+
+const LONG_REASON = 'I am not set up in this workspace yet. '
+    .repeat(13)
+    .slice(0, 499)
+    .concat('.');
+
+/** The longest reason: shortened, the row stays small. */
+export const BotRefusedAtLength: Story = {
+    args: { notification: refusal({ en_US: LONG_REASON }) },
+    play: async ({ canvas }) => {
+        await expect(LONG_REASON).toHaveLength(500);
+        const reason = canvas.getByText(LONG_REASON);
+        await expect(reason.scrollHeight).toBeGreaterThan(reason.clientHeight);
+        await expect(reason.clientHeight).toBeLessThanOrEqual(60);
+    },
+};
+
+/** Its words are shown as they are: no Markdown, HTML or link of theirs. */
+export const BotRefusedInPlainText: Story = {
+    args: {
+        notification: refusal({
+            en_US: '**Set me up** <b>here</b>: https://example.com/setup',
+        }),
+    },
+    play: async ({ canvas }) => {
+        const reason = canvas.getByText(
+            '**Set me up** <b>here</b>: https://example.com/setup',
+        );
+        await expect(reason.children).toHaveLength(0);
+        await expect(canvas.getAllByRole('link')).toHaveLength(1);
+    },
+};
+
+/** A reason that can't be read: the sentence alone. */
+export const BotRefusedWithAMalformedReason: Story = {
+    play: async ({ canvas, canvasElement }) => {
+        await expect(
+            canvas.getAllByText(
+                'Minutes refused to join the call you invited it to',
+            ),
+        ).toHaveLength(7);
+        await expect(canvasElement.querySelector('[lang]')).toBeNull();
+        await expect(canvas.queryByText('Not set up')).toBeNull();
+    },
+    render: ({ onOpen: open }) => (
+        <>
+            {['Not set up', 3, null, [], {}, { en_US: '' }, { en_US: 3 }].map(
+                (reason, i) => (
+                    <NotificationItem
+                        key={i}
+                        notification={refusal(reason)}
+                        onOpen={open}
+                    />
+                ),
+            )}
+        </>
+    ),
 };
