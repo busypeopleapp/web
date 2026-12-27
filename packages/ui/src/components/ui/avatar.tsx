@@ -43,6 +43,8 @@ interface IAvatarProps
      * while it loads, and behind the initials when it can't be shown.
      */
     pictureColor?: null | string;
+    /** What the picture's server is told of the page asking for it. */
+    referrerPolicy?: React.HTMLAttributeReferrerPolicy;
     /**
      * Picture URL. While it loads, or when it fails or is missing, the
      * initials are shown.
@@ -63,6 +65,7 @@ function Avatar({
     colorKey,
     name,
     pictureColor,
+    referrerPolicy,
     size,
     src,
     style,
@@ -90,6 +93,7 @@ function Avatar({
                     alt=""
                     className={cn('aspect-square', 'object-cover', 'size-full')}
                     data-slot="avatar-image"
+                    referrerPolicy={referrerPolicy}
                     src={src}
                 />
             )}
