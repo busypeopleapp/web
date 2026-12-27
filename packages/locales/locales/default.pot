@@ -8899,12 +8899,12 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/integrations/index.tsx:88
 #: packages/app/src/pages/workspace/integrations/index.tsx:185
-#: packages/app/src/pages/workspace/integrations/page.tsx:174
+#: packages/app/src/pages/workspace/integrations/page.tsx:224
 msgid "Integrations"
 msgstr ""
 
 #: packages/app/src/pages/workspace/integrations/index.tsx:95
-#: packages/app/src/pages/workspace/integrations/page.tsx:183
+#: packages/app/src/pages/workspace/integrations/page.tsx:233
 msgid "Only workspace admins can manage its integrations."
 msgstr ""
 
@@ -9027,7 +9027,7 @@ msgid "Screenshot %d of %d"
 msgstr ""
 
 #: packages/app/src/pages/workspace/integrations/notices.tsx:90
-#: packages/app/src/pages/workspace/integrations/page.tsx:130
+#: packages/app/src/pages/workspace/integrations/page.tsx:180
 msgid "The setup couldn’t be started."
 msgstr ""
 
@@ -9190,62 +9190,70 @@ msgctxt "integration-added"
 msgid "by"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:107
+#: packages/app/src/pages/workspace/integrations/page.tsx:110
 msgid "Integration"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:149
+#: packages/app/src/pages/workspace/integrations/page.tsx:128
+msgid "The new tab was blocked: allow pop-ups for BusyPeople."
+msgstr ""
+
+#: packages/app/src/pages/workspace/integrations/page.tsx:151
+msgid "The settings couldn’t be opened."
+msgstr ""
+
+#: packages/app/src/pages/workspace/integrations/page.tsx:199
 msgid "The secret couldn’t be changed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:158
+#: packages/app/src/pages/workspace/integrations/page.tsx:208
 msgid "Integration removed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:165
+#: packages/app/src/pages/workspace/integrations/page.tsx:215
 msgid "The integration couldn’t be removed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:194
+#: packages/app/src/pages/workspace/integrations/page.tsx:244
 msgid "This integration was removed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:207
+#: packages/app/src/pages/workspace/integrations/page.tsx:257
 msgid "The integration couldn’t be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:267
+#: packages/app/src/pages/workspace/integrations/page.tsx:317
 msgid "Deliveries"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:270
+#: packages/app/src/pages/workspace/integrations/page.tsx:320
 #: packages/app/src/pages/common/calls.tsx:17
 #: packages/app/src/pages/common/preferences/more.tsx:39
 msgid "Calls"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:284
+#: packages/app/src/pages/workspace/integrations/page.tsx:334
 #: packages/app/src/pages/workspace/calendar/shared.tsx:196
 msgid "Manage"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:293
+#: packages/app/src/pages/workspace/integrations/page.tsx:353
 msgid "Run its setup again"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:298
+#: packages/app/src/pages/workspace/integrations/page.tsx:358
 msgid "It stops at once, until its setup is run again on its site, where you’ll be sent."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:301
+#: packages/app/src/pages/workspace/integrations/page.tsx:361
 msgid "Change its secret?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:308
+#: packages/app/src/pages/workspace/integrations/page.tsx:368
 msgid "Change its secret"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:312
+#: packages/app/src/pages/workspace/integrations/page.tsx:372
 msgid "Its bot leaves the workspace and it stops receiving events. What it wrote stays, shown as written by a removed bot."
 msgstr ""
 
@@ -11044,7 +11052,7 @@ msgid "Edit project"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/home.tsx:227
-#: packages/app/src/pages/workspace/integrations/page.tsx:264
+#: packages/app/src/pages/workspace/integrations/page.tsx:314
 #: packages/app/src/layouts/palette/use-palette-host.tsx:376
 msgid "Overview"
 msgstr ""
@@ -13505,6 +13513,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/settings/index.tsx:417
 #: packages/app/src/pages/workspace/settings/index.tsx:524
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:150
+#: packages/app/src/pages/workspace/integrations/page.tsx:343
 #: packages/app/src/pages/workspace/chats/details/index.tsx:96
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:148
 #: packages/app/src/pages/admin/settings.tsx:80
@@ -14558,7 +14567,7 @@ msgstr ""
 #: packages/ui/src/components/ui/second-factors.tsx:361
 #: packages/ui/src/components/ui/verified-domains.tsx:350
 #: packages/app/src/pages/workspace/members/members-card.tsx:284
-#: packages/app/src/pages/workspace/integrations/page.tsx:322
+#: packages/app/src/pages/workspace/integrations/page.tsx:382
 #: packages/app/src/pages/workspace/chats/member-picks.tsx:63
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:108
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:110
@@ -16594,7 +16603,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/statuses.tsx:74
 #: packages/app/src/pages/workspace/members/index.tsx:633
 #: packages/app/src/pages/workspace/integrations/index.tsx:103
-#: packages/app/src/pages/workspace/integrations/page.tsx:205
+#: packages/app/src/pages/workspace/integrations/page.tsx:255
 #: packages/app/src/pages/workspace/groups/index.tsx:413
 #: packages/app/src/pages/common/exports/index.tsx:111
 #: packages/app/src/pages/admin/settings.tsx:100
@@ -17428,7 +17437,7 @@ msgstr ""
 #: packages/ui/src/components/ui/identity-providers.tsx:807
 #: packages/ui/src/components/ui/verified-domains.tsx:343
 #: packages/app/src/pages/workspace/members/inspector.tsx:526
-#: packages/app/src/pages/workspace/integrations/page.tsx:315
+#: packages/app/src/pages/workspace/integrations/page.tsx:375
 msgid "Remove %s?"
 msgstr ""
 
