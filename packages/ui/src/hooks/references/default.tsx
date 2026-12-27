@@ -7,6 +7,8 @@ export default {
     hidden: false,
     href: () => null,
     linkComponent: null,
+    openPage: () => undefined,
+    pageOf: () => null,
     refresh: () => undefined,
     request: () => undefined,
     version: 0,

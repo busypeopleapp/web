@@ -30,3 +30,21 @@ export function normalizeHref(input: string): null | string {
     else href = `https://${value.replace(/^\/+/, '')}`;
     return href.length <= MAX_LINK_LENGTH ? href : null;
 }
+
+/**
+ * The path, with its query and anchor, of a link to a page of the app open
+ * here; null for a link to anywhere else.
+ *
+ * @param href - The link's address.
+ * @param base - An address of the app here (its workspace's).
+ */
+export function pagePath(href: string, base: string): null | string {
+    try {
+        const { hash, origin, pathname, search } = new URL(href);
+        return origin === new URL(base).origin
+            ? `${pathname}${search}${hash}`
+            : null;
+    } catch {
+        return null;
+    }
+}

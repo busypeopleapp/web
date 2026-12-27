@@ -57,9 +57,15 @@ interface IReferencesProviderProps {
     href?: ReferenceHref;
     /** The app's link, for chips. */
     linkComponent?: ReferenceLinkComponent;
+    /** Goes to a page of the app, from its path. */
+    openPage?: (path: string) => void;
+    /** The path of a link to a page of the app; none: all lead elsewhere. */
+    pageOf?: (href: string) => null | string;
 }
 
 const noHref: ReferenceHref = () => null;
+const noPage = () => null;
+const noOpen = () => undefined;
 
 /**
  * Resolves the items documents refer to (members, groups, pages, folders,
@@ -71,6 +77,8 @@ const ReferencesProvider = ({
     children,
     href = noHref,
     linkComponent,
+    openPage = noOpen,
+    pageOf = noPage,
 }: IReferencesProviderProps) => {
     const { documents: api } = useAPI();
     const { workspace } = useWorkspace();
@@ -260,11 +268,13 @@ const ReferencesProvider = ({
             hidden: false,
             href,
             linkComponent: linkComponent ?? null,
+            openPage,
+            pageOf,
             refresh,
             request,
             version,
         }),
-        [href, linkComponent, refresh, request, version],
+        [href, linkComponent, openPage, pageOf, refresh, request, version],
     );
 
     return (

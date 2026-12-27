@@ -67,7 +67,7 @@ import { HardBreak } from '@tiptap/extension-hard-break';
 import { Heading } from '@tiptap/extension-heading';
 import { HorizontalRule } from '@tiptap/extension-horizontal-rule';
 import { Italic } from '@tiptap/extension-italic';
-import { Link } from '@tiptap/extension-link';
+import { Link, type LinkOptions } from '@tiptap/extension-link';
 import {
     BulletList,
     ListItem,
@@ -92,10 +92,18 @@ import { Suggestion, type SuggestionOptions } from '@tiptap/suggestion';
 /**
  * Links. A plain click places the caret in the text so it can be edited, and
  * a click with Cmd (macOS) or Ctrl opens the link in a new tab, as in most
- * editors. A read-only editor needs neither: the browser follows its links.
+ * editors. In a read-only editor a plain click on a link to a page of the app
+ * goes there (`openPage`, true when it did), and the browser follows the
+ * others, in a new tab.
  */
-const EditorLink = Link.extend({
+const EditorLink = Link.extend<
+    LinkOptions & { openPage: (href: string) => boolean }
+>({
+    addOptions() {
+        return { ...this.parent!(), openPage: () => false };
+    },
     addProseMirrorPlugins() {
+        const { openPage } = this.options;
         return [
             ...(this.parent?.() ?? []),
             new Plugin({
@@ -108,8 +116,15 @@ const EditorLink = Link.extend({
                     handleDOMEvents: {
                         click: (view, event) => {
                             if (event.button !== 0) return false;
-                            if (!view.editable) return false;
-                            if (!event.metaKey && !event.ctrlKey) return false;
+                            const mod = event.metaKey || event.ctrlKey;
+                            // Any key held: as the browser does.
+                            if (
+                                view.editable
+                                    ? !mod
+                                    : mod || event.shiftKey || event.altKey
+                            ) {
+                                return false;
+                            }
                             const target = event.target as HTMLElement | null;
                             const anchor = target?.closest('a');
                             if (!anchor || !view.dom.contains(anchor)) {
@@ -117,6 +132,11 @@ const EditorLink = Link.extend({
                             }
                             const href = anchor.getAttribute('href');
                             if (!href) return false;
+                            if (!view.editable) {
+                                if (!openPage(href)) return false;
+                                event.preventDefault();
+                                return true;
+                            }
                             event.preventDefault();
                             window.open(href, '_blank', 'noopener,noreferrer');
                             return true;
@@ -303,6 +323,8 @@ interface IEditorExtensionsOptions {
     isLiveEmoji?: (shortcode: string) => boolean;
     /** A task was made from a to-do (its id). */
     onTaskCreated?: (taskId: string) => void;
+    /** Goes to the page of the app a link leads to; false: it's elsewhere. */
+    openPage?: (href: string) => boolean;
     profile: EditorProfile;
     /** The block menu opened with `/`; none for a read-only editor. */
     slash?: SlashMenuSuggestion<unknown>;
@@ -322,6 +344,7 @@ export function editorExtensions({
     getTaskDefaults = () => null,
     isLiveEmoji = () => false,
     onTaskCreated = () => undefined,
+    openPage = () => false,
     profile,
     slash,
 }: IEditorExtensionsOptions): AnyExtension[] {
@@ -380,7 +403,7 @@ export function editorExtensions({
         ['bold', Bold],
         ['italic', Italic],
         ['strike', Strike],
-        ['link', EditorLink.configure({ openOnClick: false })],
+        ['link', EditorLink.configure({ openOnClick: false, openPage })],
         ['underline', Underline],
         ['code', Code],
         ['highlight', PaletteHighlight],

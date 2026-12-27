@@ -14,6 +14,7 @@ import {
     taskShortPath,
 } from '@busypeople/app/pages/workspace/projects/project-tab';
 import usePlatform from '@busypeople/app/platform/use';
+import { pagePath } from '@busypeople/lib/documents/links';
 import CalendarsProvider from '@busypeople/ui/hooks/calendars/provider';
 import CameraEffectsProvider from '@busypeople/ui/hooks/calls/camera-provider';
 import CallsProvider from '@busypeople/ui/hooks/calls/provider';
@@ -90,7 +91,7 @@ export function WorkspaceProviders({
 }>) {
     // Chats follow the server: a workspace admin by membership only.
     const isChatsAdmin = useIsWorkspaceAdmin({ instanceAdmins: false });
-    const { openCall, ringing } = usePlatform();
+    const { openCall, pageURL, ringing } = usePlatform();
     // Names a ringing call's chat for the platform: never a direct chat
     // (named after the caller), so no member to look up.
     const chatName = useChatNames([]);
@@ -98,6 +99,15 @@ export function WorkspaceProviders({
     const manageEmoji = React.useCallback(
         () => void navigate('/workspace/emoji'),
         [navigate],
+    );
+    // The links written in documents: to a page of this workspace, or not.
+    const openPage = React.useCallback(
+        (path: string) => void navigate(path),
+        [navigate],
+    );
+    const pageOf = React.useCallback(
+        (href: string) => pagePath(href, pageURL('/')),
+        [pageURL],
     );
     return (
         <RealtimeProvider>
@@ -121,6 +131,8 @@ export function WorkspaceProviders({
                                                         linkComponent={
                                                             RouterLink
                                                         }
+                                                        openPage={openPage}
+                                                        pageOf={pageOf}
                                                     >
                                                         <NotificationsProvider>
                                                             {children}

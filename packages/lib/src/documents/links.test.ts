@@ -1,4 +1,4 @@
-import { normalizeHref } from '@busypeople/lib/documents/links';
+import { normalizeHref, pagePath } from '@busypeople/lib/documents/links';
 
 import { describe, expect, it } from 'vitest';
 
@@ -31,5 +31,31 @@ describe('normalizeHref', () => {
         expect(normalizeHref('ftp://example.com')).toBeNull();
         expect(normalizeHref('   ')).toBeNull();
         expect(normalizeHref(`example.com/${'a'.repeat(2048)}`)).toBeNull();
+    });
+});
+
+describe('pagePath', () => {
+    const base = 'https://acme.example.com/';
+
+    it('reads the path of a page of the workspace', () => {
+        expect(pagePath('https://acme.example.com/docs/d1?v=2#b1', base)).toBe(
+            '/docs/d1?v=2#b1',
+        );
+        expect(pagePath('https://ACME.example.com', base)).toBe('/');
+    });
+
+    it('is null for anywhere else', () => {
+        for (const href of [
+            'https://other.example.com/docs/d1',
+            'https://acme.example.com.evil.test/docs/d1',
+            'https://acme.example.com@evil.test/docs/d1',
+            'http://acme.example.com/docs/d1',
+            'mailto:ada@example.com',
+            'javascript:alert(1)',
+            '/docs/d1',
+            '',
+        ]) {
+            expect(pagePath(href, base)).toBeNull();
+        }
     });
 });
