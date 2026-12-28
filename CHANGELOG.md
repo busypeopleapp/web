@@ -13,6 +13,23 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### documentation
 - link the technical blog (#80) ([0ea8e4d](https://github.com/busypeopleapp/web/commit/0ea8e4d17e1620774b2f85ed58d2be5fe3ce124b))
 
+### Feat
+
+#### api
+- bots in calls and pages written live by integrations (#81) ([fb60f9d](https://github.com/busypeopleapp/web/commit/fb60f9df6485777a49ae2fdaea087ff56fa24818))
+
+#### app
+- bots in calls and pages written live by integrations (#81) ([fb60f9d](https://github.com/busypeopleapp/web/commit/fb60f9df6485777a49ae2fdaea087ff56fa24818))
+
+#### lib
+- bots in calls and pages written live by integrations (#81) ([fb60f9d](https://github.com/busypeopleapp/web/commit/fb60f9df6485777a49ae2fdaea087ff56fa24818))
+
+#### translations
+- bots in calls and pages written live by integrations (#81) ([fb60f9d](https://github.com/busypeopleapp/web/commit/fb60f9df6485777a49ae2fdaea087ff56fa24818))
+
+#### ui
+- bots in calls and pages written live by integrations (#81) ([fb60f9d](https://github.com/busypeopleapp/web/commit/fb60f9df6485777a49ae2fdaea087ff56fa24818))
+
 
 <a name="v1.17.0"></a>
 
