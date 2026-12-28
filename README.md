@@ -215,7 +215,7 @@ The app reads its configuration at start from `/.well-known/busypeople.json`, on
 
 ## How it's built
 
-On [our technical blog](https://blog.busypeople.app/en/): [One set of React pages, two apps](https://blog.busypeople.app/en/same-pages-web-and-desktop/), how this app and the [desktop app](https://github.com/busypeopleapp/desktop) share their pages.
+[Our technical blog](https://blog.busypeople.app/en/) tells how BusyPeople is built, with its code.
 
 ## License
 
