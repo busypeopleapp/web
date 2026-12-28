@@ -62,6 +62,10 @@ export interface IReferencesValue {
     href: ReferenceHref;
     /** The app's link, for chips. */
     linkComponent: null | ReferenceLinkComponent;
+    /** Goes to a page of the app, from its path (see `pageOf`). */
+    openPage: (path: string) => void;
+    /** The path of a link to a page of the app; null: to another site. */
+    pageOf: (href: string) => null | string;
     /** Resolves everything known again (the page came back in focus…). */
     refresh: () => void;
     /** Asks for these items: resolved together, shortly. */

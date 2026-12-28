@@ -17,6 +17,7 @@ import {
     ACCESS_LEVELS,
     type AccessPrincipal,
     hasAccess,
+    holdsSystemFolders,
     type IAccessEntry,
     isEditableEntry,
     MAX_ACCESS_ENTRIES,
@@ -83,7 +84,10 @@ export interface IShareTarget {
     owners?: string[];
     /** It sits in a folder, whose access it may inherit. */
     parented: boolean;
-    /** `projects` or `project` for the system folders. */
+    /**
+     * `projects`, `project`, `integrations` or `integration` for the
+     * system folders.
+     */
     system?: string;
 }
 
@@ -186,8 +190,8 @@ export function ShareDialog({
     // Guests are still revoked there, by those who manage the page.
     const managesGuests =
         target.kind === 'document' && hasAccess(access?.access, 'manage');
-    // The projects folder follows the projects: nothing set on it.
-    const fixed = target.system === 'projects';
+    // The projects and integrations folders follow them: nothing set there.
+    const fixed = holdsSystemFolders(target);
     const editable = canManage && !fixed;
 
     const save = async (values: AccessValues) => {
@@ -291,26 +295,32 @@ export function ShareDialog({
                                     'text-sm',
                                 )}
                             >
-                                {__(
-                                    'Anyone in at least one project sees this folder; each project folder has its own access.',
-                                )}
+                                {target.system === 'integrations'
+                                    ? __(
+                                          'Only the workspace admins see this folder; each integration’s folder has its own access.',
+                                      )
+                                    : __(
+                                          'Anyone in at least one project sees this folder; each project folder has its own access.',
+                                      )}
                             </p>
                         )}
 
                         {target.parented && !fixed && (
                             <FormSwitch
                                 control={form.control}
-                                controlDisabled={
-                                    !editable || target.system === 'project'
-                                }
+                                controlDisabled={!editable || !!target.system}
                                 description={
                                     target.system === 'project'
                                         ? __(
                                               "A project's folder always has its own access.",
                                           )
-                                        : __(
-                                              "Only the people listed here have access, not those of the folder it's in.",
-                                          )
+                                        : target.system === 'integration'
+                                          ? __(
+                                                'An integration’s folder always has its own access.',
+                                            )
+                                          : __(
+                                                "Only the people listed here have access, not those of the folder it's in.",
+                                            )
                                 }
                                 label={__('Restricted')}
                                 name="restricted"
@@ -331,7 +341,12 @@ export function ShareDialog({
                                     principals={principals}
                                     source={
                                         entry.source === 'system'
-                                            ? __p('share-source', 'Project')
+                                            ? target.system === 'integration'
+                                                ? __p(
+                                                      'share-source',
+                                                      'Integration',
+                                                  )
+                                                : __p('share-source', 'Project')
                                             : __p(
                                                   'share-source',
                                                   'Project link',

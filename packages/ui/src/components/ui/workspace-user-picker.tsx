@@ -253,6 +253,7 @@ function WorkspaceUserPicker({
                           notInProjectGroup,
                           notInChat,
                           kind,
+                          undefined,
                           excluded
                               ? excluded.split(',').slice(0, 100)
                               : undefined,

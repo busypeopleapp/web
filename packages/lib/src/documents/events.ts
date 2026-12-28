@@ -43,6 +43,16 @@ interface IDocumentEvent {
 /** What to read again after a documents change. */
 export function documentEventTargets(event: unknown): IDocumentEventTargets {
     const { data = {}, type = '' } = (event ?? {}) as IDocumentEvent;
+    // Its text only, every few seconds: the page open reads it by itself.
+    if (type === 'live.saved') {
+        return {
+            items: [],
+            labels: false,
+            levels: [],
+            shared: false,
+            wide: false,
+        };
+    }
     const items = [data.folder, data.document].filter(
         (id): id is string => typeof id === 'string' && id !== '',
     );

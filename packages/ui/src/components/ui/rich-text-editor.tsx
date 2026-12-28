@@ -282,7 +282,7 @@ const RichTextEditor = ({
     // The content shown as Markdown, read-only, instead of the editor.
     const [markdown, setMarkdown] = useState(false);
     // Its linked to-dos ticked as the page shows them: as their tasks are.
-    const { get: getReference, hidden } = useReferences();
+    const { get: getReference, hidden, openPage, pageOf } = useReferences();
     const todoChecked = useCallback(
         (task: string) => {
             const resolved = getReference('task', task);
@@ -315,7 +315,13 @@ const RichTextEditor = ({
     const placeholdersRef = useRef(placeholders);
     const taskDefaultsRef = useRef(taskDefaults);
     const onTaskCreatedRef = useRef(onTaskCreated);
+    const openPageRef = useRef<(href: string) => boolean>(() => false);
     useEffect(() => {
+        openPageRef.current = (href) => {
+            const page = pageOf(href);
+            if (page !== null) openPage(page);
+            return page !== null;
+        };
         storageRef.current = storage;
         taskDefaultsRef.current = taskDefaults;
         onTaskCreatedRef.current = onTaskCreated;
@@ -667,6 +673,7 @@ const RichTextEditor = ({
                 isLiveEmoji: (code) =>
                     customRef.current.some((e) => e.shortcodes[0] === code),
                 onTaskCreated: (taskId) => onTaskCreatedRef.current?.(taskId),
+                openPage: (href) => openPageRef.current(href),
                 profile,
                 slash: {
                     command: ({ editor, props, range }) => {

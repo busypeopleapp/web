@@ -11,9 +11,9 @@ import { Plus } from 'lucide-react';
 type Integration = IntegrationsIntegrationOutput;
 
 /**
- * An integration's logo, served by the API, on a rounded square; its
- * initials without one. `src` left out: a placeholder (a manifest's own
- * logo isn't loaded from its host).
+ * An integration's logo on a rounded square; its initials without one, or
+ * when it can't be loaded. From the API; before it's added, an older one
+ * leaves it on the integration's own server, told nothing of the page.
  */
 export function IntegrationLogo({
     className,
@@ -30,6 +30,7 @@ export function IntegrationLogo({
         <Avatar
             className={cn('rounded-md', className)}
             name={name}
+            referrerPolicy="no-referrer"
             size={size}
             src={src ?? undefined}
         />

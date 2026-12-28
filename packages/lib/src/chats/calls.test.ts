@@ -11,6 +11,9 @@ import type { CallsrestCallOutput as Call } from '@busypeople/server/client/api'
 import { describe, it } from 'vitest';
 
 const call = (c: Partial<Call> = {}): Call => ({
+    bots: [],
+    can_invite_bot: false,
+    can_remove_bot: false,
     chat: 'chat',
     id: 'call',
     kind: 'audio',

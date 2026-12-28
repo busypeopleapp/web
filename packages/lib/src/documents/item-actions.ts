@@ -1,4 +1,8 @@
-import { type AccessLevel, hasAccess } from '@busypeople/lib/documents/access';
+import {
+    type AccessLevel,
+    hasAccess,
+    holdsSystemFolders,
+} from '@busypeople/lib/documents/access';
 
 /** A folder or page, as the actions on it need it. */
 export interface IDocsItem {
@@ -10,7 +14,10 @@ export interface IDocsItem {
     parent: null | string;
     /** An archived project's folder: nothing in it changes. */
     readOnly?: boolean;
-    /** `projects` or `project`: the system folders stay where they are. */
+    /**
+     * `projects`, `project`, `integrations` or `integration`: the system
+     * folders stay where they are.
+     */
     system?: string;
     /** In the trash: only its access can be looked at. */
     trashed?: boolean;
@@ -44,7 +51,7 @@ export function itemActions(
     const canManage = live && hasAccess(item.access, 'manage');
     const fixed = !!item.system;
     const actions: DocsItemAction[] = [];
-    if (item.kind === 'folder' && canEdit) {
+    if (item.kind === 'folder' && canEdit && !holdsSystemFolders(item)) {
         actions.push('new-document', 'new-folder');
         if (features.imports !== false) actions.push('import');
     }

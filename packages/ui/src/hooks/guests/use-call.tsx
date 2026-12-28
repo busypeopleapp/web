@@ -1,7 +1,12 @@
 import * as React from 'react';
 
 import { guestCallWait, type IGuestCall } from '@busypeople/lib/guests/call';
-import type { GuestFailure } from '@busypeople/lib/guests/client';
+import {
+    guestFailure,
+    type GuestFailure,
+    isFinalGuestFailure,
+    isNamedGuestFailure,
+} from '@busypeople/lib/guests/client';
 import type { CallKind } from '@busypeople/ui/hooks/calls/context';
 import useCallSession, {
     type ICallSession,
@@ -60,8 +65,45 @@ export default function useGuestCall({
     // Moves after each read, whatever it gave: the next one is planned.
     const [reads, setReads] = React.useState(0);
 
+    // A request about the bots failed: it only ends the visit, or the
+    // session, when it says so itself.
+    const failBots = React.useCallback(
+        async <R,>(request: Promise<R>): Promise<R> => {
+            try {
+                return await request;
+            } catch (err) {
+                if (isNamedGuestFailure(err)) {
+                    fail('could not read or answer the bots of the call', err);
+                }
+                throw err;
+            }
+        },
+        [fail],
+    );
+
     const transport = React.useMemo<ICallTransport<LinkCall>>(
         () => ({
+            bots: {
+                answer: (_target, _callId, bot, answer) =>
+                    failBots(guests.answerBot(token, session, bot, answer)),
+                consents: () => failBots(guests.getBotConsents(token, session)),
+                // The visit or the session over: nothing left to answer.
+                isGone: (err) => {
+                    if (!isNamedGuestFailure(err)) return false;
+                    const why = guestFailure(err);
+                    return (
+                        why === 'bot_gone' ||
+                        why === 'session_over' ||
+                        isFinalGuestFailure(why)
+                    );
+                },
+                read: async (_target, callId) => {
+                    const { call } = await failBots(
+                        guests.getCall(token, session),
+                    );
+                    return call?.id === callId ? call : null;
+                },
+            },
             join: async (_target, callId, device) => {
                 try {
                     // The call kept in this tab may be another link's.
@@ -76,7 +118,7 @@ export default function useGuestCall({
             leave: (_target, _callId, device) =>
                 guests.leaveCall(token, session, device),
         }),
-        [fail, guests, session, token],
+        [fail, failBots, guests, session, token],
     );
     const calls = useCallSession<LinkCall>({
         me: guest,

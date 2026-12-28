@@ -16,6 +16,7 @@ import { getIcon } from '@busypeople/ui/lib/icon';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import {
+    Blocks,
     Archive,
     CalendarDays,
     Circle,
@@ -227,7 +228,11 @@ function chipContent(
             const v = value as IResolvedByKind['folder'];
             return {
                 dimmed: !!v.trashed,
-                icon: v.system ? FolderKanban : Folder,
+                icon: v.system?.startsWith('integration')
+                    ? Blocks
+                    : v.system
+                      ? FolderKanban
+                      : Folder,
                 label: v.name ?? '',
                 note: v.trashed ? __p('reference', 'In the trash') : undefined,
                 noteIcon: v.trashed ? Trash2 : undefined,

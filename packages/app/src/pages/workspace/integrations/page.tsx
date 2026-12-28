@@ -17,8 +17,11 @@ import usePlatform from '@busypeople/app/platform/use';
 import { describeError } from '@busypeople/lib/error/describe';
 import {
     getServiceError,
+    getServiceErrorCode,
+    isConflictError,
     isNotFoundError,
 } from '@busypeople/lib/error/service.error';
+import { ResterrorsErrorTypeEnum } from '@busypeople/server/client/api';
 import {
     Alert,
     AlertDescription,
@@ -41,7 +44,7 @@ import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
-import { ArrowLeft, KeyRound, RotateCw, Trash2 } from 'lucide-react';
+import { ArrowLeft, KeyRound, RotateCw, Settings, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 type Tab = 'calls' | 'deliveries' | 'overview';
@@ -49,7 +52,7 @@ type Tab = 'calls' | 'deliveries' | 'overview';
 /**
  * One integration, for the workspace's admins: what it needs from them,
  * what it may do and receive, its webhook's deliveries and the calls it
- * made, and its setup, secret and removal. Its setup sends the browser
+ * made, and its settings, setup, secret and removal. Its setup sends the browser
  * back here.
  */
 const IntegrationPage = () => {
@@ -59,7 +62,7 @@ const IntegrationPage = () => {
     const navigate = useNavigate();
     const { integrations: api } = useAPI();
     const { workspace } = useWorkspace();
-    const { openExternal } = usePlatform();
+    const { kind, openExternal } = usePlatform();
     const { getLogger } = useLogger();
     const isAdmin = useIsWorkspaceAdmin({ instanceAdmins: false });
     const [round, setRound] = useState(0);
@@ -112,6 +115,53 @@ const IntegrationPage = () => {
             `failed to ${what}`,
             { integration: integrationId, ...describeError(err) },
         );
+
+    // Its own settings, on its site, in a new tab: opened at once (in the
+    // click, so popup blockers let it), sent there once the server answers.
+    // The address signs the admin in there, once: asked for on each click,
+    // never kept, logged or shown.
+    const openSettings = async () => {
+        // The desktop app opens it in the user's browser.
+        const tab = kind === 'web' ? window.open('', '_blank') : null;
+        if (kind === 'web' && !tab) {
+            toast.error(
+                __('The new tab was blocked: allow pop-ups for BusyPeople.'),
+            );
+            return;
+        }
+        setBusy(true);
+        try {
+            const res = await api.integrationsIdSettingsPost(
+                workspaceId,
+                integrationId,
+            );
+            const url = res.data.settings_redirect;
+            if (tab) {
+                // Its site can't reach back to this page.
+                tab.opener = null;
+                tab.location.replace(url);
+            } else {
+                openExternal(url);
+            }
+        } catch (err) {
+            tab?.close();
+            log('open the settings', err);
+            toast.error(
+                getServiceError(err)?.message ??
+                    __('The settings couldn’t be opened.'),
+            );
+            // No longer possible: the button follows.
+            if (
+                isConflictError(err) ||
+                getServiceErrorCode(err) ===
+                    ResterrorsErrorTypeEnum.IntegrationsOff
+            ) {
+                setRound((r) => r + 1);
+            }
+        } finally {
+            setBusy(false);
+        }
+    };
 
     // The code lasts 5 minutes: asked for on the click.
     const setupAgain = async () => {
@@ -283,6 +333,16 @@ const IntegrationPage = () => {
                     >
                         <h3 className={cn('font-medium')}>{__('Manage')}</h3>
                         <div className={cn('flex', 'flex-wrap', 'gap-2')}>
+                            {data.can_open_settings && (
+                                <Button
+                                    disabled={busy}
+                                    variant="outline"
+                                    onClick={() => void openSettings()}
+                                >
+                                    <Settings aria-hidden />
+                                    {__('Settings')}
+                                </Button>
+                            )}
                             {data.state !== 'setup_pending' && (
                                 <Button
                                     disabled={busy}

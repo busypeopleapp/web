@@ -5,7 +5,7 @@ import type {
     DocumentsTreeDocumentOutput,
 } from '@busypeople/server/client/api';
 
-import { Folder, FolderKanban } from 'lucide-react';
+import { Blocks, Folder, FolderKanban } from 'lucide-react';
 
 type TreeFolderItem = DocumentsTreeOutput['folders'][number];
 
@@ -47,7 +47,8 @@ export function documentItem(
     };
 }
 
-/** A folder's icon: a project's folder is told apart, as in the lists. */
+/** A folder's icon: a project's or an integration's is told apart. */
 export function folderIcon(folder: { system?: null | string }) {
+    if (folder.system?.startsWith('integration')) return Blocks;
     return folder.system ? FolderKanban : Folder;
 }

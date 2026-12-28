@@ -37,11 +37,15 @@ interface IEventMessages {
  * The event form: its dates and times apart (as the inputs give them), in
  * the user's time zone.
  */
-export const eventSchema = ({
-    endBeforeStart = 'end-before-start',
-    invalidEmail = (text) => `invalid-email ${text}`,
-    tooMany = (max) => `more-than ${max}`,
-}: Partial<IEventMessages> = {}) =>
+export const eventSchema = (
+    {
+        endBeforeStart = 'end-before-start',
+        invalidEmail = (text) => `invalid-email ${text}`,
+        tooMany = (max) => `more-than ${max}`,
+    }: Partial<IEventMessages> = {},
+    /** Whether an attendee is a bot: not one of the people counted. */
+    isBot: (user: string) => boolean = () => false,
+) =>
     z
         .object({
             allDay: z.boolean(),
@@ -80,7 +84,8 @@ export const eventSchema = ({
         })
         .superRefine((v, ctx) => {
             if (
-                v.attendees.length + withDraft(v).external.length >
+                v.attendees.filter((id) => !isBot(id)).length +
+                    withDraft(v).external.length >
                 MAX_ATTENDEES
             ) {
                 ctx.addIssue({

@@ -2,6 +2,7 @@ import {
     isKnownNotification,
     notificationTarget,
     notificationTargets,
+    notificationText,
 } from '@busypeople/lib/notifications/kinds';
 
 import { describe, expect, it } from 'vitest';
@@ -47,5 +48,41 @@ describe('notificationTargets', () => {
         expect(notificationTargets({ tasks: 't1' }, 'tasks')).toEqual([]);
         expect(notificationTargets({}, 'tasks')).toEqual([]);
         expect(notificationTargets(undefined, 'tasks')).toEqual([]);
+    });
+});
+
+describe('notificationText', () => {
+    const read = (reason: unknown, locale = 'fr_FR') =>
+        notificationText({ reason }, 'reason', locale);
+
+    it("reads the text in the user's locale, else in en_US", () => {
+        const both = { en_US: 'Not set up.', fr_FR: 'Pas configuré.' };
+        expect(read(both)).toEqual({ locale: 'fr_FR', text: 'Pas configuré.' });
+        expect(read(both, 'de_DE')).toEqual({
+            locale: 'en_US',
+            text: 'Not set up.',
+        });
+        expect(read({ en_US: 'Not set up.', fr_FR: ' ' })).toEqual({
+            locale: 'en_US',
+            text: 'Not set up.',
+        });
+    });
+
+    it('reads nothing from anything else', () => {
+        for (const reason of [
+            undefined,
+            null,
+            'Not set up.',
+            3,
+            [],
+            ['Not set up.'],
+            {},
+            { en_US: '' },
+            { en_US: 3 },
+            { en_US: { text: 'Not set up.' } },
+        ]) {
+            expect(read(reason)).toBeNull();
+        }
+        expect(notificationText(undefined, 'reason', 'en_US')).toBeNull();
     });
 });

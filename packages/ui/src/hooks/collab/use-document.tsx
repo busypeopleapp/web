@@ -628,6 +628,11 @@ export default function useCollabDocument(
                     event.data?.document === documentId
                 ) {
                     session.current?.versionSaved();
+                } else if (
+                    event?.type === 'live.saved' &&
+                    event.data?.document === documentId
+                ) {
+                    session.current?.restarted();
                 }
             }
         });

@@ -11,6 +11,7 @@ import {
     PopoverTrigger,
 } from '@busypeople/ui/components/popover';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
+import { useReferences } from '@busypeople/ui/hooks/references/use';
 import {
     HIGHLIGHT_COLORS,
     type HighlightColor,
@@ -28,6 +29,7 @@ import { useEditorState } from '@tiptap/react';
 import { BubbleMenu, type BubbleMenuProps } from '@tiptap/react/menus';
 import type { SuggestionProps } from '@tiptap/suggestion';
 import {
+    ArrowRight as OpenPageIcon,
     Bold as BoldIcon,
     ChevronDown as ChevronDownIcon,
     ExternalLink as ExternalLinkIcon,
@@ -461,23 +463,37 @@ export function BlockSelectionToolbar({
     );
 }
 
+type ShowProps = Parameters<NonNullable<BubbleMenuProps['shouldShow']>>[0];
+
+/**
+ * The user is in the text, or in the menu itself. Until then the caret is
+ * only where a page opens, at its start: no menu for what's there.
+ */
+const inUse = ({ element, view }: Pick<ShowProps, 'element' | 'view'>) =>
+    view.hasFocus() || element.contains(element.ownerDocument.activeElement);
+
 /** The caret in a link, nothing selected, in an editable editor. */
-const showInLink: BubbleMenuProps['shouldShow'] = ({ editor, from, to }) =>
-    editor.isEditable && from === to && editor.isActive('link');
+const showInLink = ({ editor, element, from, to, view }: ShowProps) =>
+    editor.isEditable &&
+    from === to &&
+    editor.isActive('link') &&
+    inUse({ element, view });
 
 /**
  * Under a link the caret is in: its address and "Open", a click on the link
  * itself placing the caret to edit its text (Cmd or Ctrl + click opens it
- * too).
+ * too). A page of the app opens here, another site in a new tab.
  */
 export function LinkToolbar({ editor }: { editor: Editor }) {
     const { __, __p } = useI18N();
+    const { linkComponent: Link, pageOf } = useReferences();
     const href = useEditorState({
         editor,
         selector: (ctx) =>
             (ctx.editor.getAttributes('link').href as string | undefined) ??
             null,
     });
+    const page = href ? pageOf(href) : null;
     // Stable: a new object would update the menu's plugin, a transaction
     // that draws this again.
     const options = useMemo(() => ({ placement: 'bottom' as const }), []);
@@ -510,15 +526,22 @@ export function LinkToolbar({ editor }: { editor: Editor }) {
                         size="sm"
                         variant="ghost"
                     >
-                        <a
-                            href={href}
-                            rel="noopener noreferrer nofollow"
-                            target="_blank"
-                            title={__('Open in a new tab')}
-                        >
-                            <ExternalLinkIcon className={cn('size-3.5')} />
-                            {__p('link-action', 'Open')}
-                        </a>
+                        {page !== null && Link ? (
+                            <Link href={page}>
+                                <OpenPageIcon className={cn('size-3.5')} />
+                                {__p('link-action', 'Open')}
+                            </Link>
+                        ) : (
+                            <a
+                                href={href}
+                                rel="noopener noreferrer nofollow"
+                                target="_blank"
+                                title={__('Open in a new tab')}
+                            >
+                                <ExternalLinkIcon className={cn('size-3.5')} />
+                                {__p('link-action', 'Open')}
+                            </a>
+                        )}
                     </Button>
                 </>
             )}
@@ -1083,8 +1106,8 @@ export function FixedToolbar({
 const CURRENT_TABLE_OPTIONS = { placement: 'top-start' as const };
 
 /** While the cursor is in a table. */
-const showInTable: BubbleMenuProps['shouldShow'] = ({ editor }) =>
-    editor.isEditable && editor.isActive('table');
+const showInTable = ({ editor, element, view }: ShowProps) =>
+    editor.isEditable && editor.isActive('table') && inUse({ element, view });
 
 /**
  * The toolbar of the table the cursor is in, above the table (never over

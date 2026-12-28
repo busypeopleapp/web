@@ -14,17 +14,27 @@ import {
     isInvalidDocumentContentError,
     isInvalidRequestError,
 } from '@busypeople/lib/error/service.error';
+import type { DocumentsDocumentDetailsOutputLive as LiveWriting } from '@busypeople/server/client/api';
 import {
     Alert,
     AlertDescription,
     AlertTitle,
 } from '@busypeople/ui/components/alert';
+import { Button } from '@busypeople/ui/components/button';
 import { RichTextEditor } from '@busypeople/ui/components/rich-text-editor';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
+import useAPI from '@busypeople/ui/hooks/api/use';
 import useCollabDocument from '@busypeople/ui/hooks/collab/use-document';
+import useLiveDocument from '@busypeople/ui/hooks/collab/use-live-document';
+import useLiveWriting from '@busypeople/ui/hooks/collab/use-live-writing';
 import usePlainDocument from '@busypeople/ui/hooks/collab/use-plain-document';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
+import {
+    useMemberDisplayName,
+    useMembers,
+} from '@busypeople/ui/hooks/members/use-member';
 import useWorkspaceSettings from '@busypeople/ui/hooks/workspace-settings/use';
+import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import type { CollabStatus } from '@busypeople/ui/lib/collab-session';
 import type { IRichTextComments } from '@busypeople/ui/lib/rich-text-comments';
@@ -33,7 +43,7 @@ import { cn } from '@busypeople/ui/lib/utils';
 
 import type { Editor } from '@tiptap/core';
 import { Step } from '@tiptap/pm/transform';
-import { Check, CloudOff, LoaderCircle } from 'lucide-react';
+import { Check, CloudOff, LoaderCircle, Radio } from 'lucide-react';
 
 interface IDocumentProps {
     /**
@@ -53,6 +63,11 @@ interface IDocumentProps {
     documentId: string;
     /** Classes for the editor's frame (a page's: no border). */
     editorClassName?: string;
+    /**
+     * An integration writing the page live, as the page was read (then
+     * followed here); left out: never.
+     */
+    live?: LiveWriting | null;
     /** "See the edits" of a block (see the editor's). */
     onBlockHistory?: (block: {
         id: string;
@@ -478,24 +493,194 @@ const PlainDocument = ({
 };
 
 /**
+ * A page an integration writes live, to read while it does: updated in
+ * place at each of its saves.
+ */
+const LiveDocument = ({
+    comments,
+    documentId,
+    editorClassName,
+    onBlockHistory,
+    onEdited,
+    onEmptyChange,
+    placeholder,
+    profile,
+    writer,
+}: IDocumentProps & { writer: string }) => {
+    const watchEmpty = useEmptyWatcher(onEmptyChange);
+    const live = useLiveDocument(documentId, {
+        onSaved: () => onEdited?.({ at: new Date().toISOString(), by: writer }),
+    });
+    const follow = live.onEditor;
+    const onEditor = useCallback(
+        (editor: Editor | null) => {
+            follow(editor);
+            watchEmpty(editor);
+        },
+        [follow, watchEmpty],
+    );
+    if (live.error || !live.start) {
+        return <DocumentLoading failed={live.error} />;
+    }
+    return (
+        <RichTextEditor
+            className={editorClassName}
+            comments={comments}
+            placeholder={placeholder}
+            profile={profile}
+            readOnly
+            value={live.start.content}
+            onBlockHistory={onBlockHistory}
+            onChange={ignore}
+            onEditor={onEditor}
+        />
+    );
+};
+
+/**
+ * Says that an integration writes the page live. Those who may edit wait
+ * for its end, or edit anyway: told that changes may be lost.
+ */
+function LiveNotice({
+    editing,
+    onEdit,
+    writer,
+}: {
+    /** The user edits it anyway. */
+    editing: boolean;
+    /** Edits it anyway; absent for those who may not edit. */
+    onEdit?: () => void;
+    writer: string;
+}) {
+    const { __ } = useI18N();
+    const { workspaces: api } = useAPI();
+    const { workspace } = useWorkspace();
+    const member = useMembers(api, workspace?.id, [writer])[writer];
+    const nameOf = useMemberDisplayName();
+    const name = member ? nameOf(member) : __('An integration');
+    return (
+        <Alert
+            data-slot="document-live"
+            role="status"
+            variant={editing ? 'warning' : undefined}
+        >
+            <Radio
+                aria-hidden
+                className={cn('motion-safe:animate-pulse', 'text-destructive')}
+            />
+            <AlertTitle className={cn('line-clamp-none', 'wrap-anywhere')}>
+                {__('%s is writing this page live', name)}
+            </AlertTitle>
+            <AlertDescription>
+                <p>
+                    {editing
+                        ? __(
+                              'You are editing it at the same time: your changes may be lost.',
+                          )
+                        : onEdit
+                          ? __(
+                                'It updates by itself, and you can edit it once it is finished. If you edit it now, your changes may be lost.',
+                            )
+                          : __('It updates by itself.')}
+                </p>
+                {onEdit && !editing && (
+                    <Button
+                        className={cn('mt-1')}
+                        size="sm"
+                        type="button"
+                        variant="outline"
+                        onClick={onEdit}
+                    >
+                        {__('Edit anyway')}
+                    </Button>
+                )}
+            </AlertDescription>
+        </Alert>
+    );
+}
+
+/**
+ * Keeps the height of what showed while what replaces it loads (a page
+ * written live, then opened normally): the reader keeps their place.
+ */
+function useHeldHeight(mode: string) {
+    const box = useRef<HTMLDivElement>(null);
+    const height = useRef(0);
+    const [ready, setReady] = useState<null | string>(null);
+    const settled = ready === mode;
+    useEffect(() => {
+        const element = box.current;
+        if (!element || !settled) return;
+        const watch = new ResizeObserver(() => {
+            height.current = element.offsetHeight;
+        });
+        watch.observe(element);
+        return () => watch.disconnect();
+    }, [settled]);
+    return {
+        box,
+        onReady: useCallback(() => setReady(mode), [mode]),
+        style: settled ? undefined : { minHeight: height.current },
+    };
+}
+
+/**
  * A document: a page co-edited with whoever has it open; a description
  * (a task's, a milestone's), or any page once co-editing is turned off in
- * the workspace (its plan), edited by one at a time with plain saves.
+ * the workspace (its plan), edited by one at a time with plain saves. A
+ * page an integration writes live is read meanwhile, unless the user edits
+ * it anyway.
  */
-const Document = (props: IDocumentProps) => {
+const Document = ({ live: known, ...props }: IDocumentProps) => {
     const { documents } = useWorkspaceSettings();
     // A read-only workspace: read only, its save status not shown.
     const { readOnly } = useWorkspaceState();
-    const shown = readOnly
-        ? { ...props, canEdit: false, commentOnly: false }
-        : props;
+    const live = useLiveWriting(props.documentId, known);
+    // The live writing the user edits through: the next one asks again.
+    const [through, setThrough] = useState<null | string>(null);
+    const editing = !!live && through === live.started_at;
     // Co-edited: pages only, when the workspace allows it. Descriptions
     // (tasks, milestones) are edited by one at a time, saved whole.
-    const coedited = documents.coediting && props.profile === 'page';
-    return coedited ? (
-        <CoEditedDocument {...shown} />
-    ) : (
-        <PlainDocument {...shown} />
+    const mode =
+        live && !editing
+            ? 'live'
+            : documents.coediting && props.profile === 'page'
+              ? 'coedited'
+              : 'plain';
+    const { box, onReady, style } = useHeldHeight(mode);
+    const shown: IDocumentProps = {
+        ...props,
+        ...(readOnly ? { canEdit: false, commentOnly: false } : {}),
+        onEmptyChange: (empty) => {
+            onReady();
+            props.onEmptyChange?.(empty);
+        },
+    };
+    return (
+        <div
+            className={cn('flex', 'flex-col', 'gap-3')}
+            ref={box}
+            style={style}
+        >
+            {live && (
+                <LiveNotice
+                    editing={editing}
+                    writer={live.writer}
+                    onEdit={
+                        shown.canEdit
+                            ? () => setThrough(live.started_at)
+                            : undefined
+                    }
+                />
+            )}
+            {mode === 'live' && live ? (
+                <LiveDocument {...shown} writer={live.writer} />
+            ) : mode === 'coedited' ? (
+                <CoEditedDocument {...shown} />
+            ) : (
+                <PlainDocument {...shown} />
+            )}
+        </div>
     );
 };
 

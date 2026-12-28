@@ -1,12 +1,24 @@
 import React from 'react';
 
 import {
+    BotConsents,
+    type ConsentAnswer,
+} from '@busypeople/lib/chats/bot-consents';
+import {
+    callBots,
+    callBotsKey,
+    type IBotLeft,
+    type ICallBot,
+    withBotRights,
+} from '@busypeople/lib/chats/call-bots';
+import {
     type CallBackground,
     type ICallSetup,
     type ICallVolumes,
     shouldAskCallSetup,
 } from '@busypeople/lib/chats/call-setup';
 import type { CallEndReason } from '@busypeople/lib/chats/calls';
+import { GroupedRead } from '@busypeople/lib/chats/grouped-read';
 import {
     deviceProblemOf,
     type IDeviceProblems,
@@ -22,6 +34,7 @@ import { describeError } from '@busypeople/lib/error/describe';
 import type {
     CallsrestCallAccessOutput as CallAccess,
     CallsrestCallOutput as Call,
+    CallsrestConsentOutput as Consent,
 } from '@busypeople/server/client/api';
 import type {
     CallDeviceKind,
@@ -161,11 +174,29 @@ function canShareScreen(): boolean {
 /** The call a session is in, with where it belongs. */
 type Current<T> = ICallInSession & { target: T };
 
+/** How a session reaches what the API says of its call's bots. */
+export interface ICallBotsTransport<T> {
+    answer: (
+        target: T,
+        callId: string,
+        bot: string,
+        answer: ConsentAnswer,
+    ) => Promise<Consent>;
+    /** What the bots that joined ask the user, and their answers. */
+    consents: (target: T, callId: string) => Promise<Consent[]>;
+    /** An error saying that there is nothing (left) to answer. */
+    isGone: (error: unknown) => boolean;
+    /** The call as it is now; `null` once it's over. */
+    read: (target: T, callId: string) => Promise<Call | null>;
+}
+
 /**
  * How a session reaches its call's API. `T` says where the call belongs
  * (its chat…), as plain values: kept in the tab for a reload.
  */
 export interface ICallTransport<T> {
+    /** The bots of its calls; absent: none is shown nor answered. */
+    bots?: ICallBotsTransport<T>;
     /** Ends the call for everyone; absent when nobody may from here. */
     end?: (target: T, callId: string) => Promise<unknown>;
     /** Joins with this device, again too: a fresh access. */
@@ -212,9 +243,10 @@ export interface ICallSession<T> extends ICallSessionValue {
     say: (notice: CallNotice) => void;
     /**
      * A call changed (`ended`: it's over), as the API's events say:
-     * followed when this tab is in it, or just was.
+     * followed when this tab is in it, or just was. `botLeft`: its bot
+     * that just left.
      */
-    update: (call: Call, ended: boolean) => void;
+    update: (call: Call, ended: boolean, botLeft?: IBotLeft | null) => void;
 }
 
 /**
@@ -300,6 +332,116 @@ export default function useCallSession<T extends object>({
 
     const takenTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
 
+    // The bots of the call: read again when told, and the user's answers.
+    const botsRead = React.useRef<GroupedRead | null>(null);
+    const consents = React.useRef<BotConsents | null>(null);
+    // By call: those still recording a refusal, taken back when coming back.
+    const consentsOf = React.useRef(new Map<string, BotConsents>());
+    // Every bot seen in the call, to name one once it left; those said.
+    const botsSeen = React.useRef(new Map<string, ICallBot>());
+    const botsLeft = React.useRef(new Set<string>());
+
+    // A call read or told of: its bots remembered.
+    const seeBots = React.useCallback((call: Call) => {
+        for (const bot of callBots(call)) botsSeen.current.set(bot.id, bot);
+    }, []);
+
+    // Says once that a bot left: the media server and the API both tell.
+    const sayBotLeft = React.useCallback(({ id, reason }: IBotLeft) => {
+        const bot = botsSeen.current.get(id);
+        if (!bot || botsLeft.current.has(id)) return;
+        botsLeft.current.add(id);
+        setActive((a) =>
+            a
+                ? {
+                      ...a,
+                      botLeft: { bot, reason },
+                      // Gone from the list at once, before it's read.
+                      call: {
+                          ...a.call,
+                          bots: a.call.bots?.filter((b) => b.id !== id),
+                      },
+                      consents: a.consents.filter((c) => c.bot !== id),
+                  }
+                : a,
+        );
+    }, []);
+
+    const stopBots = React.useCallback(() => {
+        botsRead.current?.stop();
+        botsRead.current = null;
+        consents.current?.leave();
+        consents.current = null;
+        botsSeen.current.clear();
+        botsLeft.current.clear();
+    }, []);
+
+    const followBots = React.useCallback(
+        (target: T, call: Call) => {
+            stopBots();
+            const { bots } = transport;
+            // An older server says nothing of bots: nothing is asked.
+            if (!bots || !(call as Partial<Call>).bots) return;
+            const callId = call.id;
+            seeBots(call);
+            const still = () => activeRef.current?.call.id === callId;
+            const read = new GroupedRead(async () => {
+                try {
+                    const fresh = await bots.read(target, callId);
+                    // Over: the media server says it.
+                    if (!fresh || !still()) return;
+                    seeBots(fresh);
+                    setActive((a) =>
+                        a?.call.id === callId
+                            ? {
+                                  ...a,
+                                  botLeft: callBots(fresh).length
+                                      ? null
+                                      : a.botLeft,
+                                  call: fresh,
+                              }
+                            : a,
+                    );
+                    const joined = callBots(fresh).some(
+                        (b) => b.state !== 'invited',
+                    );
+                    const list = joined
+                        ? await bots.consents(target, callId)
+                        : [];
+                    if (still()) mine.read(list);
+                } catch (err) {
+                    logger.debug(
+                        'could not read the bots of the call',
+                        describeError(err),
+                    );
+                    throw err;
+                }
+            });
+            const mine =
+                consentsOf.current.get(callId) ??
+                new BotConsents({
+                    answer: (bot, answer) =>
+                        bots.answer(target, callId, bot, answer),
+                    cut: (bot, number) =>
+                        session.current?.refuseAudio(bot, number) ?? null,
+                    isGone: bots.isGone,
+                    onChange: (list) =>
+                        setActive((a) =>
+                            a?.call.id === callId
+                                ? { ...a, consents: list }
+                                : a,
+                        ),
+                    readAgain: () => botsRead.current?.ask(),
+                });
+            consentsOf.current.set(callId, mine);
+            consents.current = mine;
+            botsRead.current = read;
+            mine.comeBack();
+            read.ask();
+        },
+        [logger, seeBots, stopBots, transport],
+    );
+
     // Out of the call here: media stopped.
     const exit = React.useCallback(() => {
         // The call is over here: its sound.
@@ -307,6 +449,7 @@ export default function useCallSession<T extends object>({
         clearTimeout(refreshTimer.current);
         clearTimeout(retryTimer.current);
         connection.current = null;
+        stopBots();
         session.current?.leave();
         session.current = null;
         localRef.current?.stop();
@@ -319,7 +462,7 @@ export default function useCallSession<T extends object>({
         activeRef.current = null;
         setActive(null);
         writeTab(storageKey, null);
-    }, [sound, storageKey]);
+    }, [sound, stopBots, storageKey]);
 
     // Asks each remote camera's quality: high for the large tile, low for
     // the thumbnails.
@@ -455,6 +598,7 @@ export default function useCallSession<T extends object>({
                 if (!mine()) return;
                 session.current = null;
                 disconnected();
+                consents.current?.disconnected();
                 switch (reason) {
                     case 'ended':
                         // Why, from the SFU; who, when the event comes
@@ -544,6 +688,11 @@ export default function useCallSession<T extends object>({
                         screen: !screen,
                         video: isOff(now?.local?.getVideoTracks()),
                     },
+                    onBotsChanged: (left) => {
+                        if (!mine()) return;
+                        if (left) sayBotLeft(left);
+                        botsRead.current?.ask();
+                    },
                     onEnd,
                     onRemote: (remote) => setRemote(callId, remote),
                     onScreenTaken: ({ user: by }) => {
@@ -572,7 +721,15 @@ export default function useCallSession<T extends object>({
                             connectedAt = Date.now();
                             // A new room to the SFU: asked again.
                             layers.current.clear();
-                        } else disconnected();
+                            consents.current?.connected(
+                                !!session.current?.takesRefusals,
+                            );
+                            // What changed while away wasn't told.
+                            botsRead.current?.ask();
+                        } else {
+                            disconnected();
+                            consents.current?.disconnected();
+                        }
                         // Those already there, or coming back: no sound.
                         quietUntil.current =
                             status === 'connected'
@@ -606,11 +763,11 @@ export default function useCallSession<T extends object>({
 
             run(first);
         },
-        [device, exit, logger, me, media, setRemote, transport],
+        [device, exit, logger, me, media, sayBotLeft, setRemote, transport],
     );
 
     const update = React.useCallback(
-        (call: Call, ended: boolean) => {
+        (call: Call, ended: boolean, botLeft?: IBotLeft | null) => {
             // Just ended through the SFU: the event says who ended it.
             if (endedCall.current === call.id && ended) {
                 endedCall.current = null;
@@ -640,11 +797,19 @@ export default function useCallSession<T extends object>({
                 );
                 return;
             }
+            // Its bot isn't as known: who it hears is read again too.
+            if (callBotsKey(call) !== callBotsKey(activeRef.current.call)) {
+                botsRead.current?.ask();
+            }
+            seeBots(call);
+            if (botLeft) sayBotLeft(botLeft);
             setActive((current) =>
-                current?.call.id === call.id ? { ...current, call } : current,
+                current?.call.id === call.id
+                    ? { ...current, call: withBotRights(current.call, call) }
+                    : current,
             );
         },
-        [exit, me],
+        [exit, me, sayBotLeft, seeBots],
     );
 
     // The camera and microphone for a call, with the user's choices; asked
@@ -737,9 +902,11 @@ export default function useCallSession<T extends object>({
                     ? { kind: 'none' }
                     : choices.background,
                 backgroundFailed: prepared.backgroundFailed,
+                botLeft: null,
                 call,
                 camera: kind === 'video' && !!stream?.getVideoTracks().length,
                 centered: !prepared.backgroundFailed && choices.centered,
+                consents: [],
                 deviceProblems: prepared.deviceProblems,
                 devices: {
                     camera: choices.camera,
@@ -764,12 +931,13 @@ export default function useCallSession<T extends object>({
                 JSON.stringify({ ...target, callId: call.id, kind }),
             );
             onEnter?.(target, call);
+            followBots(target, call);
             // In: its sound.
             sound('start');
             // Without a camera or microphone, it still hears and sees.
             connect(target, kind, access);
         },
-        [connect, onEnter, sound, storageKey],
+        [connect, followBots, onEnter, sound, storageKey],
     );
 
     const discard = React.useCallback(() => {
@@ -1088,6 +1256,18 @@ export default function useCallSession<T extends object>({
 
     const clearNotice = React.useCallback(() => setNotice(null), []);
 
+    const answerBot = React.useCallback(
+        (bot: string, answer: ConsentAnswer) => {
+            if (answer === 'accepted') consents.current?.accept(bot);
+            else consents.current?.refuse(bot);
+        },
+        [],
+    );
+    const clearBotLeft = React.useCallback(
+        () => setActive((a) => a && { ...a, botLeft: null }),
+        [],
+    );
+
     // Reloaded in a call: back into it, with the same device. Within the
     // SFU's grace time, the others never see it leave; later, it joins
     // again. Closing the tab leaves nothing behind: the SFU and the API
@@ -1133,6 +1313,7 @@ export default function useCallSession<T extends object>({
             clearTimeout(retryTimer.current);
             clearTimeout(takenTimer.current);
             connection.current = null;
+            stopBots();
             session.current?.leave();
             session.current = null;
             localRef.current?.stop();
@@ -1140,7 +1321,7 @@ export default function useCallSession<T extends object>({
             activeRef.current?.screen?.getTracks().forEach((t) => t.stop());
             activeRef.current = null;
         },
-        [],
+        [stopBots],
     );
 
     const current = React.useCallback(() => activeRef.current, []);
@@ -1151,8 +1332,10 @@ export default function useCallSession<T extends object>({
 
     return {
         active,
+        answerBot,
         backgroundsSupported,
         cancelSetup,
+        clearBotLeft,
         clearNotice,
         confirmSetup,
         current,

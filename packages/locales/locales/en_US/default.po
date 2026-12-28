@@ -4464,12 +4464,12 @@ msgid "Answer for"
 msgstr ""
 
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:155
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:198
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:203
 msgid "This event"
 msgstr ""
 
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:156
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:200
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:205
 msgid "All events"
 msgstr ""
 
@@ -4492,7 +4492,7 @@ msgstr ""
 msgid "Remove from my calendar"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:98
+#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:102
 msgid "Removed it"
 msgstr ""
 
@@ -4637,45 +4637,45 @@ msgstr ""
 msgid "Apps using this password will be disconnected."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:309
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:317
 msgid "See"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:514
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:516
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:522
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:524
 msgctxt "calendar-period"
 msgid "Previous"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:526
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:528
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:534
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:536
 msgctxt "calendar-period"
 msgid "Next"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:554
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:562
 msgid "Show declined invitations"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:563
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:571
 msgctxt "calendar-toolbar"
 msgid "Declined"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:595
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:597
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:603
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:605
 msgid "Fit the working hours"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:624
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:632
 msgid "Day"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:625
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:633
 msgid "Week"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:627
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:635
 msgid "Month"
 msgstr ""
 
@@ -4748,218 +4748,218 @@ msgstr ""
 msgid "CalDAV account"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:188
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:193
 msgid "Delete a repeating event"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:189
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:194
 msgid "Change a repeating event"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:199
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:204
 msgid "This and following events"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:218
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:223
 msgid ""
 "A single event of a series can’t get or lose its call: that change is left "
 "out."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:227
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:232
 msgid ""
 "Changing the time or the repeat of all events discards the changes made to "
 "single events."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:311
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:319
 msgid "The end must be after the start."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:314
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:322
 msgid "Invite %s people at most."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:513
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:99
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:535
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:104
 msgid "Booking conflict: this calendar already has a busy event at that time."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:524
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:546
 msgid "The event could not be saved."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:776
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:803
 msgid "This event is no longer available."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:800
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:827
 msgid "Only its time is shared with you."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:835
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1042
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:862
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1069
 msgid "Organised by %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:860
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1056
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1183
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:289
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:887
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1083
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1216
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:294
 msgid "Attendees"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:885
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:912
 msgctxt "calendar-event"
 msgid "Title"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:905
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:932
 msgctxt "calendar-event"
 msgid "From"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:911
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:938
 msgctxt "calendar-event"
 msgid "To"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:926
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:953
 msgid "Starts"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:932
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:945
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:959
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:972
 msgid "At"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:939
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:966
 #: packages/app/src/pages/workspace/calendar/repeat-dialog.tsx:210
 msgid "Ends"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:954
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:981
 msgid "Repeat"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1001
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1028
 msgid "Calendar"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1011
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1038
 msgid "Location"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1019
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1046
 msgid ""
 "The people invited join it from the event, from 15 minutes before it starts. "
 "Each event of the series has its own."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1022
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1049
 msgid ""
 "The people invited join it from the event, from 15 minutes before it starts."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1026
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1053
 msgid "Add a call"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1051
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1078
 msgid "Attendee changes apply to all the events of the series."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1074
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1101
 msgid "Invite a member"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1108
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1141
 msgid ""
 "People without an account. They answer from links in an email, which shows "
 "the title, time and place of the event, and your name."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1211
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1244
 msgid "Show as busy"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1221
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1254
 msgid "Others see only a busy slot, without its details."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1224
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1257
 msgid "Others don’t see it at all: it isn’t busy."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1238
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1271
 msgid "Confirmed"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1242
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1275
 msgid "Tentative"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1246
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1279
 msgid "Cancelled"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1257
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1290
 msgctxt "work-hours"
 msgid ""
 "This event is outside your workspace’s working hours and will be refused. "
 "Keep it inside one working range of its day, or make it an all-day event."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1278
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1311
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:84
 msgid "The event is deleted for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1281
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1314
 msgid "Delete this event?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1336
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:157
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1369
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:162
 msgid "Change the time?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1339
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:160
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1372
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:165
 msgid "Attendees will be asked to answer again."
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:297
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:302
 msgid "%d attendee"
 msgid_plural "%d attendees"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:308
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:313
 msgid "%d yes"
 msgid_plural "%d yes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:315
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:320
 msgid "%d maybe"
 msgid_plural "%d maybe"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:322
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:327
 msgid "%d no"
 msgid_plural "%d no"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:329
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:334
 msgid "%d awaiting"
 msgid_plural "%d awaiting"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:386
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:391
 msgid "Organizer"
 msgstr ""
 
@@ -5009,11 +5009,6 @@ msgstr ""
 #: packages/app/src/pages/workspace/calendar/home.tsx:290
 #: packages/app/src/pages/workspace/calendar/shared.tsx:165
 msgid "Busy only"
-msgstr ""
-
-#: packages/app/src/pages/workspace/calendar/home.tsx:318
-#: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:311
-msgid "Show less"
 msgstr ""
 
 #: packages/app/src/pages/workspace/calendar/home.tsx:319
@@ -5506,8 +5501,8 @@ msgstr[1] ""
 msgid "%s, until %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:103
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:204
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:108
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:209
 msgid "The event could not be moved."
 msgstr ""
 
@@ -5532,8 +5527,8 @@ msgid "Your calendar app link still works; revoke it to stop it."
 msgstr ""
 
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:45
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:227
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:281
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:235
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:289
 msgid "Busy"
 msgstr ""
 
@@ -5557,65 +5552,65 @@ msgstr ""
 msgid "Warm lights"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:198
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:212
 msgid "It has as many people as it can take. Try again when someone leaves."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:201
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:215
 msgid "The call is full"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:215
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:229
 msgid "Calls are unavailable for now"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:219
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:233
 msgid "You joined it from another tab or window, which took it over."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:222
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:236
 msgid "The call continues elsewhere"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:226
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:240
 msgid ""
 "The workspace used up the call hours its plan includes this month. Calls are "
 "possible again next month, or ask an admin about a larger plan."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:234
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:248
 msgid "The call could not be joined"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:238
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:252
 msgid "Your invitation to this call was withdrawn."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:246
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:260
 msgid "Calls end after 12 hours."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:249
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:263
 msgid "%s, an admin, ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:253
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:267
 msgid "An admin ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:255
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:269
 msgid "It was ended for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:257
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:271
 msgid "%s ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:258
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:272
 msgid "Who started it ended it for everyone."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:259
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:273
 msgid "The call ended"
 msgstr ""
 
@@ -5669,51 +5664,51 @@ msgid ""
 "are never in emails."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:110
+#: packages/app/src/pages/workspace/chats/chat.tsx:113
 msgid "You are viewing #%s. Join it to write and react."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:115
+#: packages/app/src/pages/workspace/chats/chat.tsx:118
 msgid "Join the channel"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:137
+#: packages/app/src/pages/workspace/chats/chat.tsx:140
 msgctxt "work-hours"
 msgid "Chats are read-only until %s."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:142
+#: packages/app/src/pages/workspace/chats/chat.tsx:145
 msgctxt "work-hours"
 msgid "Chats are read-only."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:149
+#: packages/app/src/pages/workspace/chats/chat.tsx:152
 msgid "This chat is archived: it can be read, not written to."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:150
+#: packages/app/src/pages/workspace/chats/chat.tsx:153
 msgid "This chat is closed: it can be read, not written to."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:151
+#: packages/app/src/pages/workspace/chats/chat.tsx:154
 msgid "The other person left the workspace: this conversation is read-only."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:154
+#: packages/app/src/pages/workspace/chats/chat.tsx:157
 msgid "Private chats are turned off in this workspace."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:155
+#: packages/app/src/pages/workspace/chats/chat.tsx:158
 msgid "The task of this topic is completed or archived: it is read-only."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:162
+#: packages/app/src/pages/workspace/chats/chat.tsx:165
 #: packages/app/src/pages/workspace/calendar/connect-dialog.tsx:75
 msgid "Read-only"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:234
-#: packages/app/src/pages/workspace/chats/chat.tsx:726
+#: packages/app/src/pages/workspace/chats/chat.tsx:237
+#: packages/app/src/pages/workspace/chats/chat.tsx:737
 #: packages/app/src/pages/workspace/chats/directory.tsx:60
 #: packages/app/src/pages/workspace/chats/index.tsx:94
 #: packages/app/src/pages/workspace/chats/index.tsx:96
@@ -5724,118 +5719,118 @@ msgctxt "navigation"
 msgid "Chats"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:501
+#: packages/app/src/pages/workspace/chats/chat.tsx:512
 #: packages/app/src/pages/workspace/chats/verify-dialog.tsx:111
 msgid "Their identity changed"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:503
+#: packages/app/src/pages/workspace/chats/chat.tsx:514
 #: packages/app/src/pages/workspace/chats/verify-dialog.tsx:108
 #: packages/app/src/pages/workspace/chats/details/verified-badge.tsx:25
 msgid "Verified"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:504
+#: packages/app/src/pages/workspace/chats/chat.tsx:515
 msgid "Not verified"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:571
+#: packages/app/src/pages/workspace/chats/chat.tsx:582
 msgid "Joins the call in progress."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:579
+#: packages/app/src/pages/workspace/chats/chat.tsx:590
 msgid "Starts a call."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:585
+#: packages/app/src/pages/workspace/chats/chat.tsx:596
 msgid "Starts a video call."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:595
+#: packages/app/src/pages/workspace/chats/chat.tsx:606
 msgid "Shows the pinned messages."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:605
+#: packages/app/src/pages/workspace/chats/chat.tsx:616
 msgid "Compares safety codes, to check who they are."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:618
+#: packages/app/src/pages/workspace/chats/chat.tsx:629
 msgid "Shows the chat’s details, members and settings."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:631
+#: packages/app/src/pages/workspace/chats/chat.tsx:642
 msgid "Opens the task #%d."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:655
+#: packages/app/src/pages/workspace/chats/chat.tsx:666
 msgid "Open the task #%d"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:695
+#: packages/app/src/pages/workspace/chats/chat.tsx:706
 #: packages/app/src/pages/workspace/chats/verify-dialog.tsx:270
 #: packages/app/src/pages/workspace/chats/details/members-tab.tsx:246
 #: packages/app/src/pages/workspace/chats/details/members-tab.tsx:253
 msgid "Verify their identity"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:706
+#: packages/app/src/pages/workspace/chats/chat.tsx:717
 msgid "Details"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:736
+#: packages/app/src/pages/workspace/chats/chat.tsx:747
 msgid "Notes to self"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:739
+#: packages/app/src/pages/workspace/chats/chat.tsx:750
 msgid "Not end-to-end encrypted"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:761
+#: packages/app/src/pages/workspace/chats/chat.tsx:772
 msgid "This chat is not available"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:771
+#: packages/app/src/pages/workspace/chats/chat.tsx:782
 msgid "Chat not found"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:773
+#: packages/app/src/pages/workspace/chats/chat.tsx:784
 msgid "It may have been deleted, or you are not a member of it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:836
+#: packages/app/src/pages/workspace/chats/chat.tsx:847
 msgid "not end-to-end encrypted"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:864
+#: packages/app/src/pages/workspace/chats/chat.tsx:888
 msgid "This bot isn’t answering right now."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:880
+#: packages/app/src/pages/workspace/chats/chat.tsx:904
 msgid ""
 "Joining a chat you are not invited to is recorded in the workspace admin log."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:891
+#: packages/app/src/pages/workspace/chats/chat.tsx:915
 msgid ""
 "This chat is end-to-end encrypted: waiting for another member’s device to "
 "add yours, which happens when one of them is online."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:894
+#: packages/app/src/pages/workspace/chats/chat.tsx:918
 msgid "Waiting for an admin to add you to this chat."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:926
-#: packages/app/src/pages/workspace/chats/chat.tsx:972
+#: packages/app/src/pages/workspace/chats/chat.tsx:950
+#: packages/app/src/pages/workspace/chats/chat.tsx:996
 msgid "Thread"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:975
-#: packages/app/src/pages/workspace/chats/chat.tsx:977
+#: packages/app/src/pages/workspace/chats/chat.tsx:999
+#: packages/app/src/pages/workspace/chats/chat.tsx:1001
 msgid "Close the thread"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/chat.tsx:1013
+#: packages/app/src/pages/workspace/chats/chat.tsx:1037
 msgid "Join this chat to read its messages."
 msgstr ""
 
@@ -6711,7 +6706,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/actions.tsx:245
 #: packages/app/src/pages/workspace/docs/actions.tsx:291
 #: packages/app/src/pages/workspace/docs/parts.tsx:232
-#: packages/app/src/pages/workspace/docs/tree.tsx:193
+#: packages/app/src/pages/workspace/docs/tree.tsx:196
 msgid "A folder with this name is already there."
 msgstr ""
 
@@ -7101,34 +7096,34 @@ msgstr ""
 msgid "More ways to export"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-picker.tsx:122
+#: packages/app/src/pages/workspace/docs/folder-picker.tsx:126
 msgid "Folder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-picker.tsx:260
-#: packages/app/src/pages/workspace/docs/tree.tsx:943
+#: packages/app/src/pages/workspace/docs/folder-picker.tsx:265
+#: packages/app/src/pages/workspace/docs/tree.tsx:948
 msgid "Close folder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-picker.tsx:260
-#: packages/app/src/pages/workspace/docs/tree.tsx:943
+#: packages/app/src/pages/workspace/docs/folder-picker.tsx:265
+#: packages/app/src/pages/workspace/docs/tree.tsx:948
 msgid "Open folder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:174
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:175
 msgid "No page matches these filters."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:175
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:176
 msgid "This folder is empty."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:217
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:218
 msgctxt "docs-column"
 msgid "Name"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:219
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:220
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:112
 #: packages/app/src/pages/workspace/docs/properties/filters.tsx:125
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:171
@@ -7136,64 +7131,64 @@ msgctxt "document-property"
 msgid "Status"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:223
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:224
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:204
 msgctxt "document-property"
 msgid "Review"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:226
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:227
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:410
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:213
 msgctxt "document-property"
 msgid "Reviewers"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:229
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:230
 msgctxt "docs-column"
 msgid "Created by"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:231
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:232
 msgctxt "docs-column"
 msgid "Edited"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:235
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:236
 msgctxt "docs-column"
 msgid "Actions"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:272
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:273
 msgctxt "docs-kind"
 msgid "Folder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:319
-#: packages/app/src/pages/workspace/docs/tree.tsx:1100
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:320
+#: packages/app/src/pages/workspace/docs/tree.tsx:1105
 msgid "Linked here"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:368
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:369
 msgid "Due since %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:376
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:377
 #: packages/app/src/pages/workspace/docs/properties/fields.tsx:376
 msgid "%d reviewer"
 msgid_plural "%d reviewers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/folder.tsx:123
+#: packages/app/src/pages/workspace/docs/folder.tsx:127
 msgid "The folder could not be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder.tsx:160
+#: packages/app/src/pages/workspace/docs/folder.tsx:164
 msgid "Share"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/folder.tsx:194
+#: packages/app/src/pages/workspace/docs/folder.tsx:198
 msgid "This project is archived: its folder can't change."
 msgstr ""
 
@@ -7203,7 +7198,7 @@ msgid "Open the setting"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/header.tsx:58
-#: packages/app/src/pages/workspace/chats/chat.tsx:209
+#: packages/app/src/pages/workspace/chats/chat.tsx:212
 msgid "Breadcrumb"
 msgstr ""
 
@@ -7298,25 +7293,25 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/index.tsx:127
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:97
 #: packages/app/src/pages/workspace/docs/parts.tsx:236
-#: packages/app/src/pages/workspace/docs/tree.tsx:294
+#: packages/app/src/pages/workspace/docs/tree.tsx:297
 msgid "New folder"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/index.tsx:134
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:91
-#: packages/app/src/pages/workspace/docs/tree.tsx:301
+#: packages/app/src/pages/workspace/docs/tree.tsx:304
 msgid "Import a page…"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/index.tsx:139
-#: packages/app/src/pages/workspace/docs/tree.tsx:337
+#: packages/app/src/pages/workspace/docs/tree.tsx:340
 msgctxt "document-labels"
 msgid "Manage labels"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/index.tsx:159
 #: packages/app/src/pages/workspace/docs/parts.tsx:68
-#: packages/app/src/pages/workspace/docs/tree.tsx:249
+#: packages/app/src/pages/workspace/docs/tree.tsx:252
 #: packages/app/src/layouts/palette/use-palette-host.tsx:489
 msgid "All documents"
 msgstr ""
@@ -7478,7 +7473,7 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/docs/page.tsx:636
 #: packages/app/src/pages/workspace/docs/page.tsx:832
-#: packages/app/src/pages/workspace/docs/page.tsx:1006
+#: packages/app/src/pages/workspace/docs/page.tsx:1007
 msgid "Page details"
 msgstr ""
 
@@ -7539,7 +7534,7 @@ msgstr ""
 msgid "This page is in the trash."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/page.tsx:919
+#: packages/app/src/pages/workspace/docs/page.tsx:920
 msgid "Write something, or type / for blocks…"
 msgstr ""
 
@@ -7784,182 +7779,197 @@ msgstr ""
 msgid "Type 2 letters or more in the search box, in the sidebar."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:223
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:227
 msgid "The access could not be saved."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:252
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:256
 msgid "Access to %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:255
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:259
 msgid "Who can see this page, and what they can do."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:256
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:260
 msgid "Who can see this folder and what it holds, and what they can do."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:265
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:269
 msgid "The access could not be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:280
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:284
 msgid "Your access: %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:294
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:299
+msgid ""
+"Only the workspace admins see this folder; each integration’s folder has its "
+"own access."
+msgstr ""
+
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:302
 msgid ""
 "Anyone in at least one project sees this folder; each project folder has its "
 "own access."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:308
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:314
 msgid "A project's folder always has its own access."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:311
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:318
+msgid "An integration’s folder always has its own access."
+msgstr ""
+
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:321
 msgid ""
 "Only the people listed here have access, not those of the folder it's in."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:325
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:335
 msgid "People with access"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:334
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:345
+msgctxt "share-source"
+msgid "Integration"
+msgstr ""
+
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:349
 msgctxt "share-source"
 msgid "Project"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:335
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:350
 msgctxt "share-source"
 msgid "Project link"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:370
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:385
 msgid "Remove access"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:393
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:408
 msgid "No one is given access here."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:415
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:430
 msgid "Inherited"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:422
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:437
 #: packages/app/src/pages/workspace/calendar/invitations-card.tsx:188
 msgid "From %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:428
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:443
 msgid "a parent folder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:446
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:461
 msgid "Save access"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:484
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:499
 msgctxt "share-level"
 msgid "Can comment"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:486
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:501
 msgctxt "share-level"
 msgid "Can edit"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:488
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:503
 msgctxt "share-level"
 msgid "Can manage"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:490
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:505
 msgctxt "share-level"
 msgid "Can view"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:548
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:706
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:563
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:721
 msgid "Participants of %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:550
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:565
 msgid "A group"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:552
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:690
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:567
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:705
 msgid "Admins of %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:552
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:554
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:567
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:569
 msgid "a project"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:554
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:678
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:569
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:693
 msgid "Members of %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:556
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:633
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:571
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:648
 msgid "Workspace admins"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:558
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:616
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:573
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:631
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:184
 msgid "Everyone in the workspace"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:681
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:696
 msgid "%s admin"
 msgid_plural "%s admins"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:733
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:748
 msgid "Give access to"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:749
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:764
 msgid "Search members, groups, projects or chats…"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:770
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:785
 msgid "Matches"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:834
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:849
 msgid "No match."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:891
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:906
 msgid "The owner could not be added."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:892
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:907
 msgid "The owner could not be removed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:902
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:917
 msgid "Owners"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:904
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:919
 msgid "Owners can always manage the page."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:924
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:939
 msgid "Remove owner"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:938
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:953
 msgid "Add an owner…"
 msgstr ""
 
@@ -8034,7 +8044,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/trash.tsx:78
 #: packages/app/src/pages/workspace/docs/trash.tsx:256
 #: packages/app/src/pages/workspace/docs/trash.tsx:286
-#: packages/app/src/pages/workspace/docs/tree.tsx:351
+#: packages/app/src/pages/workspace/docs/tree.tsx:354
 #: packages/app/src/layouts/palette/use-palette-host.tsx:507
 msgid "Trash"
 msgstr ""
@@ -8156,11 +8166,11 @@ msgstr[1] ""
 msgid "Delete for good"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:194
+#: packages/app/src/pages/workspace/docs/tree.tsx:197
 msgid "%s could not be moved."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:269
+#: packages/app/src/pages/workspace/docs/tree.tsx:272
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:245
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:452
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:701
@@ -8168,35 +8178,35 @@ msgstr ""
 msgid "Workspace"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:275
-#: packages/app/src/pages/workspace/docs/tree.tsx:277
+#: packages/app/src/pages/workspace/docs/tree.tsx:278
+#: packages/app/src/pages/workspace/docs/tree.tsx:280
 msgid "New page or folder"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:399
+#: packages/app/src/pages/workspace/docs/tree.tsx:402
 msgid "Search the pages"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:470
-#: packages/app/src/pages/workspace/docs/tree.tsx:484
+#: packages/app/src/pages/workspace/docs/tree.tsx:473
+#: packages/app/src/pages/workspace/docs/tree.tsx:487
 msgid "Favorites"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:684
+#: packages/app/src/pages/workspace/docs/tree.tsx:687
 msgid "Could not load this folder."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:699
+#: packages/app/src/pages/workspace/docs/tree.tsx:702
 msgid "No documents yet."
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:798
-#: packages/app/src/pages/workspace/docs/tree.tsx:818
+#: packages/app/src/pages/workspace/docs/tree.tsx:801
+#: packages/app/src/pages/workspace/docs/tree.tsx:821
 msgid "Shared with me"
 msgstr ""
 
-#: packages/app/src/pages/workspace/docs/tree.tsx:995
-#: packages/app/src/pages/workspace/docs/tree.tsx:998
+#: packages/app/src/pages/workspace/docs/tree.tsx:1000
+#: packages/app/src/pages/workspace/docs/tree.tsx:1003
 msgid "New page in %s"
 msgstr ""
 
@@ -8213,6 +8223,11 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/use-docs.ts:62
 msgctxt "documents-folder"
 msgid "Projects"
+msgstr ""
+
+#: packages/app/src/pages/workspace/docs/use-docs.ts:64
+msgctxt "documents-folder"
+msgid "Integrations"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/use-favorites.ts:47
@@ -8402,10 +8417,10 @@ msgid ""
 msgstr ""
 
 #: packages/app/src/pages/workspace/emoji/index.tsx:269
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:281
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:295
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:525
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:110
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:209
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:214
 msgid "OK"
 msgstr ""
 
@@ -8591,8 +8606,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/home/blocks.tsx:384
 #: packages/app/src/pages/workspace/home/today-card.tsx:247
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:47
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:229
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:766
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:237
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:793
 msgid "Private event"
 msgstr ""
 
@@ -8659,25 +8674,25 @@ msgstr ""
 msgid "%s · from %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:777
+#: packages/app/src/pages/workspace/home/blocks.tsx:778
 #: packages/app/src/pages/admin/settings/inspector.tsx:342
 msgid "Everyone"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:783
+#: packages/app/src/pages/workspace/home/blocks.tsx:784
 msgid "Hover someone to see their time and when you’re both free"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:785
+#: packages/app/src/pages/workspace/home/blocks.tsx:786
 msgid "You’re the first one here."
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:787
+#: packages/app/src/pages/workspace/home/blocks.tsx:788
 #: packages/app/src/pages/workspace/home/meet-team.tsx:136
 msgid "Your team"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/blocks.tsx:829
+#: packages/app/src/pages/workspace/home/blocks.tsx:830
 #: packages/app/src/pages/workspace/home/meet-team.tsx:198
 msgid "Message"
 msgstr ""
@@ -8757,7 +8772,7 @@ msgid "Open"
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/stay-in-touch.tsx:94
-#: packages/app/src/pages/workspace/chats/chat.tsx:526
+#: packages/app/src/pages/workspace/chats/chat.tsx:537
 #: packages/app/src/pages/workspace/chats/directory.tsx:87
 msgid "Failed to join the chat."
 msgstr ""
@@ -8939,12 +8954,6 @@ msgstr ""
 msgid "Invited by %s"
 msgstr ""
 
-#: packages/app/src/pages/workspace/home/today-card.tsx:311
-#: packages/app/src/pages/workspace/calendar/answer-panel.tsx:124
-#: packages/app/src/pages/workspace/calendar/invitations-card.tsx:196
-msgid "Accept"
-msgstr ""
-
 #: packages/app/src/pages/workspace/home/today-card.tsx:348
 msgid "Videoconference"
 msgstr ""
@@ -8969,8 +8978,8 @@ msgid "Restart setup"
 msgstr ""
 
 #: packages/app/src/pages/workspace/home/today.tsx:89
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:645
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:764
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:653
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:791
 msgid "New event"
 msgstr ""
 
@@ -9157,98 +9166,98 @@ msgstr ""
 msgid "Verify a domain"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:143
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:153
 msgid "The workspace has as many integrations as it may. Remove one first."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:171
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:181
 msgid "This manifest is invalid."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:181
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:191
 msgid "The manifest couldn’t be fetched from this URL."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:190
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:200
 msgid "This integration is already added."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:195
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:205
 msgid "The manifest couldn’t be checked."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:244
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:254
 msgid "The integration couldn’t be added."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:264
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:274
 #: packages/app/src/pages/workspace/integrations/index.tsx:80
 #: packages/app/src/pages/workspace/integrations/index.tsx:179
 msgid "Add an integration"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:267
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:277
 msgid ""
 "Check what it asks for. Once added, its bot joins the workspace, and you "
 "finish its setup on its site."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:270
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:280
 msgid "Paste the URL of the integration’s manifest, as its developer gives it."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:293
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:303
 msgid "The manifest changed since you checked it: here it is as it is now."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:385
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:397
 #: packages/app/src/pages/workspace/integrations/overview.tsx:191
 msgid "What it may read and write"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:397
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:409
 msgid ""
 "Only what its bot can see: public projects and channels, and the private "
 "ones people add it to."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:406
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:418
 #: packages/app/src/pages/workspace/integrations/overview.tsx:200
 msgid "What it is told about"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:416
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:428
 msgid "Sent to %s by webhook."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:420
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:432
 msgid "It connects to BusyPeople to receive them: nothing is sent to its site."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:431
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:443
 msgid "Next, you’ll go to %s to finish its setup."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:453
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:465
 #: packages/app/src/pages/common/auth-callback.tsx:395
 #: packages/app/src/pages/common/security.tsx:58
 #: packages/app/src/pages/common/exports/index.tsx:251
 msgid "Back"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:460
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:472
 msgid "Add and set up"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:487
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:499
 msgid "Manifest URL"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:496
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:508
 msgid "Problems found in the manifest"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:526
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:538
 msgctxt "integration-add"
 msgid "Check"
 msgstr ""
@@ -9363,7 +9372,7 @@ msgid "Dropped"
 msgstr ""
 
 #: packages/app/src/pages/workspace/integrations/deliveries.tsx:119
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:767
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:794
 msgid "Event"
 msgstr ""
 
@@ -9404,12 +9413,12 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/integrations/index.tsx:88
 #: packages/app/src/pages/workspace/integrations/index.tsx:185
-#: packages/app/src/pages/workspace/integrations/page.tsx:174
+#: packages/app/src/pages/workspace/integrations/page.tsx:224
 msgid "Integrations"
 msgstr ""
 
 #: packages/app/src/pages/workspace/integrations/index.tsx:95
-#: packages/app/src/pages/workspace/integrations/page.tsx:183
+#: packages/app/src/pages/workspace/integrations/page.tsx:233
 msgid "Only workspace admins can manage its integrations."
 msgstr ""
 
@@ -9534,7 +9543,7 @@ msgid "Screenshot %d of %d"
 msgstr ""
 
 #: packages/app/src/pages/workspace/integrations/notices.tsx:90
-#: packages/app/src/pages/workspace/integrations/page.tsx:130
+#: packages/app/src/pages/workspace/integrations/page.tsx:180
 msgid "The setup couldn’t be started."
 msgstr ""
 
@@ -9701,122 +9710,130 @@ msgctxt "integration-added"
 msgid "by"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:107
+#: packages/app/src/pages/workspace/integrations/page.tsx:110
 msgid "Integration"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:149
+#: packages/app/src/pages/workspace/integrations/page.tsx:128
+msgid "The new tab was blocked: allow pop-ups for BusyPeople."
+msgstr ""
+
+#: packages/app/src/pages/workspace/integrations/page.tsx:151
+msgid "The settings couldn’t be opened."
+msgstr ""
+
+#: packages/app/src/pages/workspace/integrations/page.tsx:199
 msgid "The secret couldn’t be changed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:158
+#: packages/app/src/pages/workspace/integrations/page.tsx:208
 msgid "Integration removed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:165
+#: packages/app/src/pages/workspace/integrations/page.tsx:215
 msgid "The integration couldn’t be removed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:194
+#: packages/app/src/pages/workspace/integrations/page.tsx:244
 msgid "This integration was removed."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:207
+#: packages/app/src/pages/workspace/integrations/page.tsx:257
 msgid "The integration couldn’t be loaded."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:267
+#: packages/app/src/pages/workspace/integrations/page.tsx:317
 msgid "Deliveries"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:270
+#: packages/app/src/pages/workspace/integrations/page.tsx:320
 #: packages/app/src/pages/common/calls.tsx:17
 #: packages/app/src/pages/common/preferences/more.tsx:39
 msgid "Calls"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:284
+#: packages/app/src/pages/workspace/integrations/page.tsx:334
 #: packages/app/src/pages/workspace/calendar/shared.tsx:196
 msgid "Manage"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:293
+#: packages/app/src/pages/workspace/integrations/page.tsx:353
 msgid "Run its setup again"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:298
+#: packages/app/src/pages/workspace/integrations/page.tsx:358
 msgid ""
 "It stops at once, until its setup is run again on its site, where you’ll be "
 "sent."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:301
+#: packages/app/src/pages/workspace/integrations/page.tsx:361
 msgid "Change its secret?"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:308
+#: packages/app/src/pages/workspace/integrations/page.tsx:368
 msgid "Change its secret"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/page.tsx:312
+#: packages/app/src/pages/workspace/integrations/page.tsx:372
 msgid ""
 "Its bot leaves the workspace and it stops receiving events. What it wrote "
 "stays, shown as written by a removed bot."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:50
+#: packages/app/src/pages/workspace/integrations/parts.tsx:51
 msgctxt "integration-state"
 msgid "Active"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:56
+#: packages/app/src/pages/workspace/integrations/parts.tsx:57
 msgctxt "integration-state"
 msgid "Setup to finish"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:62
+#: packages/app/src/pages/workspace/integrations/parts.tsx:63
 msgctxt "integration-state"
 msgid "Update to approve"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:68
+#: packages/app/src/pages/workspace/integrations/parts.tsx:69
 msgctxt "integration-state"
 msgid "Webhooks paused"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:74
+#: packages/app/src/pages/workspace/integrations/parts.tsx:75
 msgctxt "integration-state"
 msgid "Stopped"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:87
+#: packages/app/src/pages/workspace/integrations/parts.tsx:88
 msgid ""
 "Integrations are turned off on this BusyPeople instance. Its administrators "
 "can turn them on."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:94
+#: packages/app/src/pages/workspace/integrations/parts.tsx:95
 msgid "The workspace’s plan doesn’t include integrations."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:99
+#: packages/app/src/pages/workspace/integrations/parts.tsx:100
 msgid "Integrations are turned off in this workspace’s settings."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:105
+#: packages/app/src/pages/workspace/integrations/parts.tsx:106
 msgid "Integrations are turned off."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:126
+#: packages/app/src/pages/workspace/integrations/parts.tsx:127
 msgid "No access to the workspace’s data."
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:155
+#: packages/app/src/pages/workspace/integrations/parts.tsx:156
 msgctxt "integration-scope"
 msgid "New"
 msgstr ""
 
-#: packages/app/src/pages/workspace/integrations/parts.tsx:182
+#: packages/app/src/pages/workspace/integrations/parts.tsx:183
 msgid "No events."
 msgstr ""
 
@@ -10300,10 +10317,10 @@ msgstr[1] ""
 #: packages/app/src/pages/workspace/members/index.tsx:399
 #: packages/app/src/pages/workspace/groups/index.tsx:374
 #: packages/app/src/pages/workspace/groups/inspector.tsx:276
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:620
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:654
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:635
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:669
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:697
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:684
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:712
 msgid "%s member"
 msgid_plural "%s members"
 msgstr[0] ""
@@ -10406,8 +10423,8 @@ msgid ""
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/inspector.tsx:446
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:364
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:759
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:379
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:774
 msgid "Access"
 msgstr ""
 
@@ -11231,7 +11248,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/create.tsx:164
 #: packages/app/src/pages/workspace/project-groups/list.tsx:216
 #: packages/app/src/pages/workspace/project-groups/overview.tsx:280
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1228
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1261
 msgid "Private"
 msgstr ""
 
@@ -11584,10 +11601,10 @@ msgid "Create"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/documents-card.tsx:106
-#: packages/app/src/pages/workspace/docs/folder-picker.tsx:148
+#: packages/app/src/pages/workspace/docs/folder-picker.tsx:152
 #: packages/app/src/pages/workspace/docs/header.tsx:34
 #: packages/app/src/pages/workspace/docs/index.tsx:92
-#: packages/app/src/pages/workspace/docs/tree.tsx:219
+#: packages/app/src/pages/workspace/docs/tree.tsx:222
 #: packages/app/src/pages/admin/plans/form.tsx:97
 msgid "Documents"
 msgstr ""
@@ -11598,11 +11615,11 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/projects/documents-card.tsx:126
 #: packages/app/src/pages/workspace/home/today.tsx:82
-#: packages/app/src/pages/workspace/docs/folder.tsx:168
+#: packages/app/src/pages/workspace/docs/folder.tsx:172
 #: packages/app/src/pages/workspace/docs/index.tsx:107
 #: packages/app/src/pages/workspace/docs/item-menu.tsx:95
 #: packages/app/src/pages/workspace/docs/templates.tsx:279
-#: packages/app/src/pages/workspace/docs/tree.tsx:288
+#: packages/app/src/pages/workspace/docs/tree.tsx:291
 msgid "New page"
 msgstr ""
 
@@ -11642,7 +11659,7 @@ msgid "Edit project"
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/home.tsx:227
-#: packages/app/src/pages/workspace/integrations/page.tsx:264
+#: packages/app/src/pages/workspace/integrations/page.tsx:314
 #: packages/app/src/layouts/palette/use-palette-host.tsx:376
 msgid "Overview"
 msgstr ""
@@ -11707,7 +11724,7 @@ msgid ""
 msgstr ""
 
 #: packages/app/src/pages/workspace/projects/kanban/column.tsx:250
-#: packages/app/src/pages/workspace/docs/tree.tsx:857
+#: packages/app/src/pages/workspace/docs/tree.tsx:860
 msgid "Show more"
 msgstr ""
 
@@ -12613,7 +12630,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/task-properties.tsx:324
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:116
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:478
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:413
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:421
 msgid "Sprint"
 msgstr ""
 
@@ -12859,7 +12876,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/kanban/task-panel.tsx:475
 #: packages/app/src/pages/workspace/docs/page.tsx:622
 #: packages/app/src/pages/workspace/docs/page.tsx:824
-#: packages/app/src/pages/workspace/docs/page.tsx:977
+#: packages/app/src/pages/workspace/docs/page.tsx:978
 msgid "Comments"
 msgstr ""
 
@@ -13383,7 +13400,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/list/phone-toolbar.tsx:159
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:164
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:317
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1234
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1267
 msgid "Status"
 msgstr ""
 
@@ -13571,8 +13588,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/use-group-breadcrumb.ts:15
 #: packages/app/src/pages/workspace/project-groups/list.tsx:80
 #: packages/app/src/pages/workspace/docs/header.tsx:33
-#: packages/app/src/pages/workspace/chats/chat.tsx:225
-#: packages/app/src/pages/workspace/chats/chat.tsx:722
+#: packages/app/src/pages/workspace/chats/chat.tsx:228
+#: packages/app/src/pages/workspace/chats/chat.tsx:733
 #: packages/app/src/pages/workspace/chats/directory.tsx:56
 #: packages/app/src/pages/workspace/chats/index.tsx:93
 #: packages/app/src/pages/workspace/chats/search.tsx:181
@@ -14090,7 +14107,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/pulse/channels.tsx:110
 #: packages/app/src/pages/workspace/home/meet-team.tsx:315
 #: packages/app/src/pages/workspace/home/stay-in-touch.tsx:173
-#: packages/app/src/pages/workspace/chats/chat.tsx:742
+#: packages/app/src/pages/workspace/chats/chat.tsx:753
 #: packages/app/src/pages/workspace/chats/directory.tsx:177
 msgid "%d member"
 msgid_plural "%d members"
@@ -14144,6 +14161,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/settings/index.tsx:417
 #: packages/app/src/pages/workspace/settings/index.tsx:524
 #: packages/app/src/pages/workspace/project-groups/admin.tsx:150
+#: packages/app/src/pages/workspace/integrations/page.tsx:343
 #: packages/app/src/pages/workspace/chats/details/index.tsx:96
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:148
 #: packages/app/src/pages/admin/settings.tsx:80
@@ -14670,6 +14688,8 @@ msgstr ""
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:332
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:433
 #: packages/ui/src/components/ui/button.tsx:121
+#: packages/ui/src/components/ui/call-bots.tsx:322
+#: packages/ui/src/components/ui/call-bots.tsx:521
 #: packages/ui/src/components/ui/call-setup-dialog.tsx:174
 #: packages/ui/src/components/ui/camera-capture.tsx:165
 #: packages/ui/src/components/ui/command-palette.tsx:265
@@ -14701,12 +14721,12 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/sprints/current-card.tsx:268
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:323
 #: packages/app/src/pages/workspace/members/inspector.tsx:436
-#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:523
+#: packages/app/src/pages/workspace/integrations/add-dialog.tsx:535
 #: packages/app/src/pages/workspace/groups/inspector.tsx:266
 #: packages/app/src/pages/workspace/emoji/index.tsx:247
 #: packages/app/src/pages/workspace/docs/approvals.tsx:302
 #: packages/app/src/pages/workspace/docs/parts.tsx:179
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:444
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:459
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:204
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:319
 #: packages/app/src/pages/workspace/chats/poll-dialog.tsx:214
@@ -14714,15 +14734,15 @@ msgstr ""
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:297
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:456
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:219
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:239
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1311
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1343
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:244
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1344
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1376
 #: packages/app/src/pages/workspace/calendar/ics-feed-panel.tsx:399
 #: packages/app/src/pages/workspace/calendar/repeat-dialog.tsx:244
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:448
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:489
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:88
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:164
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:169
 #: packages/app/src/pages/workspace/calendar/use-subscription.tsx:127
 #: packages/app/src/pages/common/erase-my-data/dialog.tsx:268
 #: packages/app/src/pages/common/encryption/add-device-dialog.tsx:209
@@ -14802,7 +14822,7 @@ msgstr ""
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:98
 #: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:148
 #: packages/ui/src/components/ui/sheet.tsx:178
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:221
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:226
 msgid "Close"
 msgstr ""
 
@@ -15012,7 +15032,7 @@ msgstr[1] ""
 
 #: packages/ui/src/components/ui/calendar-week-view.tsx:769
 #: packages/app/src/pages/workspace/home/blocks.tsx:371
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:891
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:918
 #: packages/app/src/pages/workspace/calendar/next-events-list.tsx:46
 msgid "All day"
 msgstr ""
@@ -15101,8 +15121,8 @@ msgstr ""
 
 #: packages/ui/src/components/ui/call-backgrounds.tsx:412
 #: packages/ui/src/components/ui/call-backgrounds.tsx:422
-#: packages/ui/src/components/ui/chat-message.tsx:930
-#: packages/ui/src/components/ui/chat-message.tsx:938
+#: packages/ui/src/components/ui/chat-message.tsx:932
+#: packages/ui/src/components/ui/chat-message.tsx:940
 #: packages/ui/src/components/ui/label-delete-dialog.tsx:155
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:925
 #: packages/app/src/pages/workspace/projects/statuses-card.tsx:910
@@ -15111,10 +15131,10 @@ msgstr ""
 #: packages/app/src/pages/workspace/emoji/index.tsx:218
 #: packages/app/src/pages/workspace/emoji/index.tsx:252
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:282
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:315
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:246
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1294
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:426
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:323
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:251
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1327
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:436
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:196
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:463
 #: packages/app/src/pages/workspace/calendar/use-delete-event.tsx:93
@@ -15140,6 +15160,244 @@ msgstr ""
 #: packages/ui/src/components/ui/call-backgrounds.tsx:450
 #: packages/app/src/pages/guest/loading.tsx:10
 msgid "Loading"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bot-lines.tsx:22
+msgid "Bots in the call"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bot-lines.tsx:37
+#: packages/ui/src/components/ui/call-bots.tsx:351
+msgid "Waiting for it to join…"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bot-lines.tsx:39
+msgid "It lost its connection."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bot-lines.tsx:40
+#: packages/ui/src/components/ui/call-bots.tsx:357
+msgid "It is in the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:91
+#: packages/ui/src/components/ui/call-bots.tsx:100
+msgid "%s did not join the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:93
+msgid "%s left the call: its integration was turned off or removed."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:101
+msgid "%s left the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:103
+msgid "%s was removed from the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:113
+msgid ""
+"%s joined the call and asks for your audio. It gets nothing until you accept."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:121
+msgid "%s was invited to the call."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:123
+msgid "%s lost its connection."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:124
+msgid "%s is listening."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:157
+msgid "Invite again"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:161
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1295
+#: packages/app/src/pages/workspace/projects/kanban/board.tsx:524
+#: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:111
+#: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:114
+msgid "Dismiss"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:304
+msgid "Cancel the invitation of %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:305
+#: packages/ui/src/components/ui/chat-uploads.tsx:130
+#: packages/ui/src/components/ui/domains-input.tsx:107
+#: packages/ui/src/components/ui/external-attendees.tsx:208
+#: packages/ui/src/components/ui/label-value-picker.tsx:292
+#: packages/app/src/pages/workspace/projects/create.tsx:83
+#: packages/app/src/pages/workspace/projects/tasks/create.tsx:326
+#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1237
+#: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:582
+msgid "Remove %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:311
+msgid "It stops getting any audio at once. You can invite it again."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:314
+msgid "Remove %s from the call?"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:322
+#: packages/ui/src/components/ui/chat-uploads.tsx:133
+#: packages/ui/src/components/ui/external-attendees.tsx:210
+#: packages/ui/src/components/ui/identity-providers.tsx:814
+#: packages/ui/src/components/ui/reference-chip.tsx:192
+#: packages/ui/src/components/ui/second-factors.tsx:361
+#: packages/ui/src/components/ui/verified-domains.tsx:350
+#: packages/app/src/pages/workspace/members/members-card.tsx:284
+#: packages/app/src/pages/workspace/integrations/page.tsx:382
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:63
+#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:108
+#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:110
+#: packages/app/src/pages/admin/users/inspector.tsx:1382
+msgid "Remove"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:343
+msgid "Invited by you."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:344
+msgid "Invited by %s."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:353
+msgid "It lost its connection and hears nobody. It may come back."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:358
+msgid "It is in the call but hears nobody."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:361
+#: packages/ui/src/components/ui/reactions.tsx:89
+msgid "you"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:364
+msgid "%d other person"
+msgid_plural "%d other people"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:366
+msgid "It is listening. It gets the audio of: %s."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:425
+msgid "Do you let %s get your audio?"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:429
+msgid "It says why it joined:"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:452
+#: packages/app/src/pages/workspace/calendar/home.tsx:318
+#: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:311
+msgid "Show less"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:452
+msgid "Read more"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:470
+msgid "Its privacy terms (%s)"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:478
+msgid ""
+"If you refuse, you stay in the call as before. It may still hear you through "
+"the microphone of someone near you who accepted. Your answer holds for all "
+"your devices, in this call only, and you can change it at any time."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:504
+#: packages/app/src/pages/workspace/home/today-card.tsx:311
+#: packages/app/src/pages/workspace/calendar/answer-panel.tsx:124
+#: packages/app/src/pages/workspace/calendar/invitations-card.tsx:196
+msgid "Accept"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:513
+msgctxt "call-bot"
+msgid "Refuse"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:521
+msgctxt "call-bot"
+msgid "Later"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:547
+msgid ""
+"Your answer could not be recorded: %s does not get your audio. Try again."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:551
+msgid ""
+"Your new answer could not be recorded: %s does not get your audio. Try again."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:556
+msgid "Recording your answer…"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:560
+msgctxt "call-bot"
+msgid "Stopping…"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:562
+msgid "Confirmed: %s does not get your audio."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:565
+msgid "You let %s get your audio."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:567
+msgid "%s does not get your audio."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:568
+msgid "%s waits for your answer. It does not get your audio."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:583
+msgid ""
+"Your audio may still go to %s: the connection to the servers fails. Mute "
+"your microphone or leave the call to be sure. We keep trying."
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:604
+msgid "Stop my audio"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:614
+#: packages/ui/src/components/ui/incoming-call.tsx:181
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:332
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:444
+msgid "Answer"
+msgstr ""
+
+#: packages/ui/src/components/ui/call-bots.tsx:615
+#: packages/ui/src/components/ui/guest-event.tsx:301
+msgid "Change my answer"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-device-fields.tsx:49
@@ -15185,7 +15443,7 @@ msgid "Devices"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-guests.tsx:70
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1113
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1146
 msgid "Invite by email"
 msgstr ""
 
@@ -15201,7 +15459,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/call-guests.tsx:129
 #: packages/ui/src/components/ui/page-guests.tsx:105
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:313
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:321
 msgid "%s is not a valid email address."
 msgstr ""
 
@@ -15382,7 +15640,7 @@ msgid "Microphone level"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-panel.tsx:132
-#: packages/ui/src/components/ui/notification-item.tsx:550
+#: packages/ui/src/components/ui/notification-item.tsx:611
 #: packages/ui/src/components/ui/page-decision.tsx:128
 msgid "%s (external)"
 msgstr ""
@@ -15393,137 +15651,137 @@ msgstr ""
 msgid "Full screen"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:389
+#: packages/ui/src/components/ui/call-panel.tsx:395
 msgid "This call has no audio or video: the media server is not set up."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:393
+#: packages/ui/src/components/ui/call-panel.tsx:399
 msgid "Audio and video could not connect. Leave the call and join it again."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:401
-#: packages/ui/src/components/ui/chat-call.tsx:67
-#: packages/ui/src/components/ui/chat-message.tsx:565
-#: packages/ui/src/components/ui/event-call.tsx:72
-#: packages/app/src/pages/workspace/chats/chat.tsx:668
+#: packages/ui/src/components/ui/call-panel.tsx:407
+#: packages/ui/src/components/ui/chat-call.tsx:70
+#: packages/ui/src/components/ui/chat-message.tsx:567
+#: packages/ui/src/components/ui/event-call.tsx:78
+#: packages/app/src/pages/workspace/chats/chat.tsx:679
 msgid "Call"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:447
+#: packages/ui/src/components/ui/call-panel.tsx:456
 msgid "Open the call chat (%d message)"
 msgid_plural "Open the call chat (%d messages)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:453
-#: packages/ui/src/components/ui/call-panel.tsx:457
+#: packages/ui/src/components/ui/call-panel.tsx:462
+#: packages/ui/src/components/ui/call-panel.tsx:466
 msgid "Open the call chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:491
-#: packages/ui/src/components/ui/call-panel.tsx:493
+#: packages/ui/src/components/ui/call-panel.tsx:500
+#: packages/ui/src/components/ui/call-panel.tsx:502
 msgid "Move to another corner"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:512
-#: packages/ui/src/components/ui/call-panel.tsx:517
+#: packages/ui/src/components/ui/call-panel.tsx:521
+#: packages/ui/src/components/ui/call-panel.tsx:526
 msgid "Hide the chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:512
-#: packages/ui/src/components/ui/call-panel.tsx:517
+#: packages/ui/src/components/ui/call-panel.tsx:521
+#: packages/ui/src/components/ui/call-panel.tsx:526
 msgid "Show the chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:530
-#: packages/ui/src/components/ui/call-panel.tsx:537
+#: packages/ui/src/components/ui/call-panel.tsx:539
+#: packages/ui/src/components/ui/call-panel.tsx:546
 msgid "Shrink the call"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:531
-#: packages/ui/src/components/ui/call-panel.tsx:538
+#: packages/ui/src/components/ui/call-panel.tsx:540
+#: packages/ui/src/components/ui/call-panel.tsx:547
 msgid "Expand the call"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:579
-#: packages/ui/src/components/ui/call-panel.tsx:587
-#: packages/ui/src/components/ui/call-panel.tsx:634
-#: packages/ui/src/components/ui/call-panel.tsx:648
+#: packages/ui/src/components/ui/call-panel.tsx:588
+#: packages/ui/src/components/ui/call-panel.tsx:596
+#: packages/ui/src/components/ui/call-panel.tsx:643
+#: packages/ui/src/components/ui/call-panel.tsx:657
 #: packages/app/src/pages/workspace/reminders/new-reminder-dialog.tsx:153
 #: packages/app/src/pages/workspace/members/index.tsx:526
 #: packages/app/src/pages/workspace/members/inspector.tsx:274
 msgid "You"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:692
+#: packages/ui/src/components/ui/call-panel.tsx:701
 msgid "Call chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:719
+#: packages/ui/src/components/ui/call-panel.tsx:728
 msgid "Chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:788
+#: packages/ui/src/components/ui/call-panel.tsx:797
 msgid "Your browser blocks the sound of the call."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:791
+#: packages/ui/src/components/ui/call-panel.tsx:800
 msgid "Turn on sound"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:798
+#: packages/ui/src/components/ui/call-panel.tsx:807
 msgid "You are sharing your screen."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:811
+#: packages/ui/src/components/ui/call-panel.tsx:820
 msgid "Reconnecting…"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:830
+#: packages/ui/src/components/ui/call-panel.tsx:839
 msgid ""
 "Calls are encrypted to the server, not end to end, unlike this chat’s "
 "messages."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:839
+#: packages/ui/src/components/ui/call-panel.tsx:849
 msgid "Mute the microphone"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:840
+#: packages/ui/src/components/ui/call-panel.tsx:850
 msgid "Unmute the microphone"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:858
+#: packages/ui/src/components/ui/call-panel.tsx:868
 msgid "Turn the camera off"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:859
+#: packages/ui/src/components/ui/call-panel.tsx:869
 msgid "Turn the camera on"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:879
-#: packages/ui/src/components/ui/call-panel.tsx:886
+#: packages/ui/src/components/ui/call-panel.tsx:889
+#: packages/ui/src/components/ui/call-panel.tsx:896
 msgid "Stop sharing your screen"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:880
-#: packages/ui/src/components/ui/call-panel.tsx:887
+#: packages/ui/src/components/ui/call-panel.tsx:890
+#: packages/ui/src/components/ui/call-panel.tsx:897
 msgid "Share your screen"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:900
+#: packages/ui/src/components/ui/call-panel.tsx:910
 msgid "Everyone leaves the call."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:901
+#: packages/ui/src/components/ui/call-panel.tsx:911
 msgid "End the call for everyone?"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:909
+#: packages/ui/src/components/ui/call-panel.tsx:919
 msgid "End for everyone"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-panel.tsx:919
+#: packages/ui/src/components/ui/call-panel.tsx:929
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:767
 #: packages/app/src/pages/workspace/docs/unsent-dialog.tsx:68
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:267
@@ -15548,10 +15806,10 @@ msgid "Remember my choices for next calls"
 msgstr ""
 
 #: packages/ui/src/components/ui/call-setup-dialog.tsx:177
-#: packages/ui/src/components/ui/chat-call.tsx:143
+#: packages/ui/src/components/ui/chat-call.tsx:160
 #: packages/app/src/pages/workspace/home/stay-in-touch.tsx:206
-#: packages/app/src/pages/workspace/chats/chat.tsx:660
-#: packages/app/src/pages/workspace/chats/chat.tsx:849
+#: packages/app/src/pages/workspace/chats/chat.tsx:671
+#: packages/app/src/pages/workspace/chats/chat.tsx:860
 #: packages/app/src/pages/workspace/chats/directory.tsx:196
 msgid "Join"
 msgstr ""
@@ -15680,22 +15938,22 @@ msgstr ""
 msgid "Listen to “%s”"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-view.tsx:159
-#: packages/ui/src/components/ui/call-view.tsx:161
+#: packages/ui/src/components/ui/call-view.tsx:182
+#: packages/ui/src/components/ui/call-view.tsx:184
 msgid "Volume"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-view.tsx:187
-#: packages/ui/src/components/ui/call-view.tsx:189
+#: packages/ui/src/components/ui/call-view.tsx:210
+#: packages/ui/src/components/ui/call-view.tsx:212
 #: packages/app/src/pages/common/call-settings.tsx:280
 msgid "Background"
 msgstr ""
 
-#: packages/ui/src/components/ui/call-view.tsx:223
+#: packages/ui/src/components/ui/call-view.tsx:246
 msgid "%s is now sharing their screen."
 msgstr ""
 
-#: packages/ui/src/components/ui/call-view.tsx:233
+#: packages/ui/src/components/ui/call-view.tsx:256
 msgid "%s’s screen"
 msgstr ""
 
@@ -15793,125 +16051,129 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:45
-#: packages/app/src/pages/workspace/chats/chat.tsx:827
+#: packages/ui/src/components/ui/chat-call.tsx:48
+#: packages/app/src/pages/workspace/chats/chat.tsx:838
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:117
 msgid "Video call in progress"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:46
-#: packages/app/src/pages/workspace/chats/chat.tsx:828
+#: packages/ui/src/components/ui/chat-call.tsx:49
+#: packages/app/src/pages/workspace/chats/chat.tsx:839
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:118
 msgid "Call in progress"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:52
+#: packages/ui/src/components/ui/chat-call.tsx:55
 msgid "Missed video call"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:52
+#: packages/ui/src/components/ui/chat-call.tsx:55
 msgid "Missed call"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:56
+#: packages/ui/src/components/ui/chat-call.tsx:59
 msgid "Call declined"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:60
+#: packages/ui/src/components/ui/chat-call.tsx:63
 msgid "Call ended after 12 hours"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:67
-#: packages/app/src/pages/workspace/chats/chat.tsx:675
+#: packages/ui/src/components/ui/chat-call.tsx:70
+#: packages/app/src/pages/workspace/chats/chat.tsx:686
 msgid "Video call"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:72
-#: packages/app/src/pages/workspace/chats/chat.tsx:829
+#: packages/ui/src/components/ui/chat-call.tsx:75
+#: packages/app/src/pages/workspace/chats/chat.tsx:840
 msgid "%d person"
 msgid_plural "%d people"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:75
+#: packages/ui/src/components/ui/chat-call.tsx:78
 msgid "%d external"
 msgid_plural "%d external"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:89
+#: packages/ui/src/components/ui/chat-call.tsx:92
 msgid "Ended by %s for everyone"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:90
+#: packages/ui/src/components/ui/chat-call.tsx:93
 msgid "Ended for everyone by who started it"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:93
+#: packages/ui/src/components/ui/chat-call.tsx:96
 msgid "Ended by %s (admin)"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:94
+#: packages/ui/src/components/ui/chat-call.tsx:97
 msgid "Ended by an admin"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-call.tsx:96
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:229
+#: packages/ui/src/components/ui/chat-call.tsx:99
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:243
 msgid "Monthly call hours used up"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:372
+#: packages/ui/src/components/ui/chat-call.tsx:133
+msgid "With the bot %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/chat-composer.tsx:373
 msgid "Notifies every member"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:378
+#: packages/ui/src/components/ui/chat-composer.tsx:379
 msgid "Notifies the members online"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:594
+#: packages/ui/src/components/ui/chat-composer.tsx:595
 msgid "Replying to"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:607
-#: packages/ui/src/components/ui/chat-composer.tsx:609
+#: packages/ui/src/components/ui/chat-composer.tsx:608
+#: packages/ui/src/components/ui/chat-composer.tsx:610
 msgid "Cancel the quote"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:654
+#: packages/ui/src/components/ui/chat-composer.tsx:655
 msgid "The voice message could not be sent."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:666
-#: packages/ui/src/components/ui/chat-composer.tsx:668
+#: packages/ui/src/components/ui/chat-composer.tsx:667
+#: packages/ui/src/components/ui/chat-composer.tsx:669
 #: packages/app/src/pages/workspace/emoji/add-dialog.tsx:247
 #: packages/app/src/pages/workspace/emoji/index.tsx:67
 #: packages/app/src/pages/workspace/emoji/index.tsx:145
 msgid "Add an emoji"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:711
-#: packages/ui/src/components/ui/chat-composer.tsx:715
+#: packages/ui/src/components/ui/chat-composer.tsx:712
+#: packages/ui/src/components/ui/chat-composer.tsx:716
 msgid "Record a voice message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:734
+#: packages/ui/src/components/ui/chat-composer.tsx:735
 msgid "Waiting for the files to upload…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:761
+#: packages/ui/src/components/ui/chat-composer.tsx:762
 msgid "%1$d / %2$d characters"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:780
+#: packages/ui/src/components/ui/chat-composer.tsx:781
 msgid "Commands"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:782
+#: packages/ui/src/components/ui/chat-composer.tsx:783
 msgid "People to mention"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-composer.tsx:783
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:222
+#: packages/ui/src/components/ui/chat-composer.tsx:784
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:224
 msgid "Emoji"
 msgstr ""
 
@@ -16039,7 +16301,7 @@ msgid "Quoted message"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-message.tsx:322
-#: packages/ui/src/components/ui/chat-message.tsx:496
+#: packages/ui/src/components/ui/chat-message.tsx:497
 msgid "Message deleted"
 msgstr ""
 
@@ -16047,20 +16309,20 @@ msgstr ""
 msgid "Open the quoted message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:476
+#: packages/ui/src/components/ui/chat-message.tsx:477
 msgid "The message could not be pinned."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:477
+#: packages/ui/src/components/ui/chat-message.tsx:478
 #: packages/ui/src/components/ui/chat-pins.tsx:103
 msgid "The message could not be unpinned."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:507
+#: packages/ui/src/components/ui/chat-message.tsx:508
 msgid "Edit the message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:508
+#: packages/ui/src/components/ui/chat-message.tsx:509
 #: packages/ui/src/components/ui/comment.tsx:425
 #: packages/ui/src/components/ui/identity-providers.tsx:1582
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:90
@@ -16083,11 +16345,11 @@ msgstr ""
 #: packages/app/src/pages/workspace/groups/inspector.tsx:258
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:141
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:221
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:246
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1313
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1351
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:251
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1346
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1384
 #: packages/app/src/pages/workspace/calendar/use-calendar-module.tsx:510
-#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:174
+#: packages/app/src/pages/workspace/calendar/use-reschedule-event.tsx:179
 #: packages/app/src/pages/common/preferences/identity.tsx:171
 #: packages/app/src/pages/common/preferences/position.tsx:118
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:475
@@ -16099,55 +16361,55 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:519
+#: packages/ui/src/components/ui/chat-message.tsx:520
 msgid "The message could not be saved."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:526
+#: packages/ui/src/components/ui/chat-message.tsx:527
 msgid "Escape to cancel, Enter to save."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:544
+#: packages/ui/src/components/ui/chat-message.tsx:545
 msgid "Encrypted message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:601
+#: packages/ui/src/components/ui/chat-message.tsx:603
 msgid "See the edit history"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:606
+#: packages/ui/src/components/ui/chat-message.tsx:608
 msgid "(edited)"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:635
+#: packages/ui/src/components/ui/chat-message.tsx:637
 msgid "%d reply"
 msgid_plural "%d replies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:643
-#: packages/ui/src/components/ui/chat-message.tsx:657
+#: packages/ui/src/components/ui/chat-message.tsx:645
+#: packages/ui/src/components/ui/chat-message.tsx:659
 msgid "%d unread reply"
 msgid_plural "%d unread replies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:672
+#: packages/ui/src/components/ui/chat-message.tsx:674
 msgid "· last %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:779
-#: packages/ui/src/components/ui/chat-message.tsx:796
+#: packages/ui/src/components/ui/chat-message.tsx:781
+#: packages/ui/src/components/ui/chat-message.tsx:798
 msgid "Pinned"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:829
-#: packages/ui/src/components/ui/chat-message.tsx:832
+#: packages/ui/src/components/ui/chat-message.tsx:831
+#: packages/ui/src/components/ui/chat-message.tsx:834
 msgid "React with %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:849
 #: packages/ui/src/components/ui/chat-message.tsx:851
+#: packages/ui/src/components/ui/chat-message.tsx:853
 #: packages/ui/src/components/ui/comment.tsx:351
 #: packages/ui/src/components/ui/comment.tsx:358
 #: packages/ui/src/components/ui/reactions.tsx:148
@@ -16155,112 +16417,112 @@ msgstr ""
 msgid "Add a reaction"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:860
 #: packages/ui/src/components/ui/chat-message.tsx:862
+#: packages/ui/src/components/ui/chat-message.tsx:864
 msgid "Reply in thread"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:871
 #: packages/ui/src/components/ui/chat-message.tsx:873
+#: packages/ui/src/components/ui/chat-message.tsx:875
 msgid "Quote"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:883
 #: packages/ui/src/components/ui/chat-message.tsx:885
+#: packages/ui/src/components/ui/chat-message.tsx:887
 msgid "Remove the reminder"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:894
 #: packages/ui/src/components/ui/chat-message.tsx:896
+#: packages/ui/src/components/ui/chat-message.tsx:898
 #: packages/app/src/pages/workspace/chats/reminders.tsx:319
 msgid "Remind me about this"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:907
-#: packages/ui/src/components/ui/chat-message.tsx:910
+#: packages/ui/src/components/ui/chat-message.tsx:909
+#: packages/ui/src/components/ui/chat-message.tsx:912
 #: packages/ui/src/components/ui/chat-pins.tsx:207
 msgid "Unpin"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:907
-#: packages/ui/src/components/ui/chat-message.tsx:910
+#: packages/ui/src/components/ui/chat-message.tsx:909
+#: packages/ui/src/components/ui/chat-message.tsx:912
 msgid "Pin"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:919
 #: packages/ui/src/components/ui/chat-message.tsx:921
+#: packages/ui/src/components/ui/chat-message.tsx:923
 #: packages/ui/src/components/ui/identity-providers.tsx:799
 #: packages/ui/src/components/ui/task-popover.tsx:111
 #: packages/app/src/pages/workspace/labels/settings.tsx:368
 #: packages/app/src/pages/workspace/home/welcome.tsx:171
 #: packages/app/src/pages/workspace/chats/reminders.tsx:257
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:312
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:432
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:320
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:442
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:427
 msgid "Edit"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:932
+#: packages/ui/src/components/ui/chat-message.tsx:934
 msgid "It will show as deleted for everyone."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:935
+#: packages/ui/src/components/ui/chat-message.tsx:937
 msgid "Delete this message?"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:946
+#: packages/ui/src/components/ui/chat-message.tsx:948
 msgid "The message could not be deleted."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:987
+#: packages/ui/src/components/ui/chat-message.tsx:989
 msgid "Not sent: the connection failed."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:988
+#: packages/ui/src/components/ui/chat-message.tsx:990
 msgid "Not sent: the workspace reached its plan’s message limit. Ask an admin."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:991
+#: packages/ui/src/components/ui/chat-message.tsx:993
 msgid "Not sent: this chat is read-only now."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:992
+#: packages/ui/src/components/ui/chat-message.tsx:994
 msgid "Not sent: the message was refused."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1023
+#: packages/ui/src/components/ui/chat-message.tsx:1025
 #: packages/app/src/pages/workspace/chats/conversation.tsx:725
 msgid "Voice message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1037
+#: packages/ui/src/components/ui/chat-message.tsx:1039
 msgid "%d file"
 msgid_plural "%d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1068
+#: packages/ui/src/components/ui/chat-message.tsx:1070
 msgid "Retry"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1073
+#: packages/ui/src/components/ui/chat-message.tsx:1075
 #: packages/ui/src/components/ui/config-editor.tsx:553
 msgid "Discard"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1078
+#: packages/ui/src/components/ui/chat-message.tsx:1080
 msgid "Sending…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1098
+#: packages/ui/src/components/ui/chat-message.tsx:1100
 msgid "%s is typing…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1100
+#: packages/ui/src/components/ui/chat-message.tsx:1102
 msgid "%1$s and %2$s are typing…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1106
+#: packages/ui/src/components/ui/chat-message.tsx:1108
 msgid "Several people are typing…"
 msgstr ""
 
@@ -16269,7 +16531,7 @@ msgid "The pinned messages could not be loaded."
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-pins.tsx:116
-#: packages/app/src/pages/workspace/chats/chat.tsx:685
+#: packages/app/src/pages/workspace/chats/chat.tsx:696
 msgid "Pinned messages"
 msgstr ""
 
@@ -16287,8 +16549,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:310
 #: packages/app/src/pages/workspace/projects/milestones/list.tsx:116
 #: packages/app/src/pages/workspace/home/step-dialogs.tsx:149
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:325
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:435
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:333
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:445
 msgid "Open"
 msgstr ""
 
@@ -16383,7 +16645,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:142
 #: packages/app/src/pages/workspace/home/blocks.tsx:357
 #: packages/app/src/pages/workspace/home/today-card.tsx:397
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:510
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:518
 msgid "Today"
 msgstr ""
 
@@ -16438,32 +16700,6 @@ msgstr ""
 
 #: packages/ui/src/components/ui/chat-uploads.tsx:122
 msgid "Uploading… %d%%"
-msgstr ""
-
-#: packages/ui/src/components/ui/chat-uploads.tsx:130
-#: packages/ui/src/components/ui/domains-input.tsx:107
-#: packages/ui/src/components/ui/external-attendees.tsx:208
-#: packages/ui/src/components/ui/label-value-picker.tsx:292
-#: packages/app/src/pages/workspace/projects/create.tsx:83
-#: packages/app/src/pages/workspace/projects/tasks/create.tsx:326
-#: packages/app/src/pages/workspace/projects/tasks/details.tsx:1237
-#: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:582
-msgid "Remove %s"
-msgstr ""
-
-#: packages/ui/src/components/ui/chat-uploads.tsx:133
-#: packages/ui/src/components/ui/external-attendees.tsx:210
-#: packages/ui/src/components/ui/identity-providers.tsx:814
-#: packages/ui/src/components/ui/reference-chip.tsx:191
-#: packages/ui/src/components/ui/second-factors.tsx:361
-#: packages/ui/src/components/ui/verified-domains.tsx:350
-#: packages/app/src/pages/workspace/members/members-card.tsx:284
-#: packages/app/src/pages/workspace/integrations/page.tsx:322
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:63
-#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:104
-#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:106
-#: packages/app/src/pages/admin/users/inspector.tsx:1382
-msgid "Remove"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-voice-recorder.tsx:81
@@ -16745,8 +16981,8 @@ msgstr[1] ""
 
 #: packages/ui/src/components/ui/config-editor.tsx:541
 #: packages/ui/src/components/ui/label-filter.tsx:149
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:828
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1038
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:851
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1061
 #: packages/app/src/pages/workspace/projects/tasks/list/table-header.tsx:484
 msgid "Apply"
 msgstr ""
@@ -17013,38 +17249,38 @@ msgid ""
 "New notifications show outside the page while you are in another tab or app."
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:148
+#: packages/ui/src/components/ui/document.tsx:163
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:680
 msgid "Saving…"
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:150
-#: packages/app/src/pages/workspace/chats/chat.tsx:509
+#: packages/ui/src/components/ui/document.tsx:165
+#: packages/app/src/pages/workspace/chats/chat.tsx:520
 msgid "Offline"
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:151
+#: packages/ui/src/components/ui/document.tsx:166
 msgid "Saved"
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:175
+#: packages/ui/src/components/ui/document.tsx:190
 msgid "Your changes are sent once the connection is back."
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:216
+#: packages/ui/src/components/ui/document.tsx:231
 msgid "Your changes were not saved"
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:219
+#: packages/ui/src/components/ui/document.tsx:234
 msgid "The document holds something it may not: %s. Remove it to save again."
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:223
+#: packages/ui/src/components/ui/document.tsx:238
 msgid "The document holds something it may not. Remove it to save again."
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:231
-#: packages/ui/src/components/ui/document.tsx:249
+#: packages/ui/src/components/ui/document.tsx:246
+#: packages/ui/src/components/ui/document.tsx:264
 #: packages/app/src/pages/workspace/settings/index.tsx:310
 #: packages/app/src/pages/workspace/projects/activities.tsx:197
 #: packages/app/src/pages/workspace/projects/admin.tsx:406
@@ -17081,7 +17317,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/statuses.tsx:74
 #: packages/app/src/pages/workspace/members/index.tsx:633
 #: packages/app/src/pages/workspace/integrations/index.tsx:103
-#: packages/app/src/pages/workspace/integrations/page.tsx:205
+#: packages/app/src/pages/workspace/integrations/page.tsx:255
 #: packages/app/src/pages/workspace/groups/index.tsx:413
 #: packages/app/src/pages/common/exports/index.tsx:111
 #: packages/app/src/pages/admin/settings.tsx:100
@@ -17096,14 +17332,40 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:233
+#: packages/ui/src/components/ui/document.tsx:248
 msgid ""
 "Something in the document can't be used: a file or a linked task may have "
 "been deleted, or a file comes from a chat. Remove it and save again."
 msgstr ""
 
-#: packages/ui/src/components/ui/document.tsx:251
+#: packages/ui/src/components/ui/document.tsx:266
 msgid "Failed to load document."
+msgstr ""
+
+#: packages/ui/src/components/ui/document.tsx:560
+msgid "An integration"
+msgstr ""
+
+#: packages/ui/src/components/ui/document.tsx:572
+msgid "%s is writing this page live"
+msgstr ""
+
+#: packages/ui/src/components/ui/document.tsx:577
+msgid "You are editing it at the same time: your changes may be lost."
+msgstr ""
+
+#: packages/ui/src/components/ui/document.tsx:581
+msgid ""
+"It updates by itself, and you can edit it once it is finished. If you edit "
+"it now, your changes may be lost."
+msgstr ""
+
+#: packages/ui/src/components/ui/document.tsx:584
+msgid "It updates by itself."
+msgstr ""
+
+#: packages/ui/src/components/ui/document.tsx:594
+msgid "Edit anyway"
 msgstr ""
 
 #: packages/ui/src/components/ui/domains-input.tsx:97
@@ -17148,62 +17410,79 @@ msgstr ""
 msgid "No custom emoji yet."
 msgstr ""
 
-#: packages/ui/src/components/ui/event-call.tsx:47
+#: packages/ui/src/components/ui/event-bot-field.tsx:36
+msgid ""
+"The bot is invited each time the call starts. It gets the audio only of the "
+"people who accept."
+msgstr ""
+
+#: packages/ui/src/components/ui/event-bot-field.tsx:43
+msgid ""
+"This event has no call: the bot will do nothing. Add a call, or remove the "
+"bot."
+msgstr ""
+
+#: packages/ui/src/components/ui/event-bot-field.tsx:55
+#: packages/ui/src/components/ui/event-bot-field.tsx:58
+msgid "Add a bot to the call"
+msgstr ""
+
+#: packages/ui/src/components/ui/event-call.tsx:53
 msgid "You are in this call."
 msgstr ""
 
-#: packages/ui/src/components/ui/event-call.tsx:50
+#: packages/ui/src/components/ui/event-call.tsx:56
 msgid "The call opens on %s."
 msgstr ""
 
-#: packages/ui/src/components/ui/event-call.tsx:57
+#: packages/ui/src/components/ui/event-call.tsx:63
 #: packages/ui/src/components/ui/guest-call.tsx:140
 msgid "%d person in the call"
 msgid_plural "%d people in the call"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/event-call.tsx:64
+#: packages/ui/src/components/ui/event-call.tsx:70
 msgid "The call is over."
 msgstr ""
 
-#: packages/ui/src/components/ui/event-call.tsx:66
+#: packages/ui/src/components/ui/event-call.tsx:72
 msgid "Nobody is in the call yet."
 msgstr ""
 
-#: packages/ui/src/components/ui/event-call.tsx:109
+#: packages/ui/src/components/ui/event-call.tsx:134
 #: packages/ui/src/components/ui/guest-call.tsx:183
 msgid "Join the call"
 msgstr ""
 
-#: packages/ui/src/components/ui/event-call.tsx:110
+#: packages/ui/src/components/ui/event-call.tsx:135
 msgid "Start the call"
 msgstr ""
 
 #: packages/ui/src/components/ui/external-attendees.tsx:67
-#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:45
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:191
+#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:46
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:196
 msgid "Accepted"
 msgstr ""
 
 #: packages/ui/src/components/ui/external-attendees.tsx:68
-#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:46
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:195
+#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:47
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:200
 msgctxt "calendar-answer"
 msgid "Declined"
 msgstr ""
 
 #: packages/ui/src/components/ui/external-attendees.tsx:69
-#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:47
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:196
+#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:48
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:201
 msgid "No answer yet"
 msgstr ""
 
 #: packages/ui/src/components/ui/external-attendees.tsx:70
 #: packages/app/src/pages/workspace/home/today-card.tsx:312
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:125
-#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:48
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:193
+#: packages/app/src/pages/workspace/calendar/attendee-list.tsx:49
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:198
 #: packages/app/src/pages/workspace/calendar/invitations-card.tsx:199
 msgid "Maybe"
 msgstr ""
@@ -17211,7 +17490,7 @@ msgstr ""
 #: packages/ui/src/components/ui/external-attendees.tsx:117
 #: packages/ui/src/components/ui/page-decision.tsx:179
 #: packages/app/src/pages/workspace/pulse/activity.tsx:220
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:491
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:501
 msgctxt "attendee"
 msgid "External"
 msgstr ""
@@ -17371,18 +17650,13 @@ msgid "The call is full. Try again when someone leaves."
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-call.tsx:202
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:205
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:219
 msgid "The connection to the call was lost. Join it again."
 msgstr ""
 
-#: packages/ui/src/components/ui/guest-call.tsx:204
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:212
-msgid "No media server can take the call for now. Try again in a few minutes."
-msgstr ""
-
 #: packages/ui/src/components/ui/guest-call.tsx:209
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:233
-#: packages/app/src/pages/workspace/chats/chat.tsx:485
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:247
+#: packages/app/src/pages/workspace/chats/chat.tsx:496
 msgid "The call could not be joined."
 msgstr ""
 
@@ -17391,8 +17665,8 @@ msgid "You joined the call from another tab or window."
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-call.tsx:213
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:208
-#: packages/app/src/pages/workspace/chats/call-layer.tsx:239
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:222
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:253
 msgid "You are no longer in the call"
 msgstr ""
 
@@ -17539,7 +17813,7 @@ msgid "Answers can’t be sent for now."
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-event.tsx:200
-#: packages/ui/src/components/ui/reference-chip.tsx:243
+#: packages/ui/src/components/ui/reference-chip.tsx:248
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:452
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:831
 msgid "Untitled event"
@@ -17554,12 +17828,8 @@ msgid "Organized by %s"
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-event.tsx:274
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:414
+#: packages/app/src/pages/workspace/calendar/event-popover.tsx:424
 msgid "Your answer: %s"
-msgstr ""
-
-#: packages/ui/src/components/ui/guest-event.tsx:301
-msgid "Change my answer"
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-event.tsx:318
@@ -17587,13 +17857,13 @@ msgid "Confirm my answer"
 msgstr ""
 
 #: packages/ui/src/components/ui/guest-page.tsx:97
-#: packages/ui/src/components/ui/notification-item.tsx:467
-#: packages/ui/src/components/ui/notification-item.tsx:511
-#: packages/ui/src/components/ui/notification-item.tsx:547
-#: packages/ui/src/components/ui/notification-item.tsx:590
-#: packages/ui/src/components/ui/notification-item.tsx:738
-#: packages/ui/src/components/ui/notification-item.tsx:775
-#: packages/ui/src/components/ui/reference-chip.tsx:221
+#: packages/ui/src/components/ui/notification-item.tsx:528
+#: packages/ui/src/components/ui/notification-item.tsx:572
+#: packages/ui/src/components/ui/notification-item.tsx:608
+#: packages/ui/src/components/ui/notification-item.tsx:651
+#: packages/ui/src/components/ui/notification-item.tsx:799
+#: packages/ui/src/components/ui/notification-item.tsx:836
+#: packages/ui/src/components/ui/reference-chip.tsx:222
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:331
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:961
 #: packages/ui/src/components/ui/workspace-guests.tsx:335
@@ -17604,7 +17874,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/home/blocks.tsx:592
 #: packages/app/src/pages/workspace/home/where-to-start.tsx:112
 #: packages/app/src/pages/workspace/docs/backlinks.tsx:82
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:293
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:294
 #: packages/app/src/pages/workspace/docs/page.tsx:389
 #: packages/app/src/pages/workspace/docs/recent.tsx:93
 #: packages/app/src/pages/workspace/docs/search.tsx:121
@@ -17612,8 +17882,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/start-here-editor.tsx:428
 #: packages/app/src/pages/workspace/docs/templates.tsx:270
 #: packages/app/src/pages/workspace/docs/trash.tsx:91
-#: packages/app/src/pages/workspace/docs/tree.tsx:488
-#: packages/app/src/pages/workspace/docs/tree.tsx:1042
+#: packages/app/src/pages/workspace/docs/tree.tsx:491
+#: packages/app/src/pages/workspace/docs/tree.tsx:1047
 #: packages/app/src/layouts/palette/use-palette-host.tsx:815
 msgid "Untitled"
 msgstr ""
@@ -17929,7 +18199,7 @@ msgstr ""
 #: packages/ui/src/components/ui/identity-providers.tsx:807
 #: packages/ui/src/components/ui/verified-domains.tsx:343
 #: packages/app/src/pages/workspace/members/inspector.tsx:526
-#: packages/app/src/pages/workspace/integrations/page.tsx:315
+#: packages/app/src/pages/workspace/integrations/page.tsx:375
 msgid "Remove %s?"
 msgstr ""
 
@@ -18284,12 +18554,6 @@ msgstr ""
 msgid "Answer with video"
 msgstr ""
 
-#: packages/ui/src/components/ui/incoming-call.tsx:181
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:324
-#: packages/app/src/pages/workspace/calendar/event-popover.tsx:434
-msgid "Answer"
-msgstr ""
-
 #: packages/ui/src/components/ui/incoming-call.tsx:191
 #: packages/app/src/pages/workspace/home/today-card.tsx:313
 #: packages/app/src/pages/workspace/calendar/answer-panel.tsx:126
@@ -18341,6 +18605,14 @@ msgstr ""
 
 #: packages/ui/src/components/ui/instance-contact.tsx:37
 msgid "Contact your instance administrators"
+msgstr ""
+
+#: packages/ui/src/components/ui/invite-bot.tsx:70
+msgid "Invite %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/invite-bot.tsx:76
+msgid "Choose the bot to invite"
 msgstr ""
 
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:87
@@ -18419,7 +18691,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/labels.tsx:104
 #: packages/app/src/pages/workspace/project-groups/overview.tsx:134
 #: packages/app/src/pages/workspace/labels/settings.tsx:235
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:221
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:222
 #: packages/app/src/pages/workspace/docs/labels.tsx:20
 #: packages/app/src/pages/workspace/docs/properties/panel.tsx:198
 msgctxt "labels"
@@ -18703,7 +18975,7 @@ msgid "Search values"
 msgstr ""
 
 #: packages/ui/src/components/ui/label-value-picker.tsx:323
-#: packages/app/src/pages/workspace/docs/tree.tsx:406
+#: packages/app/src/pages/workspace/docs/tree.tsx:409
 msgid "Search…"
 msgstr ""
 
@@ -18726,53 +18998,53 @@ msgctxt "licenses"
 msgid "Web application"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:151
+#: packages/ui/src/components/ui/licence-list.tsx:155
 msgid "License of %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:184
-#: packages/ui/src/components/ui/licence-list.tsx:258
+#: packages/ui/src/components/ui/licence-list.tsx:188
+#: packages/ui/src/components/ui/licence-list.tsx:257
 msgid "All licenses"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:186
+#: packages/ui/src/components/ui/licence-list.tsx:190
 msgid "%d license"
 msgid_plural "%d licenses"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:199
+#: packages/ui/src/components/ui/licence-list.tsx:198
 msgid "Filter by license: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:212
+#: packages/ui/src/components/ui/licence-list.tsx:211
 msgid "Filter by license"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:330
+#: packages/ui/src/components/ui/licence-list.tsx:329
 msgid "These licenses could not be loaded: %s."
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:339
+#: packages/ui/src/components/ui/licence-list.tsx:338
 msgid "Search the packages"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:340
+#: packages/ui/src/components/ui/licence-list.tsx:339
 msgid "Package or license"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:357
+#: packages/ui/src/components/ui/licence-list.tsx:360
 msgctxt "licenses"
 msgid "Included in"
 msgstr ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:385
+#: packages/ui/src/components/ui/licence-list.tsx:388
 msgid "%d package"
 msgid_plural "%d packages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/licence-list.tsx:395
+#: packages/ui/src/components/ui/licence-list.tsx:398
 msgid "Packages"
 msgstr ""
 
@@ -18970,7 +19242,7 @@ msgid "Slot length"
 msgstr ""
 
 #: packages/ui/src/components/ui/member-availability.tsx:259
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:992
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1019
 msgid "Custom…"
 msgstr ""
 
@@ -19125,255 +19397,271 @@ msgstr ""
 msgid "See all notifications"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:66
+#: packages/ui/src/components/ui/notification-item.tsx:67
 msgid "a task you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:67
+#: packages/ui/src/components/ui/notification-item.tsx:68
 msgid "a deleted task"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:68
+#: packages/ui/src/components/ui/notification-item.tsx:69
 #: packages/app/src/pages/workspace/projects/tasks/use-task-palette.ts:273
 #: packages/app/src/pages/workspace/projects/tasks/details.tsx:499
 msgid "#%1$d %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:239
+#: packages/ui/src/components/ui/notification-item.tsx:242
 msgid "%s asks for more access: approve its update"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:240
+#: packages/ui/src/components/ui/notification-item.tsx:243
 msgid "An integration asks for more access: approve its update"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:244
+#: packages/ui/src/components/ui/notification-item.tsx:247
 msgid "The manifest of %s can’t be read"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:245
+#: packages/ui/src/components/ui/notification-item.tsx:248
 msgid "An integration’s manifest can’t be read"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:249
+#: packages/ui/src/components/ui/notification-item.tsx:252
 msgid "%s changed its terms, privacy policy, license or publisher"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:253
+#: packages/ui/src/components/ui/notification-item.tsx:256
 msgid "An integration changed its terms, privacy policy, license or publisher"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:259
+#: packages/ui/src/components/ui/notification-item.tsx:262
 msgid "The webhook of %s failed for a day and was paused"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:260
+#: packages/ui/src/components/ui/notification-item.tsx:263
 msgid "An integration’s webhook failed for a day and was paused"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:289
-msgid "Your data export failed"
-msgstr ""
-
-#: packages/ui/src/components/ui/notification-item.tsx:290
-msgid "Your data export is ready"
-msgstr ""
-
-#: packages/ui/src/components/ui/notification-item.tsx:314
-msgid "%s removed your profile picture"
-msgstr ""
-
-#: packages/ui/src/components/ui/notification-item.tsx:315
-msgid "Your profile picture was removed"
-msgstr ""
-
 #: packages/ui/src/components/ui/notification-item.tsx:317
-msgid "%s changed your profile picture"
+msgid "%s refused to join the call you invited it to"
 msgstr ""
 
 #: packages/ui/src/components/ui/notification-item.tsx:318
+msgid "A bot refused to join the call you invited it to"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:320
+msgid "%s did not join the call you invited it to"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:321
+msgid "A bot did not join the call you invited it to"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:335
+msgid "Your data export failed"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:336
+msgid "Your data export is ready"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:360
+msgid "%s removed your profile picture"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:361
+msgid "Your profile picture was removed"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:363
+msgid "%s changed your profile picture"
+msgstr ""
+
+#: packages/ui/src/components/ui/notification-item.tsx:364
 msgid "Your profile picture was changed"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:337
+#: packages/ui/src/components/ui/notification-item.tsx:383
 msgid "%s deleted your emoji :%s:"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:464
+#: packages/ui/src/components/ui/notification-item.tsx:525
 msgid "a deleted document"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:466
+#: packages/ui/src/components/ui/notification-item.tsx:527
 msgid "a document you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:473
+#: packages/ui/src/components/ui/notification-item.tsx:534
 msgid "%s mentioned you in a task"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:475
+#: packages/ui/src/components/ui/notification-item.tsx:536
 msgid "%s mentioned you in a milestone"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:477
+#: packages/ui/src/components/ui/notification-item.tsx:538
 msgid "%s mentioned you in a comment"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:478
+#: packages/ui/src/components/ui/notification-item.tsx:539
 msgid "%s mentioned you in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:508
-#: packages/ui/src/components/ui/notification-item.tsx:544
-#: packages/ui/src/components/ui/notification-item.tsx:587
-#: packages/ui/src/components/ui/notification-item.tsx:772
+#: packages/ui/src/components/ui/notification-item.tsx:569
+#: packages/ui/src/components/ui/notification-item.tsx:605
+#: packages/ui/src/components/ui/notification-item.tsx:648
+#: packages/ui/src/components/ui/notification-item.tsx:833
 msgid "a deleted page"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:510
-#: packages/ui/src/components/ui/notification-item.tsx:546
-#: packages/ui/src/components/ui/notification-item.tsx:589
-#: packages/ui/src/components/ui/notification-item.tsx:774
+#: packages/ui/src/components/ui/notification-item.tsx:571
+#: packages/ui/src/components/ui/notification-item.tsx:607
+#: packages/ui/src/components/ui/notification-item.tsx:650
+#: packages/ui/src/components/ui/notification-item.tsx:835
 msgid "a page you can't see"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:525
+#: packages/ui/src/components/ui/notification-item.tsx:586
 msgid "%s updated %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:567
+#: packages/ui/src/components/ui/notification-item.tsx:628
 msgid "%s asked for changes to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:568
+#: packages/ui/src/components/ui/notification-item.tsx:629
 #: packages/app/src/pages/workspace/pulse/activity.tsx:106
 msgid "%s approved %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:608
+#: packages/ui/src/components/ui/notification-item.tsx:669
 msgid "%s commented in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:654
+#: packages/ui/src/components/ui/notification-item.tsx:715
 msgid "%1$s assigned you %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:656
+#: packages/ui/src/components/ui/notification-item.tsx:717
 msgid "%1$s assigned you %2$d task in %3$s"
 msgid_plural "%1$s assigned you %2$d tasks in %3$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:664
+#: packages/ui/src/components/ui/notification-item.tsx:725
 msgid "%1$s assigned you %2$d task"
 msgid_plural "%1$s assigned you %2$d tasks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:708
+#: packages/ui/src/components/ui/notification-item.tsx:769
 msgid "%1$s mentioned you in a comment on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:710
+#: packages/ui/src/components/ui/notification-item.tsx:771
 msgid "%1$s commented on %2$s, assigned to you"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:712
+#: packages/ui/src/components/ui/notification-item.tsx:773
 msgid "%1$s commented on %2$s, which you created"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:714
+#: packages/ui/src/components/ui/notification-item.tsx:775
 msgid "%1$s replied in a thread you follow on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:719
+#: packages/ui/src/components/ui/notification-item.tsx:780
 msgid "%1$s commented on %2$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:735
+#: packages/ui/src/components/ui/notification-item.tsx:796
 msgid "A deleted page was due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:737
+#: packages/ui/src/components/ui/notification-item.tsx:798
 msgid "A page you can't see is due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:738
+#: packages/ui/src/components/ui/notification-item.tsx:799
 msgid "%s is due for review"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:787
+#: packages/ui/src/components/ui/notification-item.tsx:848
 msgid "Reminder: %s in %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:811
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:548
+#: packages/ui/src/components/ui/notification-item.tsx:872
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:563
 msgid "a chat"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:814
-#: packages/ui/src/components/ui/notification-item.tsx:1008
+#: packages/ui/src/components/ui/notification-item.tsx:875
+#: packages/ui/src/components/ui/notification-item.tsx:1069
 msgid "%s reminds you: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:816
+#: packages/ui/src/components/ui/notification-item.tsx:877
 msgid "%s reminds you about a message"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:817
+#: packages/ui/src/components/ui/notification-item.tsx:878
 msgid "%s reminds you, from %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:819
-#: packages/ui/src/components/ui/notification-item.tsx:1009
+#: packages/ui/src/components/ui/notification-item.tsx:880
+#: packages/ui/src/components/ui/notification-item.tsx:1070
 msgid "Reminder: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:821
+#: packages/ui/src/components/ui/notification-item.tsx:882
 msgid "Reminder about a message"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:822
+#: packages/ui/src/components/ui/notification-item.tsx:883
 msgid "Reminder from %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:858
+#: packages/ui/src/components/ui/notification-item.tsx:919
 msgid "a deleted event"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:860
+#: packages/ui/src/components/ui/notification-item.tsx:921
 #: packages/app/src/pages/workspace/home/blocks.tsx:385
 #: packages/app/src/pages/workspace/home/today-card.tsx:248
 #: packages/app/src/pages/workspace/calendar/use-upcoming.ts:48
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:230
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:238
 msgid "(No title)"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:892
+#: packages/ui/src/components/ui/notification-item.tsx:953
 msgid "%s invited you to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:917
+#: packages/ui/src/components/ui/notification-item.tsx:978
 msgid "%s on %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:927
+#: packages/ui/src/components/ui/notification-item.tsx:988
 msgid "%s accepted %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:929
+#: packages/ui/src/components/ui/notification-item.tsx:990
 msgid "%s declined %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:930
+#: packages/ui/src/components/ui/notification-item.tsx:991
 msgid "%s answered maybe to %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:962
+#: packages/ui/src/components/ui/notification-item.tsx:1023
 msgid "A guest"
 msgstr ""
 
-#: packages/ui/src/components/ui/notification-item.tsx:984
+#: packages/ui/src/components/ui/notification-item.tsx:1045
 msgid "%s is waiting in the call of %s"
 msgstr ""
 
@@ -19576,7 +19864,7 @@ msgid "Working hours start again %s."
 msgstr ""
 
 #: packages/ui/src/components/ui/outside-work-hours-dialog.tsx:85
-#: packages/app/src/pages/workspace/chats/chat.tsx:133
+#: packages/app/src/pages/workspace/chats/chat.tsx:136
 msgctxt "work-hours"
 msgid "Outside working hours"
 msgstr ""
@@ -19858,24 +20146,24 @@ msgid "Drop an image here, or click to choose one"
 msgstr ""
 
 #: packages/ui/src/components/ui/presence-dot.tsx:23
-#: packages/app/src/pages/workspace/chats/chat.tsx:507
+#: packages/app/src/pages/workspace/chats/chat.tsx:518
 msgid "Away (inactive)"
 msgstr ""
 
 #: packages/ui/src/components/ui/presence-dot.tsx:23
-#: packages/app/src/pages/workspace/chats/chat.tsx:507
+#: packages/app/src/pages/workspace/chats/chat.tsx:518
 #: packages/app/src/layouts/use-status-section.tsx:73
 msgid "Away"
 msgstr ""
 
 #: packages/ui/src/components/ui/presence-dot.tsx:24
-#: packages/app/src/pages/workspace/chats/chat.tsx:508
+#: packages/app/src/pages/workspace/chats/chat.tsx:519
 #: packages/app/src/layouts/use-status-section.tsx:74
 msgid "Do not disturb"
 msgstr ""
 
 #: packages/ui/src/components/ui/presence-dot.tsx:25
-#: packages/app/src/pages/workspace/chats/chat.tsx:510
+#: packages/app/src/pages/workspace/chats/chat.tsx:521
 #: packages/app/src/layouts/use-status-section.tsx:75
 msgid "Online"
 msgstr ""
@@ -20203,10 +20491,6 @@ msgstr ""
 msgid "Camera, reading a QR code"
 msgstr ""
 
-#: packages/ui/src/components/ui/reactions.tsx:89
-msgid "you"
-msgstr ""
-
 #: packages/ui/src/components/ui/reactions.tsx:99
 msgid "%1$s reacted with %2$s"
 msgstr ""
@@ -20306,55 +20590,55 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: packages/ui/src/components/ui/reference-chip.tsx:89
-#: packages/app/src/pages/workspace/docs/folder-table.tsx:261
-#: packages/app/src/pages/workspace/docs/share-dialog.tsx:315
-#: packages/app/src/pages/workspace/docs/tree.tsx:984
-#: packages/app/src/pages/workspace/docs/tree.tsx:1110
+#: packages/ui/src/components/ui/reference-chip.tsx:90
+#: packages/app/src/pages/workspace/docs/folder-table.tsx:262
+#: packages/app/src/pages/workspace/docs/share-dialog.tsx:325
+#: packages/app/src/pages/workspace/docs/tree.tsx:989
+#: packages/app/src/pages/workspace/docs/tree.tsx:1115
 msgid "Restricted"
 msgstr ""
 
-#: packages/ui/src/components/ui/reference-chip.tsx:98
+#: packages/ui/src/components/ui/reference-chip.tsx:99
 msgctxt "reference"
 msgid "Deleted"
 msgstr ""
 
-#: packages/ui/src/components/ui/reference-chip.tsx:222
-#: packages/ui/src/components/ui/reference-chip.tsx:232
+#: packages/ui/src/components/ui/reference-chip.tsx:223
+#: packages/ui/src/components/ui/reference-chip.tsx:237
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:1001
 msgctxt "reference"
 msgid "In the trash"
 msgstr ""
 
-#: packages/ui/src/components/ui/reference-chip.tsx:242
+#: packages/ui/src/components/ui/reference-chip.tsx:247
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:830
 msgctxt "reference"
 msgid "Busy"
 msgstr ""
 
-#: packages/ui/src/components/ui/reference-chip.tsx:244
+#: packages/ui/src/components/ui/reference-chip.tsx:249
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:856
 msgctxt "reference"
 msgid "Cancelled"
 msgstr ""
 
-#: packages/ui/src/components/ui/reference-chip.tsx:255
+#: packages/ui/src/components/ui/reference-chip.tsx:260
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:203
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:736
 msgid "A message"
 msgstr ""
 
-#: packages/ui/src/components/ui/reference-chip.tsx:267
+#: packages/ui/src/components/ui/reference-chip.tsx:272
 msgid "A member"
 msgstr ""
 
-#: packages/ui/src/components/ui/reference-chip.tsx:268
+#: packages/ui/src/components/ui/reference-chip.tsx:273
 msgctxt "reference"
 msgid "Removed"
 msgstr ""
 
-#: packages/ui/src/components/ui/reference-chip.tsx:280
-#: packages/ui/src/components/ui/reference-chip.tsx:290
+#: packages/ui/src/components/ui/reference-chip.tsx:285
+#: packages/ui/src/components/ui/reference-chip.tsx:295
 #: packages/ui/src/components/ui/task.tsx:188
 #: packages/app/src/pages/workspace/projects/tasks/list/bulk-sheet.tsx:99
 #: packages/app/src/pages/workspace/projects/tasks/list/header.tsx:395
@@ -20368,7 +20652,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-block-handle.tsx:163
 #: packages/ui/src/components/ui/rich-text-editor-block-handle.tsx:165
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:458
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:460
 msgid "Comment the block"
 msgstr ""
 
@@ -20459,7 +20743,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:56
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:113
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1225
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1248
 msgid "Title and description"
 msgstr ""
 
@@ -20490,7 +20774,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:147
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:107
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:166
-#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1032
+#: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1059
 #: packages/app/src/pages/admin/workspaces/form.tsx:87
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:194
 #: packages/app/src/pages/admin/plans/form.tsx:140
@@ -20666,8 +20950,8 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:254
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:306
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:309
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:572
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:575
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:580
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:583
 msgid "Zoom out"
 msgstr ""
 
@@ -20678,8 +20962,8 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:273
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:338
 #: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:341
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:583
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:586
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:591
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:594
 msgid "Zoom in"
 msgstr ""
 
@@ -20717,8 +21001,8 @@ msgid "Down to"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:629
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:376
-#: packages/ui/src/components/ui/rich-text-editor.tsx:374
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:378
+#: packages/ui/src/components/ui/rich-text-editor.tsx:380
 msgid "Heading %s"
 msgstr ""
 
@@ -20849,90 +21133,91 @@ msgctxt "link-dialog"
 msgid "Insert"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:130
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:132
 msgid "Blocks"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:160
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:162
 msgid "No matching block"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:369
-#: packages/ui/src/components/ui/rich-text-editor.tsx:366
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:371
+#: packages/ui/src/components/ui/rich-text-editor.tsx:372
 msgctxt "editor-block"
 msgid "Text"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:386
-#: packages/ui/src/components/ui/rich-text-editor.tsx:383
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:388
+#: packages/ui/src/components/ui/rich-text-editor.tsx:389
 msgid "Bullet list"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:397
-#: packages/ui/src/components/ui/rich-text-editor.tsx:391
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:399
+#: packages/ui/src/components/ui/rich-text-editor.tsx:397
 msgid "Numbered list"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:517
-#: packages/app/src/pages/workspace/docs/export.tsx:448
-msgid "Open in a new tab"
-msgstr ""
-
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:520
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:532
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:542
 msgctxt "link-action"
 msgid "Open"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:563
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1109
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:539
+#: packages/app/src/pages/workspace/docs/export.tsx:448
+msgid "Open in a new tab"
+msgstr ""
+
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:586
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1132
 msgctxt "highlight-color"
 msgid "Blue"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:564
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1110
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:587
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1133
 msgctxt "highlight-color"
 msgid "Gray"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:565
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1111
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:588
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1134
 msgctxt "highlight-color"
 msgid "Green"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:566
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1112
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:589
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1135
 msgctxt "highlight-color"
 msgid "Orange"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:567
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1113
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:590
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1136
 msgctxt "highlight-color"
 msgid "Pink"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:568
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1114
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:591
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1137
 msgctxt "highlight-color"
 msgid "Purple"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:569
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1115
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:592
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1138
 msgctxt "highlight-color"
 msgid "Red"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:570
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1116
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:593
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1139
 msgctxt "highlight-color"
 msgid "Yellow"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:608
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:712
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:631
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:735
 #: packages/app/src/pages/workspace/projects/tasks/task-comments.tsx:390
 #: packages/app/src/pages/workspace/docs/comments.tsx:506
 #: packages/app/src/pages/workspace/docs/comments.tsx:531
@@ -20940,126 +21225,126 @@ msgctxt "comment-action"
 msgid "Comment"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:642
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:955
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:665
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:978
 msgid "Bold"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:652
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:963
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:675
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:986
 msgid "Italic"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:662
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:971
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:685
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:994
 msgid "Strikethrough"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:672
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:695
 msgid "Underline"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:682
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:705
 msgid "Inline code"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:692
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:715
 msgid "Highlight"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:704
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:990
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1000
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:727
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1013
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1023
 #: packages/app/src/pages/workspace/docs/page-links.tsx:190
 #: packages/app/src/pages/workspace/docs/page-links.tsx:300
 msgid "Link"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:752
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:775
 msgid "No highlight"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:793
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1012
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:816
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1035
 msgid "Link address"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:882
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:905
 msgid "Formatting"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:901
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:924
 #: packages/app/src/pages/workspace/reminders/index.tsx:281
 msgid "Undo"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:907
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:930
 msgid "Redo"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1047
-#: packages/ui/src/components/ui/rich-text-editor.tsx:399
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1070
+#: packages/ui/src/components/ui/rich-text-editor.tsx:405
 msgid "Code block"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1060
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1063
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1083
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1086
 msgid "Insert an emoji"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1074
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1097
 msgid "Attach files"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1119
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1142
 msgctxt "table-borders"
 msgid "All lines"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1120
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1143
 msgctxt "table-borders"
 msgid "No lines"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1121
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1144
 msgctxt "table-borders"
 msgid "Outline only"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1122
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1145
 msgctxt "table-borders"
 msgid "Between rows"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1199
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1222
 msgid "Table lines"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1232
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1255
 msgid "Cell colour"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1243
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1266
 msgid "Add a row below"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1248
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1271
 msgid "Add a column to the right"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1255
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1278
 msgid "Remove the row"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1260
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1283
 msgid "Remove the column"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1265
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1288
 msgid "Delete the table"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1279
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:1302
 msgid "No colour"
 msgstr ""
 
@@ -21445,7 +21730,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/projects/activity-item.tsx:345
 #: packages/app/src/pages/workspace/projects/sprints/labels.ts:30
 #: packages/app/src/pages/workspace/projects/kanban/card.tsx:156
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:412
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:420
 msgid "Sprint %d"
 msgstr ""
 
@@ -21481,161 +21766,154 @@ msgstr ""
 msgid "%s (type / for blocks)"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:412
+#: packages/ui/src/components/ui/rich-text-editor.tsx:418
 msgctxt "editor-block"
 msgid "Quote"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:420
-#: packages/ui/src/components/ui/rich-text-editor.tsx:909
+#: packages/ui/src/components/ui/rich-text-editor.tsx:426
+#: packages/ui/src/components/ui/rich-text-editor.tsx:916
 msgctxt "editor-block"
 msgid "Callout"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:428
+#: packages/ui/src/components/ui/rich-text-editor.tsx:434
 msgctxt "editor-block"
 msgid "Toggle"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:436
+#: packages/ui/src/components/ui/rich-text-editor.tsx:442
 msgctxt "editor-block"
 msgid "To-do list"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:444
-#: packages/ui/src/components/ui/rich-text-editor.tsx:910
+#: packages/ui/src/components/ui/rich-text-editor.tsx:450
+#: packages/ui/src/components/ui/rich-text-editor.tsx:917
 msgctxt "editor-block"
 msgid "2 columns"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:452
+#: packages/ui/src/components/ui/rich-text-editor.tsx:458
 msgctxt "editor-block"
 msgid "3 columns"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:460
-#: packages/ui/src/components/ui/rich-text-editor.tsx:918
+#: packages/ui/src/components/ui/rich-text-editor.tsx:466
+#: packages/ui/src/components/ui/rich-text-editor.tsx:925
 msgctxt "editor-block"
 msgid "Table"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:473
-#: packages/ui/src/components/ui/rich-text-editor.tsx:913
+#: packages/ui/src/components/ui/rich-text-editor.tsx:479
+#: packages/ui/src/components/ui/rich-text-editor.tsx:920
 msgctxt "editor-block"
 msgid "Divider"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:481
-#: packages/ui/src/components/ui/rich-text-editor.tsx:920
+#: packages/ui/src/components/ui/rich-text-editor.tsx:487
+#: packages/ui/src/components/ui/rich-text-editor.tsx:927
 msgctxt "editor-block"
 msgid "Widget"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:489
-#: packages/ui/src/components/ui/rich-text-editor.tsx:911
+#: packages/ui/src/components/ui/rich-text-editor.tsx:495
+#: packages/ui/src/components/ui/rich-text-editor.tsx:918
 msgctxt "editor-block"
 msgid "Diagram (Mermaid)"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:505
-#: packages/ui/src/components/ui/rich-text-editor.tsx:915
+#: packages/ui/src/components/ui/rich-text-editor.tsx:511
+#: packages/ui/src/components/ui/rich-text-editor.tsx:922
 msgctxt "editor-block"
 msgid "Math block"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:521
+#: packages/ui/src/components/ui/rich-text-editor.tsx:527
 msgctxt "editor-block"
 msgid "Date"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:539
+#: packages/ui/src/components/ui/rich-text-editor.tsx:545
 msgctxt "editor-block"
 msgid "Inline math"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:555
-#: packages/ui/src/components/ui/rich-text-editor.tsx:919
+#: packages/ui/src/components/ui/rich-text-editor.tsx:561
+#: packages/ui/src/components/ui/rich-text-editor.tsx:926
 msgctxt "editor-block"
 msgid "Table of contents"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:571
-#: packages/ui/src/components/ui/rich-text-editor.tsx:916
+#: packages/ui/src/components/ui/rich-text-editor.tsx:577
+#: packages/ui/src/components/ui/rich-text-editor.tsx:923
 msgctxt "editor-block"
 msgid "Chat message"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:580
-#: packages/ui/src/components/ui/rich-text-editor.tsx:912
+#: packages/ui/src/components/ui/rich-text-editor.tsx:586
+#: packages/ui/src/components/ui/rich-text-editor.tsx:919
 msgctxt "editor-block"
 msgid "Calendar event"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:589
-#: packages/ui/src/components/ui/rich-text-editor.tsx:917
+#: packages/ui/src/components/ui/rich-text-editor.tsx:595
+#: packages/ui/src/components/ui/rich-text-editor.tsx:924
 msgctxt "editor-block"
 msgid "Link to a page"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:600
+#: packages/ui/src/components/ui/rich-text-editor.tsx:606
 msgctxt "editor-block"
 msgid "Link"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:612
+#: packages/ui/src/components/ui/rich-text-editor.tsx:618
 msgid "File or image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:801
+#: packages/ui/src/components/ui/rich-text-editor.tsx:808
 msgid "Uploading %s…"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:806
+#: packages/ui/src/components/ui/rich-text-editor.tsx:813
 msgid "The upload failed, please try again."
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:811
+#: packages/ui/src/components/ui/rich-text-editor.tsx:818
 msgid "Could not upload %s: %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:822
+#: packages/ui/src/components/ui/rich-text-editor.tsx:829
 msgid "only images can be added here"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:914
+#: packages/ui/src/components/ui/rich-text-editor.tsx:921
 msgctxt "editor-block"
 msgid "Image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:928
+#: packages/ui/src/components/ui/rich-text-editor.tsx:935
 msgid "A block"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:999
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1017
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1006
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1024
 msgid "Back to the text"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1000
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1018
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1007
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1025
 msgid "Show as Markdown"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1030
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1044
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1037
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1051
 msgid "Hide the toolbar"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1031
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1045
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1038
+#: packages/ui/src/components/ui/rich-text-editor.tsx:1052
 msgid "Show the toolbar"
-msgstr ""
-
-#: packages/ui/src/components/ui/rich-text-editor.tsx:1288
-#: packages/app/src/pages/workspace/projects/kanban/board.tsx:524
-#: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:111
-#: packages/app/src/pages/workspace/chats/mention-invite-prompt.tsx:114
-msgid "Dismiss"
 msgstr ""
 
 #: packages/ui/src/components/ui/second-factors.tsx:127
@@ -22427,46 +22705,74 @@ msgstr ""
 msgid "An invitation"
 msgstr ""
 
-#: packages/ui/src/components/ui/workspace-user-picker.tsx:366
+#: packages/ui/src/components/ui/workspace-user-picker.tsx:367
 msgid "Search workspace member..."
 msgstr ""
 
-#: packages/ui/src/components/ui/workspace-user-picker.tsx:398
+#: packages/ui/src/components/ui/workspace-user-picker.tsx:399
 msgid "Loading..."
 msgstr ""
 
-#: packages/ui/src/components/ui/workspace-user-picker.tsx:409
+#: packages/ui/src/components/ui/workspace-user-picker.tsx:410
 msgid "No member found."
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:343
-#: packages/ui/src/hooks/calls/provider.tsx:693
+#: packages/ui/src/hooks/calls/provider.tsx:495
+#: packages/ui/src/hooks/calls/provider.tsx:845
 #: packages/ui/src/components/ui/incoming-call.tsx:212
 msgid "Incoming call"
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:673
+#: packages/ui/src/hooks/calls/provider.tsx:825
 #: packages/ui/src/components/ui/guest-call.tsx:57
-#: packages/ui/src/components/ui/notification-item.tsx:50
+#: packages/ui/src/components/ui/notification-item.tsx:51
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:690
 msgid "Someone"
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:692
+#: packages/ui/src/hooks/calls/provider.tsx:844
 #: packages/ui/src/components/ui/incoming-call.tsx:211
 msgid "Incoming video call"
 msgstr ""
 
-#: packages/ui/src/hooks/calls/provider.tsx:701
+#: packages/ui/src/hooks/calls/provider.tsx:853
 msgid "%1$s in %2$s"
 msgstr ""
 
 #: packages/ui/src/hooks/calls/use-answer-blocked.tsx:16
-#: packages/ui/src/components/ui/chat-call.tsx:34
+#: packages/ui/src/components/ui/chat-call.tsx:37
 #: packages/ui/src/components/ui/read-only-note.tsx:36
-#: packages/app/src/pages/workspace/chats/chat.tsx:408
+#: packages/app/src/pages/workspace/chats/chat.tsx:411
 #: packages/app/src/layouts/read-only-banner.tsx:39
 msgid "This workspace is read-only."
+msgstr ""
+
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:21
+msgid "This call has a bot already. Remove it to invite another one."
+msgstr ""
+
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:25
+msgid "This bot can’t join calls."
+msgstr ""
+
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:27
+msgid ""
+"Bots can’t join this call. They can join those of channels, topics and "
+"events."
+msgstr ""
+
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:31
+#: packages/ui/src/components/ui/guest-call.tsx:204
+#: packages/app/src/pages/workspace/chats/call-layer.tsx:226
+msgid "No media server can take the call for now. Try again in a few minutes."
+msgstr ""
+
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:35
+msgid "You are not allowed to invite or remove a bot in this call."
+msgstr ""
+
+#: packages/ui/src/hooks/calls/use-call-bot-actions.tsx:41
+msgid "It didn’t work. Try again."
 msgstr ""
 
 #: packages/ui/src/hooks/calls/use-device-problem-text.tsx:18
@@ -22560,8 +22866,8 @@ msgid "Deleted user"
 msgstr ""
 
 #: packages/ui/src/hooks/members/use-member.tsx:430
-#: packages/ui/src/components/ui/notification-item.tsx:49
-#: packages/ui/src/components/ui/reference-chip.tsx:94
+#: packages/ui/src/components/ui/notification-item.tsx:50
+#: packages/ui/src/components/ui/reference-chip.tsx:95
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:689
 #: packages/ui/src/components/ui/user.tsx:541
 #: packages/ui/src/components/ui/user.tsx:639

@@ -28,11 +28,18 @@ describe.concurrent('@busypeople/lib/calendars/event-call', () => {
     it.concurrent('reads the live changes of calls only', ({ expect }) => {
         const data = { call: 'c1', event: 'e1' };
         expect(readEventCallChange({ data, type: 'event.call_ended' })).toEqual(
-            { ...data, ended: true, occurrence: undefined },
+            { ...data, botLeft: null, ended: true, occurrence: undefined },
         );
         expect(
             readEventCallChange({ data, type: 'event.call_started' })?.ended,
         ).toBe(false);
+        const left = { id: 'b1', reason: 'removed' };
+        expect(
+            readEventCallChange({
+                data: { ...data, bot_left: left },
+                type: 'event.call_updated',
+            })?.botLeft,
+        ).toEqual(left);
         expect(readEventCallChange({ data, type: 'event.updated' })).toBeNull();
         expect(
             readEventCallChange({ data: {}, type: 'event.call_started' }),

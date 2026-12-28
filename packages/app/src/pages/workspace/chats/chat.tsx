@@ -17,6 +17,7 @@ import { useChatNames } from '@busypeople/app/pages/workspace/chats/use-chat-nam
 import { useChatPermissions } from '@busypeople/app/pages/workspace/chats/use-chat-permissions';
 import { useReveal } from '@busypeople/app/pages/workspace/chats/use-reveal';
 import { VerifyDialog } from '@busypeople/app/pages/workspace/chats/verify-dialog';
+import { callBots } from '@busypeople/lib/chats/call-bots';
 import { callPeople } from '@busypeople/lib/chats/calls';
 import { isSelfChat } from '@busypeople/lib/chats/list';
 import { readOnlyReason } from '@busypeople/lib/chats/permissions';
@@ -30,6 +31,7 @@ import {
     AlertTitle,
 } from '@busypeople/ui/components/alert';
 import { Button } from '@busypeople/ui/components/button';
+import { CallBotLines } from '@busypeople/ui/components/call-bot-lines';
 import type { IChatCommand } from '@busypeople/ui/components/chat-composer';
 import { ChatPins } from '@busypeople/ui/components/chat-pins';
 import { ReadOnlyNote } from '@busypeople/ui/components/read-only-note';
@@ -41,6 +43,7 @@ import {
 } from '@busypeople/ui/components/tooltip';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useCalls from '@busypeople/ui/hooks/calls/use';
+import useCallBotActions from '@busypeople/ui/hooks/calls/use-call-bot-actions';
 import useChats from '@busypeople/ui/hooks/chats/use';
 import type { IDashboardAction } from '@busypeople/ui/hooks/dashboard/context';
 import useDashboardPage from '@busypeople/ui/hooks/dashboard/use-page';
@@ -474,6 +477,14 @@ const ChatPage = () => {
             }),
         [chatId, onConnected, refreshCall],
     );
+    // Its bot came or went: what the user may do with it is read (the
+    // events don't say).
+    const ongoingBots = callBots(ongoingCall);
+    const botIds = ongoingBots.map((b) => b.id).join(' ');
+    React.useEffect(() => {
+        if (chatId && botIds && !inCall) refreshCall(chatId);
+    }, [botIds, chatId, inCall, refreshCall]);
+    const { remove: removeBot } = useCallBotActions();
     const startCall = (kind: 'audio' | 'video') => {
         if (!chat) return;
         setJoinError(null);
@@ -849,6 +860,19 @@ const ChatPage = () => {
                                     {__('Join')}
                                 </Button>
                             </span>
+                            <CallBotLines
+                                bots={ongoingBots}
+                                onRemove={
+                                    ongoingCall.can_remove_bot
+                                        ? (bot) =>
+                                              void removeBot(
+                                                  { chatId: chat.id },
+                                                  ongoingCall.id,
+                                                  bot,
+                                              )
+                                        : undefined
+                                }
+                            />
                         </AlertDescription>
                     </Alert>
                 )}

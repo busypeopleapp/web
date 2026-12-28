@@ -779,6 +779,169 @@ export const ModClickOpensLink: Story = {
     },
 };
 
+const PAGE = 'https://acme.example.com/docs/d1#b1';
+const openPage = fn();
+
+/** A page of the app, and another site, linked in a document. */
+const linked: Partial<Story> = {
+    args: {
+        value: {
+            content: [
+                {
+                    content: [
+                        ['Transcript', PAGE],
+                        ['Example', 'https://example.com'],
+                    ].map(([text, href]) => ({
+                        marks: [{ attrs: { href }, type: 'link' }],
+                        text,
+                        type: 'text',
+                    })),
+                    type: 'paragraph',
+                },
+            ],
+            type: 'doc',
+        },
+    },
+    decorators: [
+        (Story) => (
+            <ReferencesContext.Provider
+                value={{
+                    ...referencesDefault,
+                    linkComponent: (props) => <a {...props} />,
+                    openPage,
+                    pageOf: (href) => (href === PAGE ? '/docs/d1#b1' : null),
+                }}
+            >
+                <Story />
+            </ReferencesContext.Provider>
+        ),
+    ],
+};
+
+/**
+ * Read-only: a click on a link to a page of the app goes there, in the same
+ * tab. Another site, or a click with Cmd or Ctrl, is left to the browser.
+ */
+export const ReadOnlyPageLink: Story = {
+    ...linked,
+    args: { ...linked.args, readOnly: true },
+    play: async ({ canvas, canvasElement }) => {
+        openPage.mockClear();
+        // What the editor left to the browser, which must not leave here.
+        const left: (null | string)[] = [];
+        const watch = (e: MouseEvent) => {
+            if (!e.defaultPrevented) {
+                left.push((e.target as HTMLElement).textContent);
+            }
+            e.preventDefault();
+        };
+        const doc = canvasElement.ownerDocument;
+        doc.addEventListener('click', watch);
+        try {
+            const page = await canvas.findByRole('link', {
+                name: 'Transcript',
+            });
+            await userEvent.click(page);
+            await expect(openPage.mock.calls).toEqual([['/docs/d1#b1']]);
+            await expect(left).toEqual([]);
+
+            await userEvent.click(
+                canvas.getByRole('link', { name: 'Example' }),
+            );
+            const user = userEvent.setup();
+            await user.keyboard('{Control>}');
+            await user.click(page);
+            await user.keyboard('{/Control}');
+            await expect(left).toEqual(['Example', 'Transcript']);
+            await expect(openPage).toHaveBeenCalledOnce();
+        } finally {
+            doc.removeEventListener('click', watch);
+        }
+    },
+};
+
+/** Editing: "Open" under a link to a page of the app stays in the tab. */
+export const EditedPageLink: Story = {
+    ...linked,
+    play: async ({ canvas, canvasElement }) => {
+        await userEvent.click(
+            await canvas.findByRole('link', { name: 'Transcript' }),
+        );
+        const open = await waitFor(() => {
+            const toolbar = canvasElement.ownerDocument.querySelector(
+                '[data-slot="rich-text-editor-link-toolbar"]',
+            ) as HTMLElement | null;
+            expect(toolbar).toBeVisible();
+            return within(toolbar!).getByRole('link', { name: 'Open' });
+        });
+        await expect(open).toHaveAttribute('href', '/docs/d1#b1');
+        await expect(open).not.toHaveAttribute('target');
+    },
+};
+
+/**
+ * A page that starts with a link, or a table: nothing over it as it opens,
+ * its toolbar once the user is in it.
+ */
+const quietUntilUsed = (slot: string, inside: string): Story['play'] =>
+    async function ({ canvasElement }) {
+        const doc = canvasElement.ownerDocument;
+        const toolbar = () => doc.querySelector(`[data-slot="${slot}"]`);
+        const start = () =>
+            canvasElement.querySelector<HTMLElement>(`.tiptap ${inside}`);
+        await waitFor(() => expect(start()).not.toBeNull());
+        // Time for a toolbar to come by itself.
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        await expect(toolbar()).toBeNull();
+        // At its place: a click without one is taken as in the page's corner,
+        // before the table.
+        const target = start()!;
+        const box = target.getBoundingClientRect();
+        await userEvent.pointer({
+            coords: { clientX: box.left + 5, clientY: box.top + 5 },
+            keys: '[MouseLeft]',
+            target,
+        });
+        await waitFor(() => expect(toolbar()).toBeVisible());
+    };
+
+export const StartsWithALink: Story = {
+    ...linked,
+    play: quietUntilUsed('rich-text-editor-link-toolbar', 'a'),
+};
+
+export const StartsWithATable: Story = {
+    args: {
+        value: {
+            content: [
+                {
+                    content: [
+                        {
+                            content: [
+                                {
+                                    content: [
+                                        {
+                                            content: [
+                                                { text: 'Cell', type: 'text' },
+                                            ],
+                                            type: 'paragraph',
+                                        },
+                                    ],
+                                    type: 'tableCell',
+                                },
+                            ],
+                            type: 'tableRow',
+                        },
+                    ],
+                    type: 'table',
+                },
+            ],
+            type: 'doc',
+        },
+    },
+    play: quietUntilUsed('rich-text-editor-table-toolbar', 'td p'),
+};
+
 /** Every block gets its own id, nested ones too. */
 export const NestedBlocksGetIds: Story = {
     play: async function ({ args, canvasElement }) {

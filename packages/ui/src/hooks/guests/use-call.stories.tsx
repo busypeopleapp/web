@@ -48,7 +48,15 @@ const refusal = (status: number, type: string) =>
 const getCall = fn<GuestsClient['getCall']>();
 const joinCall = fn<GuestsClient['joinCall']>();
 const leaveCall = fn<GuestsClient['leaveCall']>();
-const client = { getCall, joinCall, leaveCall } as unknown as GuestsClient;
+const getBotConsents = fn<GuestsClient['getBotConsents']>();
+const answerBot = fn<GuestsClient['answerBot']>();
+const client = {
+    answerBot,
+    getBotConsents,
+    getCall,
+    joinCall,
+    leaveCall,
+} as unknown as GuestsClient;
 
 /** The media servers opened, newest last: they answer nothing. */
 const sockets: FakeSocket[] = [];
@@ -108,6 +116,8 @@ const meta: Meta<typeof Guest> = {
         const setup = loadCallSetup();
         sockets.length = 0;
         fail.mockClear();
+        answerBot.mockReset();
+        getBotConsents.mockReset();
         getCall.mockReset().mockResolvedValue(open);
         leaveCall.mockReset().mockResolvedValue(undefined);
         joinCall.mockReset().mockResolvedValue({
@@ -330,5 +340,90 @@ export const AnotherCall: Story = {
             await canvas.findByRole('button', { name: 'Join the call' }),
         ).toBeEnabled();
         await expect(joinCall).not.toHaveBeenCalled();
+    },
+};
+
+const withMinutes = {
+    ...call(ADA, participant(ME, 'Joe', true)),
+    bots: [
+        {
+            id: 'b1',
+            integration: 'i1',
+            invited_at: '',
+            invited_by: { name: 'Ada Martin', user: 'ada' },
+            name: 'Minutes',
+            state: 'listening' as const,
+            user: 'u1',
+        },
+    ],
+};
+
+/**
+ * A bot in the call: a guest is asked as anyone, and sees who it hears by
+ * name. It left as they answered: the request goes, the visit goes on.
+ */
+export const AskedByABot: Story = {
+    play: async ({ canvas }) => {
+        getCall.mockResolvedValue({ ...open, call: withMinutes });
+        joinCall.mockResolvedValue({ call: withMinutes });
+        getBotConsents.mockResolvedValue([
+            {
+                answer: null,
+                answer_number: 0,
+                bot: 'b1',
+                heard: [{ external: false, user: 'ada' }],
+                privacy_url: { locale: 'en_US', url: 'https://example.com/' },
+                reason: { locale: 'en_US', text: 'I write the minutes.' },
+            },
+        ]);
+        answerBot.mockRejectedValue(refusal(410, 'ConsentBotGone'));
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Join the call' }),
+        );
+        await expect(
+            await canvas.findByText(/It gets the audio of: Ada Martin/),
+        ).toBeVisible();
+        getBotConsents.mockResolvedValue([]);
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Accept' }),
+        );
+        await waitFor(() =>
+            expect(canvas.queryByRole('button', { name: 'Accept' })).toBeNull(),
+        );
+        await expect(answerBot).toHaveBeenCalledWith(
+            't',
+            's',
+            'b1',
+            'accepted',
+        );
+        await expect(
+            canvas.getByRole('region', { name: 'Call' }),
+        ).toBeVisible();
+        // Told of it, but it doesn't end the visit.
+        await expect(fail).toHaveReturnedWith(
+            expect.objectContaining({ failure: 'bot_gone' }),
+        );
+    },
+};
+
+/** An unnamed refusal about a bot isn't taken for a wrong link. */
+export const BotsUnreadable: Story = {
+    play: async ({ canvas }) => {
+        getCall.mockResolvedValue({ ...open, call: withMinutes });
+        joinCall.mockResolvedValue({ call: withMinutes });
+        getBotConsents.mockRejectedValue(
+            Object.assign(new Error('refused'), {
+                isAxiosError: true,
+                response: { data: null, status: 404 },
+            }),
+        );
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Join the call' }),
+        );
+        await waitFor(() => expect(getBotConsents).toHaveBeenCalled());
+        await expect(
+            canvas.getByRole('region', { name: 'Call' }),
+        ).toBeVisible();
+        await expect(fail).not.toHaveBeenCalled();
     },
 };

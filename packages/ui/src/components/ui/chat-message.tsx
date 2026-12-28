@@ -428,6 +428,7 @@ function ChatMessage({
         ...mentionedIds(message.body ?? ''),
         // Who ended a call, said on it.
         ...(call?.ended_by ? [call.ended_by] : []),
+        ...(call?.bots ?? []),
     ]);
     const reactionFailure = useReactionFailureMessage();
     const [error, setError] = React.useState<string | null>(null);
@@ -553,6 +554,7 @@ function ChatMessage({
                 {message.kind === 'call' &&
                     (call ? (
                         <ChatCallMessage
+                            bots={call.bots?.map(name)}
                             endedBy={
                                 call.ended_by ? name(call.ended_by) : undefined
                             }

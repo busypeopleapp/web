@@ -50,6 +50,8 @@ class FakeServer {
     /** Sends and saves answered once it resolves (see `hold`). */
     held: Promise<void> = Promise.resolve();
     listeners = new Set<(frame: IRealtimeFrame) => void>();
+    /** The mark of a page an integration writes live. */
+    live: null | object = null;
     /** The connection lost: reads of steps, sends and saves fail. */
     offline = false;
     /** The versions sent (snapshots and saves), with their request's options. */
@@ -87,6 +89,7 @@ class FakeServer {
                     version: this.steps.length,
                 },
             }),
+            documentsDocumentIdGet: async () => ({ data: { live: this.live } }),
             documentsDocumentIdStepsGet: async (
                 _ws: string,
                 _doc: string,
@@ -193,6 +196,30 @@ class FakeServer {
             }
         });
         return true;
+    }
+
+    /** An integration's live save: the same version, its content replaced. */
+    saveLive(content: object) {
+        const latest = this.versions.at(-1)!;
+        this.live = {
+            expires_at: new Date(Date.now() + 60_000).toISOString(),
+            started_at: '2026-12-26T10:00:00Z',
+            version: latest.version,
+            writer: 'bot1',
+        };
+        latest.content = content;
+        this.say('live.saved');
+    }
+
+    /** An event of the page. */
+    say(type: string) {
+        for (const listener of this.listeners) {
+            listener({
+                data: { data: { document: 'd1' }, type },
+                type: 'document.event',
+                workspace: 'w1',
+            } as unknown as IRealtimeFrame);
+        }
     }
 
     tell(version: number) {
@@ -824,5 +851,122 @@ export const SnapshotAfterTyping: Story = {
         await expect(JSON.stringify(sent.input.content)).toContain(
             'First version edited',
         );
+    },
+};
+
+/** A page of paragraphs, each with its id, as the server keeps them. */
+const lines = (...texts: string[]) => ({
+    content: texts.map((text, i) => ({
+        attrs: { 'busypeople.id': `b${i}` },
+        content: [{ text, type: 'text' }],
+        type: 'paragraph',
+    })),
+    type: 'doc',
+});
+const LONG = Array.from({ length: 60 }, (_, i) => `Line ${i}`);
+
+/** What's selected in the page. */
+const selected = () => window.getSelection()?.toString();
+
+/**
+ * A page opened, then written live by an integration: marked, and updated
+ * in place. The reader keeps their place, their selection and the very
+ * same lines; at the end, the page opens normally, at the same place.
+ */
+export const WrittenLive: Story = {
+    args: { canEdit: false, live: null },
+    decorators: [
+        (Story) => (
+            <div
+                data-testid="scroller"
+                style={{ height: 300, overflowY: 'auto', width: 480 }}
+            >
+                <Story />
+            </div>
+        ),
+    ],
+    play: async ({ canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        server.saveLive(lines(...LONG));
+        await expect(
+            await canvas.findByText(/is writing this page live$/),
+        ).toBeInTheDocument();
+        const line = await canvas.findByText('Line 30');
+        await expect(
+            canvas.queryByRole('button', { name: 'Edit anyway' }),
+        ).toBeNull();
+
+        const scroller = canvas.getByTestId('scroller');
+        scroller.scrollTop = line.offsetTop - 100;
+        const range = document.createRange();
+        range.selectNodeContents(line);
+        window.getSelection()!.removeAllRanges();
+        window.getSelection()!.addRange(range);
+        const top = line.getBoundingClientRect().top;
+
+        // The summary at the top grows, a line is added at the end.
+        server.saveLive(
+            lines(
+                'Line 0, a summary much longer than before. '.repeat(12),
+                ...LONG.slice(1),
+                'The last words',
+            ),
+        );
+        await canvas.findByText('The last words');
+        await expect(canvas.getByText('Line 30')).toBe(line);
+        await expect(selected()).toBe('Line 30');
+        await waitFor(() =>
+            expect(
+                Math.abs(line.getBoundingClientRect().top - top),
+            ).toBeLessThan(3),
+        );
+
+        // Finished: a normal page again, on the final text.
+        const before = scroller.scrollTop;
+        server.live = null;
+        server.say('live.ended');
+        await waitFor(() =>
+            expect(
+                canvasElement.querySelector('[data-slot="document-live"]'),
+            ).toBeNull(),
+        );
+        await expect(
+            await canvas.findByText('The last words'),
+        ).toBeInTheDocument();
+        await waitFor(() => expect(canvas.getByText('Line 30')).not.toBe(line));
+        // But for the height of the mark, gone.
+        await expect(Math.abs(scroller.scrollTop - before)).toBeLessThan(150);
+    },
+};
+
+/**
+ * Someone who may edit reads it live too, told that editing now may lose
+ * changes; they can still choose to.
+ */
+export const WrittenLiveForAnEditor: Story = {
+    args: {
+        live: {
+            expires_at: '2999-01-01T00:00:00Z',
+            started_at: '2026-12-26T10:00:00Z',
+            version: 1,
+            writer: 'bot1',
+        },
+    },
+    play: async ({ canvas, canvasElement }) => {
+        await canvas.findByText('First version');
+        const text = () => canvasElement.querySelector('.tiptap');
+        await expect(text()).toHaveAttribute('contenteditable', 'false');
+        await expect(
+            canvas.getByText(/If you edit it now, your changes may be lost\.$/),
+        ).toBeVisible();
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Edit anyway' }),
+        );
+        await waitFor(() =>
+            expect(text()).toHaveAttribute('contenteditable', 'true'),
+        );
+        await expect(
+            canvas.getByText(/^You are editing it at the same time/),
+        ).toBeVisible();
     },
 };

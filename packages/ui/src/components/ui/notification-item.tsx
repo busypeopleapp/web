@@ -14,6 +14,7 @@ import {
     notificationGuest,
     notificationTarget,
     notificationTargets,
+    notificationText,
 } from '@busypeople/lib/notifications/kinds';
 import type { NotificationsNotificationOutput } from '@busypeople/server/client/api';
 import { RelativeTime } from '@busypeople/ui/components/relative-time';
@@ -188,6 +189,8 @@ export function NotificationItem({
                     onOpen={onOpen}
                 />
             );
+        case 'call.bot_not_joined':
+            return <BotNotJoined notification={notification} onOpen={onOpen} />;
         case 'member.picture_removed':
         case 'member.picture_set':
             return (
@@ -278,6 +281,49 @@ function IntegrationNotice({ notification, onOpen }: INotificationItemProps) {
 }
 
 /**
+ * A bot the user invited to a call didn't join it in time, or refused to,
+ * with its reason if it gave one: its integration's words, shown as they
+ * are. Opens the call's chat, or its event: where it can be invited again.
+ */
+function BotNotJoined({ notification, onOpen }: INotificationItemProps) {
+    const { __, locale } = useI18N();
+    const { href } = useReferences();
+    const location = usePageLocation();
+    const { data } = notification;
+    const chat = notificationTarget(data, 'chat');
+    const event = notificationTarget(data, 'event');
+    const name = notificationTarget(data, 'name');
+    const refused = data?.refused === true;
+    const reason = refused
+        ? notificationText(data, 'reason', locale.code)
+        : null;
+    return (
+        <Row
+            detail={reason}
+            href={
+                chat
+                    ? href('message', '', {
+                          chat: { id: chat, kind: '', visibility: '' },
+                      })
+                    : event
+                      ? eventPeekHref(location, event)
+                      : null
+            }
+            notification={notification}
+            onOpen={onOpen}
+        >
+            {refused
+                ? name
+                    ? __('%s refused to join the call you invited it to', name)
+                    : __('A bot refused to join the call you invited it to')
+                : name
+                  ? __('%s did not join the call you invited it to', name)
+                  : __('A bot did not join the call you invited it to')}
+        </Row>
+    );
+}
+
+/**
  * The user's data export is ready to download, or could not be built: both
  * open their exports.
  */
@@ -345,6 +391,7 @@ function EmojiDeleted({ notification, onOpen }: INotificationItemProps) {
  */
 function Row({
     children,
+    detail,
     href,
     notification,
     onClick,
@@ -352,6 +399,8 @@ function Row({
     pending = false,
 }: {
     children: string;
+    /** Someone's own words, under the text: plain, shortened when long. */
+    detail?: null | { locale: string; text: string };
     href: null | string;
     notification: Notification;
     onClick?: () => void;
@@ -402,6 +451,18 @@ function Row({
                 )}
             >
                 <span className={cn(unread && 'font-medium')}>{children}</span>
+                {detail && (
+                    <span
+                        className={cn(
+                            'line-clamp-3',
+                            'text-muted-foreground',
+                            'wrap-anywhere',
+                        )}
+                        lang={detail.locale.replace('_', '-')}
+                    >
+                        {detail.text}
+                    </span>
+                )}
                 <span className={cn('text-muted-foreground', 'text-xs')}>
                     <RelativeTime
                         at={notification.created_at}

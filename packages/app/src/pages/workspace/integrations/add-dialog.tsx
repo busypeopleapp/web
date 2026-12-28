@@ -80,6 +80,16 @@ function hostOf(url: string | undefined): string {
 }
 
 /**
+ * A manifest's logo, in the API's answer; an older server only gives its
+ * URL, on the integration's own server. `null`: none that can be used.
+ */
+function logoOf(
+    manifest: Partial<Pick<IntegrationsPreviewOutput, 'logo' | 'logo_url'>>,
+): null | string | undefined {
+    return manifest.logo === undefined ? manifest.logo_url : manifest.logo;
+}
+
+/**
  * Adds an integration by its manifest's URL: the manifest checked and
  * shown first (what it may read and write, what it receives), then, once
  * approved, the browser sent to the integration's site to finish its
@@ -306,8 +316,10 @@ export function IntegrationAddDialog({
                             <div
                                 className={cn('flex', 'gap-3', 'items-center')}
                             >
-                                {/* Its logo stays on its host until added. */}
-                                <IntegrationLogo name={manifest.name} />
+                                <IntegrationLogo
+                                    name={manifest.name}
+                                    src={logoOf(manifest)}
+                                />
                                 <div
                                     className={cn(
                                         'flex',

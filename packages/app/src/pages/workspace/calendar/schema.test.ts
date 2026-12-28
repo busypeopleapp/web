@@ -443,6 +443,13 @@ describe.concurrent('@busypeople/app/pages/workspace/calendar/schema', () => {
         expect(
             issues({ attendees, external, externalDraft: 'bo@b.example' }),
         ).toEqual([['attendees', 'more-than 100']]);
+        // A bot is nobody: it doesn't count.
+        const checked = eventSchema({}, (id) => id === 'bot').safeParse({
+            ...v,
+            attendees: [...attendees, 'bot'],
+            external,
+        });
+        expect(checked.success).toBe(true);
     });
 
     it.concurrent('reads an answer, an occurrence one first', ({ expect }) => {

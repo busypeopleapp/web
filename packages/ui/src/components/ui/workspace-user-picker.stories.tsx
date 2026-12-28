@@ -391,6 +391,7 @@ export const LeavesOutMembersAlreadyIn: Story = {
             undefined,
             undefined,
             undefined,
+            undefined,
             [alan.user_id],
             expect.anything(),
         );
@@ -443,6 +444,7 @@ export const LeavesOutProjectGroupMembers: Story = {
             undefined,
             undefined,
             'project-group-1',
+            undefined,
             undefined,
             undefined,
             undefined,

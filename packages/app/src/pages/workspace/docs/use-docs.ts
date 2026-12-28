@@ -53,14 +53,16 @@ export function useDocs(): IDocsContext {
     return useContext(DocsContext);
 }
 
-/** A folder's name to show: the projects folder's, translated. */
+/** A folder's name to show: the projects' and integrations', translated. */
 export function useFolderName() {
     const { __p } = useI18N();
     return useCallback(
         (folder: { name: string; system?: string }) =>
             folder.system === 'projects'
                 ? __p('documents-folder', 'Projects')
-                : folder.name,
+                : folder.system === 'integrations'
+                  ? __p('documents-folder', 'Integrations')
+                  : folder.name,
         [__p],
     );
 }

@@ -1,3 +1,4 @@
+import { type IBotLeft, readBotLeft } from '@busypeople/lib/chats/call-bots';
 import type { CalendarsOccurrenceOutput as Occurrence } from '@busypeople/server/client/api';
 
 /** Whose call it is: an event, or one occurrence of a series. */
@@ -22,6 +23,8 @@ export function eventCallTarget(
 
 /** A live change of an event's call: identifiers only. */
 export interface IEventCallChange extends IEventCallTarget {
+    /** Its bot that just left, and why. */
+    botLeft: IBotLeft | null;
     call: string;
     ended: boolean;
 }
@@ -40,6 +43,7 @@ export function readEventCallChange(data: unknown): IEventCallChange | null {
         return null;
     }
     return {
+        botLeft: readBotLeft(change),
         call: change.call,
         ended: frame.type === 'event.call_ended',
         event: change.event,

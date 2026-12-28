@@ -285,6 +285,7 @@ function ChatComposerBox({
                     undefined,
                     undefined,
                     undefined,
+                    undefined,
                     { signal: controller.signal },
                 )
                     .then((res) => {

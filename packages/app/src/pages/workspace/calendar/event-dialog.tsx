@@ -31,7 +31,10 @@ import {
     type RecurrencePreset,
 } from '@busypeople/lib/calendars/recurrence';
 import { describeError } from '@busypeople/lib/error/describe';
-import { getServiceError } from '@busypeople/lib/error/service.error';
+import {
+    getServiceError,
+    getServiceErrorCode,
+} from '@busypeople/lib/error/service.error';
 import { setServiceErrors } from '@busypeople/lib/form/set-service-errors';
 import { eventFits } from '@busypeople/lib/work-hours/schedule';
 import type {
@@ -60,6 +63,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@busypeople/ui/components/dialog';
+import { EventBotField } from '@busypeople/ui/components/event-bot-field';
 import {
     ExternalAttendeeList,
     ExternalAttendeesField,
@@ -93,6 +97,7 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useTimeZone from '@busypeople/ui/hooks/auth/use-time-zone';
 import useCalendars from '@busypeople/ui/hooks/calendars/use';
+import useCallableBots from '@busypeople/ui/hooks/calls/use-callable-bots';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import {
@@ -305,14 +310,19 @@ export function EventDialog({
         null,
     );
 
+    // The attendees that are bots, as known when it's checked.
+    const botsRef = React.useRef<ReadonlySet<string>>(new Set());
     const schema = React.useMemo(
         () =>
-            eventSchema({
-                endBeforeStart: __('The end must be after the start.'),
-                invalidEmail: (text) =>
-                    __('%s is not a valid email address.', text),
-                tooMany: (max) => __('Invite %s people at most.', max),
-            }),
+            eventSchema(
+                {
+                    endBeforeStart: __('The end must be after the start.'),
+                    invalidEmail: (text) =>
+                        __('%s is not a valid email address.', text),
+                    tooMany: (max) => __('Invite %s people at most.', max),
+                },
+                (id) => botsRef.current.has(id),
+            ),
         [__],
     );
     const form = useForm<IEventFormValues>({
@@ -447,6 +457,18 @@ export function EventDialog({
     const busy = useWatch({ control: form.control, name: 'busy' });
     const call = useWatch({ control: form.control, name: 'call' });
     const joiners = useWatch({ control: form.control, name: 'joiners' });
+    // The bots of the event: attendees that are nobody, and answer nothing.
+    const attendees = useWatch({ control: form.control, name: 'attendees' });
+    const { bots: callable } = useCallableBots(open && organizer && call);
+    const attending = useMembers(workspacesAPI, workspaceId, attendees);
+    const bots = attendees.filter(
+        (id) =>
+            attending[id]?.kind === 'bot' ||
+            callable?.some((b) => b.user_id === id),
+    );
+    React.useEffect(() => {
+        botsRef.current = new Set(bots);
+    });
     React.useEffect(() => {
         const now = `${startDate}T${startTime}`;
         const before = lastStart.current;
@@ -523,8 +545,11 @@ export function EventDialog({
             form.setError('root', {
                 message: __('The event could not be saved.'),
             });
-        } else if (getServiceError(err)?.fields?.external_attendees) {
-            // Said on the field, each address named: enough.
+        } else if (
+            getServiceError(err)?.fields?.external_attendees ||
+            getServiceErrorCode(err) === 'EventBotLimit'
+        ) {
+            // Said on the field: enough.
             form.clearErrors('root');
         }
     };
@@ -610,7 +635,9 @@ export function EventDialog({
             organizer &&
             target?.kind === 'open' &&
             initial.current &&
-            initial.current.attendees.length + initial.current.external.length >
+            initial.current.attendees.filter((id) => !botsRef.current.has(id))
+                .length +
+                initial.current.external.length >
                 0 &&
             changesTimesOrRule(initial.current, values)
         ) {
@@ -1095,6 +1122,12 @@ export function EventDialog({
                                                             ),
                                                         )
                                                     }
+                                                />
+                                                <EventBotField
+                                                    bots={callable ?? []}
+                                                    chosen={bots.length > 0}
+                                                    hasCall={call && !allDay}
+                                                    onPick={inviteMember}
                                                 />
                                             </div>
                                         )}

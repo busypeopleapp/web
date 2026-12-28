@@ -21,10 +21,13 @@ import { Avatar } from '@busypeople/ui/components/avatar';
 import { CallGuests } from '@busypeople/ui/components/call-guests';
 import { CallView } from '@busypeople/ui/components/call-view';
 import { IncomingCall } from '@busypeople/ui/components/incoming-call';
+import { InviteBot } from '@busypeople/ui/components/invite-bot';
 import { User, UserAvatar } from '@busypeople/ui/components/user';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
+import type { ICallPlace } from '@busypeople/ui/hooks/calls/context';
 import useCalls from '@busypeople/ui/hooks/calls/use';
+import useCallBotActions from '@busypeople/ui/hooks/calls/use-call-bot-actions';
 import useChats from '@busypeople/ui/hooks/chats/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import {
@@ -184,6 +187,17 @@ export function CallLayer({
         active.call.started_by === user?.id &&
         activeChat?.kind === 'channel' &&
         activeChat.visibility === 'public';
+    // An integration's bot: who may comes with the call itself.
+    const botActions = useCallBotActions();
+    const place: ICallPlace | null = active?.event
+        ? { event: active.event }
+        : active?.chatId
+          ? { chatId: active.chatId }
+          : null;
+    const inviteBot =
+        active?.call.can_invite_bot && place
+            ? (bot: string) => botActions.invite(place, active.call.id, bot)
+            : undefined;
     const replies = useThreadReplies(
         active?.chatId,
         activeCan?.read ? active?.call.message : undefined,
@@ -343,12 +357,17 @@ export function CallLayer({
                 backgrounds={{ ...backgrounds, builtins }}
                 calls={calls}
                 controls={
-                    canInvite && active.chatId ? (
-                        <CallGuests
-                            call={active.call}
-                            chatId={active.chatId}
-                            key={active.call.id}
-                        />
+                    (canInvite && active.chatId) || inviteBot ? (
+                        <>
+                            {canInvite && active.chatId && (
+                                <CallGuests
+                                    call={active.call}
+                                    chatId={active.chatId}
+                                    key={active.call.id}
+                                />
+                            )}
+                            {inviteBot && <InviteBot onInvite={inviteBot} />}
+                        </>
                     ) : undefined
                 }
                 encryptedChat={activeChat?.visibility === 'private'}
@@ -371,6 +390,13 @@ export function CallLayer({
                     ))
                 }
                 onEnd={canEnd ? () => void calls.end() : undefined}
+                onInviteBot={inviteBot && ((bot) => void inviteBot(bot.user))}
+                onRemoveBot={
+                    active?.call.can_remove_bot && place
+                        ? (bot) =>
+                              void botActions.remove(place, active.call.id, bot)
+                        : undefined
+                }
             />
         </>
     );

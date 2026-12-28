@@ -2,10 +2,13 @@ import * as React from 'react';
 
 import type {
     CallsrestCallAccessOutput as CallAccess,
+    CallsrestCallBotOutput as CallBot,
     CallsrestCallOutput as Call,
+    CallsrestConsentOutput as Consent,
 } from '@busypeople/server/client/api';
 import { CallView } from '@busypeople/ui/components/call-view';
 import useCallSession, {
+    type ICallBotsTransport,
     type ICallTransport,
 } from '@busypeople/ui/hooks/calls/use-session';
 import {
@@ -80,12 +83,27 @@ const access = {
 
 const join = fn<ICallTransport<ITarget>['join']>();
 const leave = fn<ICallTransport<ITarget>['leave']>();
-const transport: ICallTransport<ITarget> = { join, leave };
+const readCall = fn<ICallBotsTransport<ITarget>['read']>();
+const readConsents = fn<ICallBotsTransport<ITarget>['consents']>();
+const answerBot = fn<ICallBotsTransport<ITarget>['answer']>();
+const transport: ICallTransport<ITarget> = {
+    bots: {
+        answer: answerBot,
+        consents: readConsents,
+        isGone: (err) => err === 'gone',
+        read: readCall,
+    },
+    join,
+    leave,
+};
 
 const Harness = ({
+    bots,
     expiresIn,
     kind = 'audio',
 }: {
+    /** The call's bots as it's joined; absent: an older server. */
+    bots?: CallBot[];
     /** How long its first token lasts, if not an hour. */
     expiresIn?: number;
     kind?: 'audio' | 'video';
@@ -99,17 +117,21 @@ const Harness = ({
     const enter = async () => {
         const prepared = await session.prepare(kind, false);
         if (prepared) {
-            const first = expiresIn
-                ? ({
-                      ...access,
-                      sfu: {
-                          ...access.sfu,
-                          expires_at: new Date(
-                              Date.now() + expiresIn,
-                          ).toISOString(),
-                      },
-                  } as CallAccess)
-                : access;
+            const first = {
+                ...access,
+                call: bots ? { ...call, bots } : call,
+                sfu: {
+                    ...access.sfu,
+                    refuse_audio: !!bots,
+                    ...(expiresIn
+                        ? {
+                              expires_at: new Date(
+                                  Date.now() + expiresIn,
+                              ).toISOString(),
+                          }
+                        : {}),
+                },
+            } as CallAccess;
             session.enter({ event: 'e1' }, kind, first, prepared);
         }
     };
@@ -140,6 +162,9 @@ const meta: Meta<typeof Harness> = {
         sockets.length = 0;
         join.mockReset().mockResolvedValue(access);
         leave.mockReset().mockResolvedValue(undefined);
+        readCall.mockReset().mockResolvedValue(call);
+        readConsents.mockReset().mockResolvedValue([]);
+        answerBot.mockReset();
         window.WebSocket = FakeSocket as unknown as typeof WebSocket;
         media.getUserMedia = () =>
             Promise.reject(new DOMException('None', 'NotFoundError'));
@@ -644,5 +669,166 @@ export const ReloadRefused: Story = {
             await canvas.findByText('{"kind":"refused","message":""}'),
         ).toBeInTheDocument();
         await expect(sessionStorage.getItem(KEY)).toBeNull();
+    },
+};
+
+const MINUTES: CallBot = {
+    id: 'b1',
+    integration: 'i1',
+    invited_at: '',
+    invited_by: { name: 'Ada', user: 'ada' },
+    name: 'Minutes',
+    state: 'listening',
+    user: 'u1',
+};
+
+const withBots = (...bots: CallBot[]): Call => ({ ...call, bots });
+
+const minutesAsks = (
+    answer: Consent['answer'],
+    number: number,
+    ...heard: string[]
+): Consent => ({
+    answer,
+    answer_number: number,
+    bot: 'b1',
+    heard: heard.map((user) => ({ external: false, user })),
+    privacy_url: { locale: 'en_US', url: 'https://minutes.example.com/' },
+    reason: { locale: 'en_US', text: 'I write the minutes.' },
+});
+
+/** The last refusal the media server was sent. */
+const lastRefusal = (socket: FakeSocket) =>
+    socket.sent.filter((f) => f.type === 'refuse_audio').at(-1);
+
+/**
+ * A bot comes while in the call: only the media server says so. The
+ * request shows, once for several frames, and the bot is nobody: no tile.
+ */
+export const BotJoins: Story = {
+    args: { bots: [] },
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        const socket = await letIn(1);
+        await waitFor(() => expect(readCall).toHaveBeenCalled());
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        readCall.mockClear().mockResolvedValue(withBots(MINUTES));
+        readConsents.mockResolvedValue([minutesAsks(null, 0)]);
+        const changed = { bot: 'b1', call: 'call-1', type: 'bots_changed' };
+        socket.receive(changed);
+        socket.receive(changed);
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Refuse' }),
+        );
+        await expect(readCall).toHaveBeenCalledTimes(1);
+        await expect(
+            canvas.queryByRole('button', { name: 'Minutes' }),
+        ).toBeNull();
+        await expect(lastRefusal(socket)).toMatchObject({
+            answer_number: 0,
+            bot: 'b1',
+        });
+    },
+};
+
+/** Withdrawn while the API is down: the media server confirms it. */
+export const BotRefusedWithoutAPI: Story = {
+    args: { bots: [MINUTES] },
+    play: async ({ canvas }) => {
+        readCall.mockResolvedValue(withBots(MINUTES));
+        readConsents.mockResolvedValue([minutesAsks('accepted', 3, 'me')]);
+        answerBot.mockRejectedValue(new Error('down'));
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        const socket = await letIn(1);
+        await userEvent.click(
+            await canvas.findByRole('button', { name: 'Stop my audio' }),
+        );
+        await expect(canvas.getByText('Stopping…')).toBeVisible();
+        const refusal = lastRefusal(socket);
+        await expect(refusal).toMatchObject({ answer_number: 3, bot: 'b1' });
+        socket.receive({
+            answer_number: 3,
+            bot: 'b1',
+            re: refusal?.id,
+            type: 'audio_refused',
+        });
+        await expect(
+            await canvas.findByText(
+                'Confirmed: Minutes does not get your audio.',
+            ),
+        ).toBeVisible();
+        // The API is still asked, until it records it.
+        await waitFor(() => expect(answerBot).toHaveBeenCalledTimes(2), {
+            timeout: 3_000,
+        });
+    },
+};
+
+/** Answered on another device: the request goes here. */
+export const BotAnsweredElsewhere: Story = {
+    args: { bots: [MINUTES] },
+    play: async ({ canvas }) => {
+        readCall.mockResolvedValue(withBots(MINUTES));
+        readConsents.mockResolvedValue([minutesAsks(null, 0)]);
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        const socket = await letIn(1);
+        await canvas.findByRole('button', { name: 'Accept' });
+        readConsents.mockResolvedValue([minutesAsks('refused', 1)]);
+        socket.receive({ bot: 'b1', call: 'call-1', type: 'bots_changed' });
+        await waitFor(() =>
+            expect(canvas.queryByRole('button', { name: 'Accept' })).toBeNull(),
+        );
+        await expect(
+            canvas.getByText('Minutes does not get your audio.'),
+        ).toBeVisible();
+    },
+};
+
+/** Removed, then another invitation: said, then asked again. */
+export const BotRemovedThenBack: Story = {
+    args: { bots: [MINUTES] },
+    play: async ({ canvas }) => {
+        readCall.mockResolvedValue(withBots(MINUTES));
+        readConsents.mockResolvedValue([minutesAsks('accepted', 1, 'me')]);
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        const socket = await letIn(1);
+        await canvas.findByRole('button', { name: 'Stop my audio' });
+        readCall.mockResolvedValue(withBots());
+        socket.receive({
+            bot: 'b1',
+            call: 'call-1',
+            reason: 'removed',
+            type: 'bots_changed',
+        });
+        await expect(
+            (
+                await canvas.findAllByText('Minutes was removed from the call.')
+            )[0],
+        ).toBeInTheDocument();
+        await expect(
+            canvas.queryByRole('region', { name: 'Minutes' }),
+        ).toBeNull();
+        readCall.mockResolvedValue(withBots({ ...MINUTES, id: 'b2' }));
+        readConsents.mockResolvedValue([
+            { ...minutesAsks(null, 0), bot: 'b2' },
+        ]);
+        socket.receive({ bot: 'b2', call: 'call-1', type: 'bots_changed' });
+        await expect(
+            await canvas.findByRole('button', { name: 'Accept' }),
+        ).toBeVisible();
+        await expect(
+            canvas.queryByText('Minutes was removed from the call.'),
+        ).toBeNull();
+    },
+};
+
+/** An older server names no bots: nothing is asked of it, nothing shows. */
+export const BotsUnknown: Story = {
+    play: async ({ canvas }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
+        await letIn(1);
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        await expect(readCall).not.toHaveBeenCalled();
+        await expect(readConsents).not.toHaveBeenCalled();
     },
 };
