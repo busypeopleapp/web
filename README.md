@@ -213,6 +213,10 @@ The app reads its configuration at start from `/.well-known/busypeople.json`, on
 | `api_url`    | `BUSYPEOPLE_API_URL`    | `https://api.busypeople.app` | API base URL       |
 | `version`    | `BUSYPEOPLE_VERSION`    | `dev`                        | The app's version  |
 
+## How it's built
+
+[Our technical blog](https://blog.busypeople.app/en/) tells how BusyPeople is built, with its code.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE.md).
