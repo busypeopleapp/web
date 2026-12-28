@@ -213,6 +213,10 @@ The app reads its configuration at start from `/.well-known/busypeople.json`, on
 | `api_url`    | `BUSYPEOPLE_API_URL`    | `https://api.busypeople.app` | API base URL       |
 | `version`    | `BUSYPEOPLE_VERSION`    | `dev`                        | The app's version  |
 
+## How it's built
+
+On [our technical blog](https://blog.busypeople.app/en/): [One set of React pages, two apps](https://blog.busypeople.app/en/same-pages-web-and-desktop/), how this app and the [desktop app](https://github.com/busypeopleapp/desktop) share their pages.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE.md).
