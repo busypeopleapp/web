@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 
 import { parseDuration } from '@busypeople/lib/time/duration';
 import { DateTime } from '@busypeople/lib/time/types';
 import en_US from '@busypeople/locales/en_US';
+import fr_FR from '@busypeople/locales/fr_FR';
 import locales from '@busypeople/locales/list';
 import { ILocale } from '@busypeople/locales/types/locale';
 import { Input } from '@busypeople/ui/components/input';
+import I18NContext from '@busypeople/ui/hooks/i18n/context';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -532,6 +534,84 @@ export const DateTimeWithSeconds: Story = {
         await expect(timeInput).toHaveAttribute('step', '1');
     },
     render: () => <DateTimeWithSecondsHarness />,
+};
+
+const TimeHarness = ({ locale }: { locale: ILocale }) => {
+    const [time, setTime] = useState('18:15');
+    const i18n = useContext(I18NContext);
+
+    return (
+        <I18NContext.Provider value={{ ...i18n, locale }}>
+            <label htmlFor="time">Time</label>
+            <Input
+                id="time"
+                type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+            />
+            <output data-testid="value">{time}</output>
+        </I18NContext.Provider>
+    );
+};
+
+/** In French, whatever the browser's language: 24 hours, no AM or PM. */
+export const TimeInFrench: Story = {
+    play: async function ({ canvas }) {
+        const time = canvas.getByLabelText('Time');
+        const value = canvas.getByTestId('value');
+        await expect(time).toHaveValue('18:15');
+
+        // Clicked, then typed over, with or without a separator.
+        await userEvent.click(time);
+        await userEvent.keyboard('0930');
+        await expect(value).toHaveTextContent('09:30');
+        await userEvent.tab();
+        await expect(time).toHaveValue('09:30');
+
+        // Half-typed, the value stays; left, the time is completed.
+        await userEvent.click(time);
+        await userEvent.keyboard('14');
+        await expect(value).toHaveTextContent('09:30');
+        await userEvent.tab();
+        await expect(value).toHaveTextContent('14:00');
+        await expect(time).toHaveValue('14:00');
+
+        // The arrows change the hours, then the minutes.
+        await userEvent.click(time);
+        await userEvent.keyboard('{ArrowUp}');
+        await expect(value).toHaveTextContent('15:00');
+        await userEvent.keyboard('{End}{ArrowDown}');
+        await expect(value).toHaveTextContent('14:59');
+
+        // What is no time empties the field.
+        await userEvent.clear(time);
+        await userEvent.keyboard('99:99{Enter}');
+        await expect(value).toBeEmptyDOMElement();
+        await userEvent.tab();
+        await expect(time).toHaveValue('');
+    },
+    render: () => <TimeHarness locale={fr_FR} />,
+};
+
+/** In American English: AM and PM, and the value still on 24 hours. */
+export const TimeInEnglish: Story = {
+    play: async function ({ canvas }) {
+        const time = canvas.getByLabelText('Time');
+        const value = canvas.getByTestId('value');
+        await expect(time).toHaveValue('6:15 PM');
+
+        await userEvent.click(time);
+        await userEvent.keyboard('7:20 pm');
+        await expect(value).toHaveTextContent('19:20');
+        await userEvent.tab();
+        await expect(time).toHaveValue('7:20 PM');
+
+        await userEvent.click(time);
+        await userEvent.keyboard('{End}{ArrowUp}');
+        await expect(value).toHaveTextContent('07:20');
+        await expect(time).toHaveValue('7:20 AM');
+    },
+    render: () => <TimeHarness locale={en_US} />,
 };
 
 export const WithMaxCharacters: Story = {
