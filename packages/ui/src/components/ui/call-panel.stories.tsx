@@ -390,3 +390,41 @@ export const Page: Story = {
         ).toBeVisible();
     },
 };
+
+/** Alone with a bot in an audio call: the stage shows the user, never empty. */
+export const PageAlone: Story = {
+    args: {
+        bots: <p>Memo is listening</p>,
+        encryptedChat: false,
+        layout: 'page',
+        people: [],
+        problem: null,
+        selfAvatar: <span>J</span>,
+        side: <p>Thread of the call</p>,
+        video: false,
+    },
+    decorators: Page.decorators,
+    play: async ({ canvas }) => {
+        const own = canvas.getByRole('group', { name: 'You' });
+        await expect(own).toHaveTextContent('J');
+        await expect(own).toBeVisible();
+        await expect(canvas.getByText('Memo is listening')).toBeVisible();
+    },
+};
+
+/** Alone with one's camera on: it fills the stage, with no small copy. */
+export const PageAloneWithCamera: Story = {
+    args: {
+        ...PageAlone.args,
+        camera: true,
+        local: ownCamera(),
+        video: true,
+    },
+    decorators: Page.decorators,
+    play: async ({ canvas }) => {
+        await expect(canvas.queryByRole('group', { name: 'You' })).toBeNull();
+        const own = canvas.getAllByRole('button', { name: 'You' });
+        await expect(own).toHaveLength(1);
+        await expect(own[0]).toHaveClass('h-full');
+    },
+};

@@ -271,6 +271,7 @@ export function CallView({
                     ]}
                     problem={active.problem}
                     reconnecting={active.reconnecting}
+                    selfAvatar={me ? avatarOf(me) : null}
                     sharing={!!active.screen}
                     side={side}
                     sideCount={sideCount}

@@ -224,7 +224,6 @@ function CallBot({
                 'flex-col',
                 'gap-2',
                 'max-h-[min(50vh,28rem)]',
-                'max-w-2xl',
                 'outline-none',
                 'overflow-y-auto',
                 'p-3',
@@ -601,7 +600,7 @@ function OwnAnswer({
                         variant="outline"
                         onClick={onStop}
                     >
-                        {__('Stop my audio')}
+                        {__('Stop sharing my audio')}
                     </Button>
                 ) : (
                     <Button

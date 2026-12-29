@@ -204,7 +204,7 @@ export const Accepted: Story = {
             ),
         ).toBeVisible();
         await userEvent.click(
-            canvas.getByRole('button', { name: 'Stop my audio' }),
+            canvas.getByRole('button', { name: 'Stop sharing my audio' }),
         );
         await expect(args.onAnswer).toHaveBeenCalledWith('b1', 'refused');
     },
