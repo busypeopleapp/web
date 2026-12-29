@@ -10,9 +10,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Build
 
+#### api
+- update packages with a known vulnerability (#91) ([936a6d6](https://github.com/busypeopleapp/web/commit/936a6d6ecc5895075fd7cac51ffca9590c5d7c63))
+
 #### deps
 - Bump axios from 1.21.1 to 1.22.0 (#88) ([5c14997](https://github.com/busypeopleapp/web/commit/5c1499734e74c30583db766e5247edf7f5ffb3ef))
 - Bump fast-uri from 3.1.0 to 3.1.9 (#86) ([2c14253](https://github.com/busypeopleapp/web/commit/2c14253a77042fe8f5d2758402dc7ef7b295850a))
+
+#### tooling
+- update packages with a known vulnerability (#91) ([936a6d6](https://github.com/busypeopleapp/web/commit/936a6d6ecc5895075fd7cac51ffca9590c5d7c63))
+
+#### ui
+- update packages with a known vulnerability (#91) ([936a6d6](https://github.com/busypeopleapp/web/commit/936a6d6ecc5895075fd7cac51ffca9590c5d7c63))
 
 ### Fix
 
