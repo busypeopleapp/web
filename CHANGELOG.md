@@ -10,7 +10,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fix
 
+#### app
+- disable the message box while a bot isn’t answering (#83) ([3fd731b](https://github.com/busypeopleapp/web/commit/3fd731b28a5df233cdfa3bed7b2c1081ffb95927))
+
 #### ui
+- disable the message box while a bot isn’t answering (#83) ([3fd731b](https://github.com/busypeopleapp/web/commit/3fd731b28a5df233cdfa3bed7b2c1081ffb95927))
 - open the links of messages to a page of the app in the same tab (#82) ([06cde06](https://github.com/busypeopleapp/web/commit/06cde065dbd350e3ec24000cffaf0b58c1d5cc9a))
 
 
