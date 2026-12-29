@@ -939,6 +939,7 @@ const ChatPage = () => {
                                 actions={actionCommands}
                                 can={can}
                                 chat={chat}
+                                disabled={botSilent}
                                 key={chat.id}
                                 readOnly={readOnly}
                             />
@@ -1009,6 +1010,7 @@ const ChatPage = () => {
                                     actions={actionCommands}
                                     can={can}
                                     chat={chat}
+                                    disabled={botSilent}
                                     key={`${chat.id}:${thread}`}
                                     readOnly={readOnly}
                                     thread={thread}

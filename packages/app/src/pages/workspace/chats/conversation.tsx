@@ -85,6 +85,8 @@ interface IConversationProps {
     actions?: IChatCommand[];
     can: IChatPermissions;
     chat: Chat;
+    /** Nothing can be written for now: the message box is disabled. */
+    disabled?: boolean;
     /** Shown instead of the message box when the user can't write. */
     readOnly: React.ReactNode;
     /** The first message of the thread to show, instead of the chat. */
@@ -169,6 +171,7 @@ export function Conversation({
     actions,
     can,
     chat,
+    disabled,
     readOnly,
     thread,
 }: IConversationProps) {
@@ -615,6 +618,7 @@ export function Conversation({
                         }}
                         autoFocus
                         commands={commands}
+                        disabled={disabled}
                         draftKey={
                             // One draft per person, chat and thread.
                             me
