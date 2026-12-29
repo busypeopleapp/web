@@ -4,6 +4,11 @@
  * the values after the change; a name missing from it is empty.
  */
 export interface IWorkspaceMemberUpdated {
+    /**
+     * An integration's bot: what its integration allows may have changed
+     * too, which the frame doesn't say. The member is read again.
+     */
+    bot?: boolean;
     first_name?: string;
     last_name?: string;
     middle_name?: string;
