@@ -13,15 +13,13 @@ import {
     IntegrationStateBadge,
 } from '@busypeople/app/pages/workspace/integrations/parts';
 import { useIntegrationFrames } from '@busypeople/app/pages/workspace/integrations/use-integrations';
+import { useOpenIntegrationSettings } from '@busypeople/app/pages/workspace/integrations/use-open-settings';
 import usePlatform from '@busypeople/app/platform/use';
 import { describeError } from '@busypeople/lib/error/describe';
 import {
     getServiceError,
-    getServiceErrorCode,
-    isConflictError,
     isNotFoundError,
 } from '@busypeople/lib/error/service.error';
-import { ResterrorsErrorTypeEnum } from '@busypeople/server/client/api';
 import {
     Alert,
     AlertDescription,
@@ -62,7 +60,8 @@ const IntegrationPage = () => {
     const navigate = useNavigate();
     const { integrations: api } = useAPI();
     const { workspace } = useWorkspace();
-    const { kind, openExternal } = usePlatform();
+    const { openExternal } = usePlatform();
+    const openOwnSettings = useOpenIntegrationSettings();
     const { getLogger } = useLogger();
     const isAdmin = useIsWorkspaceAdmin({ instanceAdmins: false });
     const [round, setRound] = useState(0);
@@ -116,51 +115,11 @@ const IntegrationPage = () => {
             { integration: integrationId, ...describeError(err) },
         );
 
-    // Its own settings, on its site, in a new tab: opened at once (in the
-    // click, so popup blockers let it), sent there once the server answers.
-    // The address signs the admin in there, once: asked for on each click,
-    // never kept, logged or shown.
     const openSettings = async () => {
-        // The desktop app opens it in the user's browser.
-        const tab = kind === 'web' ? window.open('', '_blank') : null;
-        if (kind === 'web' && !tab) {
-            toast.error(
-                __('The new tab was blocked: allow pop-ups for BusyPeople.'),
-            );
-            return;
-        }
         setBusy(true);
-        try {
-            const res = await api.integrationsIdSettingsPost(
-                workspaceId,
-                integrationId,
-            );
-            const url = res.data.settings_redirect;
-            if (tab) {
-                // Its site can't reach back to this page.
-                tab.opener = null;
-                tab.location.replace(url);
-            } else {
-                openExternal(url);
-            }
-        } catch (err) {
-            tab?.close();
-            log('open the settings', err);
-            toast.error(
-                getServiceError(err)?.message ??
-                    __('The settings couldn’t be opened.'),
-            );
-            // No longer possible: the button follows.
-            if (
-                isConflictError(err) ||
-                getServiceErrorCode(err) ===
-                    ResterrorsErrorTypeEnum.IntegrationsOff
-            ) {
-                setRound((r) => r + 1);
-            }
-        } finally {
-            setBusy(false);
-        }
+        // No longer possible: the button follows.
+        await openOwnSettings(integrationId, () => setRound((r) => r + 1));
+        setBusy(false);
     };
 
     // The code lasts 5 minutes: asked for on the click.

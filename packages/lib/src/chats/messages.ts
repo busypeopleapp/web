@@ -11,6 +11,8 @@ const MENTION_TOKEN = /<@([0-9a-fA-F-]{36})>/g;
 
 /** What the user may do with a message (§2.3 of the chats contract). */
 export interface IMessagePermissions {
+    /** Use the buttons of a bot's message that tell the bot. */
+    act: boolean;
     /** Add an option to its poll (open to new options, not full). */
     addOption: boolean;
     /** Close its poll early. */
@@ -81,13 +83,18 @@ export function startsGroup(
  *   delete it, close its poll, and see its edits (a deleted message's:
  *   workspace admins only);
  * - any member reacts (not in private chats), pins, quotes, votes in an
- *   open poll (and adds options when its author allows), and replies in
- *   the thread of a top-level message.
+ *   open poll (and adds options when its author allows), uses the buttons
+ *   of a bot's message, and replies in the thread of a top-level message.
+ *
+ * With `botOnlySends` (a direct chat with a bot that only sends messages),
+ * nothing new is written: no edit, quote nor reply. The rest stays.
  */
 export function messagePermissions(
     message: Message,
     chat: Chat,
     me: {
+        /** The chat's bot only sends messages: nobody writes to it. */
+        botOnlySends?: boolean;
         id: string;
         /** Chat writes are refused right now (working hours): admins too. */
         outsideWorkHours?: boolean;
@@ -103,12 +110,14 @@ export function messagePermissions(
     const admin = chatAdmin || me.workspaceAdmin;
     const content = message.kind === 'text' || message.kind === 'poll';
     const live = me.write && !deleted && !system;
+    const compose = !me.botOnlySends;
     const vote =
         live &&
         message.kind === 'poll' &&
         !!message.poll &&
         !message.poll.closed;
     return {
+        act: live,
         addOption:
             vote &&
             !!message.poll?.open_options &&
@@ -124,15 +133,16 @@ export function messagePermissions(
             !deleted &&
             !me.outsideWorkHours &&
             (mine ? me.write : admin),
-        edit: message.kind === 'text' && !deleted && mine && me.write,
+        edit:
+            message.kind === 'text' && !deleted && mine && me.write && compose,
         history:
             !!message.edited_at &&
             (deleted ? me.workspaceAdmin : mine || admin),
         pin: live,
-        quote: live,
+        quote: live && compose,
         // In private chats too: reactions travel inside encrypted messages.
         react: live,
-        thread: live && !message.thread_root,
+        thread: live && compose && !message.thread_root,
         vote,
     };
 }

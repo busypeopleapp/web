@@ -4,6 +4,7 @@ import { describeError } from '@busypeople/lib/error/describe';
 import { DateTime } from '@busypeople/lib/time/types';
 import type { ChatsMessageHistoryOutput } from '@busypeople/server/client/api';
 import { Alert, AlertDescription } from '@busypeople/ui/components/alert';
+import { ChatActions } from '@busypeople/ui/components/chat-actions';
 import {
     type ChatMention,
     ChatMarkdown,
@@ -67,7 +68,7 @@ function historyMention(m: ChatMention): React.ReactNode {
 
 /**
  * The versions of a message, latest first: who changed it and when, with
- * its text then.
+ * its text and its buttons then.
  */
 function ChatEditHistory({
     chatId,
@@ -202,6 +203,13 @@ function ChatEditHistory({
                                         )}
                                     </p>
                                 )}
+                                <ChatActions
+                                    author={history.message.author}
+                                    chatId={chatId}
+                                    messageId={history.message.id}
+                                    past
+                                    payload={edit.payload}
+                                />
                             </li>
                         ))}
                     </ol>

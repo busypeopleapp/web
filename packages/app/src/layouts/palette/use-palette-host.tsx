@@ -56,6 +56,7 @@ import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import type { INavItem, INavModule } from '@busypeople/ui/layout/dashboard';
 import { getIcon } from '@busypeople/ui/lib/icon';
+import { isBot } from '@busypeople/ui/lib/member';
 
 import {
     Activity,
@@ -640,18 +641,23 @@ export function usePaletteHost({
                     label: __('Send a message'),
                     run: go(chat),
                 },
-                {
-                    icon: Phone,
-                    id: 'call',
-                    label: __('Start a call'),
-                    run: go(`${chat}?call=audio`),
-                },
-                {
-                    icon: Video,
-                    id: 'video',
-                    label: __('Start a video call'),
-                    run: go(`${chat}?call=video`),
-                },
+                // No calls with a bot.
+                ...(isBot(member)
+                    ? []
+                    : [
+                          {
+                              icon: Phone,
+                              id: 'call',
+                              label: __('Start a call'),
+                              run: go(`${chat}?call=audio`),
+                          },
+                          {
+                              icon: Video,
+                              id: 'video',
+                              label: __('Start a video call'),
+                              run: go(`${chat}?call=video`),
+                          },
+                      ]),
             ],
             icon: User,
             id: member.user_id,

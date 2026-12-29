@@ -14,6 +14,7 @@ import {
     type IRevealed,
     useReveal,
 } from '@busypeople/app/pages/workspace/chats/use-reveal';
+import { useOpenIntegrationSettings } from '@busypeople/app/pages/workspace/integrations/use-open-settings';
 import { callPayload } from '@busypeople/lib/chats/calls';
 import { draftKey, noteDraft } from '@busypeople/lib/chats/drafts';
 import { isSelfChat } from '@busypeople/lib/chats/list';
@@ -83,11 +84,13 @@ const SKELETON_DELAY_MS = 300;
 interface IConversationProps {
     /** The chat's actions (call, pinned messages…), as `/` commands. */
     actions?: IChatCommand[];
+    /** A direct chat with a bot that only sends messages: none is written. */
+    botOnlySends?: boolean;
     can: IChatPermissions;
     chat: Chat;
     /** Nothing can be written for now: the message box is disabled. */
     disabled?: boolean;
-    /** Shown instead of the message box when the user can't write. */
+    /** Shown instead of the message box when nothing can be written. */
     readOnly: React.ReactNode;
     /** The first message of the thread to show, instead of the chat. */
     thread?: string;
@@ -169,6 +172,7 @@ function PrivateChatNotice({
 
 export function Conversation({
     actions,
+    botOnlySends = false,
     can,
     chat,
     disabled,
@@ -179,6 +183,7 @@ export function Conversation({
     const { user } = useAuth();
     const { workspaceAdmin } = useChats();
     const { restricted } = useWorkHours();
+    const openSettings = useOpenIntegrationSettings();
     const callsClosed = useCallsClosed();
     const { chats: limits } = useWorkspaceSettings();
     const { workspaces: workspacesAPI } = useAPI();
@@ -456,13 +461,15 @@ export function Conversation({
         <>
             <ChatMessage
                 can={messagePermissions(message, chat, {
+                    botOnlySends,
                     id: me,
                     outsideWorkHours: restricted.chat,
                     workspaceAdmin,
                     write: can.write,
                 })}
                 customReactions={!isPrivate}
-                editing={editing === message.id}
+                // Not for what was being edited before the bot changed.
+                editing={editing === message.id && !botOnlySends}
                 everyone={everyone}
                 header={header}
                 highlighted={highlight === message.id}
@@ -491,6 +498,7 @@ export function Conversation({
                 onQuote={() => setQuoting(message)}
                 onReact={(emoji, on) => react(message.id, emoji, on)}
                 onRemind={() => setRemindAbout(message)}
+                onSettings={openSettings}
                 // In a thread, its messages have no thread of their own.
                 onThread={thread ? undefined : () => go({ thread: message.id })}
                 onUnremind={
@@ -578,7 +586,9 @@ export function Conversation({
                     typists={typists}
                 />
             </div>
-            {can.write && privateState !== 'ready' ? (
+            {botOnlySends ? (
+                readOnly
+            ) : can.write && privateState !== 'ready' ? (
                 <PrivateChatNotice
                     self={isSelfChat(chat)}
                     state={privateState}
@@ -791,7 +801,7 @@ export function Conversation({
             />
             <PollDialog
                 maxLength={limits.messageMaxLength}
-                open={polling}
+                open={polling && !botOnlySends}
                 onOpenChange={setPolling}
                 onSend={sendPoll}
             />

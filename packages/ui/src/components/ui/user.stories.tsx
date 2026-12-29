@@ -418,6 +418,7 @@ function makeBot(
             can_join_calls: false,
             can_message: true,
             description: 'Links merge requests to tasks.',
+            direct_chats_read_only: false,
             documentation_url: '',
             handle: 'gitlab',
             homepage_url: 'https://gitlab.example.com',
@@ -509,6 +510,21 @@ export const BotCardSilent: Story = {
             body.queryByRole('link', { name: 'Send a message' }),
         ).toBeNull();
     },
+};
+
+/** A bot that only sends messages: none can be sent to it. */
+export const BotCardOnlySends: Story = {
+    args: {
+        api: makeApi((_, userId) =>
+            Promise.resolve({
+                data: makeBot(userId, { direct_chats_read_only: true }),
+            }),
+        ),
+        id: 'user-bot-only-sends',
+        workspaceId: 'workspace-bot-only-sends',
+    },
+    decorators: CardSendsAMessage.decorators,
+    play: BotCardSilent.play,
 };
 
 let botAnswers = false;

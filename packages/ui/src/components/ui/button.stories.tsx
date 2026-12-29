@@ -29,6 +29,7 @@ const meta: Meta<typeof Button> = {
                 'outline',
                 'secondary',
                 'ghost',
+                'info',
                 'link',
             ],
         },
@@ -78,6 +79,10 @@ export const Secondary: Story = {
 
 export const Ghost: Story = {
     args: { children: 'Ghost', variant: 'ghost' },
+};
+
+export const Info: Story = {
+    args: { children: 'Info', variant: 'info' },
 };
 
 export const Link: Story = {

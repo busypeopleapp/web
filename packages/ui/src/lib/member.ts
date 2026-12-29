@@ -45,11 +45,25 @@ function isMentionable(m: { bot?: unknown; kind?: string }): boolean {
 }
 
 /**
+ * A bot that only sends messages: in a direct chat with it, people read
+ * and react, nothing more. Never on a server that doesn't say so.
+ */
+function botOnlySends(m: { bot?: unknown; kind?: string }): boolean {
+    return isBot(m) && !m.bot.removed && !!m.bot.direct_chats_read_only;
+}
+
+/**
  * A bot someone can talk to in a direct chat: it takes messages and
  * listens to them.
  */
 function canMessageBot(m: { bot?: unknown; kind?: string }): boolean {
-    return isBot(m) && !m.bot.removed && m.bot.mentionable && m.bot.can_message;
+    return (
+        isBot(m) &&
+        !m.bot.removed &&
+        m.bot.mentionable &&
+        m.bot.can_message &&
+        !botOnlySends(m)
+    );
 }
 
-export { canMessageBot, isBot, isMentionable, memberLabel };
+export { botOnlySends, canMessageBot, isBot, isMentionable, memberLabel };

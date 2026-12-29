@@ -183,6 +183,7 @@ const bot = (
         can_join_calls: false,
         can_message: true,
         description: '',
+        direct_chats_read_only: false,
         documentation_url: '',
         handle,
         homepage_url: '',
