@@ -276,6 +276,15 @@ describe.concurrent('@busypeople/lib/chats/permissions', () => {
                 }),
             ),
         ).toBe('direct');
+        // With a bot (never private): its integration was removed, unless
+        // the reader is the one who left.
+        const withBot = chat({ kind: 'direct', visibility: 'closed' });
+        const closed = { ...withBot, state: 'closed' as const };
+        expect(readOnlyReason(closed, { bot: true })).toBe('bot');
+        expect(readOnlyReason(closed, { bot: true, readerLeft: true })).toBe(
+            'closed',
+        );
+        expect(readOnlyReason(withBot, { bot: true })).toBe(null);
         expect(
             readOnlyReason(
                 chat({ kind: 'group', state: 'closed', visibility: 'private' }),

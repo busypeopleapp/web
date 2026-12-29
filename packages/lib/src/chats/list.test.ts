@@ -185,6 +185,25 @@ describe.concurrent('@busypeople/lib/chats/list', () => {
         expect(updated).not.toHaveProperty('unknown');
     });
 
+    it.concurrent('closes then opens a direct chat again', ({ expect }) => {
+        let l = list(
+            chat('a', { kind: 'direct', peer: 'bot', visibility: 'closed' }),
+        );
+        const states = (['closed', 'open'] as const).map((state, index) => {
+            l = applyChatListEvent(
+                l,
+                'a',
+                { data: { state }, seq: 11 + index, type: 'chat.updated' },
+                ME,
+            ).chats;
+            return l.get('a');
+        });
+        expect(states).toMatchObject([
+            { last_seq: 11, peer: 'bot', state: 'closed' },
+            { last_seq: 12, peer: 'bot', state: 'open' },
+        ]);
+    });
+
     it.concurrent(
         'moves the activity on main-timeline messages',
         ({ expect }) => {

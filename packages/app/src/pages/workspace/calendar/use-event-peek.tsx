@@ -10,12 +10,19 @@ import {
     EVENT_PEEK_KEY,
 } from '@busypeople/lib/calendars/event-peek';
 import { describeError } from '@busypeople/lib/error/describe';
+import {
+    isForbiddenError,
+    isNotFoundError,
+} from '@busypeople/lib/error/service.error';
 import type { CalendarsOccurrenceOutput as Occurrence } from '@busypeople/server/client/api';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useCalendars from '@busypeople/ui/hooks/calendars/use';
+import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
+
+import { toast } from 'sonner';
 
 /**
  * An event's dialog over any page: `?event=<id>&event_calendar=<calendar>`
@@ -31,6 +38,7 @@ export function useEventPeek(): React.ReactNode {
     const { workspace } = useWorkspace();
     const { user } = useAuth();
     const { getLogger } = useLogger();
+    const { __ } = useI18N();
     const [target, setTarget] = React.useState<EventTarget | null>(null);
     const workspaceId = workspace?.id;
     const eventId = params.get(EVENT_PEEK_KEY);
@@ -71,11 +79,19 @@ export function useEventPeek(): React.ReactNode {
                     } as Occurrence,
                 });
             })
-            .catch((err: unknown) =>
+            .catch((err: unknown) => {
                 getLogger(
                     '@busypeople/app/pages/workspace/calendar:event-peek',
-                ).debug('could not read the event', describeError(err)),
-            );
+                ).debug('could not read the event', describeError(err));
+                // Nothing would show otherwise, for a click on a link.
+                toast.error(
+                    isNotFoundError(err) || isForbiddenError(err)
+                        ? __(
+                              'This event was deleted, or you don’t have access to it.',
+                          )
+                        : __('The event could not be loaded.'),
+                );
+            });
         // Read when asked; the URL is cleared at once.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [eventId, workspaceId]);

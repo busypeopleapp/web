@@ -12,6 +12,7 @@ import { getServiceError } from '@busypeople/lib/error/service.error';
 import { DateTime } from '@busypeople/lib/time/types';
 import type { ChatsMessageOutput as Message } from '@busypeople/server/client/api';
 import { Button } from '@busypeople/ui/components/button';
+import { ChatActions } from '@busypeople/ui/components/chat-actions';
 import {
     ChatAttachments,
     ChatVoiceMessage,
@@ -293,6 +294,8 @@ interface IChatMessageProps {
     onReact?: (emoji: string, on: boolean) => Promise<void>;
     /** Sets a reminder about it ("Remind me about this"). */
     onRemind?: () => void;
+    /** Opens the own settings of the integration whose bot wrote it. */
+    onSettings?: (integration: string) => Promise<void>;
     /** Opens its thread (to read or reply). */
     onThread?: () => void;
     /** Removes the user's reminder about it, when it has one. */
@@ -392,6 +395,7 @@ function ChatMessage({
     onQuote,
     onReact,
     onRemind: remind,
+    onSettings,
     onThread,
     onUnremind: unremind,
     onVote,
@@ -403,6 +407,7 @@ function ChatMessage({
     const { readOnly } = useWorkspaceState();
     const can: IMessagePermissions = readOnly
         ? {
+              act: false,
               addOption: false,
               closePoll: false,
               delete: false,
@@ -589,6 +594,14 @@ function ChatMessage({
                     ) : (
                         <ChatAttachments files={message.files!} />
                     ))}
+                <ChatActions
+                    author={message.author}
+                    canAct={can.act}
+                    chatId={message.chat}
+                    messageId={message.id}
+                    payload={message.payload}
+                    onSettings={onSettings}
+                />
                 {message.edited_at && (
                     <button
                         className={cn(

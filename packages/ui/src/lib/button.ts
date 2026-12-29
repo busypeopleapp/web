@@ -83,6 +83,12 @@ const buttonVariants = cva(
                     'hover:bg-accent',
                     'hover:text-accent-foreground',
                 ),
+                info: cn(
+                    'bg-sky-700',
+                    'focus-visible:ring-sky-700/40',
+                    'hover:bg-sky-800',
+                    'text-white',
+                ),
                 link: cn(
                     'hover:underline',
                     'text-primary',

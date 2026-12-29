@@ -1,10 +1,12 @@
 import * as React from 'react';
 
+import type { IChatEvent } from '@busypeople/lib/chats/sync';
 import { describeError } from '@busypeople/lib/error/describe';
 import { DateTime } from '@busypeople/lib/time/types';
 import type { ChatsPinOutput as PinnedMessage } from '@busypeople/server/client/api';
 import { Alert, AlertDescription } from '@busypeople/ui/components/alert';
 import { Button } from '@busypeople/ui/components/button';
+import { ChatActions } from '@busypeople/ui/components/chat-actions';
 import { ChatExcerpt } from '@busypeople/ui/components/chat-excerpt';
 import {
     Sheet,
@@ -19,6 +21,7 @@ import { ViaAppBadge } from '@busypeople/ui/components/via-app-badge';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import { cn } from '@busypeople/ui/lib/utils';
@@ -26,12 +29,16 @@ import { cn } from '@busypeople/ui/lib/utils';
 import { PinOff } from 'lucide-react';
 
 interface IChatPinsProps {
+    /** The user may use the buttons that tell a bot. */
+    canAct?: boolean;
     /** The user may unpin them. */
     canUnpin: boolean;
     chatId: string;
     /** Opens a pinned message in the chat; the panel closes. */
     onOpen: (messageId: string) => void;
     onOpenChange: (open: boolean) => void;
+    /** Opens the own settings of the integration whose bot wrote one. */
+    onSettings?: (integration: string) => Promise<void>;
     open: boolean;
     /** A private chat: each message's text, decrypted. */
     reveal?: (message: PinnedMessage['message']) => { body?: string };
@@ -42,10 +49,12 @@ interface IChatPinsProps {
  * opens its message in the chat, and may be unpinned.
  */
 function ChatPins({
+    canAct = false,
     canUnpin: unpinnable,
     chatId,
     onOpen,
     onOpenChange,
+    onSettings,
     open,
     reveal,
 }: IChatPinsProps) {
@@ -86,6 +95,30 @@ function ChatPins({
             cancelled = true;
         };
     }, [__, api, chatId, logger, open, workspaceId]);
+
+    // Changed meanwhile (a button used by someone…): shown as it is now.
+    const { subscribe } = useRealtime();
+    React.useEffect(() => {
+        if (!open || !workspaceId) return;
+        return subscribe((frame) => {
+            if (
+                frame.type !== 'chat.event' ||
+                frame.workspace !== workspaceId ||
+                frame.chat !== chatId
+            ) {
+                return;
+            }
+            const event = frame.data as IChatEvent;
+            if (event.type !== 'message.updated') return;
+            const message = event.data as PinnedMessage['message'];
+            setPins(
+                (list) =>
+                    list?.map((p) =>
+                        p.message.id === message.id ? { ...p, message } : p,
+                    ) ?? null,
+            );
+        });
+    }, [chatId, open, subscribe, workspaceId]);
 
     const unpin = (messageId: string) => {
         api.chatsIdMessagesMessageIdPinDelete(workspaceId, chatId, messageId)
@@ -189,6 +222,15 @@ function ChatPins({
                                     }
                                 />
                             </p>
+                            <ChatActions
+                                author={p.message.author}
+                                canAct={canAct && !readOnly}
+                                chatId={chatId}
+                                messageId={p.message.id}
+                                payload={p.message.payload}
+                                onNavigate={() => onOpenChange(false)}
+                                onSettings={onSettings}
+                            />
                             <div
                                 className={cn(
                                     'flex',

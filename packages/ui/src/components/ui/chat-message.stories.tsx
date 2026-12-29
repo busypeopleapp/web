@@ -31,6 +31,7 @@ const WORKSPACE = 'chat-message-stories';
 const ME = '0190a0e0-0000-7000-8000-0000000000e0';
 const ANN = '0190a0e0-0000-7000-8000-0000000000a0';
 const BOB = '0190a0e0-0000-7000-8000-0000000000b0';
+const BOT = '0190a0e0-0000-7000-8000-0000000000b1';
 const WAIT = { timeout: 3000 };
 
 /** A custom emoji drawn from a URL (a file needs the API). */
@@ -51,6 +52,11 @@ const OPEN_DAY: IEmoji = {
 const people: Record<string, Partial<WorkspacesWorkspaceMemberOutput>> = {
     [ANN]: { first_name: 'Ann', last_name: 'Lee' },
     [BOB]: { first_name: 'Bob', last_name: 'Day' },
+    [BOT]: {
+        bot: { handle: 'memo', integration: 'integration-1' },
+        first_name: 'Memo',
+        kind: 'bot',
+    } as Partial<WorkspacesWorkspaceMemberOutput>,
     [ME]: { first_name: 'Me', last_name: 'Myself' },
 };
 
@@ -88,6 +94,7 @@ const withMembers = (Story: React.ComponentType) => (
 );
 
 const can = (c: Partial<IMessagePermissions> = {}): IMessagePermissions => ({
+    act: false,
     addOption: false,
     closePoll: false,
     delete: false,
@@ -673,5 +680,75 @@ export const ReadOnlyWorkspace: Story = {
             canvas.getByRole('button', { name: /2 replies/ }),
         );
         await expect(args.onThread).toHaveBeenCalled();
+    },
+};
+
+const BUTTONS = {
+    actions: [
+        {
+            name: { en_US: 'Approve' },
+            target: { key: 'approve', type: 'callback' },
+        },
+        { name: { en_US: 'My reminders' }, target: { type: 'reminders' } },
+    ],
+};
+
+/** A bot's message, with its buttons. */
+export const BotButtons: Story = {
+    args: {
+        can: can({ act: true }),
+        message: message({ author: BOT, payload: BUTTONS }),
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            await canvas.findByRole('button', { name: 'Approve' }, WAIT),
+        ).not.toHaveAttribute('aria-disabled');
+        await expect(
+            canvas.getByRole('link', { name: 'My reminders' }),
+        ).toHaveAttribute('href', '/reminders');
+    },
+};
+
+/** A read-only workspace: they lead to its pages, and tell the bot nothing. */
+export const BotButtonsReadOnlyWorkspace: Story = {
+    args: BotButtons.args,
+    decorators: [
+        (Story) => (
+            <WorkspaceContext.Provider
+                value={{
+                    ready: true,
+                    state: 'read_only',
+                    workspace: { id: WORKSPACE } as Workspace,
+                }}
+            >
+                <Story />
+            </WorkspaceContext.Provider>
+        ),
+    ],
+    play: async ({ canvas }) => {
+        await expect(
+            await canvas.findByRole('button', { name: 'Approve' }, WAIT),
+        ).toHaveAttribute('aria-disabled', 'true');
+        await expect(
+            canvas.getByRole('link', { name: 'My reminders' }),
+        ).toBeVisible();
+    },
+};
+
+/** Deleted: its buttons go with its text. */
+export const BotButtonsDeleted: Story = {
+    args: {
+        can: can({ act: true }),
+        message: message({
+            author: BOT,
+            deleted_at: '2026-06-01T13:00:00Z',
+            payload: BUTTONS,
+        }),
+    },
+    play: async ({ canvas }) => {
+        await canvas.findByText('Memo', undefined, WAIT);
+        await expect(
+            canvas.queryByRole('button', { name: 'Approve' }),
+        ).toBeNull();
     },
 };

@@ -11,6 +11,14 @@ import WorkspaceContext, {
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, within } from 'storybook/test';
 
+const BOT = '0190a0e0-0000-7000-8000-0000000000b1';
+
+const buttons = (name: string) => ({
+    actions: [
+        { name: { en_US: name }, target: { key: 'k', type: 'callback' } },
+    ],
+});
+
 const withHistory = (Story: React.ComponentType) => (
     <APIContext.Provider
         value={{
@@ -23,6 +31,7 @@ const withHistory = (Story: React.ComponentType) => (
                                 {
                                     body: 'First version',
                                     edited_at: '2026-06-01T12:00:00Z',
+                                    payload: buttons('Approve'),
                                     version: 1,
                                 },
                                 {
@@ -31,18 +40,32 @@ const withHistory = (Story: React.ComponentType) => (
                                     version: 2,
                                 },
                             ],
-                            message: { id: 'm' },
+                            message: { author: BOT, id: 'm' },
                         },
                     }),
             } as unknown as ChatsApi,
             workspaces: {
                 workspacesMembersBatchGet: () =>
-                    Promise.resolve({ data: { list: [] } }),
+                    Promise.resolve({
+                        data: {
+                            list: [
+                                {
+                                    bot: { handle: 'memo', integration: 'i' },
+                                    first_name: 'Memo',
+                                    kind: 'bot',
+                                    user_id: BOT,
+                                },
+                            ],
+                        },
+                    }),
             } as unknown as WorkspacesApi,
         }}
     >
         <WorkspaceContext.Provider
-            value={{ ready: true, workspace: { id: 'w' } as Workspace }}
+            value={{
+                ready: true,
+                workspace: { id: 'chat-edit-history-stories' } as Workspace,
+            }}
         >
             <Story />
         </WorkspaceContext.Provider>
@@ -70,6 +93,14 @@ export const Versions: Story = {
             second.compareDocumentPosition(first) &
                 Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy();
+        // Its buttons then, to see only.
+        await expect(
+            await within(dialog).findByRole(
+                'button',
+                { name: 'Approve' },
+                { timeout: 3000 },
+            ),
+        ).toBeDisabled();
         await within(dialog).getByRole('button', { name: 'Close' }).click();
         await expect(args.onClose).toHaveBeenCalled();
     },

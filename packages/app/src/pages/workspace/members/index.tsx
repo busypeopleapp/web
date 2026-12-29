@@ -48,6 +48,7 @@ import useAuth from '@busypeople/ui/hooks/auth/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import {
     useMemberErased,
+    useMemberUpdates,
     useUpdatedMembers,
 } from '@busypeople/ui/hooks/members/use-member';
 import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
@@ -159,6 +160,12 @@ const WorkspaceMembers = () => {
         );
 
     useMissedChanges(() => setRound((r) => r + 1));
+
+    // A bot's integration added again or set up: the frame doesn't say
+    // what changed, so it is read again.
+    useMemberUpdates((workspace, update) => {
+        if (workspace === workspaceId && update.bot) setRound((r) => r + 1);
+    });
 
     // A member's data erased: gone from the list, read again.
     useMemberErased((workspace, user) => {

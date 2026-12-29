@@ -9,6 +9,7 @@ import AuthContext, {
 import authDefault from '@busypeople/ui/hooks/auth/default';
 import {
     eraseMember,
+    refreshMember,
     refreshMembers,
     updateMember,
 } from '@busypeople/ui/hooks/members/use-member';
@@ -418,6 +419,7 @@ function makeBot(
             can_join_calls: false,
             can_message: true,
             description: 'Links merge requests to tasks.',
+            direct_chats_read_only: false,
             documentation_url: '',
             handle: 'gitlab',
             homepage_url: 'https://gitlab.example.com',
@@ -511,6 +513,21 @@ export const BotCardSilent: Story = {
     },
 };
 
+/** A bot that only sends messages: none can be sent to it. */
+export const BotCardOnlySends: Story = {
+    args: {
+        api: makeApi((_, userId) =>
+            Promise.resolve({
+                data: makeBot(userId, { direct_chats_read_only: true }),
+            }),
+        ),
+        id: 'user-bot-only-sends',
+        workspaceId: 'workspace-bot-only-sends',
+    },
+    decorators: CardSendsAMessage.decorators,
+    play: BotCardSilent.play,
+};
+
 let botAnswers = false;
 
 /**
@@ -571,6 +588,56 @@ export const BotRemoved: Story = {
         await expect(
             canvasElement.querySelector('[data-slot="bot-badge"]'),
         ).toHaveTextContent('Removed bot');
+    },
+};
+
+const answersBotBack: ((removed: boolean) => void)[] = [];
+
+/**
+ * A bot's integration removed, which no frame says, then added again while
+ * the bot is still being read: the older answer isn't kept for the new one.
+ */
+export const BotBackWhileRead: Story = {
+    args: {
+        api: makeApi(
+            (_, userId) =>
+                new Promise((resolve) => {
+                    answersBotBack.push((removed) =>
+                        resolve({
+                            data: makeBot(userId, { removed }, { removed }),
+                        }),
+                    );
+                }),
+        ),
+        id: 'user-bot-back',
+        workspaceId: 'workspace-bot-back',
+    },
+    beforeEach: () => {
+        answersBotBack.length = 0;
+    },
+    play: async function ({ canvasElement }) {
+        const badge = () =>
+            canvasElement.querySelector('[data-slot="bot-badge"]');
+        const asked = (count: number) =>
+            waitFor(() => expect(answersBotBack).toHaveLength(count), WAIT);
+        await asked(1);
+        answersBotBack[0]!(false);
+        await waitFor(() => expect(badge()).toHaveTextContent(/^Bot$/));
+
+        refreshMember('workspace-bot-back', 'user-bot-back');
+        await asked(2);
+        // Added again before the answer, which still says it's removed.
+        updateMember('workspace-bot-back', {
+            bot: true,
+            first_name: 'GitLab',
+            position: null,
+            user: 'user-bot-back',
+        });
+        answersBotBack[1]!(true);
+        await asked(3);
+        answersBotBack[2]!(false);
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await expect(badge()).toHaveTextContent(/^Bot$/);
     },
 };
 

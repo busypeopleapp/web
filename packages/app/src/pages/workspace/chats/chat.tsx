@@ -17,10 +17,14 @@ import { useChatNames } from '@busypeople/app/pages/workspace/chats/use-chat-nam
 import { useChatPermissions } from '@busypeople/app/pages/workspace/chats/use-chat-permissions';
 import { useReveal } from '@busypeople/app/pages/workspace/chats/use-reveal';
 import { VerifyDialog } from '@busypeople/app/pages/workspace/chats/verify-dialog';
+import { useOpenIntegrationSettings } from '@busypeople/app/pages/workspace/integrations/use-open-settings';
 import { callBots } from '@busypeople/lib/chats/call-bots';
 import { callPeople } from '@busypeople/lib/chats/calls';
 import { isSelfChat } from '@busypeople/lib/chats/list';
-import { readOnlyReason } from '@busypeople/lib/chats/permissions';
+import {
+    type IDirectPair,
+    readOnlyReason,
+} from '@busypeople/lib/chats/permissions';
 import { isMuted } from '@busypeople/lib/chats/unread';
 import { describeError } from '@busypeople/lib/error/describe';
 import { getServiceError } from '@busypeople/lib/error/service.error';
@@ -42,6 +46,7 @@ import {
     TooltipTrigger,
 } from '@busypeople/ui/components/tooltip';
 import useAPI from '@busypeople/ui/hooks/api/use';
+import useAuth from '@busypeople/ui/hooks/auth/use';
 import useCalls from '@busypeople/ui/hooks/calls/use';
 import useCallBotActions from '@busypeople/ui/hooks/calls/use-call-bot-actions';
 import useChats from '@busypeople/ui/hooks/chats/use';
@@ -62,7 +67,7 @@ import useCallsClosed from '@busypeople/ui/hooks/work-hours/use-calls-closed';
 import useReopening from '@busypeople/ui/hooks/work-hours/use-reopening';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
-import { canMessageBot, isBot } from '@busypeople/ui/lib/member';
+import { botOnlySends, canMessageBot, isBot } from '@busypeople/ui/lib/member';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import {
@@ -123,11 +128,21 @@ function PreviewBar({
 }
 
 /** Why the chat is read-only, said in place of the message box. */
-function ReadOnlyNotice({ chat }: { chat: Chat }) {
+function ReadOnlyNotice({
+    chat,
+    onlySends,
+    pair,
+}: {
+    chat: Chat;
+    /** Its bot only sends messages: the chat itself stays open. */
+    onlySends: boolean;
+    /** Who a direct chat is between. */
+    pair: IDirectPair;
+}) {
     const { __, __p } = useI18N();
     const { restricted } = useWorkHours();
     const reopening = useReopening();
-    const reason = readOnlyReason(chat);
+    const reason = readOnlyReason(chat, pair);
     if (!reason && restricted.chat) {
         return (
             <Alert data-slot="chat-outside-work-hours">
@@ -147,9 +162,25 @@ function ReadOnlyNotice({ chat }: { chat: Chat }) {
             </Alert>
         );
     }
+    if (!reason && onlySends) {
+        return (
+            <Alert data-slot="chat-bot-only-sends">
+                <Info />
+                <AlertTitle>{__('This bot only sends messages')}</AlertTitle>
+                <AlertDescription>
+                    {__(
+                        'You can read and react to them, and use their buttons.',
+                    )}
+                </AlertDescription>
+            </Alert>
+        );
+    }
     if (!reason) return null;
     const text: Record<NonNullable<typeof reason>, string> = {
         archived: __('This chat is archived: it can be read, not written to.'),
+        bot: __(
+            'The integration of this bot was removed from the workspace: this conversation is read-only until it is added again.',
+        ),
         closed: __('This chat is closed: it can be read, not written to.'),
         direct: __(
             'The other person left the workspace: this conversation is read-only.',
@@ -315,6 +346,7 @@ const ChatPage = () => {
     const { __, __n, __p } = useI18N();
     const { chats: api, workspaces: membersApi } = useAPI();
     const { workspace } = useWorkspace();
+    const { user } = useAuth();
     const { clearReaction, reactions, unread, workspaceAdmin } = useChats();
     const { getLogger } = useLogger();
     const { chat, forbidden, loading, notFound, update } = useChat(chatId);
@@ -325,6 +357,7 @@ const ChatPage = () => {
         if (shownId && workspaceId) saveLastChat(workspaceId, shownId);
     }, [shownId, workspaceId]);
     const privateMessage = usePrivateMessage();
+    const openSettings = useOpenIntegrationSettings();
     const reveal = useReveal({
         id: chat?.id ?? '',
         visibility: chat?.visibility ?? 'closed',
@@ -453,12 +486,26 @@ const ChatPage = () => {
         workspaceId ?? '',
         botChat ? peer : undefined,
     );
+    // It only sends messages: read and react, nothing more.
+    const onlySends = botChat && !!peerMember && botOnlySends(peerMember);
     const botSilent =
         botChat &&
         !!peerMember &&
         isBot(peerMember) &&
-        !peerMember.bot.removed &&
+        // Known as removed in an open chat: added again, not read yet.
+        !onlySends &&
         !canMessageBot(peerMember);
+    // Closed: its integration was removed, whatever is known of the bot,
+    // unless the reader is the one who left.
+    const { member: reader } = useMember(
+        membersApi,
+        workspaceId ?? '',
+        botChat && chat.state === 'closed' ? user?.id : undefined,
+    );
+    const pair: IDirectPair = {
+        bot: botChat && (!peerMember || isBot(peerMember)),
+        readerLeft: !!reader?.removed,
+    };
     // With oneself: notes, no calls nor identity to verify.
     const self = !!chat && isSelfChat(chat);
     const calls = useCalls();
@@ -566,7 +613,8 @@ const ChatPage = () => {
             },
             { replace: true },
         );
-        if (!member.write || self || inCall) return;
+        // No calls with a bot, as in the header.
+        if (!member.write || self || inCall || botChat) return;
         callCommand(callAsked)();
         // Once per chat, when it is known.
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -798,7 +846,7 @@ const ChatPage = () => {
     ) : can.preview ? (
         <PreviewBar name={name(chat)} onJoin={can.join ? join : undefined} />
     ) : (
-        <ReadOnlyNotice chat={chat} />
+        <ReadOnlyNotice chat={chat} onlySends={onlySends} pair={pair} />
     );
 
     return (
@@ -937,6 +985,7 @@ const ChatPage = () => {
                         edit carries over to the next one. */}
                             <Conversation
                                 actions={actionCommands}
+                                botOnlySends={onlySends}
                                 can={can}
                                 chat={chat}
                                 disabled={botSilent}
@@ -1008,6 +1057,7 @@ const ChatPage = () => {
                                 </div>
                                 <Conversation
                                     actions={actionCommands}
+                                    botOnlySends={onlySends}
                                     can={can}
                                     chat={chat}
                                     disabled={botSilent}
@@ -1043,12 +1093,14 @@ const ChatPage = () => {
                 )}
                 {can.read && (
                     <ChatPins
+                        canAct={can.write}
                         canUnpin={can.write}
                         chatId={chat.id}
                         open={pinsOpen}
                         reveal={reveal}
                         onOpen={(id) => setParams({ message: id })}
                         onOpenChange={setPinsOpen}
+                        onSettings={openSettings}
                     />
                 )}
                 <ChatDetails

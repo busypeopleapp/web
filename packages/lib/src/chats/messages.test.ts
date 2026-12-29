@@ -94,6 +94,7 @@ describe('messages', () => {
             messagePermissions(mine, chat('member'), { ...me, write: false }),
         ).toMatchObject({ delete: false, edit: false });
         expect(messagePermissions(message(), chat('member'), me)).toEqual({
+            act: true,
             addOption: false,
             closePoll: false,
             delete: false,
@@ -143,6 +144,23 @@ describe('messages', () => {
         expect(messagePermissions(message(), chat('admin'), me).delete).toBe(
             false,
         );
+    });
+
+    it.concurrent('writes nothing to a bot that only sends', ({ expect }) => {
+        const me = {
+            botOnlySends: true,
+            id: ANN,
+            workspaceAdmin: false,
+            write: true,
+        };
+        const kept = { act: true, pin: true, quote: false, react: true };
+        expect(messagePermissions(message(), chat('member'), me)).toMatchObject(
+            { ...kept, thread: false },
+        );
+        // Their own, from before: deleted, not changed.
+        expect(
+            messagePermissions(message({ author: ANN }), chat('member'), me),
+        ).toMatchObject({ ...kept, delete: true, edit: false });
     });
 
     it.concurrent('lets members react, pin, quote and reply', ({ expect }) => {
