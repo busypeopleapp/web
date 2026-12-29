@@ -207,6 +207,7 @@ interface IGuestsClientOptions {
 export class GuestsClient {
     private readonly api: GuestApi;
     private readonly options: Pick<IGuestsClientOptions, 'client' | 'locale'>;
+    private reads = 0;
 
     constructor(options: IGuestsClientOptions) {
         this.options = options;
@@ -275,7 +276,7 @@ export class GuestsClient {
             token,
             id,
             session,
-            { headers: this.common(), responseType: 'blob' },
+            { ...this.read(), responseType: 'blob' },
         );
         return data as unknown as Blob;
     }
@@ -285,47 +286,51 @@ export class GuestsClient {
         token: string,
         session: string,
     ): Promise<CallsrestConsentOutput[]> {
-        const { data } = await this.api.guestCallConsentGet(token, session, {
-            headers: this.common(),
-        });
+        const { data } = await this.api.guestCallConsentGet(
+            token,
+            session,
+            this.read(),
+        );
         return data.list;
     }
 
     /** Where the link's call stands, and who is in it. */
     async getCall(token: string, session: string): Promise<IGuestCall> {
-        const { data } = await this.api.guestCallGet(token, session, {
-            headers: this.common(),
-        });
+        const { data } = await this.api.guestCallGet(
+            token,
+            session,
+            this.read(),
+        );
         return data;
     }
 
     async getEvent(token: string): Promise<GuestEventOutput> {
-        const { data } = await this.api.guestEventGet(token, {
-            headers: this.common(),
-        });
+        const { data } = await this.api.guestEventGet(token, this.read());
         return data;
     }
 
     async getInvitation(token: string): Promise<IGuestInvitation> {
-        const { data } = await this.api.guestInvitationGet(token, {
-            headers: this.common(),
-        });
+        const { data } = await this.api.guestInvitationGet(token, this.read());
         return data;
     }
 
     /** The page's latest saved version. */
     async getPage(token: string, session: string): Promise<IGuestPage> {
-        const { data } = await this.api.guestPageGet(token, session, {
-            headers: this.common(),
-        });
+        const { data } = await this.api.guestPageGet(
+            token,
+            session,
+            this.read(),
+        );
         return data;
     }
 
     /** The number of the page's latest saved version. */
     async getPageVersion(token: string, session: string): Promise<number> {
-        const { data } = await this.api.guestPageVersionGet(token, session, {
-            headers: this.common(),
-        });
+        const { data } = await this.api.guestPageVersionGet(
+            token,
+            session,
+            this.read(),
+        );
         return data.version;
     }
 
@@ -371,9 +376,11 @@ export class GuestsClient {
         token: string,
         session: string,
     ): Promise<GuestSessionOutput> {
-        const { data } = await this.api.guestSessionGet(token, session, {
-            headers: this.common(),
-        });
+        const { data } = await this.api.guestSessionGet(
+            token,
+            session,
+            this.read(),
+        );
         return data;
     }
 
@@ -405,6 +412,19 @@ export class GuestsClient {
         return {
             'x-busypeople-locale': locale(),
             ...(client ? { [CLIENT_HEADER]: client } : {}),
+        };
+    }
+
+    /**
+     * What every read is sent with: an address of its own. The link is in a
+     * header, so they would all share one, and some browsers keep a 410 for
+     * good: an invitation that is over would then answer for the next ones.
+     */
+    private read() {
+        this.reads += 1;
+        return {
+            headers: this.common(),
+            params: { _: `${Date.now()}-${this.reads}` },
         };
     }
 }

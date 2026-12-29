@@ -79,6 +79,44 @@ describe('GuestsClient', () => {
         }
     });
 
+    it('never reads the same address twice', async () => {
+        const addresses: string[] = [];
+        const http = axios.create({
+            adapter: async (config) => {
+                expect(config.method).toBe('get');
+                addresses.push(axios.getUri(config));
+                return {
+                    config,
+                    data: { list: [] },
+                    headers: {},
+                    status: 200,
+                    statusText: '',
+                };
+            },
+        });
+        const client = new GuestsClient({
+            http,
+            locale: () => 'fr_FR',
+            serverURL: 'https://api.example.com',
+        });
+        const read = async () => {
+            await client.downloadPageFile('link', 'mine', 'file');
+            await client.getBotConsents('link', 'mine');
+            await client.getCall('link', 'mine');
+            await client.getEvent('link');
+            await client.getInvitation('link');
+            await client.getPage('link', 'mine');
+            await client.getPageVersion('link', 'mine');
+            await client.readSession('link', 'mine');
+        };
+        await read();
+        await read();
+        expect(addresses).toHaveLength(16);
+        expect(new Set(addresses).size).toBe(16);
+        // The link's secret stays out of them.
+        expect(addresses.join()).not.toMatch(/link|mine/);
+    });
+
     it('joins and leaves a call with a device', async () => {
         const { client, sent } = served(200, {});
         await client.getCall('link', 'mine');
