@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fix
 
 #### lib
+- open a guest's new link after one that is over (#90) ([df3bd36](https://github.com/busypeopleapp/web/commit/df3bd366b9d781f3a9eb8070660f4859b3db874f))
 - show the time fields in the user's language, not the browser's (#89) ([c22f44f](https://github.com/busypeopleapp/web/commit/c22f44f401c6ba688e878e48a85c8ef982c4982f))
 
 #### ui
