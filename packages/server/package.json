@@ -31,7 +31,7 @@
         "@busypeople/eslint-config": "workspace:*",
         "@busypeople/tsconfig": "workspace:*",
         "@hey-api/openapi-ts": "^0.99.0",
-        "@openapitools/openapi-generator-cli": "^2.42.2",
+        "@openapitools/openapi-generator-cli": "^2.45.0",
         "@typescript/native": "npm:typescript@^7.0.2",
         "eslint": "^10.15.0",
         "typescript": "npm:@typescript/typescript6@^6.0.2"
