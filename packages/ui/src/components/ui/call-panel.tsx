@@ -113,6 +113,28 @@ const TILE_SIZES: Record<TileSize, string> = {
     thumb: cn('aspect-square', 'w-14'),
 };
 
+/** Who a tile of the big window is, over it. */
+function TileName({ children }: { children: React.ReactNode }) {
+    return (
+        <span
+            className={cn(
+                'absolute',
+                'bg-black/60',
+                'bottom-1',
+                'left-1',
+                'max-w-[calc(100%-0.5rem)]',
+                'px-1.5',
+                'rounded',
+                'text-white',
+                'text-xs',
+                'truncate',
+            )}
+        >
+            {children}
+        </span>
+    );
+}
+
 /** Someone's tile: their camera, else their avatar; outlined while speaking. */
 function PersonTile({
     onClick,
@@ -176,22 +198,7 @@ function PersonTile({
             )}
             {/* In the big window, who it is. */}
             {(size === 'stage' || size === 'strip') && (
-                <span
-                    className={cn(
-                        'absolute',
-                        'bg-black/60',
-                        'bottom-1',
-                        'left-1',
-                        'max-w-[calc(100%-0.5rem)]',
-                        'px-1.5',
-                        'rounded',
-                        'text-white',
-                        'text-xs',
-                        'truncate',
-                    )}
-                >
-                    {label}
-                </span>
+                <TileName>{label}</TileName>
             )}
         </button>
     );
@@ -262,6 +269,8 @@ interface ICallPanelProps {
     problem: MediaProblem | null;
     /** The media connection dropped: getting back. */
     reconnecting?: boolean;
+    /** The user's own avatar: their tile when alone, without camera. */
+    selfAvatar?: React.ReactNode;
     /** This tab shares its screen. */
     sharing?: boolean;
     /**
@@ -316,6 +325,7 @@ export function CallPanel({
     people,
     problem,
     reconnecting = false,
+    selfAvatar,
     sharing = false,
     side,
     sideCount = 0,
@@ -372,9 +382,15 @@ export function CallPanel({
 
     // The camera as sent: another device or a background is another track.
     const sentVideo = local?.getVideoTracks()[0];
-    // The user's own camera pinned large (big window only).
+    // Nobody else yet (a bot isn't someone): the stage shows the user.
+    const alone = people.length === 0;
+    // The user's own camera large: pinned, or alone (big window only).
     const selfLarge =
-        expanded && featured === SELF_TILE && video && camera && !!local;
+        expanded &&
+        (featured === SELF_TILE || alone) &&
+        video &&
+        camera &&
+        !!local;
     React.useEffect(() => {
         if (preview.current) {
             preview.current.srcObject = sentVideo
@@ -616,6 +632,23 @@ export function CallPanel({
                                     size="stage"
                                     onClick={() => onPin?.(null)}
                                 />
+                            ) : alone ? (
+                                <div
+                                    aria-label={__('You')}
+                                    className={cn(
+                                        'bg-muted',
+                                        'flex',
+                                        'h-full',
+                                        'items-center',
+                                        'justify-center',
+                                        'relative',
+                                        'rounded-md',
+                                    )}
+                                    role="group"
+                                >
+                                    {selfAvatar}
+                                    <TileName>{__('You')}</TileName>
+                                </div>
                             ) : (
                                 <div
                                     className={cn(

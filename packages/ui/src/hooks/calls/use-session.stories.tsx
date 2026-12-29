@@ -741,7 +741,9 @@ export const BotRefusedWithoutAPI: Story = {
         await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
         const socket = await letIn(1);
         await userEvent.click(
-            await canvas.findByRole('button', { name: 'Stop my audio' }),
+            await canvas.findByRole('button', {
+                name: 'Stop sharing my audio',
+            }),
         );
         await expect(canvas.getByText('Stopping…')).toBeVisible();
         const refusal = lastRefusal(socket);
@@ -792,7 +794,7 @@ export const BotRemovedThenBack: Story = {
         readConsents.mockResolvedValue([minutesAsks('accepted', 1, 'me')]);
         await userEvent.click(canvas.getByRole('button', { name: 'Enter' }));
         const socket = await letIn(1);
-        await canvas.findByRole('button', { name: 'Stop my audio' });
+        await canvas.findByRole('button', { name: 'Stop sharing my audio' });
         readCall.mockResolvedValue(withBots());
         socket.receive({
             bot: 'b1',
