@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Feat
+
+#### api
+- add buttons to bots’ messages, and read-only chats (#84) ([4192524](https://github.com/busypeopleapp/web/commit/419252440f9fb9631ac098db0e9385a2b44cae23))
+
+#### app
+- add buttons to bots’ messages, and read-only chats (#84) ([4192524](https://github.com/busypeopleapp/web/commit/419252440f9fb9631ac098db0e9385a2b44cae23))
+
+#### lib
+- add buttons to bots’ messages, and read-only chats (#84) ([4192524](https://github.com/busypeopleapp/web/commit/419252440f9fb9631ac098db0e9385a2b44cae23))
+
+#### translations
+- add buttons to bots’ messages, and read-only chats (#84) ([4192524](https://github.com/busypeopleapp/web/commit/419252440f9fb9631ac098db0e9385a2b44cae23))
+
+#### ui
+- add buttons to bots’ messages, and read-only chats (#84) ([4192524](https://github.com/busypeopleapp/web/commit/419252440f9fb9631ac098db0e9385a2b44cae23))
+
 ### Fix
 
 #### app
