@@ -1,6 +1,7 @@
 import * as React from 'react';
 import Markdown, { type Components } from 'react-markdown';
 
+import { useReferences } from '@busypeople/ui/hooks/references/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import remarkGfm from 'remark-gfm';
@@ -163,6 +164,39 @@ function Paragraph({ children }: { children?: React.ReactNode }) {
     );
 }
 
+/**
+ * A link of a message. A page of the app opens here, so that what this tab
+ * runs (a call) goes on with it; another site in a new tab.
+ */
+function MessageLink({
+    children,
+    href,
+}: {
+    children?: React.ReactNode;
+    href?: string;
+}) {
+    const { linkComponent: Link, pageOf } = useReferences();
+    const className = cn('break-all', 'text-primary', 'underline');
+    const page = href ? pageOf(href) : null;
+    if (page !== null && Link) {
+        return (
+            <Link className={className} href={page}>
+                {children}
+            </Link>
+        );
+    }
+    return (
+        <a
+            className={className}
+            href={href}
+            rel="noopener noreferrer"
+            target="_blank"
+        >
+            {children}
+        </a>
+    );
+}
+
 /** Draws the `span` of a mention or an emoji (see `splitMentions`). */
 function tokenSpan({
     emoji,
@@ -203,14 +237,7 @@ function ChatMarkdown({ body, className, emoji, mention }: IChatMarkdownProps) {
     const components = React.useMemo<Components>(
         () => ({
             a: ({ children, href }) => (
-                <a
-                    className={cn('break-all', 'text-primary', 'underline')}
-                    href={href}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                >
-                    {children}
-                </a>
+                <MessageLink href={href}>{children}</MessageLink>
             ),
             blockquote: ({ children }) => (
                 <blockquote
@@ -247,14 +274,9 @@ function ChatMarkdown({ body, className, emoji, mention }: IChatMarkdownProps) {
             h5: Paragraph,
             h6: Paragraph,
             img: ({ alt, src }) => (
-                <a
-                    className={cn('break-all', 'text-primary', 'underline')}
-                    href={typeof src === 'string' ? src : undefined}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                >
+                <MessageLink href={typeof src === 'string' ? src : undefined}>
                     {alt || String(src ?? '')}
-                </a>
+                </MessageLink>
             ),
             ol: ({ children }) => (
                 <ol className={cn('list-decimal', 'pl-5')}>{children}</ol>

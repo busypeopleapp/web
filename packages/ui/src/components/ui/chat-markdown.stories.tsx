@@ -1,4 +1,7 @@
+import { pagePath } from '@busypeople/lib/documents/links';
 import { ChatMarkdown } from '@busypeople/ui/components/chat-markdown';
+import ReferencesContext from '@busypeople/ui/hooks/references/context';
+import defaultReferences from '@busypeople/ui/hooks/references/default';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
@@ -53,6 +56,50 @@ export const Formatting: Story = {
         await expect(canvasElement.querySelector('pre')).toHaveTextContent(
             'const a = 1;',
         );
+    },
+};
+
+/**
+ * A link to a page of the app goes through the app's link, in this tab: a
+ * new one would leave the call this tab is in behind. Others open in a new
+ * tab.
+ */
+export const AppLinks: Story = {
+    args: {
+        body: 'Read [the plan](https://acme.example.com/docs/d1#b1), https://acme.example.com/docs/d2 and [that](https://example.com/docs/d1)',
+    },
+    decorators: [
+        (Story) => (
+            <ReferencesContext.Provider
+                value={{
+                    ...defaultReferences,
+                    linkComponent: ({ children, ...props }) => (
+                        <a data-app-link {...props}>
+                            {children}
+                        </a>
+                    ),
+                    pageOf: (href) =>
+                        pagePath(href, 'https://acme.example.com/'),
+                }}
+            >
+                <Story />
+            </ReferencesContext.Provider>
+        ),
+    ],
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        for (const [name, path] of [
+            ['the plan', '/docs/d1#b1'],
+            ['https://acme.example.com/docs/d2', '/docs/d2'],
+        ]) {
+            const link = canvas.getByRole('link', { name });
+            await expect(link).toHaveAttribute('data-app-link');
+            await expect(link).toHaveAttribute('href', path);
+            await expect(link).not.toHaveAttribute('target');
+        }
+        const other = canvas.getByRole('link', { name: 'that' });
+        await expect(other).not.toHaveAttribute('data-app-link');
+        await expect(other).toHaveAttribute('target', '_blank');
     },
 };
 
