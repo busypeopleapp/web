@@ -111,6 +111,8 @@ function ChatVoiceRecorder({
 }
 
 interface IChatVoiceReviewProps {
+    /** It can't be sent for now; it stays, to send later. */
+    disabled?: boolean;
     /** Throws the recording away. */
     onDiscard: () => void;
     /** Throws it away and records again. */
@@ -126,6 +128,7 @@ interface IChatVoiceReviewProps {
  * sent.
  */
 function ChatVoiceReview({
+    disabled,
     onDiscard,
     onRecordAgain,
     onSend,
@@ -212,7 +215,7 @@ function ChatVoiceReview({
             </Button>
             <Button
                 aria-label={__('Send the voice message')}
-                disabled={sending}
+                disabled={disabled || sending}
                 size="icon-sm"
                 title={__('Send the voice message')}
                 type="button"

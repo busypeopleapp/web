@@ -131,6 +131,11 @@ interface IChatComposerProps {
     /** The `/` commands offered as one is typed at the start. */
     commands?: IChatCommand[];
     /**
+     * Nothing can be written nor sent for now (a bot that isn't answering):
+     * the box stays, with its draft.
+     */
+    disabled?: boolean;
+    /**
      * Keeps what's typed (text and mentions) on this device under this key,
      * as it's typed: found again on coming back, dropped once sent or
      * emptied. Unused when `initial` is given.
@@ -196,6 +201,7 @@ function ChatComposerBox({
     attachments,
     autoFocus,
     commands,
+    disabled,
     draftKey,
     everyone,
     initial,
@@ -398,7 +404,7 @@ function ChatComposerBox({
                 label: e.label,
             }));
     }
-    const open = suggestions.length > 0 && !dismissed;
+    const open = suggestions.length > 0 && !dismissed && !disabled;
     const selected = Math.min(active, suggestions.length - 1);
 
     const update = (value: string, at: number) => {
@@ -466,7 +472,7 @@ function ChatComposerBox({
     const waiting = !!attachments?.busy;
 
     const submit = () => {
-        if (empty || tooLong || sending || waiting) return;
+        if (disabled || empty || tooLong || sending || waiting) return;
         const typed = emoji
             ? nativeShortcodes(text.trim(), emoji.catalog)
             : text.trim();
@@ -560,7 +566,12 @@ function ChatComposerBox({
                     ) {
                         return;
                     }
+                    // Disabled too: the browser would open the file instead.
                     e.preventDefault();
+                    if (disabled) {
+                        e.dataTransfer.dropEffect = 'none';
+                        return;
+                    }
                     setDragging(true);
                 }}
                 onDrop={(e) => {
@@ -568,6 +579,7 @@ function ChatComposerBox({
                     if (!attachments || e.dataTransfer.files.length === 0)
                         return;
                     e.preventDefault();
+                    if (disabled) return;
                     attachments.onAdd([...e.dataTransfer.files]);
                 }}
             >
@@ -638,6 +650,7 @@ function ChatComposerBox({
                             />
                         ) : recorded ? (
                             <ChatVoiceReview
+                                disabled={disabled}
                                 recording={recorded}
                                 onDiscard={() => setRecorded(null)}
                                 onRecordAgain={() => {
@@ -660,7 +673,10 @@ function ChatComposerBox({
                                 }}
                             />
                         ) : (
-                            <>
+                            <fieldset
+                                className={cn('contents')}
+                                disabled={disabled}
+                            >
                                 {tools}
                                 <EmojiPicker custom onPick={pickEmoji}>
                                     <Button
@@ -742,7 +758,7 @@ function ChatComposerBox({
                                 >
                                     <SendHorizontal />
                                 </Button>
-                            </>
+                            </fieldset>
                         )}
                     </div>
                 </PopoverAnchor>

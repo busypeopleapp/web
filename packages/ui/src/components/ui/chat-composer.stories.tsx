@@ -72,6 +72,62 @@ const meta: Meta<typeof ChatComposer> = {
 export default meta;
 type Story = StoryObj<typeof ChatComposer>;
 
+/**
+ * A bot that stops answering: nothing in the box can be used, what was
+ * typed stays, to send once it answers again.
+ */
+export const Disabled: Story = {
+    args: {
+        attachments: {
+            busy: false,
+            onAdd: fn(),
+            onRemove: fn(),
+            ready: 0,
+            uploads: [],
+        },
+        onVoice: fn(),
+        tools: <button type="button">More</button>,
+    },
+    play: async ({ args, canvas, canvasElement }) => {
+        const box = canvas.getByRole('textbox', { name: 'Write a message…' });
+        await userEvent.type(box, 'Hello');
+        await userEvent.click(canvas.getByRole('button', { name: 'Stop' }));
+        await expect(box).toBeDisabled();
+        await expect(box).toHaveValue('Hello');
+        for (const name of ['More', 'Add an emoji', 'Send']) {
+            await expect(canvas.getByRole('button', { name })).toBeDisabled();
+        }
+        // Files dropped on it: not added, nor opened by the browser.
+        const files = new DataTransfer();
+        files.items.add(new File(['a'], 'a.txt'));
+        const drop = new DragEvent('drop', {
+            bubbles: true,
+            cancelable: true,
+            dataTransfer: files,
+        });
+        canvasElement
+            .querySelector('[data-slot="chat-composer"]')!
+            .dispatchEvent(drop);
+        await expect(drop.defaultPrevented).toBe(true);
+        await expect(args.attachments!.onAdd).not.toHaveBeenCalled();
+        await userEvent.click(canvas.getByRole('button', { name: 'Start' }));
+        await expect(box).toBeEnabled();
+        await userEvent.type(box, '{Enter}');
+        await expect(args.onSubmit).toHaveBeenCalledWith('Hello');
+    },
+    render: function Render(args) {
+        const [disabled, setDisabled] = React.useState(false);
+        return (
+            <>
+                <ChatComposer {...args} disabled={disabled} />
+                <button type="button" onClick={() => setDisabled((d) => !d)}>
+                    {disabled ? 'Start' : 'Stop'}
+                </button>
+            </>
+        );
+    },
+};
+
 /** Enter sends and empties the box; Shift+Enter starts a new line. */
 export const EnterSends: Story = {
     play: async ({ args, canvas }) => {

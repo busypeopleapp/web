@@ -10,6 +10,7 @@ import authDefault from '@busypeople/ui/hooks/auth/default';
 import {
     eraseMember,
     refreshMembers,
+    updateMember,
 } from '@busypeople/ui/hooks/members/use-member';
 import WorkspaceSettingsContext from '@busypeople/ui/hooks/workspace-settings/context';
 import workspaceSettingsDefault from '@busypeople/ui/hooks/workspace-settings/default';
@@ -507,6 +508,47 @@ export const BotCardSilent: Story = {
         await expect(
             body.queryByRole('link', { name: 'Send a message' }),
         ).toBeNull();
+    },
+};
+
+let botAnswers = false;
+
+/**
+ * A bot's integration changed (set up, new rights): the bot is read again,
+ * and a direct chat with it offered.
+ */
+export const BotReadAgainWhenChanged: Story = {
+    args: {
+        api: makeApi((_, userId) =>
+            Promise.resolve({
+                data: makeBot(userId, { can_message: botAnswers }),
+            }),
+        ),
+        id: 'user-bot-changed',
+        workspaceId: 'workspace-bot-changed',
+    },
+    beforeEach: () => {
+        botAnswers = false;
+    },
+    decorators: CardSendsAMessage.decorators,
+    play: async function ({ canvas, canvasElement }) {
+        const name = await canvas.findByText('GitLab', undefined, WAIT);
+        await userEvent.hover(name);
+        const body = within(canvasElement.ownerDocument.body);
+        await body.findByText('Links merge requests to tasks.');
+        await expect(
+            body.queryByRole('link', { name: 'Send a message' }),
+        ).toBeNull();
+        botAnswers = true;
+        updateMember('workspace-bot-changed', {
+            bot: true,
+            first_name: 'GitLab',
+            position: null,
+            user: 'user-bot-changed',
+        });
+        await expect(
+            await body.findByRole('link', { name: 'Send a message' }, WAIT),
+        ).toBeInTheDocument();
     },
 };
 

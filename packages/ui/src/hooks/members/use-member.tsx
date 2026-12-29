@@ -153,7 +153,8 @@ const updateListeners = new Set<UpdateListener>();
 
 /**
  * A member's names or position changed (the `workspace.member.updated`
- * frame): the cache takes them, and those showing members are told.
+ * frame): the cache takes them, and those showing members are told. A
+ * bot's integration may have changed too: it is read again when shown.
  */
 export function updateMember(
     workspaceId: string,
@@ -161,7 +162,10 @@ export function updateMember(
 ): void {
     const key = cacheKey(workspaceId, update.user);
     const cached = memberCache.get(key);
-    if (cached) memberCache.set(key, applyMemberUpdate(cached, update));
+    if (cached) {
+        memberCache.set(key, applyMemberUpdate(cached, update));
+        if (update.bot) staleMembers.add(key);
+    }
     for (const listener of updateListeners) listener(workspaceId, update);
 }
 
@@ -454,11 +458,14 @@ export function useMember(
     );
     const { getLogger } = useLogger();
     const round = useMembersRound(workspaceId);
+    // Grows when this bot must be read again.
+    const [botRound, setBotRound] = React.useState(0);
     // Changed elsewhere: the cache has it.
     useMemberUpdates((workspace, update) => {
         if (workspace !== workspaceId || update.user !== id) return;
         const cached = getCachedMember(workspaceId, id);
         if (cached) setMember(cached);
+        if (update.bot) setBotRound((r) => r + 1);
     });
     // Erased meanwhile: a former member from now on.
     useMemberErased((workspace, user) => {
@@ -495,7 +502,14 @@ export function useMember(
             getLogger('@busypeople/ui/hooks/members:flushPending'),
         );
         return cancel;
-    }, [api, id, workspaceId, getLogger, /* effect dep */ round]);
+    }, [
+        api,
+        id,
+        workspaceId,
+        getLogger,
+        /* effect dep */ round,
+        /* effect dep */ botRound,
+    ]);
 
     const shown = useShownMember();
     return { error, former, member: member && shown(member) };
