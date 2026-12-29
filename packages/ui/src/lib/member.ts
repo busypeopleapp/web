@@ -46,10 +46,12 @@ function isMentionable(m: { bot?: unknown; kind?: string }): boolean {
 
 /**
  * A bot that only sends messages: in a direct chat with it, people read
- * and react, nothing more. Never on a server that doesn't say so.
+ * and react, nothing more. Never on a server that doesn't say so. Said of
+ * a removed one too: its chat, open again before it is read again, must not
+ * offer to write.
  */
 function botOnlySends(m: { bot?: unknown; kind?: string }): boolean {
-    return isBot(m) && !m.bot.removed && !!m.bot.direct_chats_read_only;
+    return isBot(m) && !!m.bot.direct_chats_read_only;
 }
 
 /**

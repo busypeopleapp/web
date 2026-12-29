@@ -8,6 +8,10 @@ import {
     type ReferenceKind,
 } from '@busypeople/lib/documents/references';
 import { describeError } from '@busypeople/lib/error/describe';
+import {
+    type IWorkspaceMemberUpdated,
+    WORKSPACE_MEMBER_UPDATED,
+} from '@busypeople/lib/members/updates';
 import type { DocumentsResolveOutput } from '@busypeople/server/client/api';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
@@ -221,10 +225,24 @@ const ReferencesProvider = ({
             changed.clear();
             void resolve(refs);
         };
+        const note = (ref: IReference) => {
+            const key = referenceKey(ref);
+            // Only what's shown here.
+            if (!asked.current.has(key)) return;
+            changed.set(key, ref);
+            timer ??= setTimeout(flushChanged, CHANGES_DELAY_MS);
+        };
         const unsubscribe = subscribe((frame) => {
             if (frame.workspace !== workspaceId) return;
             if (frame.type === 'project.event') {
                 projectsChanged();
+                return;
+            }
+            // A bot may be back with its integration: no longer "Removed",
+            // which no `reference.changed` says.
+            if (frame.type === WORKSPACE_MEMBER_UPDATED) {
+                const data = frame.data as IWorkspaceMemberUpdated | undefined;
+                if (data?.bot) note({ id: data.user, kind: 'member' });
                 return;
             }
             const event = frame.data as
@@ -242,12 +260,7 @@ const ReferencesProvider = ({
             const kind = CHANGED_KINDS[event.data?.reference?.kind ?? ''];
             const id = event.data?.reference?.id;
             if (!kind || !id) return;
-            const ref = { id, kind };
-            const key = referenceKey(ref);
-            // Only what's shown here.
-            if (!asked.current.has(key)) return;
-            changed.set(key, ref);
-            timer ??= setTimeout(flushChanged, CHANGES_DELAY_MS);
+            note({ id, kind });
         });
         return () => {
             unsubscribe();

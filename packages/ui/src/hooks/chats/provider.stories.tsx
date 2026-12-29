@@ -1,6 +1,9 @@
 import * as React from 'react';
 
-import type { IRealtimeFrame } from '@busypeople/lib/realtime/client';
+import type {
+    IRealtimeConnection,
+    IRealtimeFrame,
+} from '@busypeople/lib/realtime/client';
 import type {
     ChatsApi,
     ChatsChatOutput as Chat,
@@ -55,6 +58,10 @@ const chat = (id: string, c: Partial<Chat> = {}): Chat => ({
 function createEnv({ off = false }: { off?: boolean } = {}) {
     let calls = 0;
     const listeners = new Set<(frame: IRealtimeFrame) => void>();
+    const connected = new Set<(info: IRealtimeConnection) => void>();
+    // The lists asked for from now on, answered by the story.
+    const held: ((list: Chat[]) => void)[] = [];
+    let hold = false;
     const send = (chatId: string, data: unknown) => {
         for (const listener of listeners) {
             listener({
@@ -68,6 +75,11 @@ function createEnv({ off = false }: { off?: boolean } = {}) {
     const api = {
         chatsGet: () => {
             calls++;
+            if (hold) {
+                return new Promise((resolve) => {
+                    held.push((list) => resolve({ data: { list } }));
+                });
+            }
             return Promise.resolve({
                 data: { list: [chat('general'), chat('random')] },
             });
@@ -112,6 +124,10 @@ function createEnv({ off = false }: { off?: boolean } = {}) {
                     <RealtimeContext.Provider
                         value={{
                             ...realtimeDefault,
+                            onConnected: (listener) => {
+                                connected.add(listener);
+                                return () => connected.delete(listener);
+                            },
                             status: 'open',
                             subscribe: (listener) => {
                                 listeners.add(listener);
@@ -138,7 +154,13 @@ function createEnv({ off = false }: { off?: boolean } = {}) {
             </AuthContext.Provider>
         </APIContext.Provider>
     );
-    return { calls: () => calls, decorator, send };
+    const reconnect = () => {
+        hold = true;
+        for (const listener of connected) {
+            listener({ missed: false, reconnected: true });
+        }
+    };
+    return { calls: () => calls, decorator, held, reconnect, send };
 }
 
 const Harness = () => {
@@ -150,6 +172,7 @@ const Harness = () => {
                 {[...chats.values()].map((c) => (
                     <li key={c.id}>
                         {`${c.name}: ${unread.get(c.id)?.unread ?? 0}`}
+                        {c.state !== 'open' && ` (${c.state})`}
                     </li>
                 ))}
             </ul>
@@ -199,6 +222,35 @@ export const FollowsEvents: Story = {
         await waitFor(() =>
             expect(canvas.queryByText('random: 0')).not.toBeInTheDocument(),
         );
+    },
+};
+
+const back = createEnv();
+
+/**
+ * Back online: the list is read again, but an answer older than an event
+ * that came meanwhile doesn't undo it.
+ */
+export const KeepsWhatCameWhileReading: Story = {
+    decorators: [back.decorator],
+    play: async ({ canvas }) => {
+        await canvas.findByText('random: 0');
+        back.reconnect();
+        await waitFor(() => expect(back.held).toHaveLength(1));
+        back.send('random', {
+            data: { state: 'open' },
+            seq: 12,
+            type: 'chat.updated',
+        });
+        // Read before it opened again; the other closed while away.
+        back.held[0]!([
+            chat('general', { last_seq: 11, state: 'closed' }),
+            chat('random', { last_seq: 11, state: 'closed' }),
+        ]);
+        await expect(
+            await canvas.findByText(/^general: \d+ \(closed\)$/),
+        ).toBeInTheDocument();
+        await expect(canvas.getByText('random: 0')).toBeInTheDocument();
     },
 };
 

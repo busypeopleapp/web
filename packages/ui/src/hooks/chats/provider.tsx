@@ -18,6 +18,7 @@ import ChatsContext, {
 } from '@busypeople/ui/hooks/chats/context';
 import { applyToKeptTimelines } from '@busypeople/ui/hooks/chats/use-timeline';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import { refreshMember } from '@busypeople/ui/hooks/members/use-member';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import useWorkspaceSettings from '@busypeople/ui/hooks/workspace-settings/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
@@ -99,7 +100,20 @@ export default function ChatsProvider({
         if (!enabled) return;
         api.chatsGet(workspaceId!, undefined, undefined, true)
             .then((res) => {
-                setChats(new Map(res.data.list.map((c) => [c.id, c])));
+                // One that changed since it was asked for (its events went
+                // further than the answer) stays as it is now.
+                setChats(
+                    (list) =>
+                        new Map(
+                            res.data.list.map((c) => {
+                                const now = list.get(c.id);
+                                return [
+                                    c.id,
+                                    now && now.last_seq > c.last_seq ? now : c,
+                                ];
+                            }),
+                        ),
+                );
                 setError(false);
             })
             .catch((err: unknown) => {
@@ -246,6 +260,29 @@ export default function ChatsProvider({
         const timer = setInterval(load, POLL_INTERVAL_MS);
         return () => clearInterval(timer);
     }, [load, status]);
+
+    // A direct chat with a bot (the others are private) closed or opened
+    // again, live or while away: its integration was removed or added
+    // again. The bot is read again, as no frame says it was removed; the
+    // user too, who may be the one who left.
+    const botChats = React.useRef<ReadonlyMap<string, Chat['state']>>(
+        new Map(),
+    );
+    React.useEffect(() => {
+        const before = botChats.current;
+        const now = new Map<string, Chat['state']>();
+        for (const c of chats.values()) {
+            if (c.kind !== 'direct' || c.visibility === 'private') continue;
+            now.set(c.id, c.state);
+            const known = before.get(c.id);
+            if (!workspaceId || !c.peer || !known || known === c.state) {
+                continue;
+            }
+            refreshMember(workspaceId, c.peer);
+            if (me) refreshMember(workspaceId, me);
+        }
+        botChats.current = now;
+    }, [chats, me, workspaceId]);
 
     // The latest values, for the frame listener.
     const chatsRef = React.useRef(chats);

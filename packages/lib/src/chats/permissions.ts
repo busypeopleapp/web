@@ -180,6 +180,7 @@ export function chatPermissions(
  * Why a chat is read-only, to say it next to the disabled composer:
  * - `archived`: archived by an admin;
  * - `topic`: its task is completed or archived;
+ * - `bot`: a direct chat with a bot whose integration was removed;
  * - `direct`: the other person left the workspace;
  * - `private`: private chats are turned off in the workspace;
  * - `closed`: closed for another reason.
@@ -187,14 +188,31 @@ export function chatPermissions(
  * `null` when the chat is open.
  */
 export type ReadOnlyReason =
-    'archived' | 'closed' | 'direct' | 'private' | 'topic';
+    'archived' | 'bot' | 'closed' | 'direct' | 'private' | 'topic';
 
-export function readOnlyReason(chat: IPermissionChat): null | ReadOnlyReason {
+/** Who a direct chat is between, to say why it closed. */
+export interface IDirectPair {
+    /**
+     * The other member is an integration's bot. Whether it is known as
+     * removed doesn't matter: nothing says it live, only the chat closes.
+     */
+    bot?: boolean;
+    /** The reader is the one who left the workspace. */
+    readerLeft?: boolean;
+}
+
+export function readOnlyReason(
+    chat: IPermissionChat,
+    { bot, readerLeft }: IDirectPair = {},
+): null | ReadOnlyReason {
     if (chat.state === 'open') return null;
     if (chat.state === 'archived') return 'archived';
     // Direct chats are private too, but only close when one of the pair
     // left the workspace.
-    if (chat.kind === 'direct') return 'direct';
+    if (chat.kind === 'direct') {
+        if (bot) return readerLeft ? 'closed' : 'bot';
+        return 'direct';
+    }
     if (chat.visibility === 'private') return 'private';
     if (chat.kind === 'topic') return 'topic';
     return 'closed';

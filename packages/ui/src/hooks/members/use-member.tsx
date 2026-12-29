@@ -51,6 +51,17 @@ const memberCache = new Map<string, WorkspacesWorkspaceMemberOutput>();
 const staleMembers = new Set<string>();
 
 /**
+ * How many times each member was marked stale: an answer asked for before
+ * the last time may be older than the change, and leaves it stale.
+ */
+const staleMarks = new Map<string, number>();
+
+function markStale(key: string): void {
+    staleMembers.add(key);
+    staleMarks.set(key, (staleMarks.get(key) ?? 0) + 1);
+}
+
+/**
  * Former members, keyed like {@link memberCache}: ids a batch answered
  * without (their data erased from the workspace), or named by a
  * `workspace.member_erased` frame. Shown as "Former member" at once, never
@@ -162,15 +173,14 @@ export function updateMember(
 ): void {
     const key = cacheKey(workspaceId, update.user);
     const cached = memberCache.get(key);
-    if (cached) {
-        memberCache.set(key, applyMemberUpdate(cached, update));
-        if (update.bot) staleMembers.add(key);
-    }
+    if (cached) memberCache.set(key, applyMemberUpdate(cached, update));
+    // Even when not known yet: its lookup may be on its way.
+    if (update.bot) markStale(key);
     for (const listener of updateListeners) listener(workspaceId, update);
 }
 
 /** Calls `listener` with each member change, while mounted. */
-function useMemberUpdates(listener: UpdateListener): void {
+export function useMemberUpdates(listener: UpdateListener): void {
     const latest = React.useRef(listener);
     React.useEffect(() => {
         latest.current = listener;
@@ -213,8 +223,13 @@ export function useUpdatedMembers(
     };
 }
 
-/** Those showing members, told when they must be read again. */
-const refreshListeners = new Set<(workspaceId: string) => void>();
+/**
+ * Those showing members, told when they must be read again: one of them, or
+ * all of the workspace's.
+ */
+const refreshListeners = new Set<
+    (workspaceId: string, userId?: string) => void
+>();
 
 /**
  * Changes of a workspace's members were missed: those shown are read again
@@ -222,23 +237,40 @@ const refreshListeners = new Set<(workspaceId: string) => void>();
  */
 export function refreshMembers(workspaceId: string): void {
     for (const key of memberCache.keys()) {
-        if (key.startsWith(`${workspaceId}|`)) staleMembers.add(key);
+        if (key.startsWith(`${workspaceId}|`)) markStale(key);
     }
     for (const listener of refreshListeners) listener(workspaceId);
 }
 
-/** A number that grows each time the workspace's members are read again. */
-function useMembersRound(workspaceId: string | undefined): number {
+/**
+ * One member may have changed without a frame that says so (a bot whose
+ * integration was removed): read again now if shown, else when next shown.
+ */
+export function refreshMember(workspaceId: string, userId: string): void {
+    markStale(cacheKey(workspaceId, userId));
+    for (const listener of refreshListeners) listener(workspaceId, userId);
+}
+
+/**
+ * A number that grows each time the workspace's members are read again, or
+ * one of `ids` (comma-separated) is.
+ */
+function useMembersRound(workspaceId: string | undefined, ids = ''): number {
     const [round, setRound] = React.useState(0);
     React.useEffect(() => {
-        const listener = (workspace: string) => {
-            if (workspace === workspaceId) setRound((r) => r + 1);
+        const listener = (workspace: string, user?: string) => {
+            if (
+                workspace === workspaceId &&
+                (!user || ids.split(',').includes(user))
+            ) {
+                setRound((r) => r + 1);
+            }
         };
         refreshListeners.add(listener);
         return () => {
             refreshListeners.delete(listener);
         };
-    }, [workspaceId]);
+    }, [ids, workspaceId]);
     return round;
 }
 
@@ -283,14 +315,21 @@ function flushPending(): void {
             pending.waiting.delete(uid);
         }
         const ids = [...batch.keys()];
+        const marks = new Map(
+            ids.map((id) => [id, staleMarks.get(cacheKey(workspaceId, id))]),
+        );
         pending.api
             .workspacesMembersBatchGet(workspaceId, ids)
             .then((res) => {
                 const byId = new Map<string, WorkspacesWorkspaceMemberOutput>();
                 for (const m of res.data.list) {
                     byId.set(m.user_id, m);
-                    memberCache.set(cacheKey(workspaceId, m.user_id), m);
-                    staleMembers.delete(cacheKey(workspaceId, m.user_id));
+                    const key = cacheKey(workspaceId, m.user_id);
+                    memberCache.set(key, m);
+                    // Changed since asked: still to be read again.
+                    if (staleMarks.get(key) === marks.get(m.user_id)) {
+                        staleMembers.delete(key);
+                    }
                 }
                 for (const [uid, resolvers] of batch.entries()) {
                     const member = byId.get(uid) ?? null;
@@ -457,7 +496,7 @@ export function useMember(
         () => !id || isFormerMember(workspaceId, id),
     );
     const { getLogger } = useLogger();
-    const round = useMembersRound(workspaceId);
+    const round = useMembersRound(workspaceId, id ?? '');
     // Grows when this bot must be read again.
     const [botRound, setBotRound] = React.useState(0);
     // Changed elsewhere: the cache has it.
@@ -544,11 +583,14 @@ export function useMembers(
         () => new Set(),
     );
     const [, setVersion] = React.useState(0);
-    const round = useMembersRound(workspaceId);
+    const round = useMembersRound(workspaceId, key);
+    // Grows when a bot of them must be read again.
+    const [botRound, setBotRound] = React.useState(0);
     // Changed elsewhere: read the cache again.
     useMemberUpdates((workspace, update) => {
         if (workspace === workspaceId && key.split(',').includes(update.user)) {
             setVersion((v) => v + 1);
+            if (update.bot) setBotRound((r) => r + 1);
         }
     });
     // Erased meanwhile: a former member, out of the cache.
@@ -585,7 +627,14 @@ export function useMembers(
         return () => {
             for (const cancel of cancels) cancel();
         };
-    }, [api, getLogger, key, workspaceId, /* effect dep */ round]);
+    }, [
+        api,
+        getLogger,
+        key,
+        workspaceId,
+        /* effect dep */ round,
+        /* effect dep */ botRound,
+    ]);
 
     const shown = useShownMember();
     if (!workspaceId || !key) return {};

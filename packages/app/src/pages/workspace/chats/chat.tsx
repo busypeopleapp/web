@@ -21,7 +21,10 @@ import { useOpenIntegrationSettings } from '@busypeople/app/pages/workspace/inte
 import { callBots } from '@busypeople/lib/chats/call-bots';
 import { callPeople } from '@busypeople/lib/chats/calls';
 import { isSelfChat } from '@busypeople/lib/chats/list';
-import { readOnlyReason } from '@busypeople/lib/chats/permissions';
+import {
+    type IDirectPair,
+    readOnlyReason,
+} from '@busypeople/lib/chats/permissions';
 import { isMuted } from '@busypeople/lib/chats/unread';
 import { describeError } from '@busypeople/lib/error/describe';
 import { getServiceError } from '@busypeople/lib/error/service.error';
@@ -43,6 +46,7 @@ import {
     TooltipTrigger,
 } from '@busypeople/ui/components/tooltip';
 import useAPI from '@busypeople/ui/hooks/api/use';
+import useAuth from '@busypeople/ui/hooks/auth/use';
 import useCalls from '@busypeople/ui/hooks/calls/use';
 import useCallBotActions from '@busypeople/ui/hooks/calls/use-call-bot-actions';
 import useChats from '@busypeople/ui/hooks/chats/use';
@@ -127,15 +131,18 @@ function PreviewBar({
 function ReadOnlyNotice({
     chat,
     onlySends,
+    pair,
 }: {
     chat: Chat;
     /** Its bot only sends messages: the chat itself stays open. */
     onlySends: boolean;
+    /** Who a direct chat is between. */
+    pair: IDirectPair;
 }) {
     const { __, __p } = useI18N();
     const { restricted } = useWorkHours();
     const reopening = useReopening();
-    const reason = readOnlyReason(chat);
+    const reason = readOnlyReason(chat, pair);
     if (!reason && restricted.chat) {
         return (
             <Alert data-slot="chat-outside-work-hours">
@@ -171,6 +178,9 @@ function ReadOnlyNotice({
     if (!reason) return null;
     const text: Record<NonNullable<typeof reason>, string> = {
         archived: __('This chat is archived: it can be read, not written to.'),
+        bot: __(
+            'The integration of this bot was removed from the workspace: this conversation is read-only until it is added again.',
+        ),
         closed: __('This chat is closed: it can be read, not written to.'),
         direct: __(
             'The other person left the workspace: this conversation is read-only.',
@@ -336,6 +346,7 @@ const ChatPage = () => {
     const { __, __n, __p } = useI18N();
     const { chats: api, workspaces: membersApi } = useAPI();
     const { workspace } = useWorkspace();
+    const { user } = useAuth();
     const { clearReaction, reactions, unread, workspaceAdmin } = useChats();
     const { getLogger } = useLogger();
     const { chat, forbidden, loading, notFound, update } = useChat(chatId);
@@ -481,9 +492,20 @@ const ChatPage = () => {
         botChat &&
         !!peerMember &&
         isBot(peerMember) &&
-        !peerMember.bot.removed &&
+        // Known as removed in an open chat: added again, not read yet.
         !onlySends &&
         !canMessageBot(peerMember);
+    // Closed: its integration was removed, whatever is known of the bot,
+    // unless the reader is the one who left.
+    const { member: reader } = useMember(
+        membersApi,
+        workspaceId ?? '',
+        botChat && chat.state === 'closed' ? user?.id : undefined,
+    );
+    const pair: IDirectPair = {
+        bot: botChat && (!peerMember || isBot(peerMember)),
+        readerLeft: !!reader?.removed,
+    };
     // With oneself: notes, no calls nor identity to verify.
     const self = !!chat && isSelfChat(chat);
     const calls = useCalls();
@@ -824,7 +846,7 @@ const ChatPage = () => {
     ) : can.preview ? (
         <PreviewBar name={name(chat)} onJoin={can.join ? join : undefined} />
     ) : (
-        <ReadOnlyNotice chat={chat} onlySends={onlySends} />
+        <ReadOnlyNotice chat={chat} onlySends={onlySends} pair={pair} />
     );
 
     return (
