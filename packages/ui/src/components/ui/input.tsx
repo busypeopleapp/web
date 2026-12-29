@@ -1,5 +1,12 @@
 import * as React from 'react';
 
+import {
+    formatClock,
+    hasMeridiem,
+    isWholeClock,
+    parseClock,
+    shiftClock,
+} from '@busypeople/lib/time/clock';
 import { DateTime } from '@busypeople/lib/time/types';
 import type { DurationUnit } from '@busypeople/locales/types/locale';
 import { Button } from '@busypeople/ui/components/button';
@@ -162,6 +169,148 @@ function durationHint(
     return __('Supported units') + ': ' + units.join(', ');
 }
 
+/** An event whose field holds another value than the text on screen. */
+function withValue<E extends React.SyntheticEvent<HTMLInputElement>>(
+    event: E,
+    value: string,
+): E {
+    const { id, name } = event.currentTarget;
+    return Object.create(event, {
+        target: { value: { id, name, value } },
+    }) as E;
+}
+
+/**
+ * A time of day, shown and typed as the user's language writes it. The
+ * browser's own `type="time"` follows the language of the browser instead,
+ * and nothing in the page can change that. Its value stays `HH:mm`
+ * (`HH:mm:ss` when `step` is under a minute), in `value` and in the events.
+ */
+function TimeInput({
+    defaultValue,
+    onBlur,
+    onChange,
+    onFocus,
+    onKeyDown,
+    onMouseUp,
+    value,
+    ...props
+}: Omit<IInputProps, 'type'>) {
+    const { locale } = useI18N();
+    const code = locale?.luxonCode ?? 'en-US';
+    const step = Number(props.step) || 60;
+    const seconds = step < 60;
+
+    const [own, setOwn] = React.useState(String(defaultValue ?? ''));
+    // The text being typed, kept as is until the field is left.
+    const [draft, setDraft] = React.useState<null | string>(null);
+    const time = value === undefined ? own : String(value ?? '');
+
+    // Focusing selects the text, so that typing replaces it: the click that
+    // focuses must not put the caret back.
+    const focusing = React.useRef(false);
+    // Where to put the caret back once an arrow key changed the text.
+    const caret = React.useRef<[HTMLInputElement, number] | null>(null);
+    React.useLayoutEffect(() => {
+        if (!caret.current) return;
+        const [input, at] = caret.current;
+        caret.current = null;
+        input.setSelectionRange(at, at);
+    });
+
+    const send = (
+        event: React.SyntheticEvent<HTMLInputElement>,
+        next: string,
+    ) => {
+        if (next === time) return;
+        setOwn(next);
+        onChange?.(
+            withValue(event, next) as React.ChangeEvent<HTMLInputElement>,
+        );
+    };
+
+    /** Reads the text for good. What is no time empties the field. */
+    const commit = (event: React.SyntheticEvent<HTMLInputElement>) => {
+        // Untouched: a value with seconds must not lose them.
+        const next =
+            draft === null
+                ? time
+                : (parseClock(event.currentTarget.value, seconds) ?? '');
+        send(event, next);
+        return next;
+    };
+
+    /** The arrows change the part the caret is in, as the browser's do. */
+    const shift = (
+        event: React.KeyboardEvent<HTMLInputElement>,
+        way: -1 | 1,
+    ) => {
+        const input = event.currentTarget;
+        const from = parseClock(input.value, seconds);
+        if (!from) return;
+        event.preventDefault();
+        const at = input.selectionStart ?? 0;
+        const before = input.value.slice(0, at);
+        const colons = before.split(':').length - 1;
+        const by = /\s/.test(before)
+            ? 12 * 3600
+            : [3600, Math.max(step, 60), step][Math.min(colons, 2)];
+        const next = shiftClock(from, way * by, seconds);
+        const text = formatClock(next, code, seconds);
+        // The hours may gain or lose a digit: count from the end.
+        caret.current = [
+            input,
+            colons || by > 3600
+                ? Math.max(0, at + text.length - input.value.length)
+                : 0,
+        ];
+        setDraft(text);
+        send(event, next);
+    };
+
+    return (
+        <BaseInput
+            inputMode={hasMeridiem(code) ? 'text' : 'numeric'}
+            placeholder="--:--"
+            {...props}
+            type="text"
+            value={draft ?? formatClock(time, code, seconds)}
+            onBlur={(event) => {
+                const next = commit(event);
+                focusing.current = false;
+                setDraft(null);
+                onBlur?.(withValue(event, next));
+            }}
+            onChange={(event) => {
+                const text = event.target.value;
+                setDraft(text);
+                if (!text.trim()) return send(event, '');
+                // Half-typed, it would send times nobody meant.
+                const next = isWholeClock(text) && parseClock(text, seconds);
+                if (next) send(event, next);
+            }}
+            onFocus={(event) => {
+                focusing.current = true;
+                event.currentTarget.select();
+                onFocus?.(event);
+            }}
+            onKeyDown={(event) => {
+                focusing.current = false;
+                // Enter may send the form without leaving the field.
+                if (event.key === 'Enter') commit(event);
+                if (event.key === 'ArrowUp') shift(event, 1);
+                if (event.key === 'ArrowDown') shift(event, -1);
+                onKeyDown?.(event);
+            }}
+            onMouseUp={(event) => {
+                if (focusing.current) event.preventDefault();
+                focusing.current = false;
+                onMouseUp?.(event);
+            }}
+        />
+    );
+}
+
 /**
  * A styled text input component with built-in support for focus, disabled,
  * invalid, and file input states. When `type="password"`, a visibility toggle
@@ -172,11 +321,20 @@ function durationHint(
  * - `"date"` — calendar popover for date selection (uses luxon DateTime).
  * - `"datetime"` — calendar + time popover (uses luxon DateTime).
  * - `"duration"` — text input with format hint tooltip.
+ * - `"time"` — time of day in the user's language, `HH:mm` as its value.
  *
  * For labels, helper text, and error messages, compose with {@link Field}
  * components.
  */
-function Input({
+function Input(props: IInputProps) {
+    return props.type === 'time' ? (
+        <TimeInput {...props} />
+    ) : (
+        <BaseInput {...props} />
+    );
+}
+
+function BaseInput({
     className,
     clearable,
     dateFnsLocale,
@@ -465,22 +623,10 @@ function Input({
                         >
                             {__('Time')}
                         </label>
-                        <input
-                            className={cn(
-                                'bg-transparent',
-                                'border',
-                                'border-input',
-                                'flex-1',
-                                'h-9',
-                                'outline-none',
-                                'px-3',
-                                'py-1',
-                                'rounded-md',
-                                'text-sm',
-                            )}
+                        <TimeInput
+                            className={cn('flex-1')}
                             id="datetime-time"
                             step={showSeconds ? '1' : undefined}
-                            type="time"
                             value={timeStr}
                             onChange={handleTimeChange}
                         />

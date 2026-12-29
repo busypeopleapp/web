@@ -64,7 +64,7 @@ export const TurnsDaysOnAndOff: Story = {
         const saturday = dayOf(canvas, 'Saturday');
         await expect(saturday.getByText('Not worked')).toBeVisible();
         await userEvent.click(saturday.getByRole('switch'));
-        await expect(saturday.getByLabelText('Start')).toHaveValue('08:00');
+        await expect(saturday.getByLabelText('Start')).toHaveValue('8:00 AM');
         await userEvent.click(dayOf(canvas, 'Monday').getByRole('switch'));
         await expect(args.onValue).toHaveBeenLastCalledWith({
             ...DEFAULT_WORK_HOURS.schedule,
@@ -84,7 +84,8 @@ export const ChangesHours: Story = {
         fireEvent.change(friday.getByLabelText('End'), {
             target: { value: '00:00' },
         });
-        await expect(friday.getByLabelText('End')).toHaveValue('00:00');
+        fireEvent.focusOut(friday.getByLabelText('End'));
+        await expect(friday.getByLabelText('End')).toHaveValue('12:00 AM');
         await expect(args.onValue).toHaveBeenLastCalledWith({
             ...DEFAULT_WORK_HOURS.schedule,
             friday: [range('09:30', '24:00')],
@@ -138,7 +139,7 @@ export const CopiesADay: Story = {
         );
         await expect(
             dayOf(canvas, 'Friday').getByLabelText('Start'),
-        ).toHaveValue('09:00');
+        ).toHaveValue('9:00 AM');
         await expect(
             dayOf(canvas, 'Sunday').getByText('Not worked'),
         ).toBeVisible();
