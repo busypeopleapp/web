@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router';
 
 import { findTodo } from '@busypeople/lib/documents/todos';
 import { describeError } from '@busypeople/lib/error/describe';
+import { isNotFoundError } from '@busypeople/lib/error/service.error';
 import type { DocumentsReminderOutput } from '@busypeople/server/client/api';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
+import { rereadReminders } from '@busypeople/ui/hooks/reminders/use-version';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 import { toast } from 'sonner';
@@ -46,11 +48,22 @@ export function useTodoDone(
             };
             if (!reminder.document) return;
             try {
-                const head = await docs.documentsDocumentIdVersionsGet(
-                    workspaceId,
-                    reminder.document,
-                    'items=0-0',
-                );
+                const head = await docs
+                    .documentsDocumentIdVersionsGet(
+                        workspaceId,
+                        reminder.document,
+                        'items=0-0',
+                    )
+                    .catch((err: unknown) => {
+                        if (isNotFoundError(err)) return null;
+                        throw err;
+                    });
+                // Its page is gone, or no longer the user's to see.
+                if (!head) {
+                    toast.error(__('This reminder is no longer available.'));
+                    rereadReminders();
+                    return;
+                }
                 const version = head.data.list[0];
                 const content = version
                     ? (

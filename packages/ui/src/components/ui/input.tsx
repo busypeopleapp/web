@@ -193,6 +193,7 @@ function TimeInput({
     onFocus,
     onKeyDown,
     onMouseUp,
+    placeholder = '--:--',
     value,
     ...props
 }: Omit<IInputProps, 'type'>) {
@@ -271,8 +272,8 @@ function TimeInput({
     return (
         <BaseInput
             inputMode={hasMeridiem(code) ? 'text' : 'numeric'}
-            placeholder="--:--"
             {...props}
+            placeholder={placeholder}
             type="text"
             value={draft ?? formatClock(time, code, seconds)}
             onBlur={(event) => {

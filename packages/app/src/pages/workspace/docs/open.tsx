@@ -6,6 +6,7 @@ import { documentPath } from '@busypeople/app/pages/workspace/docs/use-docs';
 import {
     projectPath,
     taskPath,
+    taskShortPath,
 } from '@busypeople/app/pages/workspace/projects/project-tab';
 import { describeError } from '@busypeople/lib/error/describe';
 import { listProjectTasks } from '@busypeople/lib/projects/list-tasks';
@@ -22,6 +23,7 @@ import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 type Outcome =
+    | { kind: 'comment' }
     | { kind: 'failed' }
     | { kind: 'gone' }
     | { kind: 'go'; to: string }
@@ -29,8 +31,9 @@ type Outcome =
 
 /**
  * Opens a document where it's shown (`/docs/:documentId/open`): a page
- * itself, a task's or milestone's description in its task or milestone.
- * The hash (a block to show) is kept.
+ * itself, a task's or milestone's description in its task or milestone, a
+ * comment in its page or task, at its thread. The hash (a block to show) is
+ * kept, but a comment's: its page or task doesn't hold that block.
  */
 const OpenDocument = () => {
     const { __ } = useI18N();
@@ -54,6 +57,21 @@ const OpenDocument = () => {
             if (!doc || doc.deleted || doc.restricted) return { kind: 'gone' };
             if (!doc.profile || doc.profile === 'page') {
                 return { kind: 'go', to: documentPath(documentId) };
+            }
+            if (doc.profile === 'comment') {
+                const { document, task, thread = '' } = doc.comment ?? {};
+                const at = `?thread=${encodeURIComponent(thread)}`;
+                if (document) {
+                    return { kind: 'go', to: `${documentPath(document)}${at}` };
+                }
+                if (!task) return { kind: 'comment' };
+                const owner = await docsApi.documentsResolvePost(workspaceId, {
+                    references: [{ id: task, kind: 'task' }],
+                });
+                const number = owner.data.tasks[task]?.number;
+                return number
+                    ? { kind: 'go', to: `${taskShortPath(number)}${at}` }
+                    : { kind: 'comment' };
             }
             const project = doc.project ?? null;
             if (!project) return { kind: 'orphan', project: null };
@@ -112,7 +130,16 @@ const OpenDocument = () => {
     }, [docsApi, documentId, getLogger, projectsApi, workspaceId]);
 
     if (outcome?.kind === 'go') {
-        return <Navigate replace to={`${outcome.to}${hash}`} />;
+        return (
+            <Navigate
+                replace
+                to={
+                    outcome.to.includes('?thread=')
+                        ? outcome.to
+                        : `${outcome.to}${hash}`
+                }
+            />
+        );
     }
     if (!outcome) {
         return <Skeleton className={cn('h-40', 'w-full')} />;
@@ -125,7 +152,11 @@ const OpenDocument = () => {
                     ? __('It was deleted, or you no longer have access to it.')
                     : outcome.kind === 'orphan'
                       ? __('The task or milestone it describes wasn’t found.')
-                      : __('It could not be loaded. Try again later.')}
+                      : outcome.kind === 'comment'
+                        ? __(
+                              'The page or the task this comment is on wasn’t found.',
+                          )
+                        : __('It could not be loaded. Try again later.')}
                 {outcome.kind === 'orphan' && outcome.project && (
                     <Link
                         className={cn('block', 'mt-2', 'underline')}

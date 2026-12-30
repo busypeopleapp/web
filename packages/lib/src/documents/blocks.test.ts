@@ -2,7 +2,10 @@ import {
     blockFromHash,
     blockHash,
     blockSelector,
+    dateFromHash,
+    dateSelector,
     hashSelector,
+    reminderHash,
     todoHash,
 } from '@busypeople/lib/documents/blocks';
 
@@ -50,6 +53,53 @@ describe('todoHash', () => {
         expect(todoHash(ID)).toBe(`#todo-${ID}`);
         expect(todoHash(null)).toBe('');
         expect(todoHash('a"b')).toBe('');
+    });
+});
+
+describe('reminderHash', () => {
+    const date = '2026-12-03';
+
+    it('leads to the date, in its block when known', () => {
+        expect(reminderHash({ block: ID, date, time: '10:00' })).toBe(
+            `#block-${ID}&date=2026-12-03T10:00`,
+        );
+        expect(reminderHash({ block: ID, date, time: null })).toBe(
+            `#block-${ID}&date=2026-12-03`,
+        );
+        expect(reminderHash({ date, time: '10:00' })).toBe(
+            '#date=2026-12-03T10:00',
+        );
+    });
+
+    it('keeps the block alone for a bad date', () => {
+        expect(reminderHash({ block: ID, date: '"]' })).toBe(`#block-${ID}`);
+        expect(reminderHash({ date: '' })).toBe('');
+    });
+
+    it('is read back', () => {
+        const hash = reminderHash({ block: ID, date, time: '10:00' });
+        expect(blockFromHash(hash)).toBe(ID);
+        expect(hashSelector(hash)).toBe(blockSelector(ID));
+        expect(dateFromHash(hash)).toEqual({ date, time: '10:00' });
+        expect(dateFromHash(reminderHash({ date }))).toEqual({
+            date,
+            time: null,
+        });
+    });
+
+    it('reads no date in other hashes', () => {
+        for (const hash of ['', `#block-${ID}`, '#date=a"]', '#todo-1']) {
+            expect(dateFromHash(hash)).toBeNull();
+        }
+    });
+
+    it('selects a date at its time, or of a whole day', () => {
+        expect(dateSelector({ date, time: '10:00' })).toBe(
+            '[data-mention-date="2026-12-03"][data-mention-time="10:00"]',
+        );
+        expect(dateSelector({ date, time: null })).toBe(
+            '[data-mention-date="2026-12-03"]:not([data-mention-time])',
+        );
     });
 });
 

@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react';
 
 import { dateMentionAttributes } from '@busypeople/lib/documents/dates';
+import { isNotFoundError } from '@busypeople/lib/error/service.error';
 import { dayOf, isTime } from '@busypeople/lib/time/days';
 import { Button } from '@busypeople/ui/components/button';
 import { Calendar } from '@busypeople/ui/components/calendar';
@@ -19,7 +20,9 @@ import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useReference, {
     useReferences,
 } from '@busypeople/ui/hooks/references/use';
-import useRemindersVersion from '@busypeople/ui/hooks/reminders/use-version';
+import useRemindersVersion, {
+    rereadReminders,
+} from '@busypeople/ui/hooks/reminders/use-version';
 import useEditorEditable from '@busypeople/ui/hooks/use-editor-editable';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
@@ -180,8 +183,14 @@ function MyReminder({
                     ? __('Reminder turned off.')
                     : __('Reminder turned back on.'),
             );
-        } catch {
-            toast.error(__('The reminder could not be changed.'));
+        } catch (err) {
+            const gone = isNotFoundError(err);
+            toast.error(
+                gone
+                    ? __('This reminder is no longer available.')
+                    : __('The reminder could not be changed.'),
+            );
+            if (gone) rereadReminders();
         }
     };
 

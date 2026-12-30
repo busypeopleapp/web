@@ -12,6 +12,7 @@ import {
 } from '@busypeople/app/pages/workspace/chats/use-create-reminder';
 import type { IRemindMe, RemindMeError } from '@busypeople/lib/chats/remindme';
 import type { IRemindCommand } from '@busypeople/lib/chats/remindme-command';
+import { splitReminderText } from '@busypeople/lib/reminders/text';
 import { Button } from '@busypeople/ui/components/button';
 import {
     Dialog,
@@ -154,7 +155,9 @@ function Confirm({
 
     if (!read) return null;
     const reminder = refused || !('reminder' in read) ? null : read.reminder;
-    const note = privateChat ? '' : (reminder?.note ?? '');
+    const text = privateChat ? '' : (reminder?.note ?? '');
+    // As its title will read: a long text is cut, and kept whole with it.
+    const { note } = splitReminderText(text);
 
     const create = async () => {
         if (!reminder) return;
@@ -162,7 +165,7 @@ function Confirm({
         const done = await onCreate({
             date: reminder.date,
             for: forMember,
-            note,
+            note: text,
             relative: reminder.relative,
             time: reminder.time,
         });

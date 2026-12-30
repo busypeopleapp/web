@@ -272,12 +272,12 @@ export const authenticatedRoutes: RouteObject[] = [
                 path: '/notifications',
             },
             {
-                // The user's reminders, from pages (and soon chats).
+                // The user's reminders, and one of them opened over the list.
                 ...lazy(
                     () =>
                         import('@busypeople/app/pages/workspace/reminders/index'),
                 ),
-                path: '/reminders',
+                path: '/reminders/:reminderId?',
             },
             {
                 // The inbox's first address.

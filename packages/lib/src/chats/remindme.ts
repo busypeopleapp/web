@@ -36,9 +36,15 @@ const LEADING = /^(?:me|moi)\s+|^(?:to|de|d’|d')\s*/i;
 const TRAILING =
     /\s+(?:le|la|les|à|a|au|aux|at|on|in|dans|pour|for|by|vers|avant|before|the)$/i;
 
-/** The note: the text without its date, nor the words joining them. */
+/**
+ * The note: the text without its date, nor the words joining them. Its
+ * line breaks stay: a long one becomes the reminder's description.
+ */
 function cleanNote(text: string): string {
-    let note = text.replace(/\s+/g, ' ').trim();
+    let note = text
+        .replace(/[^\S\n]+/g, ' ')
+        .replace(/ ?\n ?/g, '\n')
+        .trim();
     for (let changed = true; changed;) {
         const next = note.replace(LEADING, '').replace(TRAILING, '').trim();
         changed = next !== note;

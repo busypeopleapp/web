@@ -11,9 +11,11 @@ import {
 } from '@busypeople/app/pages/workspace/docs/use-docs';
 import { useMyTasks } from '@busypeople/app/pages/workspace/home/use-my-tasks';
 import { taskShortPath } from '@busypeople/app/pages/workspace/projects/project-tab';
+import { reminderPath } from '@busypeople/app/pages/workspace/reminders/path';
 import { useReminderKind } from '@busypeople/app/pages/workspace/reminders/use-reminder-kind';
 import { compareStarts } from '@busypeople/lib/calendars/order';
 import { isMuted, visibleUnread } from '@busypeople/lib/chats/unread';
+import { hasReminderDetails } from '@busypeople/lib/reminders/rules';
 import { type ChatsChatOutput as Chat } from '@busypeople/server/client/api';
 import { Button } from '@busypeople/ui/components/button';
 import {
@@ -25,6 +27,7 @@ import {
     CardTitle,
 } from '@busypeople/ui/components/card';
 import { RelativeTime } from '@busypeople/ui/components/relative-time';
+import { DocumentName } from '@busypeople/ui/components/reminder-details';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { UserAvatar, UserHoverCard } from '@busypeople/ui/components/user';
 import { ViaAppBadges } from '@busypeople/ui/components/via-app-badge';
@@ -604,7 +607,7 @@ export function RecentPagesCard({
 
 /** The user's next reminders, those due first. */
 export function RemindersCard() {
-    const { __, locale } = useI18N();
+    const { __, __p, locale } = useI18N();
     const zone = useTimeZone();
     const { documents: api, workspaces } = useAPI();
     const { workspace } = useWorkspace();
@@ -657,12 +660,17 @@ export function RemindersCard() {
                     r.created_by && r.created_by !== user?.id
                         ? creators[r.created_by]
                         : null;
+                // What it's about, else more of what it says.
+                const about = kind ?? r.description;
                 const title =
                     r.note ||
-                    (r.source === 'chat'
-                        ? __('About a message')
-                        : r.document_name) ||
-                    __('Reminder');
+                    (r.source === 'chat' ? (
+                        __('About a message')
+                    ) : r.document ? (
+                        <DocumentName id={r.document} name={r.document_name} />
+                    ) : (
+                        __('Reminder')
+                    ));
                 return (
                     <Row
                         key={r.id}
@@ -677,13 +685,11 @@ export function RemindersCard() {
                             })}
                         noteTone={late ? 'late' : undefined}
                         to={
-                            r.chat
-                                ? r.message
-                                    ? `/chats/${r.chat}?message=${r.message}`
-                                    : `/chats/${r.chat}`
-                                : r.document
-                                  ? documentPath(r.document)
-                                  : '/reminders'
+                            // An older server only lists reminders: straight
+                            // to what it's about.
+                            hasReminderDetails(r)
+                                ? `/reminders/${r.id}`
+                                : reminderPath(r)
                         }
                     >
                         <span className={cn('flex', 'gap-2', 'items-start')}>
@@ -698,21 +704,29 @@ export function RemindersCard() {
                             />
                             <span className={cn('flex-col', 'flex', 'min-w-0')}>
                                 <span className={cn('truncate')}>{title}</span>
-                                <span
-                                    className={cn(
-                                        'text-muted-foreground',
-                                        'text-xs',
-                                        'truncate',
-                                    )}
-                                >
-                                    {creator
-                                        ? __(
-                                              '%s · from %s',
-                                              kind,
-                                              displayName(creator),
-                                          )
-                                        : kind}
-                                </span>
+                                {(about || creator) && (
+                                    <span
+                                        className={cn(
+                                            'text-muted-foreground',
+                                            'text-xs',
+                                            'truncate',
+                                        )}
+                                    >
+                                        {!creator
+                                            ? about
+                                            : about
+                                              ? __(
+                                                    '%s · from %s',
+                                                    about,
+                                                    displayName(creator),
+                                                )
+                                              : __p(
+                                                    'reminder',
+                                                    'From %s',
+                                                    displayName(creator),
+                                                )}
+                                    </span>
+                                )}
                             </span>
                         </span>
                     </Row>
