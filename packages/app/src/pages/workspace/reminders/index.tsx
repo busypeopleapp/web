@@ -1,20 +1,39 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import {
+    Link,
+    useLocation,
+    useNavigate,
+    useParams,
+    useSearchParams,
+} from 'react-router';
 
 import { useCompactPage } from '@busypeople/app/layouts/use-compact-page';
-import { documentPath } from '@busypeople/app/pages/workspace/docs/use-docs';
-import { NewReminderDialog } from '@busypeople/app/pages/workspace/reminders/new-reminder-dialog';
+import { ReminderDialog } from '@busypeople/app/pages/workspace/reminders/new-reminder-dialog';
+import { reminderPath } from '@busypeople/app/pages/workspace/reminders/path';
 import { useReminderKind } from '@busypeople/app/pages/workspace/reminders/use-reminder-kind';
 import { useTodoDone } from '@busypeople/app/pages/workspace/reminders/use-todo-done';
-import { blockHash } from '@busypeople/lib/documents/blocks';
 import { describeError } from '@busypeople/lib/error/describe';
 import {
     isConflictError,
     isNotFoundError,
 } from '@busypeople/lib/error/service.error';
+import { isLastPage } from '@busypeople/lib/http/content-range';
+import {
+    hasReminderDetails,
+    reminderPermissions,
+} from '@busypeople/lib/reminders/rules';
 import type { DocumentsReminderOutput } from '@busypeople/server/client/api';
 import { Button } from '@busypeople/ui/components/button';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@busypeople/ui/components/collapsible';
 import { RelativeTime } from '@busypeople/ui/components/relative-time';
+import {
+    DocumentName,
+    ReminderDetails,
+} from '@busypeople/ui/components/reminder-details';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@busypeople/ui/components/tabs';
 import {
@@ -24,18 +43,29 @@ import {
 } from '@busypeople/ui/components/tooltip';
 import { User } from '@busypeople/ui/components/user';
 import useAPI from '@busypeople/ui/hooks/api/use';
+import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useAPIQueryPaginated from '@busypeople/ui/hooks/api/use-query-paginated';
 import useAuth from '@busypeople/ui/hooks/auth/use';
 import useTimeZone from '@busypeople/ui/hooks/auth/use-time-zone';
 import useChats from '@busypeople/ui/hooks/chats/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
-import useRemindersVersion from '@busypeople/ui/hooks/reminders/use-version';
+import useRemindersVersion, {
+    rereadReminders,
+} from '@busypeople/ui/hooks/reminders/use-version';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import { cn } from '@busypeople/ui/lib/utils';
 
-import { BellPlus, BellOff, CircleCheck, RotateCcw, X } from 'lucide-react';
+import {
+    Bell,
+    BellPlus,
+    BellOff,
+    ChevronRight,
+    CircleCheck,
+    RotateCcw,
+    X,
+} from 'lucide-react';
 import { DateTime } from 'luxon';
 import { toast } from 'sonner';
 
@@ -51,37 +81,19 @@ type Tab = (typeof TABS)[number];
 /** How many reminders are read at once. */
 const PAGE_SIZE = 50;
 
-/**
- * Where a reminder opens: its chat at its message, or its page at its
- * block (the top when none).
- */
-function reminderPath(reminder: Reminder): string {
-    if (reminder.source === 'chat' && reminder.chat) {
-        return reminder.message
-            ? `/chats/${reminder.chat}?message=${reminder.message}`
-            : `/chats/${reminder.chat}`;
-    }
-    return reminder.document
-        ? `${documentPath(reminder.document)}${blockHash(reminder.block)}`
-        : '/reminders';
-}
+/** Those without a notification are read whole: how many at once, and calls. */
+const OFF_PAGE_SIZE = 100;
+const OFF_MAX_PAGES = 10;
 
-/** What opens a reminder, a link; just its text when there's nothing to open. */
-function ReminderLink({
-    children,
-    className,
-    to,
-}: {
-    children: ReactNode;
-    className: string;
-    to: null | string;
-}) {
-    return to ? (
-        <Link className={className} to={to}>
-            {children}
-        </Link>
-    ) : (
-        <div className={className}>{children}</div>
+/** Where a reminder is in the page: its row, or the closed section it's in. */
+function placeOf(id: string): HTMLElement | null {
+    return (
+        document.querySelector<HTMLElement>(
+            `[data-reminder="${CSS.escape(id)}"]`,
+        ) ??
+        document.querySelector<HTMLElement>(
+            '[data-slot="reminders-off-toggle"]',
+        )
     );
 }
 
@@ -138,8 +150,8 @@ function IconAction({
  * The user's reminders, wherever set (dates in pages, their to-dos'
  * dates, chats): overdue first (past due, not done), then upcoming and
  * done; and the ones they set for others, to cancel before they're sent.
- * Each opens its page at its block, or its chat at its message. Read
- * again when the server says they changed.
+ * Each opens over the list, at an address of its own
+ * (`/reminders/<id>`). Read again when the server says they changed.
  */
 const Reminders = () => {
     const { __, __p, locale } = useI18N();
@@ -158,20 +170,58 @@ const Reminders = () => {
         ? (params.get('state') as Tab)
         : 'overdue';
     const workspaceId = workspace?.id ?? '';
+    // Changed here: read again without waiting for the server to say so.
+    const [edits, setEdits] = useState(0);
+    // Those to come without a notification: the server leaves them out of
+    // the upcoming ones. Read with the first page, for the next ones too.
+    const offRef = useRef<Reminder[]>([]);
+    const readOff = async () => {
+        const off: Reminder[] = [];
+        for (let page = 0; page < OFF_MAX_PAGES; page++) {
+            const from = page * OFF_PAGE_SIZE;
+            const res = await api.documentsRemindersGet(
+                workspaceId,
+                `items=${from}-${from + OFF_PAGE_SIZE - 1}`,
+                'disabled',
+            );
+            off.push(...res.data.list);
+            if (isLastPage(res, res.data.list.length, OFF_PAGE_SIZE)) break;
+        }
+        const now = Date.now();
+        return off.filter((r) => !r.done && Date.parse(r.due_at) > now);
+    };
     const list = useAPIQueryPaginated(
-        (range) =>
-            tab === 'others'
-                ? api.documentsRemindersOthersGet(workspaceId, range)
-                : api.documentsRemindersGet(workspaceId, range, tab),
+        async (range) => {
+            if (tab === 'others') {
+                return api.documentsRemindersOthersGet(workspaceId, range);
+            }
+            if (tab !== 'upcoming') {
+                return api.documentsRemindersGet(workspaceId, range, tab);
+            }
+            const [res, off] = await Promise.all([
+                api.documentsRemindersGet(workspaceId, range, tab),
+                range.startsWith('items=0-') ? readOff() : offRef.current,
+            ]);
+            offRef.current = off;
+            return { ...res, data: { ...res.data, off } };
+        },
         PAGE_SIZE,
-        [api, tab, version, workspaceId],
+        [api, /* effect dep */ edits, tab, version, workspaceId],
         '@busypeople/app/pages/workspace/reminders:list',
     );
     const logger = getLogger('@busypeople/app/pages/workspace/reminders');
+    // Those without a notification after them: in a section of their own.
+    const { data: lastPage, items: listItems } = list;
+    const read = useMemo(() => {
+        const off = (lastPage as null | { off?: Reminder[] })?.off;
+        if (!off?.length) return listItems;
+        const known = new Set(listItems.map((r) => r.id));
+        return [...listItems, ...off.filter((r) => !known.has(r.id))];
+    }, [lastPage, listItems]);
 
     // The list as shown: the last one read, kept while it's read again (a
     // change anywhere reads it again), so it doesn't blink. Those no
-    // longer in it, or done, undone, turned off or cancelled here, fold
+    // longer in it, or done, undone or cancelled here, fold
     // away (`leaving`) before they go.
     const [shown, setShown] = useState<{ items: Reminder[]; tab: Tab }>({
         items: [],
@@ -210,18 +260,18 @@ const Reminders = () => {
     const lastRead = useRef<null | Reminder[]>(null);
     useEffect(() => {
         // Still being read: the last list stays.
-        if (list.loading && !list.items.length) return;
-        if (lastRead.current === list.items) return;
-        lastRead.current = list.items;
+        if (list.loading && !read.length) return;
+        if (lastRead.current === read) return;
+        lastRead.current = read;
         const before = shownRef.current;
         if (before.tab !== tab) {
-            setShown({ items: list.items, tab });
+            setShown({ items: read, tab });
             setLeaving(new Set());
             return;
         }
         // Those gone from the list fold away where they were.
-        const now = new Set(list.items.map((r) => r.id));
-        const items = [...list.items];
+        const now = new Set(read.map((r) => r.id));
+        const items = [...read];
         const dropped: string[] = [];
         before.items.forEach((r, index) => {
             if (now.has(r.id)) return;
@@ -231,7 +281,54 @@ const Reminders = () => {
         setShown({ items, tab });
         leave(dropped.filter((id) => !leaving.has(id)));
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [list.items, list.loading, tab]);
+    }, [list.loading, read, tab]);
+
+    // The reminder opened: as listed at first, then as the server says. An
+    // older server only lists them.
+    const { reminderId = null } = useParams();
+    const navigate = useNavigate();
+    const { search, state } = useLocation();
+    const { chats, ready: chatsReady } = useChats();
+    const listed = shown.items.find((r) => r.id === reminderId) ?? null;
+    const listedOnly = !!listed && !hasReminderDetails(listed);
+    const one = useAPIQuery(
+        () =>
+            reminderId && workspaceId && !listedOnly
+                ? api.documentsRemindersReminderIdGet(workspaceId, reminderId)
+                : Promise.resolve({ data: null }),
+        [
+            api,
+            /* effect dep */ edits,
+            listedOnly,
+            reminderId,
+            /* effect dep */ version,
+            workspaceId,
+        ],
+        '@busypeople/app/pages/workspace/reminders:one',
+    );
+    const gone = !!one.error && isNotFoundError(one.error);
+    const opened = gone
+        ? null
+        : one.data?.id === reminderId
+          ? one.data
+          : listed;
+    const [editing, setEditing] = useState(false);
+    // The dialog's title and text stay while it fades away.
+    const [lastOpened, setLastOpened] = useState(opened);
+    if (reminderId && opened !== lastOpened) setLastOpened(opened);
+    const openedChat = opened?.chat ? chats.get(opened.chat) : undefined;
+
+    /** Back to the list, where it was opened from it. */
+    const closeDetails = () => {
+        if ((state as null | { fromList?: boolean })?.fromList) {
+            void navigate(-1);
+        } else {
+            void navigate(
+                { pathname: '/reminders', search },
+                { replace: true },
+            );
+        }
+    };
 
     // A reminder set by hand, without a chat.
     const [creating, setCreating] = useState(false);
@@ -254,9 +351,11 @@ const Reminders = () => {
     /** Says why a change failed. */
     const failed = (err: unknown) => {
         logger.debug('failed to change a reminder', describeError(err));
+        // Its page, task or chat no longer seen: the list and the badge too.
+        if (isNotFoundError(err)) rereadReminders();
         toast.error(
             isNotFoundError(err)
-                ? __('This reminder no longer exists.')
+                ? __('This reminder is no longer available.')
                 : isConflictError(err)
                   ? __('This reminder was already sent.')
                   : __('The reminder could not be changed.'),
@@ -275,7 +374,9 @@ const Reminders = () => {
                 reminder.id,
                 input,
             );
-            hide(reminder);
+            // Without a notification, it stays where it is.
+            if (input.disabled === undefined) hide(reminder);
+            setEdits((n) => n + 1);
             toast.success(said, {
                 action: {
                     label: __('Undo'),
@@ -286,6 +387,7 @@ const Reminders = () => {
                                 reminder.id,
                                 undo,
                             )
+                            .then(() => setEdits((n) => n + 1))
                             .catch(failed),
                 },
             });
@@ -304,6 +406,30 @@ const Reminders = () => {
                   done ? __('Marked as done.') : __('Marked as not done.'),
                   { done: !done },
               );
+
+    // One turned off or on changes places, with the button that did it: the
+    // focus follows it, unless it went elsewhere meanwhile.
+    const moved = useRef<null | { disabled: boolean; id: string }>(null);
+    useEffect(() => {
+        const to = moved.current;
+        const now = shown.items.find((r) => r.id === to?.id);
+        if (!to || now?.disabled !== to.disabled) return;
+        moved.current = null;
+        if (document.activeElement === document.body) placeOf(to.id)?.focus();
+    }, [shown]);
+
+    /** With its notification or without: listed either way. */
+    const setDisabled = (reminder: Reminder, disabled: boolean) => {
+        moved.current = { disabled, id: reminder.id };
+        void patch(
+            reminder,
+            { disabled },
+            disabled
+                ? __('You won’t be reminded.')
+                : __('You will be reminded.'),
+            { disabled: !disabled },
+        );
+    };
 
     const cancel = async (reminder: Reminder) => {
         try {
@@ -349,8 +475,246 @@ const Reminders = () => {
         ),
     };
     // Another tab's, until this one is read.
-    const items = shown.tab === tab ? shown.items : [];
-    const reading = shown.tab !== tab || (list.loading && !items.length);
+    const all = shown.tab === tab ? shown.items : [];
+    const isOff = (r: Reminder) => tab === 'upcoming' && r.disabled;
+    const items = all.filter((r) => !isOff(r));
+    const off = all.filter(isOff);
+    const reading = shown.tab !== tab || (list.loading && !all.length);
+
+    const row = (reminder: Reminder) => {
+        const todo = reminder.source === 'todo';
+        const fromChat = reminder.source === 'chat';
+        // What it is about, said under its name.
+        const { icon: Icon, kind } = reminderKind(reminder, tab === 'others');
+        const overdue = tab === 'overdue';
+        const from =
+            tab !== 'others' &&
+            !!reminder.created_by &&
+            reminder.created_by !== user?.id
+                ? reminder.created_by
+                : null;
+        const out = leaving.has(reminder.id);
+        const can = reminderPermissions(reminder, user?.id);
+        return (
+            <li
+                aria-hidden={out || undefined}
+                className={cn(
+                    // Folds away when it leaves.
+                    'duration-300',
+                    'ease-out',
+                    'grid',
+                    'transition-[grid-template-rows,opacity]',
+
+                    out ? ['grid-rows-[0fr]', 'opacity-0'] : 'grid-rows-[1fr]',
+                    overdue && 'bg-destructive/5',
+                    overdue && 'border-l-4',
+                    overdue && 'border-l-destructive',
+                )}
+                data-leaving={out || undefined}
+                data-overdue={overdue || undefined}
+                data-slot="reminder"
+                data-source={reminder.source}
+                inert={out}
+                key={reminder.id}
+            >
+                <div className={cn('min-h-0', 'overflow-hidden')}>
+                    <div
+                        className={cn(
+                            'flex',
+                            'gap-3',
+                            'items-center',
+                            'px-4',
+                            'py-3',
+                        )}
+                    >
+                        <Icon
+                            aria-hidden
+                            className={cn(
+                                'shrink-0',
+                                'size-4',
+
+                                overdue
+                                    ? 'text-destructive'
+                                    : 'text-muted-foreground',
+                            )}
+                        />
+                        <Link
+                            className={cn(
+                                'flex',
+                                'flex-1',
+                                'flex-col',
+                                'focus-visible:outline-none',
+                                'focus-visible:ring-2',
+                                'focus-visible:ring-ring',
+                                'min-w-0',
+                                'rounded-xs',
+                            )}
+                            data-reminder={reminder.id}
+                            state={{ fromList: true }}
+                            to={{
+                                pathname: `/reminders/${reminder.id}`,
+                                search,
+                            }}
+                        >
+                            <span
+                                className={cn(
+                                    'font-medium',
+                                    'hover:underline',
+                                    'text-sm',
+                                    'truncate',
+                                    'underline-offset-4',
+                                )}
+                                data-slot="reminder-title"
+                            >
+                                {reminder.note ||
+                                    (fromChat ? (
+                                        <ChatName reminder={reminder} />
+                                    ) : (
+                                        reminder.document && (
+                                            <DocumentName
+                                                id={reminder.document}
+                                                name={reminder.document_name}
+                                            />
+                                        )
+                                    ))}
+                            </span>
+                            {reminder.description && (
+                                <span
+                                    className={cn(
+                                        'line-clamp-2',
+                                        'text-sm',
+                                        'wrap-anywhere',
+                                    )}
+                                    data-slot="reminder-description"
+                                >
+                                    {reminder.description}
+                                </span>
+                            )}
+                            {kind && (
+                                <span
+                                    className={cn(
+                                        'text-muted-foreground',
+                                        'text-xs',
+                                    )}
+                                    data-slot="reminder-kind"
+                                >
+                                    {kind}
+                                </span>
+                            )}
+                            <span
+                                className={cn(
+                                    'text-muted-foreground',
+                                    'text-xs',
+                                )}
+                            >
+                                {tab === 'others' && (
+                                    <>
+                                        {__('For')}{' '}
+                                        <MemberName id={reminder.user} />
+                                        {' · '}
+                                    </>
+                                )}
+                                {from && (
+                                    <>
+                                        {__p('reminder', 'From')}{' '}
+                                        <MemberName id={from} />
+                                        {' · '}
+                                    </>
+                                )}
+                                {overdue ? (
+                                    <span
+                                        className={cn(
+                                            'font-medium',
+                                            'text-destructive',
+                                        )}
+                                    >
+                                        <RelativeTime
+                                            at={reminder.due_at}
+                                            focusable={false}
+                                            sentence={(ago) =>
+                                                __p('reminder', 'Due %s', ago)
+                                            }
+                                        />
+                                    </span>
+                                ) : tab === 'done' ? (
+                                    __('Done %s', at(reminder.done_at))
+                                ) : tab === 'others' && reminder.sent ? (
+                                    __('Sent %s', at(reminder.sent_at))
+                                ) : (
+                                    at(reminder.due_at)
+                                )}
+                            </span>
+                        </Link>
+                        {!readOnly && (
+                            <div
+                                className={cn(
+                                    'flex',
+                                    'gap-1',
+                                    'items-center',
+                                    'shrink-0',
+                                )}
+                            >
+                                {tab === 'upcoming' &&
+                                    (can.disable || can.enable) && (
+                                        <IconAction
+                                            label={
+                                                can.enable
+                                                    ? __('Remind me')
+                                                    : __('Don’t remind me')
+                                            }
+                                            onClick={() =>
+                                                setDisabled(
+                                                    reminder,
+                                                    can.disable,
+                                                )
+                                            }
+                                        >
+                                            {can.enable ? (
+                                                <Bell />
+                                            ) : (
+                                                <BellOff />
+                                            )}
+                                        </IconAction>
+                                    )}
+                                {(tab === 'overdue' || tab === 'upcoming') && (
+                                    <IconAction
+                                        label={
+                                            todo
+                                                ? __(
+                                                      'Mark as done (checks the to-do)',
+                                                  )
+                                                : __('Mark as done')
+                                        }
+                                        onClick={() => setDone(reminder, true)}
+                                    >
+                                        <CircleCheck />
+                                    </IconAction>
+                                )}
+                                {tab === 'done' && (
+                                    <Button
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => setDone(reminder, false)}
+                                    >
+                                        <RotateCcw />
+                                        {__('Mark as not done')}
+                                    </Button>
+                                )}
+                                {tab === 'others' && !reminder.sent && (
+                                    <IconAction
+                                        label={__('Cancel this reminder')}
+                                        onClick={() => void cancel(reminder)}
+                                    >
+                                        <X />
+                                    </IconAction>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </li>
+        );
+    };
 
     return (
         <div
@@ -366,7 +730,14 @@ const Reminders = () => {
                         });
                     }}
                 >
-                    <TabsList>
+                    <TabsList
+                        // Wider than a small phone: scrolls on its own.
+                        className={cn(
+                            'justify-start',
+                            'max-w-full',
+                            'overflow-x-auto',
+                        )}
+                    >
                         {TABS.map((t) => (
                             <TabsTrigger key={t} value={t}>
                                 {tabLabels[t]}
@@ -377,7 +748,7 @@ const Reminders = () => {
 
                 {reading ? (
                     <Skeleton className={cn('h-24', 'w-full')} />
-                ) : list.error && !items.length ? (
+                ) : list.error && !all.length ? (
                     <p className={cn('text-destructive', 'text-sm')}>
                         {__('The reminders could not be loaded.')}
                     </p>
@@ -396,300 +767,7 @@ const Reminders = () => {
                         className={cn('border', 'divide-y', 'rounded-lg')}
                         data-slot="reminders-list"
                     >
-                        {items.map((reminder) => {
-                            const todo = reminder.source === 'todo';
-                            const fromChat = reminder.source === 'chat';
-                            // Set by hand: its note, nothing to open.
-                            const noted = reminder.source === 'note';
-                            // What it is about, said under its name.
-                            const { icon: Icon, kind } = reminderKind(
-                                reminder,
-                                tab === 'others',
-                            );
-                            const overdue = tab === 'overdue';
-                            const from =
-                                tab !== 'others' &&
-                                !!reminder.created_by &&
-                                reminder.created_by !== user?.id
-                                    ? reminder.created_by
-                                    : null;
-                            const out = leaving.has(reminder.id);
-                            return (
-                                <li
-                                    aria-hidden={out || undefined}
-                                    className={cn(
-                                        // Folds away when it leaves.
-                                        'duration-300',
-                                        'ease-out',
-                                        'grid',
-                                        'transition-[grid-template-rows,opacity]',
-
-                                        out
-                                            ? ['grid-rows-[0fr]', 'opacity-0']
-                                            : 'grid-rows-[1fr]',
-                                        overdue && 'bg-destructive/5',
-                                        overdue && 'border-l-4',
-                                        overdue && 'border-l-destructive',
-                                    )}
-                                    data-leaving={out || undefined}
-                                    data-overdue={overdue || undefined}
-                                    data-slot="reminder"
-                                    data-source={reminder.source}
-                                    inert={out}
-                                    key={reminder.id}
-                                >
-                                    <div
-                                        className={cn(
-                                            'min-h-0',
-                                            'overflow-hidden',
-                                        )}
-                                    >
-                                        <div
-                                            className={cn(
-                                                'flex',
-                                                'gap-3',
-                                                'items-center',
-                                                'px-4',
-                                                'py-3',
-                                            )}
-                                        >
-                                            <Icon
-                                                aria-hidden
-                                                className={cn(
-                                                    'shrink-0',
-                                                    'size-4',
-
-                                                    overdue
-                                                        ? 'text-destructive'
-                                                        : 'text-muted-foreground',
-                                                )}
-                                            />
-                                            <ReminderLink
-                                                className={cn(
-                                                    'flex',
-                                                    'flex-1',
-                                                    'flex-col',
-                                                    'min-w-0',
-                                                )}
-                                                to={
-                                                    noted
-                                                        ? null
-                                                        : reminderPath(reminder)
-                                                }
-                                            >
-                                                <span
-                                                    className={cn(
-                                                        'font-medium',
-                                                        'hover:underline',
-                                                        'text-sm',
-                                                        'truncate',
-                                                        'underline-offset-4',
-                                                    )}
-                                                >
-                                                    {noted ? (
-                                                        reminder.note
-                                                    ) : fromChat ? (
-                                                        <ChatName
-                                                            reminder={reminder}
-                                                        />
-                                                    ) : (
-                                                        reminder.document_name ||
-                                                        __('Untitled')
-                                                    )}
-                                                </span>
-                                                {fromChat &&
-                                                    (reminder.note ||
-                                                        reminder.message) && (
-                                                        <span
-                                                            className={cn(
-                                                                'line-clamp-2',
-                                                                'text-sm',
-                                                            )}
-                                                        >
-                                                            {reminder.note ||
-                                                                __(
-                                                                    'About a message',
-                                                                )}
-                                                        </span>
-                                                    )}
-                                                <span
-                                                    className={cn(
-                                                        'text-muted-foreground',
-                                                        'text-xs',
-                                                    )}
-                                                    data-slot="reminder-kind"
-                                                >
-                                                    {kind}
-                                                </span>
-                                                <span
-                                                    className={cn(
-                                                        'text-muted-foreground',
-                                                        'text-xs',
-                                                    )}
-                                                >
-                                                    {tab === 'others' && (
-                                                        <>
-                                                            {__('For')}{' '}
-                                                            <MemberName
-                                                                id={
-                                                                    reminder.user
-                                                                }
-                                                            />
-                                                            {' · '}
-                                                        </>
-                                                    )}
-                                                    {from && (
-                                                        <>
-                                                            {__p(
-                                                                'reminder',
-                                                                'From',
-                                                            )}{' '}
-                                                            <MemberName
-                                                                id={from}
-                                                            />
-                                                            {' · '}
-                                                        </>
-                                                    )}
-                                                    {overdue ? (
-                                                        <span
-                                                            className={cn(
-                                                                'font-medium',
-                                                                'text-destructive',
-                                                            )}
-                                                        >
-                                                            <RelativeTime
-                                                                at={
-                                                                    reminder.due_at
-                                                                }
-                                                                focusable={
-                                                                    false
-                                                                }
-                                                                sentence={(
-                                                                    ago,
-                                                                ) =>
-                                                                    __p(
-                                                                        'reminder',
-                                                                        'Due %s',
-                                                                        ago,
-                                                                    )
-                                                                }
-                                                            />
-                                                        </span>
-                                                    ) : tab === 'done' ? (
-                                                        __(
-                                                            'Done %s',
-                                                            at(
-                                                                reminder.done_at,
-                                                            ),
-                                                        )
-                                                    ) : tab === 'others' &&
-                                                      reminder.sent ? (
-                                                        __(
-                                                            'Sent %s',
-                                                            at(
-                                                                reminder.sent_at,
-                                                            ),
-                                                        )
-                                                    ) : (
-                                                        at(reminder.due_at)
-                                                    )}
-                                                </span>
-                                            </ReminderLink>
-                                            {!readOnly && (
-                                                <div
-                                                    className={cn(
-                                                        'flex',
-                                                        'gap-1',
-                                                        'items-center',
-                                                        'shrink-0',
-                                                    )}
-                                                >
-                                                    {tab === 'upcoming' &&
-                                                        !todo &&
-                                                        !reminder.sent && (
-                                                            <IconAction
-                                                                label={__(
-                                                                    'Don’t remind me',
-                                                                )}
-                                                                onClick={() =>
-                                                                    void patch(
-                                                                        reminder,
-                                                                        {
-                                                                            disabled: true,
-                                                                        },
-                                                                        __(
-                                                                            'You won’t be reminded.',
-                                                                        ),
-                                                                        {
-                                                                            disabled: false,
-                                                                        },
-                                                                    )
-                                                                }
-                                                            >
-                                                                <BellOff />
-                                                            </IconAction>
-                                                        )}
-                                                    {(tab === 'overdue' ||
-                                                        tab === 'upcoming') && (
-                                                        <IconAction
-                                                            label={
-                                                                todo
-                                                                    ? __(
-                                                                          'Mark as done (checks the to-do)',
-                                                                      )
-                                                                    : __(
-                                                                          'Mark as done',
-                                                                      )
-                                                            }
-                                                            onClick={() =>
-                                                                setDone(
-                                                                    reminder,
-                                                                    true,
-                                                                )
-                                                            }
-                                                        >
-                                                            <CircleCheck />
-                                                        </IconAction>
-                                                    )}
-                                                    {tab === 'done' && (
-                                                        <Button
-                                                            size="sm"
-                                                            variant="outline"
-                                                            onClick={() =>
-                                                                setDone(
-                                                                    reminder,
-                                                                    false,
-                                                                )
-                                                            }
-                                                        >
-                                                            <RotateCcw />
-                                                            {__(
-                                                                'Mark as not done',
-                                                            )}
-                                                        </Button>
-                                                    )}
-                                                    {tab === 'others' &&
-                                                        !reminder.sent && (
-                                                            <IconAction
-                                                                label={__(
-                                                                    'Cancel this reminder',
-                                                                )}
-                                                                onClick={() =>
-                                                                    void cancel(
-                                                                        reminder,
-                                                                    )
-                                                                }
-                                                            >
-                                                                <X />
-                                                            </IconAction>
-                                                        )}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                </li>
-                            );
-                        })}
+                        {items.map(row)}
                         {/* Anew on each reset, to be watched again: not the
                             list, whose rows fold away across reads. */}
                         <li
@@ -699,21 +777,91 @@ const Reminders = () => {
                         />
                     </ul>
                 )}
+
+                {!reading && !!off.length && (
+                    <Collapsible
+                        className={cn('flex', 'flex-col', 'gap-2')}
+                        data-slot="reminders-off"
+                    >
+                        <CollapsibleTrigger asChild>
+                            <Button
+                                className={cn('group', 'self-start')}
+                                data-slot="reminders-off-toggle"
+                                size="sm"
+                                variant="ghost"
+                            >
+                                <ChevronRight
+                                    className={cn(
+                                        'group-data-[state=open]:rotate-90',
+                                        'transition-transform',
+                                    )}
+                                />
+                                {__('Without notification (%d)', off.length)}
+                            </Button>
+                        </CollapsibleTrigger>
+                        <CollapsibleContent>
+                            <ul
+                                className={cn(
+                                    'border',
+                                    'divide-y',
+                                    'rounded-lg',
+                                )}
+                            >
+                                {off.map(row)}
+                            </ul>
+                        </CollapsibleContent>
+                    </Collapsible>
+                )}
             </section>
-            <NewReminderDialog
+            <ReminderDialog
                 open={creating}
                 onOpenChange={setCreating}
                 // Shown where it lands: upcoming, or set for others.
-                onSet={(forOther) =>
+                onSaved={(forOther) => {
+                    setEdits((n) => n + 1);
                     setParams(
                         (p) => {
                             p.set('state', forOther ? 'others' : 'upcoming');
                             return p;
                         },
                         { replace: true },
-                    )
-                }
+                    );
+                }}
             />
+            <ReminderDetails
+                error={!one.error || opened ? null : gone ? 'gone' : 'failed'}
+                open={!!reminderId && !editing}
+                reminder={reminderId ? opened : lastOpened}
+                // Back on its row: the edit form may have been in between.
+                onCloseAutoFocus={(event) => {
+                    const row = placeOf(lastOpened?.id ?? '');
+                    if (!editing && !row) return;
+                    event.preventDefault();
+                    if (!editing) row?.focus();
+                }}
+                onDisable={(reminder) => setDisabled(reminder, true)}
+                onDone={(reminder) => {
+                    // Done on the to-do's page: it leads there.
+                    if (reminder.source !== 'todo') closeDetails();
+                    setDone(reminder, true);
+                }}
+                onEdit={() => setEditing(true)}
+                onEnable={(reminder) => setDisabled(reminder, false)}
+                onOpenChange={(open) => {
+                    if (!open) closeDetails();
+                }}
+            />
+            {/* Once its chat is known: a private one's has no text. */}
+            {editing && opened && (!opened.chat || chatsReady) && (
+                <ReminderDialog
+                    key={opened.id}
+                    open
+                    reminder={opened}
+                    withoutText={openedChat?.visibility === 'private'}
+                    onOpenChange={setEditing}
+                    onSaved={() => setEdits((n) => n + 1)}
+                />
+            )}
         </div>
     );
 };

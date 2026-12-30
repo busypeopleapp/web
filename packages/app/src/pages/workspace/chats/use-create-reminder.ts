@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 
+import { usePostReminder } from '@busypeople/app/pages/workspace/reminders/use-post-reminder';
 import { describeError } from '@busypeople/lib/error/describe';
 import {
     getServiceError,
@@ -7,11 +8,10 @@ import {
     isBadRequestError,
     isNotFoundError,
 } from '@busypeople/lib/error/service.error';
-import useAPI from '@busypeople/ui/hooks/api/use';
+import { splitReminderText } from '@busypeople/lib/reminders/text';
 import useTimeZone from '@busypeople/ui/hooks/auth/use-time-zone';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
-import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 import { DateTime } from 'luxon';
 import { toast } from 'sonner';
@@ -23,6 +23,7 @@ export interface IChatReminder {
     for?: { id: string; name: string };
     /** The message it's about. */
     message?: string;
+    /** What to remind of, however long: cut into a title when it must be. */
     note?: string;
     /**
      * Said from now ("in 20 minutes"): a moment, kept in the user's zone
@@ -55,27 +56,29 @@ export function useReminderWhen() {
 /**
  * Sets reminders in a chat, for the user or another member: in the user's
  * time zone, or the other member's own for a time of day (the server's,
- * the zone left out). None of a private chat's text goes with them (the
+ * the zone left out). A text too long for a title goes whole in the
+ * description. None of a private chat's text goes with them (the
  * server refuses it). Says when it's set, or why not; resolves with
  * whether it was.
  */
 export function useCreateReminder(chat: string, privateChat: boolean) {
     const { __ } = useI18N();
-    const { documents: api } = useAPI();
-    const { workspace } = useWorkspace();
     const { getLogger } = useLogger();
     const zone = useTimeZone();
     const when = useReminderWhen();
-    const workspaceId = workspace?.id ?? '';
+    const post = usePostReminder();
 
     return useCallback(
         async (reminder: IChatReminder): Promise<boolean> => {
-            const note = privateChat ? '' : (reminder.note ?? '').trim();
+            const { description, note } = splitReminderText(
+                privateChat ? '' : (reminder.note ?? ''),
+            );
             const other = reminder.for;
             try {
-                await api.documentsRemindersPost(workspaceId, {
+                await post({
                     chat,
                     date: reminder.date,
+                    description,
                     ...(other ? { for: other.id } : {}),
                     ...(reminder.message ? { message: reminder.message } : {}),
                     ...(note ? { note } : {}),
@@ -126,6 +129,6 @@ export function useCreateReminder(chat: string, privateChat: boolean) {
                 return false;
             }
         },
-        [__, api, chat, getLogger, privateChat, when, workspaceId, zone],
+        [__, chat, getLogger, post, privateChat, when, zone],
     );
 }

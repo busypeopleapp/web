@@ -199,6 +199,8 @@
         "./pages/workspace/projects/use-tell-open-tasks": "./src/pages/workspace/projects/use-tell-open-tasks.ts",
         "./pages/workspace/reminders": "./src/pages/workspace/reminders/index.tsx",
         "./pages/workspace/reminders/new-reminder-schema": "./src/pages/workspace/reminders/new-reminder-schema.ts",
+        "./pages/workspace/reminders/path": "./src/pages/workspace/reminders/path.ts",
+        "./pages/workspace/reminders/use-post-reminder": "./src/pages/workspace/reminders/use-post-reminder.ts",
         "./pages/workspace/reminders/use-reminder-kind": "./src/pages/workspace/reminders/use-reminder-kind.ts",
         "./pages/workspace/reminders/use-todo-done": "./src/pages/workspace/reminders/use-todo-done.ts",
         "./pages/workspace/settings": "./src/pages/workspace/settings/index.tsx",

@@ -5,10 +5,13 @@ import useI18N from '@busypeople/ui/hooks/i18n/use';
 
 import { Bell, FileText, MessageSquare, SquareCheck } from 'lucide-react';
 
-/** What a reminder is about: an icon, and a sentence saying it. */
+/**
+ * What a reminder is about: an icon, and a sentence saying it, null for
+ * one set alone, which its title says.
+ */
 export interface IReminderKind {
     icon: ComponentType<{ className?: string }>;
-    kind: string;
+    kind: null | string;
 }
 
 /**
@@ -22,7 +25,8 @@ export function useReminderKind(): (
 ) => IReminderKind {
     const { __ } = useI18N();
     return (r, forOther = false) => {
-        const page = r.document_name || __('Untitled');
+        // None for a comment or a description: its title says what it is.
+        const page = r.document_name;
         switch (r.source) {
             case 'chat':
                 return {
@@ -41,18 +45,25 @@ export function useReminderKind(): (
             case 'todo':
                 return {
                     icon: SquareCheck,
-                    kind: forOther
-                        ? __('A to-do in %s', page)
-                        : __('A to-do waiting for you in %s', page),
+                    kind: !page
+                        ? __('A to-do waiting for you')
+                        : forOther
+                          ? __('A to-do in %s', page)
+                          : __('A to-do waiting for you in %s', page),
                 };
             case 'note':
-                return { icon: Bell, kind: __('A reminder set on its own') };
+                return { icon: Bell, kind: null };
             default:
                 return {
                     icon: FileText,
-                    kind: forOther
-                        ? __('A date in %s', page)
-                        : __('A date in %s you asked to be reminded of', page),
+                    kind: !page
+                        ? __('A date you asked to be reminded of')
+                        : forOther
+                          ? __('A date in %s', page)
+                          : __(
+                                'A date in %s you asked to be reminded of',
+                                page,
+                            ),
                 };
         }
     };
