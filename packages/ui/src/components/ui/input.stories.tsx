@@ -545,6 +545,8 @@ const TimeHarness = ({ locale }: { locale: ILocale }) => {
             <label htmlFor="time">Time</label>
             <Input
                 id="time"
+                // As the form fields pass it, when they have none.
+                placeholder={undefined}
                 type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
@@ -589,6 +591,7 @@ export const TimeInFrench: Story = {
         await expect(value).toBeEmptyDOMElement();
         await userEvent.tab();
         await expect(time).toHaveValue('');
+        await expect(time).toHaveAttribute('placeholder', '--:--');
     },
     render: () => <TimeHarness locale={fr_FR} />,
 };
