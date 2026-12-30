@@ -72,6 +72,7 @@ function Demo({ onSubmit, rootError }: IDemoProps) {
             <FormRootError />
             <FormInput
                 control={form.control}
+                countTo={10}
                 label="Name"
                 name="name"
                 required
@@ -348,4 +349,18 @@ export const ClearsDate: Story = {
     render: (args) => (
         <Extras onSubmit={args.onSubmit as (values: unknown) => void} />
     ),
+};
+
+/** A text's characters are counted, past the limit too: an emoji is one. */
+export const CountsCharacters: Story = {
+    play: async ({ canvas }) => {
+        const name = canvas.getByRole('textbox', { name: 'Name' });
+        await expect(name).toHaveAccessibleDescription('0 / 10 characters');
+        await userEvent.type(name, 'Ann 🎉');
+        await expect(name).toHaveAccessibleDescription('5 / 10 characters');
+        await userEvent.type(name, ' and Bob');
+        await expect(canvas.getByText('13 / 10 characters')).toHaveClass(
+            'text-destructive',
+        );
+    },
 };

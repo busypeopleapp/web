@@ -34,6 +34,7 @@ import {
 } from '@busypeople/ui/components/select';
 import { Switch } from '@busypeople/ui/components/switch';
 import { Textarea } from '@busypeople/ui/components/textarea';
+import useI18N from '@busypeople/ui/hooks/i18n/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { X } from 'lucide-react';
@@ -195,14 +196,46 @@ function FormField<T extends FieldValues, N extends FieldPath<T>>({
     );
 }
 
+/** "12 / 140 characters", in red past the limit. An emoji counts as one. */
+function CharacterCount({
+    id,
+    max,
+    value,
+}: {
+    id: string;
+    max: number;
+    value: string;
+}) {
+    const { __ } = useI18N();
+    const count = Array.from(value).length;
+    return (
+        <p
+            className={cn(
+                'tabular-nums',
+                'text-right',
+                'text-xs',
+
+                count > max ? 'text-destructive' : 'text-muted-foreground',
+            )}
+            data-slot="form-character-count"
+            id={id}
+        >
+            {__('%1$d / %2$d characters', count, max)}
+        </p>
+    );
+}
+
 /**
  * A text input. With `type="number"`, an empty input is `null` and any
- * other value a number.
+ * other value a number. With `countTo`, it says how many characters are
+ * typed out of this limit; the schema still validates.
  */
 function FormInput<T extends FieldValues, N extends FieldPath<T>>({
     autoComplete,
     controlClassName,
     controlDisabled,
+    countTo,
+    describedBy,
     ignorePasswordManagers,
     placeholder,
     revealable,
@@ -210,6 +243,10 @@ function FormInput<T extends FieldValues, N extends FieldPath<T>>({
     ...props
 }: IFormFieldProps<T, N> & {
     autoComplete?: string;
+    /** The most characters it takes, counted under it. */
+    countTo?: number;
+    /** The id of a text that describes it, shown elsewhere in the form. */
+    describedBy?: string;
     /** Keeps password managers away (see `Input`). */
     ignorePasswordManagers?: boolean;
     placeholder?: string;
@@ -220,29 +257,42 @@ function FormInput<T extends FieldValues, N extends FieldPath<T>>({
     return (
         <FormField {...props}>
             {({ field, id, invalid, required }) => (
-                <Input
-                    {...field}
-                    aria-invalid={invalid}
-                    autoComplete={autoComplete}
-                    className={cn(controlClassName)}
-                    disabled={field.disabled || controlDisabled}
-                    id={id}
-                    ignorePasswordManagers={ignorePasswordManagers}
-                    placeholder={placeholder}
-                    required={required}
-                    revealable={revealable}
-                    type={type}
-                    value={field.value ?? ''}
-                    onChange={(event) =>
-                        field.onChange(
-                            type === 'number'
-                                ? event.target.value === ''
-                                    ? null
-                                    : event.target.valueAsNumber
-                                : event.target.value,
-                        )
-                    }
-                />
+                <>
+                    <Input
+                        {...field}
+                        aria-describedby={
+                            cn(describedBy, countTo && `${id}-count`) ||
+                            undefined
+                        }
+                        aria-invalid={invalid}
+                        autoComplete={autoComplete}
+                        className={cn(controlClassName)}
+                        disabled={field.disabled || controlDisabled}
+                        id={id}
+                        ignorePasswordManagers={ignorePasswordManagers}
+                        placeholder={placeholder}
+                        required={required}
+                        revealable={revealable}
+                        type={type}
+                        value={field.value ?? ''}
+                        onChange={(event) =>
+                            field.onChange(
+                                type === 'number'
+                                    ? event.target.value === ''
+                                        ? null
+                                        : event.target.valueAsNumber
+                                    : event.target.value,
+                            )
+                        }
+                    />
+                    {!!countTo && (
+                        <CharacterCount
+                            id={`${id}-count`}
+                            max={countTo}
+                            value={String(field.value ?? '')}
+                        />
+                    )}
+                </>
             )}
         </FormField>
     );
