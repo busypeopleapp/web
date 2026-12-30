@@ -108,4 +108,15 @@ describe('/remind', () => {
         expect(at('étirements dans 2 heures')).toBe(true);
         expect(at('call tomorrow at 9am')).toBe(false);
     });
+
+    it('keeps the line breaks of a long text', () => {
+        const result = parseReminder(
+            'call Bob  about\n the quote  tomorrow at 9am',
+            NOW,
+            ZONE,
+        );
+        expect('reminder' in result && result.reminder.note).toBe(
+            'call Bob about\nthe quote',
+        );
+    });
 });

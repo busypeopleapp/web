@@ -93,3 +93,30 @@ export function contactParts(text: string): ContactPart[] {
     push({ kind: 'text', text: text.slice(last) });
     return parts;
 }
+
+/** A web address with its scheme: the only kind of link of a plain text. */
+const WEB_PATTERN = /\bhttps?:\/\/[^\s<>"]+/giu;
+
+/**
+ * Splits a text people wrote into plain text and `http(s)` links, and
+ * nothing else: no other scheme, no HTML, no Markdown. Its line breaks
+ * stay in the text.
+ */
+export function webLinkParts(
+    text: string,
+): ({ href: string; text: string } | { href: null; text: string })[] {
+    const parts: ReturnType<typeof webLinkParts> = [];
+    let last = 0;
+    for (const match of text.matchAll(WEB_PATTERN)) {
+        const link = trimTrailing(match[0]);
+        // "https://" alone, or an address no browser opens.
+        if (!URL.canParse(link)) continue;
+        if (match.index > last) {
+            parts.push({ href: null, text: text.slice(last, match.index) });
+        }
+        parts.push({ href: link, text: link });
+        last = match.index + link.length;
+    }
+    if (last < text.length) parts.push({ href: null, text: text.slice(last) });
+    return parts;
+}
