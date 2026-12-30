@@ -839,6 +839,14 @@ export const DateChips: Story = {
             'Dec 2, 2026 09:30',
         ]);
         await expect(chips[1]).toHaveAttribute('data-remind', 'true');
+        // What the links to a date look for.
+        await expect(chips[1].closest('[data-mention-remind]')).toHaveAttribute(
+            'data-mention-time',
+            '09:30',
+        );
+        await expect(
+            chips[0].closest('[data-mention-date="2026-12-01"]'),
+        ).not.toHaveAttribute('data-mention-time');
         await expect(
             within(chips[1]).getByRole('img', { name: 'Date with a reminder' }),
         ).toBeVisible();

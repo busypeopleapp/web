@@ -28,7 +28,21 @@ export const DateMention = Node.create({
         zone: data('zone'),
     }),
     addNodeView() {
-        return ReactNodeViewRenderer(DateMentionView, { as: 'span' });
+        return ReactNodeViewRenderer(DateMentionView, {
+            as: 'span',
+            // For the links to a date (see `dateSelector`).
+            attrs: ({ node }) => {
+                const { date, remind, time } = node.attrs as Record<
+                    string,
+                    unknown
+                >;
+                return {
+                    ...(date ? { 'data-mention-date': String(date) } : {}),
+                    ...(time ? { 'data-mention-time': String(time) } : {}),
+                    ...(remind === true ? { 'data-mention-remind': '' } : {}),
+                };
+            },
+        });
     },
     atom: true,
     group: 'inline',
