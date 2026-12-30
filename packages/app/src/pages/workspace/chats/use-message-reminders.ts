@@ -1,11 +1,14 @@
 import { useCallback, useState } from 'react';
 
 import { describeError } from '@busypeople/lib/error/describe';
+import { isNotFoundError } from '@busypeople/lib/error/service.error';
 import useAPI from '@busypeople/ui/hooks/api/use';
 import useAPIQuery from '@busypeople/ui/hooks/api/use-query';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
-import useRemindersVersion from '@busypeople/ui/hooks/reminders/use-version';
+import useRemindersVersion, {
+    rereadReminders,
+} from '@busypeople/ui/hooks/reminders/use-version';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
 import { toast } from 'sonner';
@@ -73,7 +76,13 @@ export function useMessageReminders(chat: string) {
                     'failed to remove a reminder',
                     describeError(err),
                 );
-                toast.error(__('The reminder could not be removed.'));
+                const gone = isNotFoundError(err);
+                toast.error(
+                    gone
+                        ? __('This reminder is no longer available.')
+                        : __('The reminder could not be removed.'),
+                );
+                if (gone) rereadReminders();
             }
             setRound((r) => r + 1);
         },

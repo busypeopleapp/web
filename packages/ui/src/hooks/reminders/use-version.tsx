@@ -4,6 +4,17 @@ import useRealtime from '@busypeople/ui/hooks/realtime/use';
 import useMissedChanges from '@busypeople/ui/hooks/realtime/use-missed-changes';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 
+/** The versions shown, to grow without the server saying so. */
+const shown = new Set<() => void>();
+
+/**
+ * Reads the user's reminders again wherever they are shown (lists, badge):
+ * a change was refused as one of them is no longer available.
+ */
+export function rereadReminders() {
+    shown.forEach((grow) => grow());
+}
+
 /**
  * A number that grows each time the server says the user's reminders
  * changed in the workspace (set, sent, done or not, turned off, cancelled,
@@ -28,6 +39,11 @@ export default function useRemindersVersion(): number {
             }
         });
     }, [subscribe, workspaceId]);
+    useEffect(() => {
+        const grow = () => setVersion((v) => v + 1);
+        shown.add(grow);
+        return () => void shown.delete(grow);
+    }, []);
     useMissedChanges(() => setVersion((v) => v + 1));
     return version;
 }
