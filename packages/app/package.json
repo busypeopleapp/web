@@ -25,6 +25,7 @@
         "./layouts/palette/use-groups": "./src/layouts/palette/use-groups.ts",
         "./layouts/palette/use-recent": "./src/layouts/palette/use-recent.ts",
         "./layouts/palette/use-search": "./src/layouts/palette/use-search.ts",
+        "./layouts/reference-href": "./src/layouts/reference-href.ts",
         "./layouts/use-compact-page": "./src/layouts/use-compact-page.ts",
         "./layouts/use-overdue-reminders": "./src/layouts/use-overdue-reminders.ts",
         "./layouts/use-workspace-admin": "./src/layouts/use-workspace-admin.ts",
