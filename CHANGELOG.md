@@ -23,6 +23,23 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### ui
 - update packages with a known vulnerability (#91) ([936a6d6](https://github.com/busypeopleapp/web/commit/936a6d6ecc5895075fd7cac51ffca9590c5d7c63))
 
+### Feat
+
+#### api
+- describe, open and edit reminders (#92) ([0c3aafa](https://github.com/busypeopleapp/web/commit/0c3aafa3d60d3104e45164e2c71bd4ea2c964c59))
+
+#### app
+- describe, open and edit reminders (#92) ([0c3aafa](https://github.com/busypeopleapp/web/commit/0c3aafa3d60d3104e45164e2c71bd4ea2c964c59))
+
+#### lib
+- describe, open and edit reminders (#92) ([0c3aafa](https://github.com/busypeopleapp/web/commit/0c3aafa3d60d3104e45164e2c71bd4ea2c964c59))
+
+#### translations
+- describe, open and edit reminders (#92) ([0c3aafa](https://github.com/busypeopleapp/web/commit/0c3aafa3d60d3104e45164e2c71bd4ea2c964c59))
+
+#### ui
+- describe, open and edit reminders (#92) ([0c3aafa](https://github.com/busypeopleapp/web/commit/0c3aafa3d60d3104e45164e2c71bd4ea2c964c59))
+
 ### Fix
 
 #### lib
