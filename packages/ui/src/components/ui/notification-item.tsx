@@ -7,7 +7,7 @@ import {
 } from 'react';
 
 import { eventPeekHref } from '@busypeople/lib/calendars/event-peek';
-import { blockHash } from '@busypeople/lib/documents/blocks';
+import { blockHash, reminderHash } from '@busypeople/lib/documents/blocks';
 import {
     isKnownNotification,
     notificationExternal,
@@ -28,6 +28,10 @@ import usePageLocation from '@busypeople/ui/hooks/page-location/use';
 import useReference, {
     useReferences,
 } from '@busypeople/ui/hooks/references/use';
+import {
+    documentTarget,
+    useDocumentPlace,
+} from '@busypeople/ui/hooks/references/use-document-place';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -390,6 +394,7 @@ function EmojiDeleted({ notification, onOpen }: INotificationItemProps) {
  * else a button that does `onClick` (if any) once opened.
  */
 function Row({
+    aside,
     children,
     detail,
     href,
@@ -398,9 +403,14 @@ function Row({
     onOpen,
     pending = false,
 }: {
+    /** Another place it leads to, as a link of its own under it. */
+    aside?: null | { href: string; label: string };
     children: string;
-    /** Someone's own words, under the text: plain, shortened when long. */
-    detail?: null | { locale: string; text: string };
+    /**
+     * Someone's own words, under the text: plain, shortened when long, with
+     * their language when known.
+     */
+    detail?: null | { locale?: string; text: string };
     href: null | string;
     notification: Notification;
     onClick?: () => void;
@@ -458,7 +468,7 @@ function Row({
                             'text-muted-foreground',
                             'wrap-anywhere',
                         )}
-                        lang={detail.locale.replace('_', '-')}
+                        lang={detail.locale?.replace('_', '-')}
                     >
                         {detail.text}
                     </span>
@@ -499,8 +509,49 @@ function Row({
                     {body}
                 </button>
             )}
+            {aside && Link && (
+                <span
+                    className={cn('block', 'pb-2', 'pl-6', 'pr-2')}
+                    onClick={() => onOpen(notification)}
+                >
+                    <Link
+                        className={cn(
+                            'focus-visible:outline-none',
+                            'focus-visible:ring-2',
+                            'focus-visible:ring-ring',
+                            'hover:underline',
+                            'rounded-xs',
+                            'text-muted-foreground',
+                            'text-xs',
+                            'underline-offset-4',
+                        )}
+                        href={aside.href}
+                    >
+                        {aside.label}
+                    </Link>
+                </span>
+            )}
         </li>
     );
+}
+
+/**
+ * Where a reminder's notification leads: its details, and `direct`, what it
+ * is about, as a link of its own (with a `label`). One sent before notifications named their
+ * reminder leads straight to `direct`.
+ */
+function reminderLinks(
+    data: Notification['data'],
+    direct: null | string,
+    label?: string,
+): Pick<Parameters<typeof Row>[0], 'aside' | 'detail' | 'href'> {
+    const id = notificationTarget(data, 'reminder');
+    const excerpt = notificationTarget(data, 'excerpt');
+    return {
+        aside: id && direct && label ? { href: direct, label } : null,
+        detail: excerpt ? { text: excerpt } : null,
+        href: id ? `/reminders/${encodeURIComponent(id)}` : direct,
+    };
 }
 
 /**
@@ -537,11 +588,9 @@ function DocumentMention({ notification, onOpen }: INotificationItemProps) {
               : profile === 'comment'
                 ? __('%s mentioned you in a comment', who)
                 : __('%s mentioned you in %s', who, name);
-    const target =
-        document && !hidden ? href('document', documentId, document) : null;
     return (
         <Row
-            href={target ? `${target}${blockHash(block)}` : null}
+            href={documentTarget(href, documentId, document, blockHash(block))}
             notification={notification}
             pending={
                 unresolved(documentId, document) || unresolved(actorId, actor)
@@ -815,7 +864,8 @@ function ReviewDue({ notification, onOpen }: INotificationItemProps) {
 
 /**
  * A date the member asked to be reminded of (or the date of their to-do)
- * has come: "Reminder: <date> in <page>". The link opens the page.
+ * has come: "Reminder: <date> in <page>", or in a comment or a description,
+ * which have no name. It opens the reminder, or where the date is.
  */
 function Reminder({ notification, onOpen }: INotificationItemProps) {
     const { __, locale } = useI18N();
@@ -823,36 +873,87 @@ function Reminder({ notification, onOpen }: INotificationItemProps) {
     const documentId = notificationTarget(notification.data, 'document') ?? '';
     const day = notificationTarget(notification.data, 'date') ?? '';
     const time = notificationTarget(notification.data, 'time');
-    const document = useReference('document', documentId);
-    const hidden = document?.restricted || document?.deleted;
+    const { document, kind, name, on, pending } = useDocumentPlace(documentId);
     const parsed = DateTime.fromISO(day).setLocale(
         locale?.luxonCode ?? 'en-US',
     );
     const when = `${parsed.isValid ? parsed.toLocaleString(DateTime.DATE_MED) : day}${time ? ` ${time}` : ''}`;
-    const name = document?.deleted
-        ? __('a deleted page')
-        : document?.restricted
-          ? __("a page you can't see")
-          : document?.name || __('Untitled');
+    const say = (): { label: string; text: string } => {
+        switch (kind) {
+            case 'comment':
+                return {
+                    label: __('Open the comment'),
+                    text: !name
+                        ? __('Reminder: %s in a comment', when)
+                        : on === 'task'
+                          ? __('Reminder: %s in a comment on %s', when, name)
+                          : __('Reminder: %s in a comment in %s', when, name),
+                };
+            case 'milestone_description':
+                return {
+                    label: __('Open the milestone'),
+                    text: __('Reminder: %s in a milestone description', when),
+                };
+            case 'page':
+                return {
+                    label: __('Open the page'),
+                    text: __(
+                        'Reminder: %s in %s',
+                        when,
+                        name ?? __('Untitled'),
+                    ),
+                };
+            case 'task_description':
+                return {
+                    label: __('Open the task'),
+                    text: __('Reminder: %s in a task description', when),
+                };
+            default:
+                return {
+                    label: '',
+                    text: document?.deleted
+                        ? __('Reminder: %s in %s', when, __('a deleted page'))
+                        : document?.restricted
+                          ? __(
+                                'Reminder: %s in %s',
+                                when,
+                                __("a page you can't see"),
+                            )
+                          : __('Reminder: %s', when),
+                };
+        }
+    };
+    const { label, text } = say();
     return (
         <Row
-            href={
-                document && !hidden
-                    ? href('document', documentId, document)
-                    : null
-            }
+            {...reminderLinks(
+                notification.data,
+                documentTarget(
+                    href,
+                    documentId,
+                    document,
+                    // An older notification names no block: its date is enough.
+                    reminderHash({
+                        block: notificationTarget(notification.data, 'block'),
+                        date: day,
+                        time,
+                    }),
+                ),
+                label,
+            )}
             notification={notification}
-            pending={unresolved(documentId, document)}
+            pending={pending}
             onOpen={onOpen}
         >
-            {__('Reminder: %s in %s', when, name)}
+            {text}
         </Row>
     );
 }
 
 /**
  * A reminder set in a chat has come: its note, else "about a message", else
- * the chat it's from. The link opens the chat, at the message if any.
+ * the chat it's from, then the start of its description. It opens the
+ * reminder, or the chat, at the message if any.
  */
 function ChatReminder({ notification, onOpen }: INotificationItemProps) {
     const { __ } = useI18N();
@@ -889,7 +990,7 @@ function ChatReminder({ notification, onOpen }: INotificationItemProps) {
         : null;
     return (
         <Row
-            href={target}
+            {...reminderLinks(notification.data, target, __('Open the chat'))}
             notification={notification}
             pending={unresolved(createdBy, setter) || unresolved(peerId, peer)}
             onOpen={onOpen}
@@ -1049,8 +1150,8 @@ function CalendarGuestWaiting({
 
 /**
  * A reminder set by hand has come: "Ada reminds you: <note>" when someone
- * else set it (its actor), else "Reminder: <note>". It opens the user's
- * reminders.
+ * else set it (its actor), else "Reminder: <note>", then the start of its
+ * description. It opens the reminder, or the user's reminders.
  */
 function NoteReminder({ notification, onOpen }: INotificationItemProps) {
     const { __ } = useI18N();
@@ -1060,7 +1161,7 @@ function NoteReminder({ notification, onOpen }: INotificationItemProps) {
     const setterName = setter && !setter.deleted ? nameOf(setter) : null;
     return (
         <Row
-            href="/reminders"
+            {...reminderLinks(notification.data, '/reminders')}
             notification={notification}
             pending={unresolved(notification.actor, setter)}
             onOpen={onOpen}

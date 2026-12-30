@@ -34,6 +34,14 @@ const onOpen = fn();
 /** The documents mentioned: a page, a task's description, a comment… */
 const DOCUMENTS: Record<string, object> = {
     comment: { name: '', profile: 'comment' },
+    'comment-page': {
+        comment: { document: 'page', thread: 't1' },
+        profile: 'comment',
+    },
+    'comment-task': {
+        comment: { task: 't42', thread: 't1' },
+        profile: 'comment',
+    },
     deleted: { deleted: true },
     milestone: { name: '', profile: 'milestone_description' },
     page: { name: 'Specs', profile: 'page' },
@@ -99,6 +107,7 @@ const withReferences = (Story: ComponentType) => (
                 id: string,
                 value: {
                     chat?: { id: string };
+                    comment?: { document?: string; thread: string };
                     number?: number;
                     profile?: string;
                     slug?: string;
@@ -110,11 +119,14 @@ const withReferences = (Story: ComponentType) => (
                       ? `/t/${value.number}`
                       : kind === 'message' && value.chat
                         ? `/chats/${value.chat.id}${id ? `?message=${id}` : ''}`
-                        : kind !== 'document' || value.profile === 'comment'
+                        : kind !== 'document' ||
+                            (value.profile === 'comment' && !value.comment)
                           ? null
-                          : value.profile === 'page'
-                            ? `/docs/${id}`
-                            : `/docs/${id}/open`) as typeof referencesDefault.href,
+                          : value.comment?.document
+                            ? `/docs/${value.comment.document}?thread=${value.comment.thread}`
+                            : value.profile === 'page'
+                              ? `/docs/${id}`
+                              : `/docs/${id}/open`) as typeof referencesDefault.href,
             linkComponent: Link,
         }}
     >
@@ -145,6 +157,18 @@ export const InAPage: Story = {
         onOpen.mockClear();
         await userEvent.click(link);
         await expect(onOpen).toHaveBeenCalledOnce();
+    },
+};
+
+/** A comment, when the server says where: opened at its thread. */
+export const InACommentOnAPage: Story = {
+    args: { notification: mention('comment-page') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /Ada mentioned you in a comment/,
+            }),
+        ).toHaveAttribute('href', '/docs/page?thread=t1');
     },
 };
 
@@ -230,7 +254,7 @@ export const Reminder: Story = {
             canvas.getByRole('link', {
                 name: /Reminder: Dec 3, 2026 14:30 in Specs/,
             }),
-        ).toHaveAttribute('href', '/docs/page');
+        ).toHaveAttribute('href', '/docs/page#date=2026-12-03T14:30');
     },
 };
 
@@ -294,6 +318,207 @@ export const ChatReminderFromSomeone: Story = {
                 name: /Ada reminds you: Send the quote/,
             }),
         ).toHaveAttribute('href', '/chats/c1');
+    },
+};
+
+const REMINDER = '01a21734-fba1-7be6-9900-abf593949207';
+
+/**
+ * A chat reminder with its id and excerpt: opens its details, and the chat
+ * at its message through a link of its own.
+ */
+export const ChatReminderWithDetails: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                chat: 'c1',
+                date: '2026-12-03',
+                excerpt: 'About the quote:\n<b>two</b> prices to check…',
+                message: 'm1',
+                note: 'Call Bob',
+                reminder: REMINDER,
+            },
+            id: 'n-chat-reminder-4',
+            kind: 'chat.reminder',
+        },
+    },
+    play: async ({ canvas }) => {
+        const details = canvas.getByRole('link', {
+            name: /Reminder: Call Bob/,
+        });
+        await expect(details).toHaveAttribute('href', `/reminders/${REMINDER}`);
+        // Plain text, never HTML.
+        await expect(details).toHaveTextContent(
+            'About the quote: <b>two</b> prices to check…',
+        );
+        const chat = canvas.getByRole('link', { name: 'Open the chat' });
+        await expect(chat).toHaveAttribute('href', '/chats/c1?message=m1');
+        onOpen.mockClear();
+        await userEvent.click(chat);
+        await expect(onOpen).toHaveBeenCalledTimes(1);
+    },
+};
+
+/** A page's reminder with its id: its details, and the page. */
+export const PageReminderWithDetails: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            data: {
+                date: '2026-12-03',
+                document: 'page',
+                reminder: REMINDER,
+            },
+            id: 'n-reminder-2',
+            kind: 'document.reminder',
+        },
+    },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', { name: /in Specs/ }),
+        ).toHaveAttribute('href', `/reminders/${REMINDER}`);
+        await expect(
+            canvas.getByRole('link', { name: 'Open the page' }),
+        ).toHaveAttribute('href', '/docs/page#date=2026-12-03');
+    },
+};
+
+/** A date's reminder, as the server sends it (`block` only lately). */
+const reminded = (document: string, block?: string): Notification => ({
+    ...mention(document),
+    data: {
+        ...(block ? { block } : {}),
+        date: '2026-12-03',
+        document,
+        reminder: REMINDER,
+    },
+    id: `n-reminded-${document}`,
+    kind: 'document.reminder',
+});
+
+/** With its block: the page at the date in it. */
+export const PageReminderAtItsBlock: Story = {
+    args: { notification: reminded('page', 'b1') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /^Reminder: Dec 3, 2026 in Specs/,
+            }),
+        ).toHaveAttribute('href', `/reminders/${REMINDER}`);
+        await expect(
+            canvas.getByRole('link', { name: 'Open the page' }),
+        ).toHaveAttribute('href', '/docs/page#block-b1&date=2026-12-03');
+    },
+};
+
+/** In a comment on a page: opened at its thread, without the block. */
+export const CommentReminderOnAPage: Story = {
+    args: { notification: reminded('comment-page', 'b1') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /^Reminder: Dec 3, 2026 in a comment in Specs/,
+            }),
+        ).toHaveAttribute('href', `/reminders/${REMINDER}`);
+        await expect(
+            canvas.getByRole('link', { name: 'Open the comment' }),
+        ).toHaveAttribute('href', '/docs/page?thread=t1');
+    },
+};
+
+/** In a comment on a task. */
+export const CommentReminderOnATask: Story = {
+    args: { notification: reminded('comment-task', 'b1') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /^Reminder: Dec 3, 2026 in a comment on #42 Ship it/,
+            }),
+        ).toHaveAttribute('href', `/reminders/${REMINDER}`);
+        await expect(
+            canvas.getByRole('link', { name: 'Open the comment' }),
+        ).toHaveAttribute('href', '/docs/comment-task/open');
+    },
+};
+
+/** In a comment, from a server that doesn’t say where: its details only. */
+export const CommentReminderOfAnOlderServer: Story = {
+    args: { notification: reminded('comment') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /^Reminder: Dec 3, 2026 in a comment/,
+            }),
+        ).toHaveAttribute('href', `/reminders/${REMINDER}`);
+        await expect(canvas.getAllByRole('link')).toHaveLength(1);
+    },
+};
+
+/** In a task’s description. */
+export const TaskDescriptionReminder: Story = {
+    args: { notification: reminded('task', 'b1') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /^Reminder: Dec 3, 2026 in a task description/,
+            }),
+        ).toHaveAttribute('href', `/reminders/${REMINDER}`);
+        await expect(
+            canvas.getByRole('link', { name: 'Open the task' }),
+        ).toHaveAttribute('href', '/docs/task/open#block-b1&date=2026-12-03');
+    },
+};
+
+/** In a milestone’s description. */
+export const MilestoneDescriptionReminder: Story = {
+    args: { notification: reminded('milestone') },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole('link', {
+                name: /^Reminder: Dec 3, 2026 in a milestone description/,
+            }),
+        ).toHaveAttribute('href', `/reminders/${REMINDER}`);
+        await expect(
+            canvas.getByRole('link', { name: 'Open the milestone' }),
+        ).toHaveAttribute('href', '/docs/milestone/open#date=2026-12-03');
+    },
+};
+
+/** One set by hand: its details, nothing else to open. */
+export const NoteReminderWithDetails: Story = {
+    args: {
+        notification: {
+            ...mention('page'),
+            actor: null,
+            data: {
+                created_by: 'me',
+                excerpt: 'The ones of the office too',
+                note: 'Water the plants',
+                reminder: REMINDER,
+            },
+            id: 'n-note-2',
+            kind: 'reminder',
+        },
+    },
+    play: async ({ canvas }) => {
+        const links = canvas.getAllByRole('link');
+        await expect(links).toHaveLength(1);
+        await expect(links[0]).toHaveAttribute(
+            'href',
+            `/reminders/${REMINDER}`,
+        );
+        await expect(links[0]).toHaveTextContent('The ones of the office too');
+    },
+};
+
+/** An older notification: no id nor excerpt, straight to its chat. */
+export const OlderChatReminder: Story = {
+    ...ChatReminderWithNote,
+    play: async ({ canvas }) => {
+        const links = canvas.getAllByRole('link');
+        await expect(links).toHaveLength(1);
+        await expect(links[0]).toHaveAttribute('href', '/chats/c1?message=m1');
     },
 };
 
