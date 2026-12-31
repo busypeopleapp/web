@@ -372,21 +372,36 @@ export const FormNotAllowed: Story = {
     },
 };
 
-/** Refused: the server's reason, and the button can be tried again. */
+/** Refused: over, or only for now, by the error's type; else its reason. */
 export const Refused: Story = {
     play: async ({ canvas }) => {
-        use.mockRejectedValueOnce(
-            refusal('Conflict', 'this bot does not answer right now'),
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Approve' },
+            WAIT,
         );
-        await userEvent.click(
-            await canvas.findByRole('button', { name: 'Approve' }, WAIT),
-        );
-        await expect(await canvas.findByRole('alert')).toHaveTextContent(
-            'This bot does not answer right now',
-        );
-        await userEvent.click(canvas.getByRole('button', { name: 'Approve' }));
+        for (const [type, said] of [
+            ['ButtonOver', 'This button can no longer be used.'],
+            [
+                'BotUnavailable',
+                'Memo doesn’t answer right now. Try again later.',
+            ],
+            // An older server says it for all, and a newer one says more.
+            ['Conflict', 'The server’s reason'],
+            ['NewerThanThisApp', 'The server’s reason'],
+        ]) {
+            use.mockRejectedValueOnce(refusal(type, 'the server’s reason'));
+            await userEvent.click(button);
+            await waitFor(() =>
+                expect(canvas.getByRole('alert')).toHaveTextContent(
+                    new RegExp(`^${said}$`),
+                ),
+            );
+        }
+        // Pressed again: it works, and nothing is said any more.
+        await userEvent.click(button);
         await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
-        await expect(use).toHaveBeenCalledTimes(2);
+        await expect(use).toHaveBeenCalledTimes(5);
     },
 };
 

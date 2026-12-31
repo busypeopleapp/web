@@ -8,11 +8,13 @@ import {
     nextSession,
     openingSession,
 } from '@busypeople/lib/chats/forms/session';
-import { describeError } from '@busypeople/lib/error/describe';
 import {
-    getServiceError,
-    getServiceErrorDetail,
-} from '@busypeople/lib/error/service.error';
+    type BotRefusal,
+    botRefusal,
+    refusalText,
+} from '@busypeople/lib/chats/refusal';
+import { describeError } from '@busypeople/lib/error/describe';
+import { getServiceError } from '@busypeople/lib/error/service.error';
 import type { ChatsFormOutput } from '@busypeople/server/client/api';
 import type { IFormSent } from '@busypeople/ui/components/bot-form-step';
 import { BotFormWindow } from '@busypeople/ui/components/bot-form-window';
@@ -41,6 +43,8 @@ const POLL_LIVE_MS = 15_000;
 /** A form opened here, until it is over. */
 interface IOpenForm {
     button: IBotFormButton;
+    /** It can't be sent any more, says the server: `problem` tells it. */
+    closed: boolean;
     /** The submit button pressed last: its text shows while waiting. */
     pressed: IFormSubmit | null;
     /** Why the last request failed, said over the form. */
@@ -51,6 +55,12 @@ interface IOpenForm {
 }
 
 const keyOf = (button: IBotFormButton) => `${button.messageId}:${button.key}`;
+
+/** Whether a form is somewhere else than it was. */
+const hasMoved = (from: IFormSession, to: IFormSession) =>
+    from.state !== to.state ||
+    from.step !== to.step ||
+    from.submission !== to.submission;
 
 const statusOf = (err: unknown) =>
     (err as { response?: { status?: number } } | null)?.response?.status;
@@ -164,7 +174,13 @@ export default function BotFormsProvider({
         if (!form) return;
         const session = nextSession(form.session, output);
         if (session === form.session) return;
-        change(key, { problem: null, session });
+        // Read again where it was: what was said of it still holds.
+        change(
+            key,
+            hasMoved(form.session, session)
+                ? { closed: false, problem: null, session }
+                : { session },
+        );
         settle(key);
     };
 
@@ -201,6 +217,26 @@ export default function BotFormsProvider({
         }
     };
 
+    /** Says that the server refuses a form, for good or only for now. */
+    const refuse = (key: string, refusal: BotRefusal) => {
+        const form = forms.current.get(key);
+        if (!form) return;
+        const closed = refusal === 'over';
+        change(key, {
+            closed,
+            problem: !closed
+                ? __(
+                      '%s doesn’t answer right now. Try again later.',
+                      form.button.name,
+                  )
+                : form.session.form
+                  ? __(
+                        'This form can no longer be sent. What you typed is still here: you can copy it.',
+                    )
+                  : __('This button can no longer be used.'),
+        });
+    };
+
     /** Tells the server the form opens: once at a time. */
     const start = (key: string): Promise<void> => {
         const under = openings.current.get(key);
@@ -208,7 +244,7 @@ export default function BotFormsProvider({
         const form = forms.current.get(key);
         if (!form) return Promise.resolve();
         const { chatId, key: name, messageId } = form.button;
-        change(key, { problem: null });
+        change(key, { closed: false, problem: null });
         const opening = chatsAPI
             .chatsIdMessagesMessageIdFormsPost(workspaceId, chatId, messageId, {
                 key: name,
@@ -223,10 +259,14 @@ export default function BotFormsProvider({
                     messageId,
                     ...describeError(err),
                 });
+                const refusal = botRefusal(err);
+                if (refusal) {
+                    refuse(key, refusal);
+                    return;
+                }
                 change(key, {
                     problem:
-                        getServiceErrorDetail(err) ??
-                        getServiceError(err)?.message ??
+                        refusalText(err) ??
                         __('The form could not be opened. Try again.'),
                 });
             })
@@ -245,6 +285,7 @@ export default function BotFormsProvider({
         save(
             new Map(forms.current).set(key, {
                 button,
+                closed: false,
                 pressed: null,
                 problem: null,
                 sending: false,
@@ -263,8 +304,9 @@ export default function BotFormsProvider({
             openFresh(button);
             return;
         }
-        // The message may be shown elsewhere, or anew, since.
-        change(key, { button });
+        // The message may be shown elsewhere, or anew, since; and a button
+        // that was gone may be back.
+        change(key, { button, closed: false, problem: null });
         show(key);
         if (form.session.id) void reread(key);
         else if (!form.session.unsupported) void start(key);
@@ -313,39 +355,22 @@ export default function BotFormsProvider({
                 if (code === 422 && failure?.fields) {
                     return { broken: failure.fields, taken: false };
                 }
+                const refusal = botRefusal(err);
+                if (refusal) {
+                    refuse(key, refusal);
+                    return nothing;
+                }
                 // Sent already (another device, or an answer that got
                 // lost): the form says where it is.
-                let closed = false;
                 if (code === 409) {
-                    const known = await reread(key);
+                    await reread(key);
                     const now = forms.current.get(key)?.session;
-                    if (
-                        now?.state !== 'open' ||
-                        now.step !== session.step ||
-                        now.submission !== session.submission
-                    ) {
-                        return nothing;
-                    }
-                    // It didn't move: its button was replaced, used or
-                    // expired. Not locked: a bot that is only away for now
-                    // answers the same, with another reason.
-                    closed = known;
+                    if (!now || hasMoved(session, now)) return nothing;
                 }
-                // The message only names the kind of error.
-                const why = getServiceErrorDetail(err);
                 change(key, {
-                    problem: !closed
-                        ? (why ??
-                          failure?.message ??
-                          __('The form could not be sent. Try again.'))
-                        : why
-                          ? __(
-                                'This form can no longer be sent (%s). What you typed is still here: you can copy it.',
-                                why,
-                            )
-                          : __(
-                                'This form can no longer be sent. What you typed is still here: you can copy it.',
-                            ),
+                    problem:
+                        refusalText(err) ??
+                        __('The form could not be sent. Try again.'),
                 });
                 return nothing;
             }
