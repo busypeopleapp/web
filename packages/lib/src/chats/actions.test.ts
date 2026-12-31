@@ -41,6 +41,8 @@ describe('messageActions', () => {
             { type: 'settings' },
             { type: 'integration' },
             { key: 'approve', type: 'callback' },
+            { key: 'refuse', type: 'form' },
+            { form: { version: 1 }, key: 'refuse', type: 'form' },
             { type: 'url', url: 'https://example.com/a' },
         ];
         for (const target of targets) {
@@ -63,6 +65,7 @@ describe('messageActions', () => {
             { id: ID, type: 'event' },
             { type: 'callback' },
             { key: '', type: 'callback' },
+            { type: 'form' },
             { type: 'url' },
         ]) {
             expect(read(target)).toEqual([]);

@@ -9,6 +9,12 @@ const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 /** What using a button does. */
 export type ActionTarget =
     | { calendar: string; id: string; type: 'event' }
+    | {
+          /** The first form, as sent (see `readForm`); absent: asked for. */
+          form?: unknown;
+          key: string;
+          type: 'form';
+      }
     | { id: string; type: 'chat' | 'page' | 'project' }
     | { key: string; type: 'callback' }
     | { number: number; type: 'task' }
@@ -24,11 +30,11 @@ export interface IMessageAction {
     expiresAt?: string;
     /** What it shows, by locale. */
     name: Readonly<Record<string, string>>;
-    /** A callback that works for the first person only. */
+    /** A callback or a form that works for the first person only. */
     once: boolean;
     style?: ActionStyle;
     target: ActionTarget;
-    /** Who used a callback that works once, and when. */
+    /** Who used a callback or a form that works once, and when. */
     used?: { at: string; by: null | string };
 }
 
@@ -60,7 +66,8 @@ function readURL(value: unknown): null | string {
         : null;
 }
 
-function readTarget(value: unknown): ActionTarget | null {
+/** What a button does, or what a form opens at its end; null: unknown. */
+export function readActionTarget(value: unknown): ActionTarget | null {
     if (!isFields(value)) return null;
     const { calendar, id, key, number, type } = value;
     switch (type) {
@@ -72,6 +79,11 @@ function readTarget(value: unknown): ActionTarget | null {
             return isId(id) ? { id, type } : null;
         case 'event':
             return isId(id) && isId(calendar) ? { calendar, id, type } : null;
+        case 'form':
+            if (typeof key !== 'string' || !key) return null;
+            return isFields(value.form)
+                ? { form: value.form, key, type }
+                : { key, type };
         case 'integration':
         case 'reminders':
         case 'settings':
@@ -91,7 +103,7 @@ function readTarget(value: unknown): ActionTarget | null {
 
 function readAction(value: unknown): IMessageAction | null {
     if (!isFields(value) || !isFields(value.name)) return null;
-    const target = readTarget(value.target);
+    const target = readActionTarget(value.target);
     const name = Object.fromEntries(
         Object.entries(value.name).filter((entry): entry is [string, string] =>
             isText(entry[1]),
@@ -109,7 +121,7 @@ function readAction(value: unknown): IMessageAction | null {
     if (style === 'danger' || style === 'info' || style === 'primary') {
         action.style = style;
     }
-    if (target.type === 'callback') {
+    if (target.type === 'callback' || target.type === 'form') {
         action.once = value.once === true;
         if (used !== undefined && used !== null) {
             if (!isFields(used) || !isDate(used.at)) return null;
