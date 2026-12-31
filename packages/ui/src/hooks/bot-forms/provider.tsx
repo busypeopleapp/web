@@ -259,6 +259,8 @@ export default function BotFormsProvider({
             openFresh(button);
             return;
         }
+        // The message may be shown elsewhere, or anew, since.
+        change(key, { button });
         show(key);
         if (form.session.id) void reread(key);
         else if (!form.session.unsupported) void start(key);
@@ -309,16 +311,34 @@ export default function BotFormsProvider({
                 }
                 // Sent already (another device, or an answer that got
                 // lost): the form says where it is.
+                let closed = false;
                 if (code === 409) {
-                    await reread(key);
-                    if (forms.current.get(key)?.session !== session) {
+                    const known = await reread(key);
+                    const now = forms.current.get(key)?.session;
+                    if (
+                        now?.state !== 'open' ||
+                        now.step !== session.step ||
+                        now.submission !== session.submission
+                    ) {
                         return nothing;
                     }
+                    // It didn't move: its button was replaced, used or
+                    // expired. Not locked: a bot that is only away for now
+                    // answers the same, with another reason.
+                    closed = known;
                 }
+                const why = failure?.message;
                 change(key, {
-                    problem:
-                        failure?.message ??
-                        __('The form could not be sent. Try again.'),
+                    problem: !closed
+                        ? (why ?? __('The form could not be sent. Try again.'))
+                        : why
+                          ? __(
+                                'This form can no longer be sent (%s). What you typed is still here: you can copy it.',
+                                why,
+                            )
+                          : __(
+                                'This form can no longer be sent. What you typed is still here: you can copy it.',
+                            ),
                 });
                 return nothing;
             }

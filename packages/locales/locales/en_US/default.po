@@ -14990,7 +14990,7 @@ msgid "%s can’t take these values."
 msgstr ""
 
 #: packages/ui/src/components/ui/bot-form-step.tsx:592
-#: packages/ui/src/components/ui/bot-form-window.tsx:331
+#: packages/ui/src/components/ui/bot-form-window.tsx:332
 msgid "Waiting for %s…"
 msgstr ""
 
@@ -15034,35 +15034,35 @@ msgid "Done."
 msgstr ""
 
 #: packages/ui/src/components/ui/bot-form-window.tsx:186
-#: packages/ui/src/components/ui/chat-actions.tsx:367
+#: packages/ui/src/components/ui/chat-actions.tsx:389
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:268
-#: packages/ui/src/components/ui/bot-form-window.tsx:403
-#: packages/ui/src/components/ui/bot-form-window.tsx:433
+#: packages/ui/src/components/ui/bot-form-window.tsx:269
+#: packages/ui/src/components/ui/bot-form-window.tsx:404
+#: packages/ui/src/components/ui/bot-form-window.tsx:434
 msgid "Form of %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:346
+#: packages/ui/src/components/ui/bot-form-window.tsx:347
 msgid "Discard what you typed?"
 msgstr ""
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:350
+#: packages/ui/src/components/ui/bot-form-window.tsx:351
 msgid ""
 "It was not sent, and will be lost. The form itself stays open: you can come "
 "back to it from the same button."
 msgstr ""
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:353
+#: packages/ui/src/components/ui/bot-form-window.tsx:354
 msgid "It was not sent, and will be lost."
 msgstr ""
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:358
+#: packages/ui/src/components/ui/bot-form-window.tsx:359
 msgid "Keep editing"
 msgstr ""
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:366
+#: packages/ui/src/components/ui/bot-form-window.tsx:367
 #: packages/ui/src/components/ui/chat-message.tsx:1088
 #: packages/ui/src/components/ui/config-editor.tsx:553
 msgid "Discard"
@@ -16099,30 +16099,30 @@ msgstr ""
 msgid "Take the picture"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:117
+#: packages/ui/src/components/ui/chat-actions.tsx:118
 msgid "“%1$s” used by %2$s, %3$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:197
+#: packages/ui/src/components/ui/chat-actions.tsx:211
 #: packages/ui/src/components/ui/chat-message.tsx:1093
 msgid "Sending…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:206
+#: packages/ui/src/components/ui/chat-actions.tsx:220
 msgctxt "chat-action"
 msgid "Sent to the bot."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:215
+#: packages/ui/src/components/ui/chat-actions.tsx:229
 msgid "The bot could not be reached. Try again."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:228
+#: packages/ui/src/components/ui/chat-actions.tsx:248
 msgctxt "chat-action"
 msgid "%s (expired)"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:403
+#: packages/ui/src/components/ui/chat-actions.tsx:425
 msgid "Buttons of the message"
 msgstr ""
 
@@ -22968,8 +22968,20 @@ msgstr ""
 msgid "The form could not be opened. Try again."
 msgstr ""
 
-#: packages/ui/src/hooks/bot-forms/provider.tsx:321
+#: packages/ui/src/hooks/bot-forms/provider.tsx:333
 msgid "The form could not be sent. Try again."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/provider.tsx:335
+msgid ""
+"This form can no longer be sent (%s). What you typed is still here: you can "
+"copy it."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/provider.tsx:339
+msgid ""
+"This form can no longer be sent. What you typed is still here: you can copy "
+"it."
 msgstr ""
 
 #: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:33

@@ -16047,7 +16047,7 @@ msgid "%s can’t take these values."
 msgstr "%s ne peut pas accepter ces valeurs."
 
 #: packages/ui/src/components/ui/bot-form-step.tsx:592
-#: packages/ui/src/components/ui/bot-form-window.tsx:331
+#: packages/ui/src/components/ui/bot-form-window.tsx:332
 msgid "Waiting for %s…"
 msgstr "En attente de %s…"
 
@@ -16091,21 +16091,21 @@ msgid "Done."
 msgstr "Terminé."
 
 #: packages/ui/src/components/ui/bot-form-window.tsx:186
-#: packages/ui/src/components/ui/chat-actions.tsx:367
+#: packages/ui/src/components/ui/chat-actions.tsx:389
 msgid "(opens in a new tab)"
 msgstr "(s’ouvre dans un nouvel onglet)"
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:268
-#: packages/ui/src/components/ui/bot-form-window.tsx:403
-#: packages/ui/src/components/ui/bot-form-window.tsx:433
+#: packages/ui/src/components/ui/bot-form-window.tsx:269
+#: packages/ui/src/components/ui/bot-form-window.tsx:404
+#: packages/ui/src/components/ui/bot-form-window.tsx:434
 msgid "Form of %s"
 msgstr "Formulaire de %s"
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:346
+#: packages/ui/src/components/ui/bot-form-window.tsx:347
 msgid "Discard what you typed?"
 msgstr "Abandonner votre saisie ?"
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:350
+#: packages/ui/src/components/ui/bot-form-window.tsx:351
 msgid ""
 "It was not sent, and will be lost. The form itself stays open: you can come "
 "back to it from the same button."
@@ -16113,15 +16113,15 @@ msgstr ""
 "Elle n’a pas été envoyée et sera perdue. Le formulaire, lui, reste ouvert : "
 "vous pourrez y revenir avec le même bouton."
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:353
+#: packages/ui/src/components/ui/bot-form-window.tsx:354
 msgid "It was not sent, and will be lost."
 msgstr "Elle n’a pas été envoyée et sera perdue."
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:358
+#: packages/ui/src/components/ui/bot-form-window.tsx:359
 msgid "Keep editing"
 msgstr "Continuer la saisie"
 
-#: packages/ui/src/components/ui/bot-form-window.tsx:366
+#: packages/ui/src/components/ui/bot-form-window.tsx:367
 #: packages/ui/src/components/ui/chat-message.tsx:1088
 #: packages/ui/src/components/ui/config-editor.tsx:553
 msgid "Discard"
@@ -17196,30 +17196,30 @@ msgstr "Aucune caméra n’a pu être ouverte."
 msgid "Take the picture"
 msgstr "Prendre la photo"
 
-#: packages/ui/src/components/ui/chat-actions.tsx:117
+#: packages/ui/src/components/ui/chat-actions.tsx:118
 msgid "“%1$s” used by %2$s, %3$s"
 msgstr "« %1$s » utilisé par %2$s, %3$s"
 
-#: packages/ui/src/components/ui/chat-actions.tsx:197
+#: packages/ui/src/components/ui/chat-actions.tsx:211
 #: packages/ui/src/components/ui/chat-message.tsx:1093
 msgid "Sending…"
 msgstr "Envoi…"
 
-#: packages/ui/src/components/ui/chat-actions.tsx:206
+#: packages/ui/src/components/ui/chat-actions.tsx:220
 msgctxt "chat-action"
 msgid "Sent to the bot."
 msgstr "Envoyé au bot."
 
-#: packages/ui/src/components/ui/chat-actions.tsx:215
+#: packages/ui/src/components/ui/chat-actions.tsx:229
 msgid "The bot could not be reached. Try again."
 msgstr "Le bot n’a pas pu être joint. Réessayez."
 
-#: packages/ui/src/components/ui/chat-actions.tsx:228
+#: packages/ui/src/components/ui/chat-actions.tsx:248
 msgctxt "chat-action"
 msgid "%s (expired)"
 msgstr "%s (expiré)"
 
-#: packages/ui/src/components/ui/chat-actions.tsx:403
+#: packages/ui/src/components/ui/chat-actions.tsx:425
 msgid "Buttons of the message"
 msgstr "Boutons du message"
 
@@ -24375,9 +24375,25 @@ msgstr "%s a terminé."
 msgid "The form could not be opened. Try again."
 msgstr "Le formulaire n’a pas pu être ouvert. Réessayez."
 
-#: packages/ui/src/hooks/bot-forms/provider.tsx:321
+#: packages/ui/src/hooks/bot-forms/provider.tsx:333
 msgid "The form could not be sent. Try again."
 msgstr "Le formulaire n’a pas pu être envoyé. Réessayez."
+
+#: packages/ui/src/hooks/bot-forms/provider.tsx:335
+msgid ""
+"This form can no longer be sent (%s). What you typed is still here: you can "
+"copy it."
+msgstr ""
+"Ce formulaire ne peut plus être envoyé (%s). Votre saisie est toujours là : "
+"vous pouvez la copier."
+
+#: packages/ui/src/hooks/bot-forms/provider.tsx:339
+msgid ""
+"This form can no longer be sent. What you typed is still here: you can copy "
+"it."
+msgstr ""
+"Ce formulaire ne peut plus être envoyé. Votre saisie est toujours là : vous "
+"pouvez la copier."
 
 #: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:33
 msgid "today"

@@ -31,7 +31,7 @@ import WorkspaceContext, {
 import { DEVICE_ZONE } from '@busypeople/ui/lib/time-zone';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Toaster } from 'sonner';
+import { toast, Toaster } from 'sonner';
 import {
     expect,
     fireEvent,
@@ -209,13 +209,23 @@ const realtime: IRealtimeValue = {
     },
 };
 
+/** The bot edits its message. */
+let edit: (actions: object[]) => void = () => undefined;
+const filled = { disabled: true, name: text('Form filled, thanks') };
+
 interface IDemoProps {
+    /** Buttons before the one of the form. */
+    before?: object[];
     /** The form in the button; none: the integration is asked for it. */
     form?: object;
 }
 
 /** A message with a button that opens a form. */
-function Demo({ form }: IDemoProps) {
+function Demo({ before = [], form }: IDemoProps) {
+    const [edited, setEdited] = React.useState<null | object[]>(null);
+    React.useEffect(() => {
+        edit = setEdited;
+    }, []);
     return (
         <APIContext.Provider value={api}>
             <WorkspaceContext.Provider
@@ -238,7 +248,8 @@ function Demo({ form }: IDemoProps) {
                                     chatId="c"
                                     messageId="m"
                                     payload={{
-                                        actions: [
+                                        actions: edited ?? [
+                                            ...before,
                                             {
                                                 name: text('Refuse'),
                                                 target: {
@@ -272,6 +283,10 @@ const meta: Meta<typeof Demo> = {
             answers({ state: 'waiting', submission: 1 }),
         );
         cancel.mockResolvedValue({});
+        // They are kept out of React, and would go on in the next story.
+        return () => {
+            toast.dismiss();
+        };
     },
     component: Demo,
     title: 'Hooks/BotForms',
@@ -855,6 +870,114 @@ export const SentElsewhere: Story = {
         await expect(
             await view.findByRole('heading', { name: 'Really?' }),
         ).toBeVisible();
+    },
+};
+
+const refused = {
+    form: null,
+    message: text('Refused, thank you'),
+    open: { id: ITEM, number: 12, type: 'task' },
+    state: 'done',
+    submission: 1,
+};
+const approve = {
+    name: text('Approve'),
+    target: { key: 'approve', type: 'callback' },
+};
+
+/** Its button replaced before the end is known: the end is the same. */
+export const ReplacedBeforeTheEnd: Story = {
+    args: { before: [approve] },
+    play: async ({ canvasElement }) => {
+        const body = bodyOf(canvasElement);
+        const view = await press(canvasElement);
+        await userEvent.type(view.getByRole('textbox'), 'No budget');
+        await userEvent.click(view.getByRole('button', { name: 'Send' }));
+        await view.findByText('Waiting for Requests…');
+        // One button for two: the one used is gone.
+        edit([filled]);
+        await waitFor(() =>
+            expect(body.queryByText('Form filled, thanks')).not.toBeNull(),
+        );
+        await expect(view.getByText('Waiting for Requests…')).toBeVisible();
+        read.mockImplementation(() => answers(refused));
+        told('done');
+        await gone(canvasElement);
+        await waitFor(() =>
+            expect(body.getByText('Refused, thank you')).toBeVisible(),
+        );
+        await expect(openPage.mock.calls).toEqual([['/tasks/12']]);
+        const button = body.getByRole('button', {
+            name: 'Form filled, thanks',
+        });
+        await expect(button).toHaveAttribute('aria-disabled', 'true');
+        await waitFor(() => expect(button).toHaveFocus());
+    },
+};
+
+/** Its button replaced while the window closes. */
+export const ReplacedWhileClosing: Story = {
+    args: { before: [approve] },
+    play: async ({ canvasElement }) => {
+        const body = bodyOf(canvasElement);
+        const view = await press(canvasElement);
+        await userEvent.type(view.getByRole('textbox'), 'No budget');
+        await userEvent.click(view.getByRole('button', { name: 'Send' }));
+        await view.findByText('Waiting for Requests…');
+        read.mockImplementation(() => answers(refused));
+        told('done');
+        await waitFor(() => expect(openPage).toHaveBeenCalledOnce());
+        edit([filled]);
+        await gone(canvasElement);
+        await waitFor(() =>
+            expect(body.getByText('Refused, thank you')).toBeVisible(),
+        );
+        await waitFor(() =>
+            expect(
+                body.getByRole('button', { name: 'Form filled, thanks' }),
+            ).toHaveFocus(),
+        );
+    },
+};
+
+/** Its button replaced while someone else fills it in: too late to send. */
+export const ReplacedWhileFillingIn: Story = {
+    play: async ({ canvasElement }) => {
+        const body = bodyOf(canvasElement);
+        const view = await press(canvasElement);
+        const field = view.getByRole('textbox', { name: 'Reason' });
+        await userEvent.type(field, 'No bud');
+        edit([filled]);
+        await waitFor(() =>
+            expect(body.queryByText('Form filled, thanks')).not.toBeNull(),
+        );
+        await expect(field).toHaveFocus();
+        await userEvent.type(field, 'get');
+
+        const over = refusal(409, { message: 'button is over' });
+        const said =
+            'This form can no longer be sent (button is over). What you typed is still here: you can copy it.';
+        submit.mockRejectedValue(over);
+        await userEvent.click(view.getByRole('button', { name: 'Send' }));
+        await expect(await view.findByText(said)).toBeVisible();
+        await expect(field).toHaveValue('No budget');
+        await expect(field).toBeEnabled();
+        await expect(field).not.toHaveAttribute('readonly');
+        // The same after an answer that didn't come in time.
+        read.mockImplementation(() => answers({ failure: 'timeout' }));
+        await userEvent.click(view.getByRole('button', { name: 'Send' }));
+        await waitFor(() => expect(submit).toHaveBeenCalledTimes(2));
+        await expect(await view.findByText(said)).toBeVisible();
+        await expect(field).toHaveValue('No budget');
+        // Leaving would lose it: asked, then the focus is on the button.
+        await userEvent.click(view.getByRole('button', { name: 'Close' }));
+        await answerWith(canvasElement, 'Discard');
+        await gone(canvasElement);
+        await waitFor(() =>
+            expect(
+                body.getByRole('button', { name: 'Form filled, thanks' }),
+            ).toHaveFocus(),
+        );
     },
 };
 
