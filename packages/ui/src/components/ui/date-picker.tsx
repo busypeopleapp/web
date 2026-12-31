@@ -10,12 +10,17 @@ import {
     PopoverTrigger,
 } from '@busypeople/ui/components/popover';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
+import { calendarDay, pickedDay } from '@busypeople/ui/lib/calendar-day';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import type { Locale as DateFnsLocale } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 
 interface IDatePickerProps {
+    /** The ids of what describes it (help, error). */
+    'aria-describedby'?: string;
+    /** Its value isn't right: red, and said to assistive technologies. */
+    'aria-invalid'?: boolean;
     /**
      * Additional CSS class names applied to the trigger button.
      */
@@ -53,6 +58,11 @@ interface IDatePickerProps {
      */
     required?: boolean;
     /**
+     * The day marked as today, and the month first shown; the browser's by
+     * default.
+     */
+    today?: DateTime;
+    /**
      * The currently selected date as a luxon DateTime.
      */
     value?: DateTime;
@@ -66,6 +76,8 @@ interface IDatePickerProps {
  * Uses luxon DateTime for value and onChange.
  */
 function DatePicker({
+    'aria-describedby': describedBy,
+    'aria-invalid': invalid,
     className,
     dateFnsLocale: dateFnsLocaleProp,
     disabled,
@@ -74,6 +86,7 @@ function DatePicker({
     onChange,
     placeholder,
     required,
+    today,
     value,
 }: IDatePickerProps) {
     const { __, locale } = useI18N();
@@ -92,6 +105,8 @@ function DatePicker({
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <Button
+                    aria-describedby={describedBy}
+                    aria-invalid={invalid || undefined}
                     aria-required={required || undefined}
                     className={cn(
                         'font-normal',
@@ -113,15 +128,14 @@ function DatePicker({
             </PopoverTrigger>
             <PopoverContent align="start" className={cn('p-0', 'w-auto')}>
                 <Calendar
-                    defaultMonth={value?.toJSDate()}
+                    defaultMonth={value && calendarDay(value)}
                     disabled={disabledDays}
                     locale={dateFnsLocaleProp}
                     mode="single"
-                    selected={value?.toJSDate()}
+                    selected={value && calendarDay(value)}
+                    today={today && calendarDay(today)}
                     onSelect={(date) => {
-                        onChange?.(
-                            date ? DateTime.fromJSDate(date) : undefined,
-                        );
+                        onChange?.(date ? pickedDay(date) : undefined);
                         setOpen(false);
                     }}
                 />

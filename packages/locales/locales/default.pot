@@ -4083,11 +4083,6 @@ msgstr ""
 msgid "This invitation can’t be opened for now. Contact the person who invited you."
 msgstr ""
 
-#: packages/app/src/pages/guest/failure.tsx:69
-#: packages/app/src/pages/common/encryption/setup.tsx:61
-msgid "Try again"
-msgstr ""
-
 #: packages/app/src/pages/guest/failure.tsx:77
 #: packages/app/src/pages/common/encryption/setup.tsx:54
 msgid "Check your connection, then try again."
@@ -6098,11 +6093,6 @@ msgstr ""
 msgid "%s (you)"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/use-chat-names.ts:51
-#: packages/app/src/pages/workspace/chats/search.tsx:339
-msgid "Untitled chat"
-msgstr ""
-
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:83
 msgid "%d unread mention"
 msgid_plural "%d unread mentions"
@@ -7308,14 +7298,6 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/docs/search.tsx:159
 msgid "Search: %s"
-msgstr ""
-
-#: packages/app/src/pages/workspace/docs/search.tsx:159
-#: packages/app/src/pages/workspace/docs/search.tsx:167
-#: packages/app/src/pages/workspace/docs/search.tsx:179
-#: packages/app/src/pages/workspace/chats/search.tsx:285
-#: packages/app/src/pages/admin/users/index.tsx:258
-msgid "Search"
 msgstr ""
 
 #: packages/app/src/pages/workspace/docs/search.tsx:179
@@ -9663,16 +9645,6 @@ msgstr ""
 
 #: packages/app/src/pages/workspace/members/choice-picker.tsx:73
 msgid "None to choose from"
-msgstr ""
-
-#: packages/app/src/pages/workspace/members/choice-picker.tsx:75
-msgid "%d chosen"
-msgid_plural "%d chosen"
-msgstr[0] ""
-msgstr[1] ""
-
-#: packages/app/src/pages/workspace/members/choice-picker.tsx:81
-msgid "Choose…"
 msgstr ""
 
 #: packages/app/src/pages/workspace/members/choice-picker.tsx:95
@@ -13768,15 +13740,6 @@ msgstr ""
 msgid "Newcomers read these first, in this order, then those of their groups and projects (set in each group and project). Each sees only the pages they can open."
 msgstr ""
 
-#: packages/lib/src/form/zod-error-map.ts:31
-#: packages/lib/src/form/zod-error-map.ts:45
-msgid "This field is required."
-msgstr ""
-
-#: packages/lib/src/form/zod-error-map.ts:34
-msgid "Enter a number."
-msgstr ""
-
 #: packages/lib/src/form/zod-error-map.ts:37
 #: packages/lib/src/form/zod-error-map.ts:127
 msgid "Enter a valid date."
@@ -14009,6 +13972,8 @@ msgstr ""
 
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:332
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:433
+#: packages/ui/src/components/ui/bot-form-step.tsx:453
+#: packages/ui/src/components/ui/bot-form-step.tsx:613
 #: packages/ui/src/components/ui/button.tsx:121
 #: packages/ui/src/components/ui/call-bots.tsx:321
 #: packages/ui/src/components/ui/call-bots.tsx:520
@@ -14148,6 +14113,7 @@ msgid "Close"
 msgstr ""
 
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:471
+#: packages/ui/src/components/ui/bot-form-window.tsx:126
 msgid "Start again"
 msgstr ""
 
@@ -14272,6 +14238,144 @@ msgctxt "member-kind"
 msgid "Bot"
 msgstr ""
 
+#: packages/ui/src/components/ui/bot-form-input.tsx:328
+#: packages/ui/src/components/ui/command-palette.tsx:316
+msgid "Nothing found."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-input.tsx:517
+msgid "Clear %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-picker.tsx:172
+#: packages/ui/src/components/ui/project-picker.tsx:185
+msgid "No project found."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-picker.tsx:216
+#: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:307
+#: packages/app/src/pages/workspace/docs/start-here-editor.tsx:394
+msgid "No page found."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-picker.tsx:217
+#: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:308
+msgid "Type a few words of the page."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-picker.tsx:265
+#: packages/ui/src/components/ui/workspace-user-picker.tsx:410
+msgid "No member found."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-picker.tsx:266
+msgid "Type at least 3 characters."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-picker.tsx:298
+#: packages/ui/src/components/ui/reminder-details.tsx:181
+#: packages/app/src/pages/workspace/chats/use-chat-names.ts:44
+msgid "Group of %d person"
+msgid_plural "Group of %d people"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/ui/src/components/ui/bot-form-picker.tsx:304
+#: packages/app/src/pages/workspace/chats/use-chat-names.ts:51
+#: packages/app/src/pages/workspace/chats/search.tsx:339
+msgid "Untitled chat"
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-picker.tsx:339
+msgid "No chat found."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-picker.tsx:394
+#: packages/ui/src/components/ui/label-picker.tsx:254
+msgid "No label matches."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-step.tsx:372
+msgid "%s can’t take these values."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-step.tsx:592
+#: packages/ui/src/components/ui/bot-form-window.tsx:332
+msgid "Waiting for %s…"
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-step.tsx:627
+#: packages/ui/src/components/ui/button.tsx:128
+#: packages/ui/src/components/ui/reauth-dialog.tsx:532
+#: packages/ui/src/components/ui/reauth-dialog.tsx:605
+#: packages/app/src/pages/admin/workspaces/inspector.tsx:624
+msgid "Confirm"
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:105
+msgid "Update the app to open this form."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:115
+msgid "This form was open for too long: it has expired."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:117
+msgid "%s didn’t answer."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:118
+msgid "This form is closed."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:136
+msgid "%s didn’t answer in time. What you typed is still here: try again."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:155
+#: packages/app/src/pages/guest/failure.tsx:69
+#: packages/app/src/pages/common/encryption/setup.tsx:61
+msgid "Try again"
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:178
+msgctxt "bot-form"
+msgid "Done."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:186
+#: packages/ui/src/components/ui/chat-actions.tsx:394
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:269
+#: packages/ui/src/components/ui/bot-form-window.tsx:404
+#: packages/ui/src/components/ui/bot-form-window.tsx:434
+msgid "Form of %s"
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:347
+msgid "Discard what you typed?"
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:351
+msgid "It was not sent, and will be lost. The form itself stays open: you can come back to it from the same button."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:354
+msgid "It was not sent, and will be lost."
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:359
+msgid "Keep editing"
+msgstr ""
+
+#: packages/ui/src/components/ui/bot-form-window.tsx:367
+#: packages/ui/src/components/ui/chat-message.tsx:1088
+#: packages/ui/src/components/ui/config-editor.tsx:553
+msgid "Discard"
+msgstr ""
+
 #: packages/ui/src/components/ui/browser-sign-in.tsx:68
 msgid "Sign in to %s"
 msgstr ""
@@ -14306,13 +14410,6 @@ msgstr ""
 
 #: packages/ui/src/components/ui/button.tsx:117
 msgid "This action cannot be undone."
-msgstr ""
-
-#: packages/ui/src/components/ui/button.tsx:128
-#: packages/ui/src/components/ui/reauth-dialog.tsx:532
-#: packages/ui/src/components/ui/reauth-dialog.tsx:605
-#: packages/app/src/pages/admin/workspaces/inspector.tsx:624
-msgid "Confirm"
 msgstr ""
 
 #: packages/ui/src/components/ui/calendar-item-menu.tsx:118
@@ -14542,6 +14639,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/call-bots.tsx:304
 #: packages/ui/src/components/ui/chat-uploads.tsx:130
+#: packages/ui/src/components/ui/choice-picker.tsx:345
 #: packages/ui/src/components/ui/domains-input.tsx:107
 #: packages/ui/src/components/ui/external-attendees.tsx:208
 #: packages/ui/src/components/ui/label-value-picker.tsx:292
@@ -15293,34 +15391,30 @@ msgstr ""
 msgid "Take the picture"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:142
+#: packages/ui/src/components/ui/chat-actions.tsx:121
 msgid "“%1$s” used by %2$s, %3$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:220
+#: packages/ui/src/components/ui/chat-actions.tsx:214
 #: packages/ui/src/components/ui/chat-message.tsx:1093
 msgid "Sending…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:229
+#: packages/ui/src/components/ui/chat-actions.tsx:223
 msgctxt "chat-action"
 msgid "Sent to the bot."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:238
+#: packages/ui/src/components/ui/chat-actions.tsx:234
 msgid "The bot could not be reached. Try again."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:251
+#: packages/ui/src/components/ui/chat-actions.tsx:253
 msgctxt "chat-action"
 msgid "%s (expired)"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:362
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: packages/ui/src/components/ui/chat-actions.tsx:398
+#: packages/ui/src/components/ui/chat-actions.tsx:430
 msgid "Buttons of the message"
 msgstr ""
 
@@ -15492,7 +15586,7 @@ msgid "Waiting for the files to upload…"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-composer.tsx:778
-#: packages/ui/src/components/ui/form.tsx:223
+#: packages/ui/src/components/ui/form.tsx:237
 msgid "%1$d / %2$d characters"
 msgstr ""
 
@@ -15839,11 +15933,6 @@ msgstr[1] ""
 msgid "Retry"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1088
-#: packages/ui/src/components/ui/config-editor.tsx:553
-msgid "Discard"
-msgstr ""
-
 #: packages/ui/src/components/ui/chat-message.tsx:1113
 msgid "%s is typing…"
 msgstr ""
@@ -16071,6 +16160,51 @@ msgstr ""
 msgid "This browser can’t record audio."
 msgstr ""
 
+#: packages/ui/src/components/ui/choice-picker.tsx:111
+#: packages/ui/src/components/ui/choice-picker.tsx:125
+msgid "Unavailable"
+msgstr ""
+
+#: packages/ui/src/components/ui/choice-picker.tsx:130
+#: packages/app/src/pages/workspace/members/choice-picker.tsx:75
+msgid "%d chosen"
+msgid_plural "%d chosen"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/ui/src/components/ui/choice-picker.tsx:177
+#: packages/app/src/pages/workspace/members/choice-picker.tsx:81
+msgid "Choose…"
+msgstr ""
+
+#: packages/ui/src/components/ui/choice-picker.tsx:211
+#: packages/app/src/pages/workspace/docs/search.tsx:159
+#: packages/app/src/pages/workspace/docs/search.tsx:167
+#: packages/app/src/pages/workspace/docs/search.tsx:179
+#: packages/app/src/pages/workspace/chats/search.tsx:285
+#: packages/app/src/pages/admin/users/index.tsx:258
+msgid "Search"
+msgstr ""
+
+#: packages/ui/src/components/ui/choice-picker.tsx:214
+#: packages/ui/src/components/ui/label-value-picker.tsx:323
+#: packages/app/src/pages/workspace/docs/tree.tsx:409
+msgid "Search…"
+msgstr ""
+
+#: packages/ui/src/components/ui/choice-picker.tsx:238
+msgid "Choices"
+msgstr ""
+
+#: packages/ui/src/components/ui/choice-picker.tsx:314
+#: packages/ui/src/components/ui/workspace-user-picker.tsx:399
+msgid "Loading..."
+msgstr ""
+
+#: packages/ui/src/components/ui/choice-picker.tsx:323
+msgid "Chosen"
+msgstr ""
+
 #: packages/ui/src/components/ui/color-picker.tsx:74
 msgid "Pick a color"
 msgstr ""
@@ -16110,10 +16244,6 @@ msgstr ""
 
 #: packages/ui/src/components/ui/command-palette.tsx:302
 msgid "Searching…"
-msgstr ""
-
-#: packages/ui/src/components/ui/command-palette.tsx:316
-msgid "Nothing found."
 msgstr ""
 
 #: packages/ui/src/components/ui/command-palette.tsx:413
@@ -16530,23 +16660,23 @@ msgctxt "clipboard"
 msgid "Copy"
 msgstr ""
 
-#: packages/ui/src/components/ui/date-picker.tsx:83
+#: packages/ui/src/components/ui/date-picker.tsx:96
 #: packages/ui/src/components/ui/input.tsx:497
 #: packages/app/src/pages/workspace/projects/sprints/select.tsx:90
 msgid "Pick a date"
 msgstr ""
 
-#: packages/ui/src/components/ui/date-time-picker.tsx:65
+#: packages/ui/src/components/ui/date-time-picker.tsx:75
 #: packages/ui/src/components/ui/input.tsx:552
 msgid "Pick a date and time"
 msgstr ""
 
-#: packages/ui/src/components/ui/date-time-picker.tsx:131
+#: packages/ui/src/components/ui/date-time-picker.tsx:138
 #: packages/ui/src/components/ui/input.tsx:625
 msgid "Time"
 msgstr ""
 
-#: packages/ui/src/components/ui/date-time-picker.tsx:146
+#: packages/ui/src/components/ui/date-time-picker.tsx:153
 #: packages/ui/src/components/ui/rich-text-editor-block-views.tsx:287
 #: packages/app/src/pages/workspace/members/add-dialog.tsx:221
 #: packages/app/src/pages/workspace/home/welcome.tsx:357
@@ -18131,10 +18261,6 @@ msgstr ""
 msgid "one value"
 msgstr ""
 
-#: packages/ui/src/components/ui/label-picker.tsx:254
-msgid "No label matches."
-msgstr ""
-
 #: packages/ui/src/components/ui/label-picker.tsx:280
 #: packages/app/src/pages/workspace/projects/admin.tsx:485
 msgid "Manage labels"
@@ -18167,11 +18293,6 @@ msgstr ""
 
 #: packages/ui/src/components/ui/label-value-picker.tsx:320
 msgid "Search values"
-msgstr ""
-
-#: packages/ui/src/components/ui/label-value-picker.tsx:323
-#: packages/app/src/pages/workspace/docs/tree.tsx:409
-msgid "Search…"
 msgstr ""
 
 #: packages/ui/src/components/ui/label-value-picker.tsx:406
@@ -19550,10 +19671,6 @@ msgstr ""
 msgid "Search projects"
 msgstr ""
 
-#: packages/ui/src/components/ui/project-picker.tsx:185
-msgid "No project found."
-msgstr ""
-
 #: packages/ui/src/components/ui/project-picker.tsx:189
 #: packages/app/src/pages/workspace/pulse/pulse.tsx:92
 #: packages/app/src/pages/workspace/projects/use-project-page.ts:37
@@ -19831,13 +19948,6 @@ msgstr ""
 msgctxt "reminder"
 msgid "Linked to"
 msgstr ""
-
-#: packages/ui/src/components/ui/reminder-details.tsx:181
-#: packages/app/src/pages/workspace/chats/use-chat-names.ts:44
-msgid "Group of %d person"
-msgid_plural "Group of %d people"
-msgstr[0] ""
-msgstr[1] ""
 
 #: packages/ui/src/components/ui/reminder-details.tsx:188
 #: packages/app/src/pages/workspace/reminders/index.tsx:111
@@ -20172,15 +20282,6 @@ msgstr ""
 msgid "Search pages…"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:307
-#: packages/app/src/pages/workspace/docs/start-here-editor.tsx:394
-msgid "No page found."
-msgstr ""
-
-#: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:308
-msgid "Type a few words of the page."
-msgstr ""
-
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:310
 msgid "Pages found"
 msgstr ""
@@ -20430,12 +20531,6 @@ msgstr ""
 #: packages/ui/src/components/ui/rich-text-editor-menus.tsx:399
 #: packages/ui/src/components/ui/rich-text-editor.tsx:397
 msgid "Numbered list"
-msgstr ""
-
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:532
-#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:542
-msgctxt "link-action"
-msgid "Open"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-menus.tsx:539
@@ -21958,12 +22053,128 @@ msgstr ""
 msgid "Search workspace member..."
 msgstr ""
 
-#: packages/ui/src/components/ui/workspace-user-picker.tsx:399
-msgid "Loading..."
+#: packages/ui/src/hooks/bot-forms/provider.tsx:144
+#: packages/ui/src/components/ui/bot-form-window.tsx:184
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:532
+#: packages/ui/src/components/ui/rich-text-editor-menus.tsx:542
+msgctxt "link-action"
+msgid "Open"
 msgstr ""
 
-#: packages/ui/src/components/ui/workspace-user-picker.tsx:410
-msgid "No member found."
+#: packages/ui/src/hooks/bot-forms/provider.tsx:147
+msgid "%s is done."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/provider.tsx:230
+msgid "The form could not be opened. Try again."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/provider.tsx:340
+msgid "The form could not be sent. Try again."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/provider.tsx:342
+msgid "This form can no longer be sent (%s). What you typed is still here: you can copy it."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/provider.tsx:346
+msgid "This form can no longer be sent. What you typed is still here: you can copy it."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:33
+msgid "today"
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:34
+msgid "now"
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:55
+msgid "The bot can’t see this item. Choose another."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:59
+msgid "Enter an email address."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:61
+#: packages/lib/src/form/zod-error-map.ts:34
+msgid "Enter a number."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:63
+msgid "Enter a phone number with its country code, such as +33 6 12 34 56 78."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:67
+msgid "Enter a web address that starts with https:// or http://."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:71
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:124
+msgid "This value isn’t valid."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:75
+msgid "Choose %s or before."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:76
+msgid "Enter %s or less."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:78
+msgid "Choose %d item at most."
+msgid_plural "Choose %d items at most."
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:85
+msgid "Enter %d character at most."
+msgid_plural "Enter %d characters at most."
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:93
+msgid "Choose %s or after."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:94
+msgid "Enter %s or more."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:96
+msgid "Choose at least %d item."
+msgid_plural "Choose at least %d items."
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:103
+msgid "Enter at least %d character."
+msgid_plural "Enter at least %d characters."
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:110
+msgid "This item isn’t available. Choose another."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:113
+msgid "Tick this box to continue."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:114
+#: packages/lib/src/form/zod-error-map.ts:31
+#: packages/lib/src/form/zod-error-map.ts:45
+msgid "This field is required."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:117
+msgid "Enter a multiple of %1$s, counted from %2$s."
+msgstr ""
+
+#: packages/ui/src/hooks/bot-forms/use-broken-rule-text.tsx:122
+msgid "Enter a multiple of %s."
 msgstr ""
 
 #: packages/ui/src/hooks/calls/provider.tsx:495
@@ -22173,6 +22384,7 @@ msgid "A milestone description"
 msgstr ""
 
 #: packages/ui/src/hooks/references/use-document-place.tsx:103
+#: packages/ui/src/components/ui/bot-form-picker.tsx:190
 #: packages/ui/src/components/ui/guest-page.tsx:97
 #: packages/ui/src/components/ui/notification-item.tsx:579
 #: packages/ui/src/components/ui/notification-item.tsx:621

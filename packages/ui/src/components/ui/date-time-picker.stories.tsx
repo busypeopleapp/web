@@ -48,3 +48,35 @@ export const PickDayAndTime: Story = {
         );
     },
 };
+
+/** In another zone than the browser's: its days, its hours, its offset. */
+export const InAZone: Story = {
+    play: async ({ canvas, canvasElement }) => {
+        const body = within(canvasElement.ownerDocument.body);
+        const trigger = canvas.getByRole('button', { name: /2026/ });
+        // Still the 10th there, whatever day it is here.
+        await expect(trigger).toHaveTextContent(/Jun 10, 2026, 11:30/);
+        await userEvent.click(trigger);
+        await userEvent.click(
+            await body.findByRole('button', { name: /June 15/ }),
+        );
+        await expect(canvas.getByTestId('value')).toHaveTextContent(
+            '2026-06-15T23:30-11:00',
+        );
+        await userEvent.click(body.getByRole('button', { name: 'Done' }));
+    },
+    render: () => {
+        const zone = 'Pacific/Pago_Pago';
+        const [value, setValue] = React.useState<DateTime | undefined>(
+            DateTime.fromISO('2026-06-10T23:30:00', { zone }),
+        );
+        return (
+            <>
+                <DateTimePicker value={value} zone={zone} onChange={setValue} />
+                <output data-testid="value">
+                    {value?.toFormat("yyyy-MM-dd'T'HH:mmZZ") ?? 'none'}
+                </output>
+            </>
+        );
+    },
+};

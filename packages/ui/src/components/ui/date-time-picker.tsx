@@ -12,6 +12,7 @@ import {
     PopoverTrigger,
 } from '@busypeople/ui/components/popover';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
+import { calendarDay, pickedDay } from '@busypeople/ui/lib/calendar-day';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { CalendarClock } from 'lucide-react';
@@ -20,6 +21,10 @@ import { CalendarClock } from 'lucide-react';
 const DEFAULT_TIME = { hour: 12, minute: 0 };
 
 interface IDateTimePickerProps {
+    /** The ids of what describes it (help, error). */
+    'aria-describedby'?: string;
+    /** Its value isn't right: red, and said to assistive technologies. */
+    'aria-invalid'?: boolean;
     /** Additional CSS class names applied to the trigger button. */
     className?: string;
     /** Whether the picker is disabled. */
@@ -36,8 +41,10 @@ interface IDateTimePickerProps {
      * Must be filled: said to assistive technologies (`aria-required`).
      */
     required?: boolean;
-    /** The picked date and time. */
+    /** The picked date and time, in `zone`. */
     value?: DateTime;
+    /** The time zone of what is picked (IANA name); the app's by default. */
+    zone?: string;
 }
 
 /**
@@ -46,6 +53,8 @@ interface IDateTimePickerProps {
  * place. Names and formats follow the I18N provider's locale.
  */
 function DateTimePicker({
+    'aria-describedby': describedBy,
+    'aria-invalid': invalid,
     className,
     disabled,
     disabledDays,
@@ -54,6 +63,7 @@ function DateTimePicker({
     placeholder,
     required,
     value,
+    zone,
 }: IDateTimePickerProps) {
     const { __, locale } = useI18N();
     const [open, setOpen] = React.useState(false);
@@ -69,19 +79,13 @@ function DateTimePicker({
         const time = value
             ? { hour: value.hour, minute: value.minute }
             : DEFAULT_TIME;
-        onChange?.(
-            DateTime.fromJSDate(day).set({
-                ...time,
-                millisecond: 0,
-                second: 0,
-            }),
-        );
+        onChange?.(pickedDay(day, zone).set(time));
     };
 
     const pickTime = (text: string) => {
         const [hour, minute] = text.split(':').map(Number);
         if (Number.isNaN(hour) || Number.isNaN(minute)) return;
-        const base = value ?? DateTime.now().startOf('day');
+        const base = value ?? DateTime.now().setZone(zone).startOf('day');
         onChange?.(base.set({ hour, millisecond: 0, minute, second: 0 }));
     };
 
@@ -89,6 +93,8 @@ function DateTimePicker({
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <Button
+                    aria-describedby={describedBy}
+                    aria-invalid={invalid || undefined}
                     aria-required={required || undefined}
                     className={cn(
                         'font-normal',
@@ -121,10 +127,11 @@ function DateTimePicker({
                 )}
             >
                 <Calendar
-                    defaultMonth={value?.toJSDate()}
+                    defaultMonth={value && calendarDay(value)}
                     disabled={disabledDays}
                     mode="single"
-                    selected={value?.toJSDate()}
+                    selected={value && calendarDay(value)}
+                    today={calendarDay(DateTime.now().setZone(zone))}
                     onSelect={pickDay}
                 />
                 <div className={cn('flex', 'gap-2', 'items-center', 'px-3')}>

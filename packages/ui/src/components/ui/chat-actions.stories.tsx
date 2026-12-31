@@ -8,6 +8,7 @@ import type {
 import { ChatActions } from '@busypeople/ui/components/chat-actions';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
+import BotFormsContext from '@busypeople/ui/hooks/bot-forms/context';
 import ChatsContext from '@busypeople/ui/hooks/chats/context';
 import chatsDefault from '@busypeople/ui/hooks/chats/default';
 import PageLocationContext from '@busypeople/ui/hooks/page-location/context';
@@ -84,11 +85,36 @@ const action = (name: string, target: object, fields: object = {}) => ({
 const callback = (name: string, key: string, fields: object = {}) =>
     action(name, { key, type: 'callback' }, fields);
 
+/** What a bot puts in place of a button that is over. */
+const disabled = (name: string, fields: object = {}) => ({
+    disabled: true,
+    name: { en_US: name, fr_FR: `${name} (fr)` },
+    ...fields,
+});
+
+/** The bot edits its message. */
+let edit: (actions: object[]) => void = () => undefined;
+
+/** A message whose buttons change with `edit`. */
+function Edited({
+    payload,
+    ...props
+}: React.ComponentProps<typeof ChatActions>) {
+    const [now, setNow] = React.useState(payload);
+    React.useEffect(() => {
+        edit = (actions) => setNow({ actions });
+    }, []);
+    return <ChatActions {...props} payload={now} />;
+}
+
 const later = (ms: number) => new Date(Date.now() + ms).toISOString();
 
 /** An error as the server answers it. */
-const refusal = (type: string, message: string) => ({
-    response: { data: { message, type }, status: 409 },
+const refusal = (type: string, detail: string) => ({
+    response: {
+        data: { details: [detail], message: 'A kind of error', type },
+        status: 409,
+    },
 });
 
 const meta: Meta<typeof ChatActions> = {
@@ -286,6 +312,66 @@ export const Callback: Story = {
     },
 };
 
+const openForm = fn();
+const withForms = (Story: React.ComponentType) => (
+    <BotFormsContext.Provider value={{ open: openForm }}>
+        <Story />
+    </BotFormsContext.Provider>
+);
+const refuse = {
+    actions: [
+        action('Refuse', { key: 'refuse', type: 'form' }),
+        action(
+            'Late',
+            { key: 'late', type: 'form' },
+            { expires_at: later(-1) },
+        ),
+    ],
+};
+
+/** Opens a form of the bot; the message keeps its button. */
+export const OpensAForm: Story = {
+    args: { payload: refuse },
+    decorators: [withForms],
+    play: async ({ canvas }) => {
+        openForm.mockClear();
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Refuse' },
+            WAIT,
+        );
+        await expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+        await userEvent.click(button);
+        await expect(openForm).toHaveBeenCalledOnce();
+        await expect(openForm.mock.lastCall?.[0]).toMatchObject({
+            chatId: 'c',
+            key: 'refuse',
+            messageId: 'm',
+            name: 'Memo',
+        });
+        await userEvent.click(canvas.getByRole('button', { name: /Late/ }));
+        await expect(openForm).toHaveBeenCalledOnce();
+        await expect(use).not.toHaveBeenCalled();
+    },
+};
+
+/** Who can't use the buttons can't open the forms. */
+export const FormNotAllowed: Story = {
+    args: { canAct: false, payload: refuse },
+    decorators: [withForms],
+    play: async ({ canvas }) => {
+        openForm.mockClear();
+        const button = await canvas.findByRole(
+            'button',
+            { name: /Refuse/ },
+            WAIT,
+        );
+        await expect(button).toHaveAttribute('aria-disabled', 'true');
+        await userEvent.click(button);
+        await expect(openForm).not.toHaveBeenCalled();
+    },
+};
+
 /** Refused: the server's reason, and the button can be tried again. */
 export const Refused: Story = {
     play: async ({ canvas }) => {
@@ -296,7 +382,7 @@ export const Refused: Story = {
             await canvas.findByRole('button', { name: 'Approve' }, WAIT),
         );
         await expect(await canvas.findByRole('alert')).toHaveTextContent(
-            'this bot does not answer right now',
+            'This bot does not answer right now',
         );
         await userEvent.click(canvas.getByRole('button', { name: 'Approve' }));
         await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
@@ -408,6 +494,125 @@ export const Expired: Story = {
     },
 };
 
+/** Disabled by the bot: everyone reads its name, and it does nothing. */
+export const Disabled: Story = {
+    args: {
+        payload: {
+            actions: [
+                disabled('Form filled, thanks', { style: 'info' }),
+                callback('Approve', 'approve'),
+                disabled('Closed'),
+                action('Notes', { id: ITEM, type: 'page' }),
+            ],
+        },
+    },
+    play: async ({ args, canvas }) => {
+        const filled = await canvas.findByRole(
+            'button',
+            { name: 'Form filled, thanks' },
+            WAIT,
+        );
+        const closed = canvas.getByRole('button', { name: 'Closed' });
+        await expect(filled).toHaveAttribute('data-variant', 'info');
+        await expect(closed).toHaveAttribute('data-variant', 'outline');
+        for (const button of [filled, closed]) {
+            await expect(button).toHaveAttribute('aria-disabled', 'true');
+            await expect(button).not.toHaveAttribute('aria-describedby');
+            await expect(button.querySelector('svg')).toBeNull();
+            await userEvent.click(button);
+            await expect(button).toHaveFocus();
+            await userEvent.keyboard('{Enter} ');
+        }
+        await expect(canvas.queryByText(/used by/)).toBeNull();
+        await expect(use).not.toHaveBeenCalled();
+        await expect(args.onNavigate).not.toHaveBeenCalled();
+
+        // In the keyboard's way, and the others still work.
+        filled.focus();
+        await userEvent.tab();
+        const approve = canvas.getByRole('button', { name: 'Approve' });
+        await expect(approve).toHaveFocus();
+        await userEvent.tab();
+        await expect(closed).toHaveFocus();
+        await userEvent.click(approve);
+        await waitFor(() => expect(use).toHaveBeenCalledOnce());
+        await expect(canvas.getByRole('link', { name: 'Notes' })).toBeVisible();
+    },
+};
+
+/** The buttons replaced by a disabled one: the focus stays there. */
+export const ReplacedByDisabled: Story = {
+    args: {
+        payload: {
+            actions: [
+                callback('Approve', 'approve'),
+                callback('Refuse', 'refuse'),
+            ],
+        },
+    },
+    play: async ({ canvas }) => {
+        const refuse = await canvas.findByRole(
+            'button',
+            { name: 'Refuse' },
+            WAIT,
+        );
+        refuse.focus();
+        await userEvent.keyboard('{Enter}');
+        await waitFor(() => expect(use).toHaveBeenCalledOnce());
+        edit([disabled('Refused')]);
+        const refused = await canvas.findByRole('button', { name: 'Refused' });
+        await waitFor(() => expect(refused).toHaveFocus());
+        // One for one: the same.
+        edit([disabled('Refused, thanks')]);
+        await expect(
+            await canvas.findByRole('button', { name: 'Refused, thanks' }),
+        ).toHaveFocus();
+        // Not taken from elsewhere.
+        refused.blur();
+        edit([action('Notes', { id: ITEM, type: 'page' })]);
+        await expect(
+            await canvas.findByRole('link', { name: 'Notes' }),
+        ).not.toHaveFocus();
+    },
+    render: (args) => <Edited {...args} />,
+};
+
+/** Whether it was used is what the message says, not what happened here. */
+export const UsedIsTheMessages: Story = {
+    args: {
+        payload: { actions: [callback('Approve', 'approve', { once: true })] },
+    },
+    play: async ({ canvas }) => {
+        const button = (name = 'Approve') =>
+            canvas.findByRole('button', { name }, WAIT);
+        const used = { at: '2026-12-29T10:00:00Z', by: ANN };
+        let answer: (value: unknown) => void = () => undefined;
+        use.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+        await userEvent.click(await button());
+        // Edited before the answer: the same key, for anyone now.
+        edit([callback('Approve', 'approve')]);
+        answer({});
+        await expect(
+            await canvas.findByText('Sent to the bot.'),
+        ).toBeInTheDocument();
+        await expect(await button()).not.toHaveAttribute('aria-disabled');
+        // Given again with the same key: still used, says the server.
+        edit([callback('Approve again', 'approve', { once: true, used })]);
+        await expect(await button('Approve again')).toHaveAttribute(
+            'aria-disabled',
+            'true',
+        );
+        await expect(
+            await canvas.findByText(
+                /“Approve again” used by Ann Lee/,
+                {},
+                WAIT,
+            ),
+        ).toBeVisible();
+    },
+    render: (args) => <Edited {...args} />,
+};
+
 /** Read without being able to act (a preview, a closed chat): links work. */
 export const CannotAct: Story = {
     args: {
@@ -440,12 +645,16 @@ export const Past: Story = {
             actions: [
                 callback('Approve', 'approve', { style: 'primary' }),
                 action('Report', { type: 'url', url: 'https://example.com' }),
+                disabled('Closed'),
             ],
         },
     },
     play: async ({ canvas }) => {
         await expect(
             await canvas.findByRole('button', { name: 'Approve' }, WAIT),
+        ).toBeDisabled();
+        await expect(
+            canvas.getByRole('button', { name: 'Closed' }),
         ).toBeDisabled();
         await expect(
             canvas.getByRole('button', { name: 'Report' }),
