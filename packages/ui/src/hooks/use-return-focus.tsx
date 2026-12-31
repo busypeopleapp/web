@@ -10,10 +10,19 @@ const RETURN_WAIT_MS = 1000;
  * would be lost on the page. Left alone when the user moved it elsewhere.
  *
  * @param open - Whether the panel is open.
+ * @param instead - What gets the focus when where it was is gone from the
+ *   page; asked once the panel is closed.
  */
-export default function useReturnFocus(open: boolean) {
+export default function useReturnFocus(
+    open: boolean,
+    instead?: () => HTMLElement | null | undefined,
+) {
     const before = useRef<Element | null>(null);
     const wasOpen = useRef(open);
+    const other = useRef(instead);
+    useLayoutEffect(() => {
+        other.current = instead;
+    });
     // Before the panel's own effects move the focus into it.
     useLayoutEffect(() => {
         const opened = open && !wasOpen.current;
@@ -34,7 +43,9 @@ export default function useReturnFocus(open: boolean) {
         const until = performance.now() + RETURN_WAIT_MS;
         let frame = 0;
         const give = () => {
-            const hidden = !!target.closest('[aria-hidden="true"]');
+            // It may go while the panel fades out.
+            const to = target.isConnected ? target : other.current?.();
+            const hidden = !!to?.closest('[aria-hidden="true"]');
             if (hidden && performance.now() < until) {
                 frame = requestAnimationFrame(give);
                 return;
@@ -44,7 +55,7 @@ export default function useReturnFocus(open: boolean) {
                 !active ||
                 active === document.body ||
                 !!active.closest('[role="dialog"], [role="alertdialog"]');
-            if (lost && target.isConnected) target.focus();
+            if (lost) to?.focus();
         };
         frame = requestAnimationFrame(give);
         return () => cancelAnimationFrame(frame);

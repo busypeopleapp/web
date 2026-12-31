@@ -24,19 +24,31 @@ export type ActionTarget =
 /** How a button looks; plain without one. */
 export type ActionStyle = 'danger' | 'info' | 'primary';
 
-/** A button under a bot's message. */
-export interface IMessageAction {
-    /** When it stops working (ISO 8601). */
-    expiresAt?: string;
+interface IActionLook {
     /** What it shows, by locale. */
     name: Readonly<Record<string, string>>;
+    style?: ActionStyle;
+}
+
+/** A button that only shows its name: what became of one that worked. */
+export interface IDisabledAction extends IActionLook {
+    disabled: true;
+}
+
+/** A button that does something, unless it expired or was used. */
+export interface IUsableAction extends IActionLook {
+    disabled?: false;
+    /** When it stops working (ISO 8601). */
+    expiresAt?: string;
     /** A callback or a form that works for the first person only. */
     once: boolean;
-    style?: ActionStyle;
     target: ActionTarget;
     /** Who used a callback or a form that works once, and when. */
     used?: { at: string; by: null | string };
 }
+
+/** A button under a bot's message: only one not `disabled` has a target. */
+export type MessageAction = IDisabledAction | IUsableAction;
 
 type Fields = Record<string, unknown>;
 
@@ -101,25 +113,28 @@ export function readActionTarget(value: unknown): ActionTarget | null {
     }
 }
 
-function readAction(value: unknown): IMessageAction | null {
+function readAction(value: unknown): MessageAction | null {
     if (!isFields(value) || !isFields(value.name)) return null;
-    const target = readActionTarget(value.target);
     const name = Object.fromEntries(
         Object.entries(value.name).filter((entry): entry is [string, string] =>
             isText(entry[1]),
         ),
     );
-    if (!target || !Object.hasOwn(name, DEFAULT_LOCALE)) return null;
-    const action: IMessageAction = { name, once: false, target };
-
+    if (!Object.hasOwn(name, DEFAULT_LOCALE)) return null;
+    const look: IActionLook = { name };
     const { expires_at: expiresAt, style, used } = value;
+    if (style === 'danger' || style === 'info' || style === 'primary') {
+        look.style = style;
+    }
+    if (value.disabled === true) return { ...look, disabled: true };
+
+    const target = readActionTarget(value.target);
+    if (!target) return null;
+    const action: IUsableAction = { ...look, once: false, target };
     // A limit that can't be read: not shown, rather than without it.
     if (expiresAt !== undefined && expiresAt !== null) {
         if (!isDate(expiresAt)) return null;
         action.expiresAt = expiresAt;
-    }
-    if (style === 'danger' || style === 'info' || style === 'primary') {
-        action.style = style;
     }
     if (target.type === 'callback' || target.type === 'form') {
         action.once = value.once === true;
@@ -138,7 +153,7 @@ function readAction(value: unknown): IMessageAction | null {
  *
  * @param payload - The payload of the message, or of an earlier version.
  */
-export function messageActions(payload: unknown): IMessageAction[] {
+export function messageActions(payload: unknown): MessageAction[] {
     if (!isFields(payload) || !Array.isArray(payload.actions)) return [];
     return payload.actions
         .slice(0, ACTIONS_MAX)
@@ -147,30 +162,36 @@ export function messageActions(payload: unknown): IMessageAction[] {
 }
 
 /** A button's name in the reader's language (`fr_FR`), else in English. */
-export function actionName(action: IMessageAction, locale?: string): string {
+export function actionName(action: MessageAction, locale?: string): string {
     return locale && Object.hasOwn(action.name, locale)
         ? action.name[locale]
         : action.name[DEFAULT_LOCALE];
 }
 
 /** Whether a button stopped working at `now` (milliseconds). */
-export function isActionExpired(action: IMessageAction, now: number): boolean {
-    return !!action.expiresAt && Date.parse(action.expiresAt) <= now;
+export function isActionExpired(action: MessageAction, now: number): boolean {
+    return (
+        !action.disabled &&
+        !!action.expiresAt &&
+        Date.parse(action.expiresAt) <= now
+    );
 }
 
 /** When the next button still working at `now` stops, in milliseconds. */
 export function nextActionExpiry(
-    actions: IMessageAction[],
+    actions: MessageAction[],
     now: number,
 ): null | number {
     const times = actions
-        .filter((a) => a.expiresAt && !isActionExpired(a, now))
-        .map((a) => Date.parse(a.expiresAt!));
+        .flatMap((a) => (!a.disabled && a.expiresAt ? [a.expiresAt] : []))
+        .map((at) => Date.parse(at))
+        .filter((at) => at > now);
     return times.length ? Math.min(...times) : null;
 }
 
 /** Whether only the workspace's admins see a button. */
-export function isAdminAction(action: IMessageAction): boolean {
+export function isAdminAction(action: MessageAction): boolean {
+    if (action.disabled) return false;
     const { type } = action.target;
     return type === 'integration' || type === 'settings';
 }

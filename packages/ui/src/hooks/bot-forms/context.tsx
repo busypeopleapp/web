@@ -12,6 +12,8 @@ export interface IBotFormButton {
     messageId: string;
     /** The bot's name. */
     name: string;
+    /** Where the focus goes after the form, if the button is gone. */
+    returnTo?: () => HTMLElement | null;
 }
 
 export interface IBotFormsValue {

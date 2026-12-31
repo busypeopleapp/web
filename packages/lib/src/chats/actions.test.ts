@@ -126,9 +126,8 @@ describe('messageActions', () => {
             used: { at, by: ID },
         });
         // Whoever used it left, their data erased.
-        expect(read(target, { used: { at, by: null } })[0].used).toEqual({
-            at,
-            by: null,
+        expect(read(target, { used: { at, by: null } })[0]).toMatchObject({
+            used: { at, by: null },
         });
         // An unknown style is plain; the others are never "used".
         const [link] = read(
@@ -140,6 +139,63 @@ describe('messageActions', () => {
             once: false,
             target: { type: 'reminders' },
         });
+    });
+});
+
+describe('a disabled button', () => {
+    it.concurrent('is read without a target', ({ expect }) => {
+        const normal = { name, target: { type: 'reminders' } };
+        expect(
+            messageActions({
+                actions: [
+                    { disabled: true, name, style: 'info' },
+                    normal,
+                    { disabled: true, name },
+                    { disabled: false, ...normal },
+                ],
+            }),
+        ).toEqual([
+            { disabled: true, name, style: 'info' },
+            { ...normal, once: false },
+            { disabled: true, name },
+            { ...normal, once: false },
+        ]);
+    });
+
+    it.concurrent('keeps nothing but its name and style', ({ expect }) => {
+        expect(
+            read(
+                { type: 'settings' },
+                {
+                    disabled: true,
+                    expires_at: 'soon',
+                    once: true,
+                    style: 'neon',
+                },
+            ),
+        ).toEqual([{ disabled: true, name }]);
+    });
+
+    it.concurrent('is said to be one, and has a name', ({ expect }) => {
+        for (const wrong of [
+            { name },
+            { disabled: false, name },
+            { disabled: 'true', name },
+            { disabled: true },
+            { disabled: true, name: { fr_FR: 'Ouvrir' } },
+        ]) {
+            expect(messageActions({ actions: [wrong] })).toEqual([]);
+        }
+    });
+
+    it.concurrent('is for everyone, and never expires', ({ expect }) => {
+        const [action] = messageActions({
+            actions: [{ disabled: true, name }],
+        });
+        expect(isAdminAction(action)).toBe(false);
+        expect(isActionExpired(action, Number.MAX_SAFE_INTEGER)).toBe(false);
+        expect(nextActionExpiry([action], 0)).toBeNull();
+        expect(actionName(action, 'fr_FR')).toBe('Ouvrir');
     });
 });
 

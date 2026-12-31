@@ -228,7 +228,8 @@ function BotFormWindow({
     const [last, setLast] = React.useState(current);
     if (current && current !== last) setLast(current);
     const form = current ?? last;
-    useReturnFocus(!!current);
+    // The integration often replaces its buttons once the form is done.
+    useReturnFocus(!!current, form?.button.returnTo);
 
     // Another step: its title is read out, and the keyboard starts there.
     const step = form?.session.step ?? 0;
