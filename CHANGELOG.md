@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+<a name="unreleased"></a>
+
+## [Unreleased]
+
+### Feat
+
+#### api
+- open bots' forms from the buttons of their messages (#93) ([bafcd19](https://github.com/busypeopleapp/web/commit/bafcd199cf5aff4b92331a0012b7edb1974d1848))
+
+#### app
+- open bots' forms from the buttons of their messages (#93) ([bafcd19](https://github.com/busypeopleapp/web/commit/bafcd199cf5aff4b92331a0012b7edb1974d1848))
+
+#### lib
+- open bots' forms from the buttons of their messages (#93) ([bafcd19](https://github.com/busypeopleapp/web/commit/bafcd199cf5aff4b92331a0012b7edb1974d1848))
+
+#### translations
+- open bots' forms from the buttons of their messages (#93) ([bafcd19](https://github.com/busypeopleapp/web/commit/bafcd199cf5aff4b92331a0012b7edb1974d1848))
+
+#### ui
+- open bots' forms from the buttons of their messages (#93) ([bafcd19](https://github.com/busypeopleapp/web/commit/bafcd199cf5aff4b92331a0012b7edb1974d1848))
+
+
 <a name="v1.20.0"></a>
 
 ## [v1.20.0] - 2026-12-30
@@ -706,6 +728,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - restore the generated files into packages/ in CI (#1) ([31b4be9](https://github.com/busypeopleapp/web/commit/31b4be9f302809a621280a6c2c95fe447b160999))
 
 
+[Unreleased]: https://github.com/busypeopleapp/web/compare/v1.20.0...HEAD
 [v1.20.0]: https://github.com/busypeopleapp/web/compare/v1.19.1...v1.20.0
 [v1.19.1]: https://github.com/busypeopleapp/web/compare/v1.19.0...v1.19.1
 [v1.19.0]: https://github.com/busypeopleapp/web/compare/v1.18.0...v1.19.0
