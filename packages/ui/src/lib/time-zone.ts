@@ -13,6 +13,15 @@ export function effectiveZone(zone: null | string | undefined): string {
     return zone && IANAZone.isValidZone(zone) ? zone : DEVICE_ZONE;
 }
 
+const canonical = (zone: string) =>
+    Intl.DateTimeFormat(undefined, { timeZone: zone }).resolvedOptions()
+        .timeZone;
+
+/** Whether a zone is the device's, under this name or another. */
+export function isDeviceZone(zone: string): boolean {
+    return zone === DEVICE_ZONE || canonical(zone) === canonical(DEVICE_ZONE);
+}
+
 let applied: string | undefined;
 
 /**

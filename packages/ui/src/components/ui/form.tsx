@@ -90,6 +90,8 @@ interface IFormFieldProps<T extends FieldValues, N extends FieldPath<T>> {
 
 /** What a {@link FormField} gives its control. */
 interface IFormFieldControl<T extends FieldValues, N extends FieldPath<T>> {
+    /** The ids of its description and its error, for `aria-describedby`. */
+    describedBy?: string;
     field: ControllerRenderProps<T, N>;
     id: string;
     invalid: boolean;
@@ -128,6 +130,13 @@ function FormField<T extends FieldValues, N extends FieldPath<T>>({
             name={name}
             render={({ field, fieldState }) => {
                 const control = children({
+                    describedBy:
+                        [
+                            description && `${id}-description`,
+                            fieldState.invalid && `${id}-error`,
+                        ]
+                            .filter(Boolean)
+                            .join(' ') || undefined,
                     field,
                     id,
                     invalid: fieldState.invalid,
@@ -144,7 +153,10 @@ function FormField<T extends FieldValues, N extends FieldPath<T>>({
                     ],
                 );
                 const error = fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+                    <FieldError
+                        errors={[fieldState.error]}
+                        id={`${id}-error`}
+                    />
                 );
                 if (orientation === 'horizontal') {
                     return (
@@ -163,7 +175,7 @@ function FormField<T extends FieldValues, N extends FieldPath<T>>({
                                     {label}
                                 </FieldLabel>
                                 {description && (
-                                    <FieldDescription>
+                                    <FieldDescription id={`${id}-description`}>
                                         {description}
                                     </FieldDescription>
                                 )}
@@ -185,7 +197,9 @@ function FormField<T extends FieldValues, N extends FieldPath<T>>({
                             {label}
                         </FieldLabel>
                         {description && (
-                            <FieldDescription>{description}</FieldDescription>
+                            <FieldDescription id={`${id}-description`}>
+                                {description}
+                            </FieldDescription>
                         )}
                         {control}
                         {error}
