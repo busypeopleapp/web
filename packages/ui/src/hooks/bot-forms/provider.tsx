@@ -9,7 +9,10 @@ import {
     openingSession,
 } from '@busypeople/lib/chats/forms/session';
 import { describeError } from '@busypeople/lib/error/describe';
-import { getServiceError } from '@busypeople/lib/error/service.error';
+import {
+    getServiceError,
+    getServiceErrorDetail,
+} from '@busypeople/lib/error/service.error';
 import type { ChatsFormOutput } from '@busypeople/server/client/api';
 import type { IFormSent } from '@busypeople/ui/components/bot-form-step';
 import { BotFormWindow } from '@busypeople/ui/components/bot-form-window';
@@ -222,6 +225,7 @@ export default function BotFormsProvider({
                 });
                 change(key, {
                     problem:
+                        getServiceErrorDetail(err) ??
                         getServiceError(err)?.message ??
                         __('The form could not be opened. Try again.'),
                 });
@@ -327,10 +331,13 @@ export default function BotFormsProvider({
                     // answers the same, with another reason.
                     closed = known;
                 }
-                const why = failure?.message;
+                // The message only names the kind of error.
+                const why = getServiceErrorDetail(err);
                 change(key, {
                     problem: !closed
-                        ? (why ?? __('The form could not be sent. Try again.'))
+                        ? (why ??
+                          failure?.message ??
+                          __('The form could not be sent. Try again.'))
                         : why
                           ? __(
                                 'This form can no longer be sent (%s). What you typed is still here: you can copy it.',

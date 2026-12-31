@@ -525,7 +525,7 @@ export const NoFirstForm: Story = {
 export const NotOpened: Story = {
     play: async ({ canvasElement }) => {
         open.mockRejectedValueOnce(
-            refusal(409, { message: 'The bot does not answer now' }),
+            refusal(409, { details: ['the bot does not answer now'] }),
         );
         const view = await press(canvasElement);
         const field = view.getByRole('textbox', { name: 'Reason' });
@@ -954,9 +954,9 @@ export const ReplacedWhileFillingIn: Story = {
         await expect(field).toHaveFocus();
         await userEvent.type(field, 'get');
 
-        const over = refusal(409, { message: 'button is over' });
+        const over = refusal(409, { details: ['this button is over'] });
         const said =
-            'This form can no longer be sent (button is over). What you typed is still here: you can copy it.';
+            'This form can no longer be sent (This button is over). What you typed is still here: you can copy it.';
         submit.mockRejectedValue(over);
         await userEvent.click(view.getByRole('button', { name: 'Send' }));
         await expect(await view.findByText(said)).toBeVisible();

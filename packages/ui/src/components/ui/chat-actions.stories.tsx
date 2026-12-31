@@ -110,8 +110,11 @@ function Edited({
 const later = (ms: number) => new Date(Date.now() + ms).toISOString();
 
 /** An error as the server answers it. */
-const refusal = (type: string, message: string) => ({
-    response: { data: { message, type }, status: 409 },
+const refusal = (type: string, detail: string) => ({
+    response: {
+        data: { details: [detail], message: 'A kind of error', type },
+        status: 409,
+    },
 });
 
 const meta: Meta<typeof ChatActions> = {
@@ -379,7 +382,7 @@ export const Refused: Story = {
             await canvas.findByRole('button', { name: 'Approve' }, WAIT),
         );
         await expect(await canvas.findByRole('alert')).toHaveTextContent(
-            'this bot does not answer right now',
+            'This bot does not answer right now',
         );
         await userEvent.click(canvas.getByRole('button', { name: 'Approve' }));
         await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());

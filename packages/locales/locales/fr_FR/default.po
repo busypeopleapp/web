@@ -16091,7 +16091,7 @@ msgid "Done."
 msgstr "Terminé."
 
 #: packages/ui/src/components/ui/bot-form-window.tsx:186
-#: packages/ui/src/components/ui/chat-actions.tsx:389
+#: packages/ui/src/components/ui/chat-actions.tsx:394
 msgid "(opens in a new tab)"
 msgstr "(s’ouvre dans un nouvel onglet)"
 
@@ -17196,30 +17196,30 @@ msgstr "Aucune caméra n’a pu être ouverte."
 msgid "Take the picture"
 msgstr "Prendre la photo"
 
-#: packages/ui/src/components/ui/chat-actions.tsx:118
+#: packages/ui/src/components/ui/chat-actions.tsx:121
 msgid "“%1$s” used by %2$s, %3$s"
 msgstr "« %1$s » utilisé par %2$s, %3$s"
 
-#: packages/ui/src/components/ui/chat-actions.tsx:211
+#: packages/ui/src/components/ui/chat-actions.tsx:214
 #: packages/ui/src/components/ui/chat-message.tsx:1093
 msgid "Sending…"
 msgstr "Envoi…"
 
-#: packages/ui/src/components/ui/chat-actions.tsx:220
+#: packages/ui/src/components/ui/chat-actions.tsx:223
 msgctxt "chat-action"
 msgid "Sent to the bot."
 msgstr "Envoyé au bot."
 
-#: packages/ui/src/components/ui/chat-actions.tsx:229
+#: packages/ui/src/components/ui/chat-actions.tsx:234
 msgid "The bot could not be reached. Try again."
 msgstr "Le bot n’a pas pu être joint. Réessayez."
 
-#: packages/ui/src/components/ui/chat-actions.tsx:248
+#: packages/ui/src/components/ui/chat-actions.tsx:253
 msgctxt "chat-action"
 msgid "%s (expired)"
 msgstr "%s (expiré)"
 
-#: packages/ui/src/components/ui/chat-actions.tsx:425
+#: packages/ui/src/components/ui/chat-actions.tsx:430
 msgid "Buttons of the message"
 msgstr "Boutons du message"
 
@@ -24359,7 +24359,7 @@ msgstr "Une invitation"
 msgid "Search workspace member..."
 msgstr "Rechercher un membre de l’espace de travail…"
 
-#: packages/ui/src/hooks/bot-forms/provider.tsx:141
+#: packages/ui/src/hooks/bot-forms/provider.tsx:144
 #: packages/ui/src/components/ui/bot-form-window.tsx:184
 #: packages/ui/src/components/ui/rich-text-editor-menus.tsx:532
 #: packages/ui/src/components/ui/rich-text-editor-menus.tsx:542
@@ -24367,19 +24367,19 @@ msgctxt "link-action"
 msgid "Open"
 msgstr "Ouvrir"
 
-#: packages/ui/src/hooks/bot-forms/provider.tsx:144
+#: packages/ui/src/hooks/bot-forms/provider.tsx:147
 msgid "%s is done."
 msgstr "%s a terminé."
 
-#: packages/ui/src/hooks/bot-forms/provider.tsx:226
+#: packages/ui/src/hooks/bot-forms/provider.tsx:230
 msgid "The form could not be opened. Try again."
 msgstr "Le formulaire n’a pas pu être ouvert. Réessayez."
 
-#: packages/ui/src/hooks/bot-forms/provider.tsx:333
+#: packages/ui/src/hooks/bot-forms/provider.tsx:340
 msgid "The form could not be sent. Try again."
 msgstr "Le formulaire n’a pas pu être envoyé. Réessayez."
 
-#: packages/ui/src/hooks/bot-forms/provider.tsx:335
+#: packages/ui/src/hooks/bot-forms/provider.tsx:342
 msgid ""
 "This form can no longer be sent (%s). What you typed is still here: you can "
 "copy it."
@@ -24387,7 +24387,7 @@ msgstr ""
 "Ce formulaire ne peut plus être envoyé (%s). Votre saisie est toujours là : "
 "vous pouvez la copier."
 
-#: packages/ui/src/hooks/bot-forms/provider.tsx:339
+#: packages/ui/src/hooks/bot-forms/provider.tsx:346
 msgid ""
 "This form can no longer be sent. What you typed is still here: you can copy "
 "it."

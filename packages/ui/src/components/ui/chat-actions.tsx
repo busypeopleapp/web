@@ -10,7 +10,10 @@ import {
     nextActionExpiry,
 } from '@busypeople/lib/chats/actions';
 import { describeError } from '@busypeople/lib/error/describe';
-import { getServiceError } from '@busypeople/lib/error/service.error';
+import {
+    getServiceError,
+    getServiceErrorDetail,
+} from '@busypeople/lib/error/service.error';
 import { DateTime } from '@busypeople/lib/time/types';
 import { Button, type IButtonProps } from '@busypeople/ui/components/button';
 import {
@@ -225,7 +228,9 @@ function BotActions({
                 );
                 setStatus('');
                 setError(
-                    getServiceError(err)?.message ??
+                    // The message only names the kind of error.
+                    getServiceErrorDetail(err) ??
+                        getServiceError(err)?.message ??
                         __('The bot could not be reached. Try again.'),
                 );
             }
