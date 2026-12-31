@@ -25,6 +25,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### ui
 - open bots' forms from the buttons of their messages (#93) ([bafcd19](https://github.com/busypeopleapp/web/commit/bafcd199cf5aff4b92331a0012b7edb1974d1848))
 
+### Fix
+
+#### api
+- tell a bot's form that is over from a bot away for now (#94) ([bcb8329](https://github.com/busypeopleapp/web/commit/bcb8329f6aac1de14310db14c8bc73f509abac80))
+
+#### lib
+- tell a bot's form that is over from a bot away for now (#94) ([bcb8329](https://github.com/busypeopleapp/web/commit/bcb8329f6aac1de14310db14c8bc73f509abac80))
+
+#### translations
+- tell a bot's form that is over from a bot away for now (#94) ([bcb8329](https://github.com/busypeopleapp/web/commit/bcb8329f6aac1de14310db14c8bc73f509abac80))
+
+#### ui
+- tell a bot's form that is over from a bot away for now (#94) ([bcb8329](https://github.com/busypeopleapp/web/commit/bcb8329f6aac1de14310db14c8bc73f509abac80))
+
 
 <a name="v1.20.0"></a>
 
