@@ -7,6 +7,7 @@ import { useIsWorkspaceAdmin } from '@busypeople/app/layouts/use-workspace-admin
 import { useChatNames } from '@busypeople/app/pages/workspace/chats/use-chat-names';
 import usePlatform from '@busypeople/app/platform/use';
 import { pagePath } from '@busypeople/lib/documents/links';
+import BotFormsProvider from '@busypeople/ui/hooks/bot-forms/provider';
 import CalendarsProvider from '@busypeople/ui/hooks/calendars/provider';
 import CameraEffectsProvider from '@busypeople/ui/hooks/calls/camera-provider';
 import CallsProvider from '@busypeople/ui/hooks/calls/provider';
@@ -25,7 +26,8 @@ import WorkspaceSettingsProvider from '@busypeople/ui/hooks/workspace-settings/p
  * A workspace's providers, around its pages (the dashboard) or what the
  * platform renders itself (`WorkspaceRoot`): realtime, emoji, E2EE,
  * settings, work hours, calendars, chats, backup, private chats, calls
- * (with the camera's effects), references, notifications. Inside a
+ * (with the camera's effects), references, notifications, the forms of
+ * bots' messages. Inside a
  * router: links and the emoji's management page go through it. Calls run
  * where the platform says (its `openCall`), here otherwise.
  */
@@ -82,7 +84,9 @@ export function WorkspaceProviders({
                                                         pageOf={pageOf}
                                                     >
                                                         <NotificationsProvider>
-                                                            {children}
+                                                            <BotFormsProvider>
+                                                                {children}
+                                                            </BotFormsProvider>
                                                         </NotificationsProvider>
                                                     </ReferencesProvider>
                                                 </CallsProvider>

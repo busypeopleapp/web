@@ -8,6 +8,7 @@ import type {
 import { ChatActions } from '@busypeople/ui/components/chat-actions';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
+import BotFormsContext from '@busypeople/ui/hooks/bot-forms/context';
 import ChatsContext from '@busypeople/ui/hooks/chats/context';
 import chatsDefault from '@busypeople/ui/hooks/chats/default';
 import PageLocationContext from '@busypeople/ui/hooks/page-location/context';
@@ -283,6 +284,66 @@ export const Callback: Story = {
         again.focus();
         await userEvent.keyboard('{Enter}');
         await waitFor(() => expect(use).toHaveBeenCalledTimes(2));
+    },
+};
+
+const openForm = fn();
+const withForms = (Story: React.ComponentType) => (
+    <BotFormsContext.Provider value={{ open: openForm }}>
+        <Story />
+    </BotFormsContext.Provider>
+);
+const refuse = {
+    actions: [
+        action('Refuse', { key: 'refuse', type: 'form' }),
+        action(
+            'Late',
+            { key: 'late', type: 'form' },
+            { expires_at: later(-1) },
+        ),
+    ],
+};
+
+/** Opens a form of the bot; the message keeps its button. */
+export const OpensAForm: Story = {
+    args: { payload: refuse },
+    decorators: [withForms],
+    play: async ({ canvas }) => {
+        openForm.mockClear();
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Refuse' },
+            WAIT,
+        );
+        await expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+        await userEvent.click(button);
+        await expect(openForm).toHaveBeenCalledOnce();
+        await expect(openForm.mock.lastCall?.[0]).toMatchObject({
+            chatId: 'c',
+            key: 'refuse',
+            messageId: 'm',
+            name: 'Memo',
+        });
+        await userEvent.click(canvas.getByRole('button', { name: /Late/ }));
+        await expect(openForm).toHaveBeenCalledOnce();
+        await expect(use).not.toHaveBeenCalled();
+    },
+};
+
+/** Who can't use the buttons can't open the forms. */
+export const FormNotAllowed: Story = {
+    args: { canAct: false, payload: refuse },
+    decorators: [withForms],
+    play: async ({ canvas }) => {
+        openForm.mockClear();
+        const button = await canvas.findByRole(
+            'button',
+            { name: /Refuse/ },
+            WAIT,
+        );
+        await expect(button).toHaveAttribute('aria-disabled', 'true');
+        await userEvent.click(button);
+        await expect(openForm).not.toHaveBeenCalled();
     },
 };
 

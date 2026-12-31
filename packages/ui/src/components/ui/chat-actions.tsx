@@ -1,10 +1,8 @@
 import * as React from 'react';
 
-import { eventPeekHref } from '@busypeople/lib/calendars/event-peek';
 import {
     actionName,
     type ActionStyle,
-    type ActionTarget,
     type IMessageAction,
     isActionExpired,
     isAdminAction,
@@ -22,17 +20,20 @@ import {
     TooltipTrigger,
 } from '@busypeople/ui/components/tooltip';
 import useAPI from '@busypeople/ui/hooks/api/use';
+import useBotForms from '@busypeople/ui/hooks/bot-forms/use';
 import useChats from '@busypeople/ui/hooks/chats/use';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import {
     useMember,
+    useMemberDisplayName,
     useMemberName,
     useMembers,
 } from '@busypeople/ui/hooks/members/use-member';
 import usePageLocation from '@busypeople/ui/hooks/page-location/use';
 import { useReferences } from '@busypeople/ui/hooks/references/use';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
+import { pageOfTarget } from '@busypeople/ui/lib/action-page';
 import { isBot } from '@busypeople/ui/lib/member';
 import { cn } from '@busypeople/ui/lib/utils';
 
@@ -82,33 +83,7 @@ function useExpiry(actions: IMessageAction[]): [number, () => void] {
     return [now, refresh];
 }
 
-/** The page of the app a button leads to; null when it does something else. */
-function pageOfTarget(
-    target: ActionTarget,
-    page: { pathname: string; search: string },
-    integration: string,
-): null | string {
-    switch (target.type) {
-        case 'chat':
-            return `/chats/${target.id}`;
-        case 'event':
-            return eventPeekHref(page, target.id, target.calendar);
-        case 'integration':
-            return `/workspace/integrations/${encodeURIComponent(integration)}`;
-        case 'page':
-            return `/docs/${target.id}/open`;
-        case 'project':
-            return `/projects/${target.id}`;
-        case 'reminders':
-            return '/reminders';
-        case 'task':
-            return `/tasks/${target.number}`;
-        default:
-            return null;
-    }
-}
-
-/** Who used the callbacks that work once, and when, under the buttons. */
+/** Who used the callbacks and forms that work once, and when, under the buttons. */
 function UsedActions({
     actions,
     idOf,
@@ -175,6 +150,8 @@ function BotActions({
     const { getLogger } = useLogger();
     const { linkComponent: Link } = useReferences();
     const page = usePageLocation();
+    const { open: openForm } = useBotForms();
+    const nameOf = useMemberDisplayName();
     const id = React.useId();
     const workspaceId = workspace?.id ?? '';
     const { member } = useMember(membersAPI, workspaceId, author);
@@ -329,6 +306,34 @@ function BotActions({
             );
         }
 
+        if (target.type === 'form') {
+            if (!canAct) return off();
+            return (
+                <Button
+                    {...look}
+                    aria-haspopup="dialog"
+                    key={index}
+                    type="button"
+                    onClick={() => {
+                        if (isActionExpired(action, Date.now())) {
+                            refreshNow();
+                            return;
+                        }
+                        openForm({
+                            bot: { ...member.bot, id: author },
+                            chatId,
+                            form: target.form,
+                            key: target.key,
+                            messageId,
+                            name: nameOf(member),
+                        });
+                    }}
+                >
+                    {label}
+                </Button>
+            );
+        }
+
         if (target.type === 'settings') {
             if (pending.has('settings')) return off(waiting, true);
             return (
@@ -427,7 +432,7 @@ function BotActions({
 
 /**
  * The buttons an integration's bot put under its message: they lead to an
- * item, a page or a site, or tell the bot. One that expired or was used is
+ * item, a page or a site, tell the bot, or open one of its forms. One that expired or was used is
  * disabled, and says so. Nothing for a message without any, or written by
  * someone else than a bot.
  */

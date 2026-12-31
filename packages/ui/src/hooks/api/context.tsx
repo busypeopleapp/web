@@ -9,6 +9,7 @@ import {
     E2eeApi,
     ExportsApi,
     FilesApi,
+    FormsApi,
     GuestsApi,
     HomeApi,
     IntegrationsApi,
@@ -48,6 +49,8 @@ export interface IAPIValue {
      * Files API.
      */
     files: FilesApi;
+    /** The forms the user opened from the buttons of bots' messages. */
+    forms: FormsApi;
     /** Everyone from outside the workspace invited to it, for its admins. */
     guests: GuestsApi;
     /**
