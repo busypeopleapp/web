@@ -9,11 +9,8 @@ import {
     messageActions,
     nextActionExpiry,
 } from '@busypeople/lib/chats/actions';
+import { botRefusal, refusalText } from '@busypeople/lib/chats/refusal';
 import { describeError } from '@busypeople/lib/error/describe';
-import {
-    getServiceError,
-    getServiceErrorDetail,
-} from '@busypeople/lib/error/service.error';
 import { DateTime } from '@busypeople/lib/time/types';
 import { Button, type IButtonProps } from '@busypeople/ui/components/button';
 import {
@@ -227,11 +224,17 @@ function BotActions({
                     { chat: chatId, messageId, ...describeError(err) },
                 );
                 setStatus('');
+                const refusal = botRefusal(err);
                 setError(
-                    // The message only names the kind of error.
-                    getServiceErrorDetail(err) ??
-                        getServiceError(err)?.message ??
-                        __('The bot could not be reached. Try again.'),
+                    refusal === 'over'
+                        ? __('This button can no longer be used.')
+                        : refusal === 'away'
+                          ? __(
+                                '%s doesn’t answer right now. Try again later.',
+                                nameOf(member),
+                            )
+                          : (refusalText(err) ??
+                            __('The bot could not be reached. Try again.')),
                 );
             }
         });

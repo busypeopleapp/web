@@ -55,6 +55,8 @@ const SMALL = '(max-width: 639px)';
 /** The form shown, and how far it is. */
 interface IShownForm {
     button: IBotFormButton;
+    /** It can't be sent any more: what was typed can only be read. */
+    closed: boolean;
     /** Names it among the forms opened, another each time it is shown. */
     id: string;
     pressed: IFormSubmit | null;
@@ -91,7 +93,7 @@ type Leaving = 'cancel' | 'close' | 'restart';
 
 /** What the window says over the form, or instead of it. */
 function Notice({
-    form: { button, problem, session },
+    form: { button, closed, problem, session },
     onRestart,
     onRetry,
 }: Pick<IBotFormWindowProps, 'onRestart' | 'onRetry'> & {
@@ -144,7 +146,7 @@ function Notice({
         <Alert key={session.answer} variant="destructive">
             <AlertDescription className={cn('wrap-anywhere')}>
                 {text}
-                {session.state === 'opening' && (
+                {session.state === 'opening' && !closed && (
                     <Button
                         className={cn('mt-2')}
                         size="sm"
@@ -297,7 +299,7 @@ function BotFormWindow({
                             form={session.form}
                             key={`${form.id}:${session.step}`}
                             name={button.name}
-                            over={over}
+                            over={over || form.closed}
                             pressed={form.pressed}
                             session={session}
                             waiting={

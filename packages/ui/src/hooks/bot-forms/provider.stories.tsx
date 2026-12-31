@@ -521,23 +521,78 @@ export const NoFirstForm: Story = {
     },
 };
 
-/** The form couldn't be opened: said, and tried again. */
+const AWAY = 'Requests doesn’t answer right now. Try again later.';
+const OVER =
+    'This form can no longer be sent. What you typed is still here: you can copy it.';
+/** A 409 of this type, with the server's reason. */
+const conflict = (type: string) =>
+    refusal(409, { details: ['the server’s reason'], type });
+
+/** The form couldn't be opened, for now: said, and tried again. */
 export const NotOpened: Story = {
     play: async ({ canvasElement }) => {
-        open.mockRejectedValueOnce(
-            refusal(409, { details: ['the bot does not answer now'] }),
+        const view = await press(canvasElement);
+        await userEvent.click(view.getByRole('button', { name: 'Cancel' }));
+        await gone(canvasElement);
+        for (const [type, said] of [
+            ['BotUnavailable', AWAY],
+            ['Conflict', 'The server’s reason'],
+            ['NewerThanThisApp', 'The server’s reason'],
+        ]) {
+            open.mockRejectedValueOnce(conflict(type));
+            const again = await press(canvasElement);
+            const field = again.getByRole('textbox', { name: 'Reason' });
+            await userEvent.type(field, 'No budget');
+            await expect(await again.findByText(said)).toBeVisible();
+            await expect(again.queryByText(/no longer/)).toBeNull();
+            await userEvent.click(
+                again.getByRole('button', { name: 'Try again' }),
+            );
+            await waitFor(() => expect(again.queryByText(said)).toBeNull());
+            await expect(field).toHaveValue('No budget');
+            await userEvent.click(
+                again.getByRole('button', { name: 'Cancel' }),
+            );
+            await answerWith(canvasElement, 'Discard');
+            await gone(canvasElement);
+        }
+    },
+};
+
+/** Opened too late: what was typed meanwhile can be copied. */
+export const OpenedTooLate: Story = {
+    play: async ({ canvasElement }) => {
+        let refuse: (error: unknown) => void = () => undefined;
+        open.mockReturnValueOnce(
+            new Promise((_resolve, reject) => (refuse = reject)),
         );
         const view = await press(canvasElement);
         const field = view.getByRole('textbox', { name: 'Reason' });
         await userEvent.type(field, 'No budget');
-        await expect(
-            await view.findByText('The bot does not answer now'),
-        ).toBeVisible();
-        await userEvent.click(view.getByRole('button', { name: 'Try again' }));
-        await waitFor(() =>
-            expect(view.queryByText('The bot does not answer now')).toBeNull(),
-        );
+        refuse(conflict('ButtonOver'));
+        await expect(await view.findByText(OVER)).toBeVisible();
         await expect(field).toHaveValue('No budget');
+        await expect(field).toHaveAttribute('readonly');
+        await expect(view.queryByRole('button', { name: 'Send' })).toBeNull();
+        await expect(
+            view.queryByRole('button', { name: 'Try again' }),
+        ).toBeNull();
+    },
+};
+
+/** The same without a form to show yet. */
+export const OpenedTooLateWithoutForm: Story = {
+    args: { form: undefined },
+    play: async ({ canvasElement }) => {
+        open.mockRejectedValueOnce(conflict('ButtonOver'));
+        const view = await press(canvasElement);
+        await expect(
+            await view.findByText('This button can no longer be used.'),
+        ).toBeVisible();
+        await expect(view.queryByText(/Waiting for/)).toBeNull();
+        await expect(
+            view.queryByRole('button', { name: 'Try again' }),
+        ).toBeNull();
     },
 };
 
@@ -954,21 +1009,28 @@ export const ReplacedWhileFillingIn: Story = {
         await expect(field).toHaveFocus();
         await userEvent.type(field, 'get');
 
-        const over = refusal(409, { details: ['this button is over'] });
-        const said =
-            'This form can no longer be sent (This button is over). What you typed is still here: you can copy it.';
-        submit.mockRejectedValue(over);
+        submit.mockRejectedValue(conflict('ButtonOver'));
         await userEvent.click(view.getByRole('button', { name: 'Send' }));
-        await expect(await view.findByText(said)).toBeVisible();
+        await expect(await view.findByText(OVER)).toBeVisible();
         await expect(field).toHaveValue('No budget');
         await expect(field).toBeEnabled();
-        await expect(field).not.toHaveAttribute('readonly');
-        // The same after an answer that didn't come in time.
+        await expect(field).toHaveAttribute('readonly');
+        await expect(view.queryByRole('button', { name: 'Send' })).toBeNull();
+        await expect(submit).toHaveBeenCalledOnce();
+        await expect(read).not.toHaveBeenCalled();
+        // The button that had the focus is gone: the keyboard stays here.
+        await waitFor(() =>
+            expect(document.activeElement?.closest('[role="dialog"]')).not.toBe(
+                null,
+            ),
+        );
+        // Read again, where it was: still said.
         read.mockImplementation(() => answers({ failure: 'timeout' }));
-        await userEvent.click(view.getByRole('button', { name: 'Send' }));
-        await waitFor(() => expect(submit).toHaveBeenCalledTimes(2));
-        await expect(await view.findByText(said)).toBeVisible();
-        await expect(field).toHaveValue('No budget');
+        connected.forEach((listener) =>
+            listener({ missed: false, reconnected: true }),
+        );
+        await waitFor(() => expect(read).toHaveBeenCalledOnce());
+        await expect(await view.findByText(OVER)).toBeVisible();
         // Leaving would lose it: asked, then the focus is on the button.
         await userEvent.click(view.getByRole('button', { name: 'Close' }));
         await answerWith(canvasElement, 'Discard');
@@ -978,6 +1040,69 @@ export const ReplacedWhileFillingIn: Story = {
                 body.getByRole('button', { name: 'Form filled, thanks' }),
             ).toHaveFocus(),
         );
+    },
+};
+
+/** Submitted too often, or ended elsewhere: the same as a button gone. */
+export const FormOver: Story = {
+    play: async ({ canvasElement }) => {
+        const view = await press(canvasElement);
+        const field = view.getByRole('textbox', { name: 'Reason' });
+        await userEvent.type(field, 'No budget');
+        submit.mockRejectedValueOnce(conflict('FormOver'));
+        await userEvent.click(view.getByRole('button', { name: 'Send' }));
+        await expect(await view.findByText(OVER)).toBeVisible();
+        await expect(field).toHaveValue('No budget');
+        await expect(view.queryByRole('button', { name: 'Send' })).toBeNull();
+        // Opened again: asked to the server again.
+        await userEvent.click(view.getByRole('button', { name: 'Close' }));
+        await answerWith(canvasElement, 'Discard');
+        await gone(canvasElement);
+        const again = await press(canvasElement);
+        await expect(again.queryByText(OVER)).toBeNull();
+        await expect(again.getByRole('button', { name: 'Send' })).toBeVisible();
+    },
+};
+
+/** Refused, but not for good: the form stays, to be sent again. */
+export const NotSentForNow: Story = {
+    play: async ({ canvasElement }) => {
+        const view = await press(canvasElement);
+        const field = view.getByRole('textbox', { name: 'Reason' });
+        await userEvent.type(field, 'No budget');
+        const sendAgain = () =>
+            userEvent.click(view.getByRole('button', { name: 'Send' }));
+        for (const [type, said, reads] of [
+            ['BotUnavailable', AWAY, 0],
+            // An older server says it for all: read again, and unchanged.
+            ['Conflict', 'The server’s reason', 1],
+            ['NewerThanThisApp', 'The server’s reason', 1],
+        ] as const) {
+            read.mockClear();
+            submit.mockRejectedValueOnce(conflict(type));
+            await sendAgain();
+            await expect(await view.findByText(said)).toBeVisible();
+            await expect(view.queryByText(/no longer/)).toBeNull();
+            await expect(read).toHaveBeenCalledTimes(reads);
+            await expect(field).toHaveValue('No budget');
+            await expect(field).not.toHaveAttribute('readonly');
+        }
+        // After an answer that didn't come in time, too.
+        read.mockImplementation(() => answers({ failure: 'timeout' }));
+        submit.mockRejectedValueOnce(conflict('Conflict'));
+        await sendAgain();
+        await waitFor(() => expect(submit).toHaveBeenCalledTimes(4));
+        await expect(
+            await view.findByText('The server’s reason'),
+        ).toBeVisible();
+        await sendAgain();
+        await expect(
+            await view.findByText('Waiting for Requests…'),
+        ).toBeVisible();
+        await expect(submit.mock.lastCall?.[2]).toMatchObject({
+            submission: 1,
+            values: { reason: 'No budget' },
+        });
     },
 };
 
