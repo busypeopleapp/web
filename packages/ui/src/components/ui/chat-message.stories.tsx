@@ -805,8 +805,8 @@ const greyed = (element: HTMLElement) =>
     );
 
 /**
- * Dimmed by its bot, once it is over: greyed, and all of it still works. As
- * usual again while the keyboard is in it.
+ * Dimmed by its bot, once it is over: greyed, and all of it still works. It
+ * stays so with the focus in it, which shows.
  */
 export const Dimmed: Story = {
     args: {
@@ -852,10 +852,10 @@ export const Dimmed: Story = {
         (canvasElement.ownerDocument.activeElement as HTMLElement).blur();
         await waitFor(() => expect(greyed(row)).toEqual([true, true]));
         await userEvent.tab();
-        await expect(row).toContainElement(
-            canvasElement.ownerDocument.activeElement as HTMLElement,
-        );
-        await waitFor(() => expect(greyed(row)).toEqual([false, false]));
+        const focused = canvasElement.ownerDocument.activeElement!;
+        await expect(focused.closest('[data-dim]')).not.toBeNull();
+        await expect(getComputedStyle(focused).outlineStyle).toBe('solid');
+        await expect(greyed(row)).toEqual([true, true]);
     },
 };
 

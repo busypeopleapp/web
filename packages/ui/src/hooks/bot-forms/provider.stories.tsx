@@ -12,6 +12,7 @@ import type {
     WorkspacesApi,
 } from '@busypeople/server/client/api';
 import { ChatActions } from '@busypeople/ui/components/chat-actions';
+import { ChatMessage } from '@busypeople/ui/components/chat-message';
 import APIContext from '@busypeople/ui/hooks/api/context';
 import apiDefault from '@busypeople/ui/hooks/api/default';
 import BotFormsProvider from '@busypeople/ui/hooks/bot-forms/provider';
@@ -294,6 +295,81 @@ const meta: Meta<typeof Demo> = {
 
 export default meta;
 type Story = StoryObj<typeof Demo>;
+
+/** The bot dims its message. */
+let dim: (dimmed: boolean) => void = () => undefined;
+
+const nothing = () => Promise.resolve();
+
+/** The whole message, which its bot may dim. */
+function DimmedMessage({ form }: IDemoProps) {
+    const [dimmed, setDimmed] = React.useState(false);
+    React.useEffect(() => {
+        dim = setDimmed;
+    }, []);
+    return (
+        <APIContext.Provider value={api}>
+            <WorkspaceContext.Provider
+                value={{
+                    ready: true,
+                    workspace: { id: WORKSPACE } as Workspace,
+                }}
+            >
+                <RealtimeContext.Provider value={realtime}>
+                    <BotFormsProvider>
+                        <ChatMessage
+                            can={{
+                                act: true,
+                                addOption: false,
+                                closePoll: false,
+                                delete: false,
+                                edit: false,
+                                history: false,
+                                pin: false,
+                                quote: false,
+                                react: false,
+                                thread: false,
+                                vote: false,
+                            }}
+                            editing={false}
+                            everyone={false}
+                            header
+                            maxLength={4000}
+                            me={ANN}
+                            message={{
+                                author: BOT,
+                                body: 'A request from Ann',
+                                chat: 'c',
+                                created_at: '2026-06-01T12:00:00Z',
+                                id: 'm',
+                                kind: 'text',
+                                payload: {
+                                    actions: [
+                                        {
+                                            name: text('Refuse'),
+                                            target: {
+                                                form,
+                                                key: 'refuse',
+                                                type: 'form',
+                                            },
+                                        },
+                                    ],
+                                    dimmed: dimmed || undefined,
+                                },
+                                seq: 1,
+                                via_app: null,
+                            }}
+                            onDelete={nothing}
+                            onEdit={nothing}
+                            onEditingChange={fn()}
+                            onHistory={fn()}
+                        />
+                    </BotFormsProvider>
+                </RealtimeContext.Provider>
+            </WorkspaceContext.Provider>
+        </APIContext.Provider>
+    );
+}
 
 /** What is on the page, out of the story's own element too. */
 const bodyOf = (element: HTMLElement) => within(element.ownerDocument.body);
@@ -968,6 +1044,59 @@ export const ReplacedBeforeTheEnd: Story = {
         await expect(button).toHaveAttribute('aria-disabled', 'true');
         await waitFor(() => expect(button).toHaveFocus());
     },
+};
+
+/**
+ * Dimmed once its form is sent, from the keyboard: at once, though the
+ * focus is back on the button, whose outline still shows.
+ */
+export const DimmedAfterTheForm: Story = {
+    play: async ({ canvasElement }) => {
+        const body = bodyOf(canvasElement);
+        const button = await body.findByRole(
+            'button',
+            { name: 'Refuse' },
+            WAIT,
+        );
+        const root = canvasElement.ownerDocument.documentElement;
+        const wasDark = root.classList.contains('dark');
+        const part = button.closest('[data-dim]')!;
+        try {
+            for (const dark of [false, true]) {
+                root.classList.toggle('dark', dark);
+                dim(false);
+                button.focus();
+                await userEvent.keyboard('{Enter}');
+                const view = await windowOf(canvasElement);
+                const field = view.getByRole('textbox');
+                await waitFor(() => expect(field).toHaveFocus());
+                await userEvent.keyboard('No budget');
+                read.mockImplementation(() =>
+                    answers({ ...refused, open: null }),
+                );
+                submit.mockClear();
+                await userEvent.keyboard('{Control>}{Enter}{/Control}');
+                await waitFor(() => expect(submit).toHaveBeenCalledOnce());
+                await expect(getComputedStyle(part).filter).toBe('none');
+                told('done');
+                await gone(canvasElement);
+                await waitFor(() => expect(button).toHaveFocus());
+
+                dim(true);
+                await waitFor(() =>
+                    expect(getComputedStyle(part).filter).toBe('grayscale(1)'),
+                );
+                await expect(button).toHaveFocus();
+                await expect(button.matches(':focus-visible')).toBe(true);
+                await expect(getComputedStyle(button).outlineStyle).toBe(
+                    'solid',
+                );
+            }
+        } finally {
+            root.classList.toggle('dark', wasDark);
+        }
+    },
+    render: (args) => <DimmedMessage {...args} />,
 };
 
 /** Its button replaced while the window closes. */
