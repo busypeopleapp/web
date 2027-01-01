@@ -1096,7 +1096,13 @@ export const DimmedAfterTheForm: Story = {
             root.classList.toggle('dark', wasDark);
         }
     },
-    render: (args) => <DimmedMessage {...args} />,
+    // Out of the corner, where Chromium on Linux has the pointer at first:
+    // a message under it isn't dimmed.
+    render: (args) => (
+        <div style={{ padding: 24 }}>
+            <DimmedMessage {...args} />
+        </div>
+    ),
 };
 
 /** Its button replaced while the window closes. */
