@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Build
+
+#### deps
+- Bump ws from 8.23.0 to 8.23.4 (#97) ([ba72d76](https://github.com/busypeopleapp/web/commit/ba72d76b4f865a866e2bd2991bf946da6851fa6e))
+
 ### Feat
 
 #### app
