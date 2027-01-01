@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 
 #### lib
+- draw the icons of the buttons of bots, and do not mark their messages as edited (#98) ([e22b2f0](https://github.com/busypeopleapp/web/commit/e22b2f071835fc0d1f88d3bdabfca9a4164c5b74))
 - view PDF, text and other files in the page (#96) ([fed6467](https://github.com/busypeopleapp/web/commit/fed646746932058238ce53847d60e20be2502b74))
 
 #### tooling
@@ -20,6 +21,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - view PDF, text and other files in the page (#96) ([fed6467](https://github.com/busypeopleapp/web/commit/fed646746932058238ce53847d60e20be2502b74))
 
 #### ui
+- draw the icons of the buttons of bots, and do not mark their messages as edited (#98) ([e22b2f0](https://github.com/busypeopleapp/web/commit/e22b2f071835fc0d1f88d3bdabfca9a4164c5b74))
 - view PDF, text and other files in the page (#96) ([fed6467](https://github.com/busypeopleapp/web/commit/fed646746932058238ce53847d60e20be2502b74))
 
 ### Fix
