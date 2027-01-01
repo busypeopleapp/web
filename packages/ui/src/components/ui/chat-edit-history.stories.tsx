@@ -9,7 +9,7 @@ import WorkspaceContext, {
 } from '@busypeople/ui/hooks/workspace/context';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, within } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 
 const BOT = '0190a0e0-0000-7000-8000-0000000000b1';
 
@@ -37,6 +37,7 @@ const withHistory = (Story: React.ComponentType) => (
                                 {
                                     body: 'Second version',
                                     edited_at: '2026-06-01T12:05:00Z',
+                                    payload: { dimmed: true },
                                     version: 2,
                                 },
                             ],
@@ -101,6 +102,11 @@ export const Versions: Story = {
                 { timeout: 3000 },
             ),
         ).toBeDisabled();
+        // Each dimmed, or not, as it was.
+        await waitFor(() =>
+            expect(second.closest('li')).toHaveAttribute('data-dimmed'),
+        );
+        await expect(first.closest('li')).not.toHaveAttribute('data-dimmed');
         await within(dialog).getByRole('button', { name: 'Close' }).click();
         await expect(args.onClose).toHaveBeenCalled();
     },

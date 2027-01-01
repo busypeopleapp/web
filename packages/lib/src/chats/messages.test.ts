@@ -3,6 +3,7 @@ import {
     decodeMentions,
     emojiQuery,
     encodeMentions,
+    isDimmed,
     mentionQuery,
     mentionedIds,
     mentionedOutside,
@@ -337,5 +338,23 @@ describe('messagePreview', () => {
         const preview = messagePreview('word '.repeat(100), nameOf, 20);
         expect(Array.from(preview)).toHaveLength(20);
         expect(preview.endsWith('…')).toBe(true);
+    });
+});
+
+describe('isDimmed', () => {
+    it('only takes true', () => {
+        expect(isDimmed({ actions: [], dimmed: true })).toBe(true);
+        for (const payload of [
+            undefined,
+            null,
+            'dimmed',
+            [],
+            {},
+            { dimmed: false },
+            { dimmed: 'true' },
+            { dimmed: 1 },
+        ]) {
+            expect(isDimmed(payload)).toBe(false);
+        }
     });
 });

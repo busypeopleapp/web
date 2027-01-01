@@ -164,6 +164,8 @@ const botPin = (used: boolean) => {
                         target: { type: 'reminders' },
                     },
                 ],
+                // Over: the bot dims it.
+                dimmed: used || undefined,
             },
         },
     };
@@ -236,6 +238,10 @@ export const BotButtons: Story = {
                 { timeout: 3000 },
             ),
         ).not.toHaveAttribute('aria-disabled');
+        const pin = dialog
+            .getByText('The request')
+            .closest('[data-slot="chat-pin"]');
+        await expect(pin).not.toHaveAttribute('data-dimmed');
         for (const listener of listeners) {
             listener({
                 chat: 'c',
@@ -248,6 +254,7 @@ export const BotButtons: Story = {
         await expect(
             dialog.getByRole('button', { name: 'Approve' }),
         ).toHaveAttribute('aria-disabled', 'true');
+        await waitFor(() => expect(pin).toHaveAttribute('data-dimmed'));
         // Leading elsewhere, it closes the panel.
         const link = dialog.getByRole('link', { name: 'My reminders' });
         link.addEventListener('click', (e) => e.preventDefault());

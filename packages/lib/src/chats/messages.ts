@@ -147,6 +147,19 @@ export function messagePermissions(
     };
 }
 
+/**
+ * Whether a payload, a message's or an earlier version's, says to dim it:
+ * what it asks for is done. Only a bot's message may be: check its author.
+ */
+export function isDimmed(payload: unknown): boolean {
+    return (
+        typeof payload === 'object' &&
+        payload !== null &&
+        'dimmed' in payload &&
+        payload.dimmed === true
+    );
+}
+
 /** Ids of the people a message body mentions (`<@id>`), once each. */
 export function mentionedIds(body: string): string[] {
     return [...new Set([...body.matchAll(MENTION_TOKEN)].map((m) => m[1]))];
