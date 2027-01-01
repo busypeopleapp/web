@@ -10,12 +10,16 @@ import { cn } from '@busypeople/ui/lib/utils';
 import { X } from 'lucide-react';
 
 interface IMemberPicksProps {
+    /** Offers the bots of integrations too, not only people. */
+    bots?: boolean;
     /** Shows the picked people, without changing them. */
     disabled?: boolean;
     /** Id of the search input, for its label. */
     id?: string;
     /** No more people can be added past this many. */
     max?: number;
+    /** Called with the id of a bot just picked, along with `onChange`. */
+    onBotPicked?: (id: string) => void;
     onChange: (next: string[]) => void;
     /** The user can pick themselves too. */
     self?: boolean;
@@ -25,12 +29,15 @@ interface IMemberPicksProps {
 
 /**
  * Picks workspace members: the picked ones as removable badges, then a
- * search input to add more. The user doesn't pick themselves, unless `self`.
+ * search input to add more: people, and bots with `bots`. The user doesn't
+ * pick themselves, unless `self`.
  */
 export function MemberPicks({
+    bots = false,
     disabled = false,
     id,
     max,
+    onBotPicked,
     onChange,
     self = false,
     value,
@@ -87,7 +94,7 @@ export function MemberPicks({
                 disabled={disabled || full}
                 exclude={left ? [...value, left] : value}
                 id={id}
-                kind="person"
+                kind={bots ? undefined : 'person'}
                 placeholder={
                     full ? __('No one else can be added.') : __('Add people…')
                 }
@@ -96,6 +103,8 @@ export function MemberPicks({
                         member.user_id !== left &&
                         !value.includes(member.user_id)
                     ) {
+                        if (member.kind === 'bot')
+                            onBotPicked?.(member.user_id);
                         onChange([...value, member.user_id]);
                     }
                 }}

@@ -5735,15 +5735,15 @@ msgstr ""
 msgid "Pick a chat in the menu, or start a new one from there."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:50
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:56
 msgid "Picked people"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:92
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:98
 msgid "No one else can be added."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:92
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:98
 msgid "Add people…"
 msgstr ""
 
@@ -5781,82 +5781,86 @@ msgstr ""
 msgid "Only you see this."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:111
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:86
+msgid "Bots can’t be in a private channel. Remove them, or choose another visibility."
+msgstr ""
+
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:129
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:76
 msgid "A channel with this name already exists."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:116
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:134
 msgid "Failed to create the channel."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:126
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:144
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:142
 msgid "New channel"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:128
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:146
 msgid "Channels gather people around a topic. You will be its admin."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:152
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:170
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:114
 msgid "Visibility"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:156
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:174
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:118
 msgctxt "chat-visibility"
 msgid "Public: anyone can find and join it"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:163
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:181
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:125
 msgctxt "chat-visibility"
 msgid "Closed: by invitation only"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:173
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:191
 msgctxt "chat-visibility"
 msgid "Private: end-to-end encrypted, by invitation only"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:185
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:203
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:135
 msgid "Members can invite people"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:229
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:252
 msgid "Pick at least two people."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:230
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:253
 msgid "A group can have at most %d people, you included."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:263
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:286
 msgid "Failed to create the group."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:275
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:298
 msgid "A group is a conversation between a few people, up to %d. Its messages and files are end-to-end encrypted; calls are not."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:310
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:333
 msgid "Optional: without one, the group shows its size."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:363
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:386
 #: packages/app/src/pages/workspace/chats/with.tsx:97
 #: packages/app/src/pages/workspace/chats/details/members-tab.tsx:233
 msgid "Failed to open the conversation."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:374
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:397
 msgid "Pick the person to write to. Messages and files are end-to-end encrypted; calls are not."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:388
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:411
 msgid "Search for someone…"
 msgstr ""
 
@@ -7929,7 +7933,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/groups/index.tsx:187
 #: packages/app/src/pages/workspace/groups/index.tsx:210
 #: packages/app/src/pages/workspace/groups/inspector.tsx:220
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:273
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:296
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:162
 msgid "New group"
 msgstr ""
@@ -10239,7 +10243,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/project-groups/overview.tsx:129
 #: packages/app/src/pages/workspace/members/index.tsx:189
 #: packages/app/src/pages/workspace/members/index.tsx:425
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:190
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:208
 #: packages/app/src/pages/workspace/chats/details/index.tsx:92
 msgid "Members"
 msgstr ""
@@ -10948,8 +10952,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/labels/settings.tsx:871
 #: packages/app/src/pages/workspace/docs/parts.tsx:235
 #: packages/app/src/pages/workspace/docs/templates.tsx:332
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:207
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:323
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:230
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:346
 #: packages/app/src/pages/admin/workspaces/index.tsx:209
 #: packages/app/src/pages/admin/workspaces/inspector.tsx:476
 #: packages/app/src/pages/admin/users/index.tsx:137
@@ -13973,8 +13977,8 @@ msgstr ""
 
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:332
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:433
-#: packages/ui/src/components/ui/bot-form-step.tsx:453
-#: packages/ui/src/components/ui/bot-form-step.tsx:613
+#: packages/ui/src/components/ui/bot-form-step.tsx:454
+#: packages/ui/src/components/ui/bot-form-step.tsx:618
 #: packages/ui/src/components/ui/button.tsx:121
 #: packages/ui/src/components/ui/call-bots.tsx:321
 #: packages/ui/src/components/ui/call-bots.tsx:520
@@ -14015,8 +14019,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/approvals.tsx:302
 #: packages/app/src/pages/workspace/docs/parts.tsx:179
 #: packages/app/src/pages/workspace/docs/share-dialog.tsx:459
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:204
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:319
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:227
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:342
 #: packages/app/src/pages/workspace/chats/poll-dialog.tsx:214
 #: packages/app/src/pages/workspace/chats/reminders.tsx:252
 #: packages/app/src/pages/workspace/calendar/caldav-panel.tsx:297
@@ -14296,16 +14300,16 @@ msgstr ""
 msgid "No label matches."
 msgstr ""
 
-#: packages/ui/src/components/ui/bot-form-step.tsx:372
+#: packages/ui/src/components/ui/bot-form-step.tsx:373
 msgid "%s can’t take these values."
 msgstr ""
 
-#: packages/ui/src/components/ui/bot-form-step.tsx:592
+#: packages/ui/src/components/ui/bot-form-step.tsx:597
 #: packages/ui/src/components/ui/bot-form-window.tsx:334
 msgid "Waiting for %s…"
 msgstr ""
 
-#: packages/ui/src/components/ui/bot-form-step.tsx:627
+#: packages/ui/src/components/ui/bot-form-step.tsx:632
 #: packages/ui/src/components/ui/button.tsx:128
 #: packages/ui/src/components/ui/reauth-dialog.tsx:532
 #: packages/ui/src/components/ui/reauth-dialog.tsx:605
@@ -14345,7 +14349,7 @@ msgid "Done."
 msgstr ""
 
 #: packages/ui/src/components/ui/bot-form-window.tsx:188
-#: packages/ui/src/components/ui/chat-actions.tsx:501
+#: packages/ui/src/components/ui/chat-actions.tsx:508
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -14372,7 +14376,7 @@ msgid "Keep editing"
 msgstr ""
 
 #: packages/ui/src/components/ui/bot-form-window.tsx:369
-#: packages/ui/src/components/ui/chat-message.tsx:1088
+#: packages/ui/src/components/ui/chat-message.tsx:1122
 #: packages/ui/src/components/ui/config-editor.tsx:553
 msgid "Discard"
 msgstr ""
@@ -14530,8 +14534,8 @@ msgstr ""
 
 #: packages/ui/src/components/ui/call-backgrounds.tsx:412
 #: packages/ui/src/components/ui/call-backgrounds.tsx:422
-#: packages/ui/src/components/ui/chat-message.tsx:945
-#: packages/ui/src/components/ui/chat-message.tsx:953
+#: packages/ui/src/components/ui/chat-message.tsx:979
+#: packages/ui/src/components/ui/chat-message.tsx:987
 #: packages/ui/src/components/ui/label-delete-dialog.tsx:155
 #: packages/app/src/pages/workspace/projects/status-graph-editor.tsx:925
 #: packages/app/src/pages/workspace/projects/statuses-card.tsx:910
@@ -14668,7 +14672,7 @@ msgstr ""
 #: packages/ui/src/components/ui/verified-domains.tsx:350
 #: packages/app/src/pages/workspace/members/members-card.tsx:284
 #: packages/app/src/pages/workspace/integrations/page.tsx:341
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:63
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:69
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:108
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:110
 #: packages/app/src/pages/admin/users/inspector.tsx:1382
@@ -15059,7 +15063,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/call-panel.tsx:423
 #: packages/ui/src/components/ui/chat-call.tsx:70
-#: packages/ui/src/components/ui/chat-message.tsx:572
+#: packages/ui/src/components/ui/chat-message.tsx:614
 #: packages/ui/src/components/ui/event-call.tsx:78
 #: packages/app/src/pages/workspace/chats/chat.tsx:727
 msgid "Call"
@@ -15392,30 +15396,30 @@ msgstr ""
 msgid "Take the picture"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:191
+#: packages/ui/src/components/ui/chat-actions.tsx:192
 msgid "“%1$s” used by %2$s, %3$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:286
-#: packages/ui/src/components/ui/chat-message.tsx:1093
+#: packages/ui/src/components/ui/chat-actions.tsx:287
+#: packages/ui/src/components/ui/chat-message.tsx:1127
 msgid "Sending…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:294
+#: packages/ui/src/components/ui/chat-actions.tsx:295
 msgctxt "chat-action"
 msgid "Sent to the bot."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:319
+#: packages/ui/src/components/ui/chat-actions.tsx:320
 msgid "The bot could not be reached. Try again."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:338
+#: packages/ui/src/components/ui/chat-actions.tsx:339
 msgctxt "chat-action"
 msgid "%s (expired)"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:537
+#: packages/ui/src/components/ui/chat-actions.tsx:544
 msgid "Buttons of the message"
 msgstr ""
 
@@ -15458,13 +15462,13 @@ msgid "Open %s"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-attachments.tsx:493
-#: packages/ui/src/components/ui/file-viewer.tsx:295
+#: packages/ui/src/components/ui/file-viewer.tsx:301
 msgid "Download %s"
 msgstr ""
 
 #: packages/ui/src/components/ui/chat-attachments.tsx:496
-#: packages/ui/src/components/ui/file-viewer.tsx:298
-#: packages/ui/src/components/ui/file-viewer.tsx:312
+#: packages/ui/src/components/ui/file-viewer.tsx:304
+#: packages/ui/src/components/ui/file-viewer.tsx:318
 #: packages/ui/src/components/ui/recovery-codes.tsx:94
 #: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:636
 #: packages/app/src/pages/common/encryption/recovery-key-step.tsx:83
@@ -15610,152 +15614,160 @@ msgstr ""
 msgid "Emoji"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-edit-history.tsx:140
+#: packages/ui/src/components/ui/chat-edit-history.tsx:159
 msgid "Edit history"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-edit-history.tsx:142
+#: packages/ui/src/components/ui/chat-edit-history.tsx:161
 msgid "Earlier versions of the message, latest first."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-edit-history.tsx:148
+#: packages/ui/src/components/ui/chat-edit-history.tsx:167
 msgid "The edit history could not be loaded."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-edit-history.tsx:201
+#: packages/ui/src/components/ui/chat-edit-history.tsx:221
 msgid "Earlier version (cannot be decrypted)"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:163
+#: packages/ui/src/components/ui/chat-message.tsx:165
 msgid "%1$s added %2$s."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:164
-#: packages/ui/src/components/ui/chat-message.tsx:167
+#: packages/ui/src/components/ui/chat-message.tsx:166
+#: packages/ui/src/components/ui/chat-message.tsx:169
 msgid "%s joined."
 msgid_plural "%s joined."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:170
+#: packages/ui/src/components/ui/chat-message.tsx:172
 msgid "%s left."
 msgid_plural "%s left."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:174
+#: packages/ui/src/components/ui/chat-message.tsx:176
 msgid "%1$s removed %2$s."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:175
+#: packages/ui/src/components/ui/chat-message.tsx:177
 msgid "%s was removed."
 msgid_plural "%s were removed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:184
+#: packages/ui/src/components/ui/chat-message.tsx:186
 msgid "%1$s renamed the chat to “%2$s”."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:185
+#: packages/ui/src/components/ui/chat-message.tsx:187
 msgid "The chat was renamed to “%s”."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:189
+#: packages/ui/src/components/ui/chat-message.tsx:191
 msgid "%s archived the chat."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:190
+#: packages/ui/src/components/ui/chat-message.tsx:192
 msgid "The chat was archived."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:194
+#: packages/ui/src/components/ui/chat-message.tsx:196
 msgid "%s unarchived the chat."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:195
+#: packages/ui/src/components/ui/chat-message.tsx:197
 msgid "The chat was unarchived."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:198
+#: packages/ui/src/components/ui/chat-message.tsx:200
 msgid "The task was completed: this topic is closed."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:201
+#: packages/ui/src/components/ui/chat-message.tsx:203
 msgid "The task was reopened: this topic is open again."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:205
+#: packages/ui/src/components/ui/chat-message.tsx:207
 msgid "%s pinned a message."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:206
+#: packages/ui/src/components/ui/chat-message.tsx:208
 msgid "A message was pinned."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:209
+#: packages/ui/src/components/ui/chat-message.tsx:211
 msgid "%s closed a poll."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:209
+#: packages/ui/src/components/ui/chat-message.tsx:211
 msgid "A poll closed."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:212
+#: packages/ui/src/components/ui/chat-message.tsx:214
 msgid "The security key of %s changed."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:215
+#: packages/ui/src/components/ui/chat-message.tsx:217
 msgid "%s added a device."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:218
+#: packages/ui/src/components/ui/chat-message.tsx:220
 msgid "%s removed a device."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:224
+#: packages/ui/src/components/ui/chat-message.tsx:226
 msgid "Encryption restarted by %s."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:225
+#: packages/ui/src/components/ui/chat-message.tsx:227
 msgid "Encryption restarted."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:228
+#: packages/ui/src/components/ui/chat-message.tsx:230
 msgid "%s restored their account."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:231
+#: packages/ui/src/components/ui/chat-message.tsx:233
 msgid "The chat changed."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:324
+#: packages/ui/src/components/ui/chat-message.tsx:282
+msgid "See the edit history"
+msgstr ""
+
+#: packages/ui/src/components/ui/chat-message.tsx:286
+msgid "(edited)"
+msgstr ""
+
+#: packages/ui/src/components/ui/chat-message.tsx:365
 msgid "Quoted message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:325
-#: packages/ui/src/components/ui/chat-message.tsx:502
+#: packages/ui/src/components/ui/chat-message.tsx:366
+#: packages/ui/src/components/ui/chat-message.tsx:544
 msgid "Message deleted"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:343
+#: packages/ui/src/components/ui/chat-message.tsx:384
 msgid "Open the quoted message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:482
+#: packages/ui/src/components/ui/chat-message.tsx:524
 msgid "The message could not be pinned."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:483
-#: packages/ui/src/components/ui/chat-pins.tsx:136
+#: packages/ui/src/components/ui/chat-message.tsx:525
+#: packages/ui/src/components/ui/chat-pins.tsx:160
 msgid "The message could not be unpinned."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:513
+#: packages/ui/src/components/ui/chat-message.tsx:555
 msgid "Edit the message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:514
+#: packages/ui/src/components/ui/chat-message.tsx:556
 #: packages/ui/src/components/ui/comment.tsx:425
 #: packages/ui/src/components/ui/identity-providers.tsx:1582
 #: packages/ui/src/components/ui/rich-text-editor-caption.tsx:90
@@ -15795,55 +15807,47 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:525
+#: packages/ui/src/components/ui/chat-message.tsx:567
 msgid "The message could not be saved."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:532
+#: packages/ui/src/components/ui/chat-message.tsx:574
 msgid "Escape to cancel, Enter to save."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:550
+#: packages/ui/src/components/ui/chat-message.tsx:592
 msgid "Encrypted message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:616
-msgid "See the edit history"
-msgstr ""
-
-#: packages/ui/src/components/ui/chat-message.tsx:621
-msgid "(edited)"
-msgstr ""
-
-#: packages/ui/src/components/ui/chat-message.tsx:650
+#: packages/ui/src/components/ui/chat-message.tsx:679
 msgid "%d reply"
 msgid_plural "%d replies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:658
-#: packages/ui/src/components/ui/chat-message.tsx:672
+#: packages/ui/src/components/ui/chat-message.tsx:687
+#: packages/ui/src/components/ui/chat-message.tsx:701
 msgid "%d unread reply"
 msgid_plural "%d unread replies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:687
+#: packages/ui/src/components/ui/chat-message.tsx:716
 msgid "· last %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:794
-#: packages/ui/src/components/ui/chat-message.tsx:811
+#: packages/ui/src/components/ui/chat-message.tsx:827
+#: packages/ui/src/components/ui/chat-message.tsx:844
 msgid "Pinned"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:844
-#: packages/ui/src/components/ui/chat-message.tsx:847
+#: packages/ui/src/components/ui/chat-message.tsx:878
+#: packages/ui/src/components/ui/chat-message.tsx:881
 msgid "React with %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:864
-#: packages/ui/src/components/ui/chat-message.tsx:866
+#: packages/ui/src/components/ui/chat-message.tsx:898
+#: packages/ui/src/components/ui/chat-message.tsx:900
 #: packages/ui/src/components/ui/comment.tsx:351
 #: packages/ui/src/components/ui/comment.tsx:358
 #: packages/ui/src/components/ui/reactions.tsx:148
@@ -15851,40 +15855,40 @@ msgstr ""
 msgid "Add a reaction"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:875
-#: packages/ui/src/components/ui/chat-message.tsx:877
+#: packages/ui/src/components/ui/chat-message.tsx:909
+#: packages/ui/src/components/ui/chat-message.tsx:911
 msgid "Reply in thread"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:886
-#: packages/ui/src/components/ui/chat-message.tsx:888
+#: packages/ui/src/components/ui/chat-message.tsx:920
+#: packages/ui/src/components/ui/chat-message.tsx:922
 msgid "Quote"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:898
-#: packages/ui/src/components/ui/chat-message.tsx:900
+#: packages/ui/src/components/ui/chat-message.tsx:932
+#: packages/ui/src/components/ui/chat-message.tsx:934
 msgid "Remove the reminder"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:909
-#: packages/ui/src/components/ui/chat-message.tsx:911
+#: packages/ui/src/components/ui/chat-message.tsx:943
+#: packages/ui/src/components/ui/chat-message.tsx:945
 #: packages/app/src/pages/workspace/chats/reminders.tsx:322
 msgid "Remind me about this"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:922
-#: packages/ui/src/components/ui/chat-message.tsx:925
-#: packages/ui/src/components/ui/chat-pins.tsx:249
+#: packages/ui/src/components/ui/chat-message.tsx:956
+#: packages/ui/src/components/ui/chat-message.tsx:959
+#: packages/ui/src/components/ui/chat-pins.tsx:267
 msgid "Unpin"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:922
-#: packages/ui/src/components/ui/chat-message.tsx:925
+#: packages/ui/src/components/ui/chat-message.tsx:956
+#: packages/ui/src/components/ui/chat-message.tsx:959
 msgid "Pin"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:934
-#: packages/ui/src/components/ui/chat-message.tsx:936
+#: packages/ui/src/components/ui/chat-message.tsx:968
+#: packages/ui/src/components/ui/chat-message.tsx:970
 #: packages/ui/src/components/ui/identity-providers.tsx:799
 #: packages/ui/src/components/ui/reminder-details.tsx:375
 #: packages/ui/src/components/ui/task-popover.tsx:111
@@ -15897,79 +15901,79 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:947
+#: packages/ui/src/components/ui/chat-message.tsx:981
 msgid "It will show as deleted for everyone."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:950
+#: packages/ui/src/components/ui/chat-message.tsx:984
 msgid "Delete this message?"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:961
+#: packages/ui/src/components/ui/chat-message.tsx:995
 msgid "The message could not be deleted."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1002
+#: packages/ui/src/components/ui/chat-message.tsx:1036
 msgid "Not sent: the connection failed."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1003
+#: packages/ui/src/components/ui/chat-message.tsx:1037
 msgid "Not sent: the workspace reached its plan’s message limit. Ask an admin."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1006
+#: packages/ui/src/components/ui/chat-message.tsx:1040
 msgid "Not sent: this chat is read-only now."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1007
+#: packages/ui/src/components/ui/chat-message.tsx:1041
 msgid "Not sent: the message was refused."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1038
+#: packages/ui/src/components/ui/chat-message.tsx:1072
 #: packages/app/src/pages/workspace/chats/conversation.tsx:739
 msgid "Voice message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1052
+#: packages/ui/src/components/ui/chat-message.tsx:1086
 msgid "%d file"
 msgid_plural "%d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1083
+#: packages/ui/src/components/ui/chat-message.tsx:1117
 msgid "Retry"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1113
+#: packages/ui/src/components/ui/chat-message.tsx:1147
 msgid "%s is typing…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1115
+#: packages/ui/src/components/ui/chat-message.tsx:1149
 msgid "%1$s and %2$s are typing…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-message.tsx:1121
+#: packages/ui/src/components/ui/chat-message.tsx:1155
 msgid "Several people are typing…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-pins.tsx:92
+#: packages/ui/src/components/ui/chat-pins.tsx:116
 msgid "The pinned messages could not be loaded."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-pins.tsx:149
+#: packages/ui/src/components/ui/chat-pins.tsx:173
 #: packages/app/src/pages/workspace/chats/chat.tsx:744
 msgid "Pinned messages"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-pins.tsx:151
+#: packages/ui/src/components/ui/chat-pins.tsx:175
 msgid "Latest pinned first. Open one to see it in the chat."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-pins.tsx:169
+#: packages/ui/src/components/ui/chat-pins.tsx:193
 msgid "No message is pinned in this chat."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-pins.tsx:260
+#: packages/ui/src/components/ui/chat-pins.tsx:278
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:95
 #: packages/ui/src/components/ui/task-popover.tsx:111
 #: packages/app/src/pages/workspace/projects/milestones/details.tsx:310
@@ -17771,8 +17775,8 @@ msgstr ""
 #: packages/app/src/pages/workspace/docs/import.tsx:354
 #: packages/app/src/pages/workspace/docs/name-dialog.tsx:100
 #: packages/app/src/pages/workspace/docs/templates.tsx:294
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:141
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:313
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:159
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:336
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:101
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:157
 #: packages/app/src/pages/admin/workspaces/form.tsx:76
@@ -18039,7 +18043,7 @@ msgstr ""
 
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:106
 #: packages/app/src/pages/workspace/docs/people.tsx:45
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:295
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:318
 #: packages/app/src/layouts/palette/use-palette-host.tsx:728
 msgid "People"
 msgstr ""
@@ -20213,7 +20217,7 @@ msgstr ""
 #: packages/app/src/pages/workspace/labels/settings.tsx:690
 #: packages/app/src/pages/workspace/labels/settings.tsx:861
 #: packages/app/src/pages/workspace/groups/inspector.tsx:248
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:147
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:165
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:107
 #: packages/app/src/pages/workspace/calendar/calendar-dialog.tsx:166
 #: packages/app/src/pages/workspace/calendar/event-dialog.tsx:1059
@@ -21777,7 +21781,7 @@ msgid "%1$s: %2$s"
 msgstr ""
 
 #: packages/ui/src/components/ui/system-notifications.tsx:490
-#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:372
+#: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:395
 #: packages/app/src/pages/workspace/chats/use-chats-module.tsx:176
 #: packages/app/src/pages/workspace/chats/with.tsx:73
 #: packages/app/src/pages/workspace/chats/with.tsx:75
@@ -22107,7 +22111,7 @@ msgid "%s is done."
 msgstr ""
 
 #: packages/ui/src/hooks/bot-forms/provider.tsx:228
-#: packages/ui/src/components/ui/chat-actions.tsx:314
+#: packages/ui/src/components/ui/chat-actions.tsx:315
 msgid "%s doesn’t answer right now. Try again later."
 msgstr ""
 
@@ -22116,7 +22120,7 @@ msgid "This form can no longer be sent. What you typed is still here: you can co
 msgstr ""
 
 #: packages/ui/src/hooks/bot-forms/provider.tsx:236
-#: packages/ui/src/components/ui/chat-actions.tsx:312
+#: packages/ui/src/components/ui/chat-actions.tsx:313
 msgid "This button can no longer be used."
 msgstr ""
 

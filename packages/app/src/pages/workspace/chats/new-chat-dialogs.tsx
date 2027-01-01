@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
 import { MemberPicks } from '@busypeople/app/pages/workspace/chats/member-picks';
@@ -80,14 +80,32 @@ export function NewChannelDialog({ onOpenChange, open }: IDialogProps) {
     const { workspace } = useWorkspace();
     const { getLogger } = useLogger();
     const opened = useOpenCreated(onOpenChange);
+    const schema = React.useMemo(
+        () =>
+            channelSchema({
+                botInPrivate: __(
+                    'Bots can’t be in a private channel. Remove them, or choose another visibility.',
+                ),
+            }),
+        [__],
+    );
     const form = useForm<ChannelValues>({
         defaultValues: channelDefaults,
-        resolver: zodResolver(channelSchema),
+        resolver: zodResolver(schema),
+    });
+    const [bots, members, visibility] = useWatch({
+        control: form.control,
+        name: ['bots', 'members', 'visibility'],
     });
 
     React.useEffect(() => {
         if (open) form.reset(channelDefaults);
     }, [form, open]);
+
+    // Says at once that a bot picked can't stay, and stops once it can.
+    React.useEffect(() => {
+        if (bots.length > 0) void form.trigger('members');
+    }, [bots, form, /* effect dep */ members, /* effect dep */ visibility]);
 
     const onSubmit = async (values: ChannelValues) => {
         try {
@@ -192,8 +210,13 @@ export function NewChannelDialog({ onOpenChange, open }: IDialogProps) {
                     >
                         {({ field, id }) => (
                             <MemberPicks
+                                // Bots hold no encryption keys.
+                                bots={visibility !== 'private'}
                                 id={id}
                                 value={field.value}
+                                onBotPicked={(bot) =>
+                                    form.setValue('bots', [...bots, bot])
+                                }
                                 onChange={field.onChange}
                             />
                         )}

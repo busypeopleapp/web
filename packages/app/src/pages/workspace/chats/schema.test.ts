@@ -20,34 +20,54 @@ import { describe, it } from 'vitest';
 const A = '019dc42a-dcd6-71e8-b8bc-2237aaca3dc1';
 const B = '019dc42a-dcd6-71e8-b8bc-2237aaca3dc2';
 const C = '019dc42a-dcd6-71e8-b8bc-2237aaca3dc3';
+const channel = channelSchema({ botInPrivate: 'bot' });
 const messages = { tooFew: 'few', tooMany: 'many' };
 
 describe.concurrent('@busypeople/app/pages/workspace/chats/schema', () => {
     describe.concurrent('channels', () => {
         it.concurrent('needs a name of 80 characters at most', ({ expect }) => {
-            expect(channelSchema.safeParse(channelDefaults).success).toBe(
-                false,
-            );
+            expect(channel.safeParse(channelDefaults).success).toBe(false);
             expect(
-                channelSchema.safeParse({ ...channelDefaults, name: '   ' })
-                    .success,
+                channel.safeParse({ ...channelDefaults, name: '   ' }).success,
             ).toBe(false);
             expect(
-                channelSchema.safeParse({
+                channel.safeParse({
                     ...channelDefaults,
                     name: 'x'.repeat(81),
                 }).success,
             ).toBe(false);
             expect(
-                channelSchema.safeParse({ ...channelDefaults, name: 'general' })
+                channel.safeParse({ ...channelDefaults, name: 'general' })
                     .success,
             ).toBe(true);
+        });
+
+        it.concurrent('refuses a bot in a private one only', ({ expect }) => {
+            const parse = (
+                visibility: 'closed' | 'private' | 'public',
+                members = [A, B],
+            ) =>
+                channel.safeParse({
+                    ...channelDefaults,
+                    bots: [B],
+                    members,
+                    name: 'general',
+                    visibility,
+                });
+            expect(parse('public').success).toBe(true);
+            expect(parse('closed').success).toBe(true);
+            expect(parse('private').error?.issues).toMatchObject([
+                { message: 'bot', path: ['members'] },
+            ]);
+            // Picked, then removed.
+            expect(parse('private', [A]).success).toBe(true);
         });
 
         it.concurrent('builds the request, trimmed', ({ expect }) => {
             expect(
                 toChannelInput({
                     ...channelDefaults,
+                    bots: [A],
                     description: '  ',
                     members: [A],
                     name: ' general ',
