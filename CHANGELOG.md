@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Feat
 
+#### app
+- add bots when creating a public or closed channel (#100) ([1629ba2](https://github.com/busypeopleapp/web/commit/1629ba2e444caabcd276431971e0f916e0dbe06a))
+
 #### lib
 - show the dimmed messages of bots (#99) ([34b8257](https://github.com/busypeopleapp/web/commit/34b8257b439d38ab3fca31f8faa4bcccfe91f050))
 - draw the icons of the buttons of bots, and do not mark their messages as edited (#98) ([e22b2f0](https://github.com/busypeopleapp/web/commit/e22b2f071835fc0d1f88d3bdabfca9a4164c5b74))
@@ -19,6 +22,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - view PDF, text and other files in the page (#96) ([fed6467](https://github.com/busypeopleapp/web/commit/fed646746932058238ce53847d60e20be2502b74))
 
 #### translations
+- add bots when creating a public or closed channel (#100) ([1629ba2](https://github.com/busypeopleapp/web/commit/1629ba2e444caabcd276431971e0f916e0dbe06a))
 - view PDF, text and other files in the page (#96) ([fed6467](https://github.com/busypeopleapp/web/commit/fed646746932058238ce53847d60e20be2502b74))
 
 #### ui
