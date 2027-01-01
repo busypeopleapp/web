@@ -1,5 +1,8 @@
 <p align="center">
-  <img src=".github/assets/logo.svg" alt="BusyPeople" width="120">
+  <picture>
+    <source media="(max-width: 600px)" srcset=".github/assets/banner-mobile.png">
+    <img src=".github/assets/banner.png" alt="BusyPeople Web: busy is fine, scattered isn't">
+  </picture>
 </p>
 
 <h1 align="center">BusyPeople Web</h1>
