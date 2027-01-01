@@ -17,7 +17,7 @@ import WorkspaceContext, {
 } from '@busypeople/ui/hooks/workspace/context';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, spyOn, userEvent, waitFor, within } from 'storybook/test';
 
 // A workspace of its own: the member cache is shared between stories.
 const WORKSPACE = 'chat-actions-stories';
@@ -116,6 +116,76 @@ const refusal = (type: string, detail: string) => ({
         status: 409,
     },
 });
+
+/** Before a wait shows, and for the bot to change its message. */
+const SHOWN = 300;
+const LIMIT = 3000;
+
+/** Lets React render what just happened. */
+const rendered = () =>
+    new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    );
+
+/**
+ * Fake timers for the waits of the buttons, only: the ones Storybook and
+ * the members' lookup set still run. `storybook/test` has none.
+ */
+function fakeWaits() {
+    let now = 0;
+    let last = 0;
+    const timers = new Map<number, { at: number; fire: () => void }>();
+    const { clearTimeout: clear, setTimeout: set } = window;
+    spyOn(window, 'setTimeout').mockImplementation(((
+        fire: () => void,
+        ms?: number,
+        ...rest: unknown[]
+    ) => {
+        if (ms !== SHOWN && ms !== LIMIT) {
+            return set.call(window, fire, ms, ...rest);
+        }
+        // Negative: never the id of a real one.
+        timers.set(--last, { at: now + ms, fire });
+        return last;
+    }) as typeof window.setTimeout);
+    spyOn(window, 'clearTimeout').mockImplementation((id) => {
+        if (!timers.delete(Number(id))) clear.call(window, id);
+    });
+    return {
+        advance: async (ms: number) => {
+            await rendered();
+            now += ms;
+            const due = [...timers].filter(([, { at }]) => at <= now);
+            due.sort(([, a], [, b]) => a.at - b.at);
+            for (const [id, { fire }] of due) {
+                if (timers.delete(id)) fire();
+            }
+            await rendered();
+        },
+        left: () => timers.size,
+    };
+}
+
+/** The answers of the server, given by hand. */
+function heldAnswers() {
+    const held: {
+        reject: (err: unknown) => void;
+        resolve: (value: unknown) => void;
+    }[] = [];
+    use.mockImplementation(
+        () => new Promise((resolve, reject) => held.push({ reject, resolve })),
+    );
+    return held;
+}
+
+const spinner = (button: HTMLElement) => button.querySelector('.animate-spin');
+
+/** Where the buttons are, and their size. */
+const layout = (canvasElement: HTMLElement) =>
+    [...canvasElement.querySelectorAll('[role=group] button')].map((b) => {
+        const { height, width, x, y } = b.getBoundingClientRect();
+        return { height, width, x, y };
+    });
 
 const meta: Meta<typeof ChatActions> = {
     args: {
@@ -303,13 +373,284 @@ export const Callback: Story = {
                 'Sent to the bot.',
             ),
         );
-        // It works again: only `once` ones don't.
+        // It works again, once the bot had time to act: only `once` ones
+        // don't.
         const again = canvas.getByRole('button', { name: 'Approve' });
-        await expect(again).not.toHaveAttribute('aria-disabled');
+        await waitFor(
+            () => expect(again).not.toHaveAttribute('aria-disabled'),
+            { timeout: 5000 },
+        );
         again.focus();
         await userEvent.keyboard('{Enter}');
         await waitFor(() => expect(use).toHaveBeenCalledTimes(2));
     },
+};
+
+const two = {
+    actions: [callback('Approve', 'approve'), callback('Refuse', 'refuse')],
+};
+
+/** A fast bot: nothing moves nor flashes, and one click is sent. */
+export const FastAnswer: Story = {
+    args: { payload: two },
+    play: async ({ canvas, canvasElement }) => {
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Approve' },
+            WAIT,
+        );
+        const before = layout(canvasElement);
+        const clock = fakeWaits();
+        const answers = heldAnswers();
+        button.click();
+        button.click();
+        await clock.advance(80);
+        answers[0].resolve({});
+        await clock.advance(SHOWN - 81);
+        // Answered, but the bot hasn't acted: still blocked, unseen.
+        await expect(button).toHaveAttribute('aria-busy', 'true');
+        await expect(button).not.toHaveClass('opacity-50');
+        await expect(spinner(button)).toBeNull();
+        await expect(layout(canvasElement)).toEqual(before);
+        button.click();
+        edit([disabled('Approved')]);
+        await expect(
+            await canvas.findByRole('button', { name: 'Approved' }),
+        ).not.toHaveAttribute('aria-busy');
+        await expect(clock.left()).toBe(0);
+        await expect(use).toHaveBeenCalledOnce();
+    },
+    render: (args) => <Edited {...args} />,
+};
+
+/**
+ * A slow server: the spinner comes after a moment, over the label, and
+ * stays until the bot changes its message. The other button still works.
+ */
+export const SlowAnswer: Story = {
+    args: { payload: two },
+    play: async ({ canvas, canvasElement }) => {
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Approve' },
+            WAIT,
+        );
+        const before = layout(canvasElement);
+        const clock = fakeWaits();
+        const answers = heldAnswers();
+        button.focus();
+        await userEvent.keyboard('{Enter}');
+        await clock.advance(SHOWN - 1);
+        await expect(spinner(button)).toBeNull();
+        await clock.advance(1);
+        await expect(spinner(button)).toBeVisible();
+        await expect(button).toHaveClass('opacity-50');
+        // Same place, same size, same name, and the focus is still there.
+        await expect(layout(canvasElement)).toEqual(before);
+        await expect(button).toHaveAccessibleName('Approve');
+        await expect(button).toHaveFocus();
+        await expect(canvas.getByRole('status')).toHaveTextContent('Sending…');
+
+        const other = canvas.getByRole('button', { name: 'Refuse' });
+        await expect(other).not.toHaveAttribute('aria-disabled');
+        other.click();
+        await expect(use).toHaveBeenCalledTimes(2);
+
+        answers[0].resolve({});
+        await clock.advance(LIMIT - 1);
+        await expect(spinner(button)).toBeVisible();
+        edit([callback('Approved', 'approve')]);
+        const changed = await canvas.findByRole('button', { name: 'Approved' });
+        await expect(changed).not.toHaveAttribute('aria-disabled');
+        await expect(spinner(changed)).toBeNull();
+        await expect(clock.left()).toBe(0);
+    },
+    render: (args) => <Edited {...args} />,
+};
+
+/** The bot was faster than the server's answer: no wait after it. */
+export const ChangedBeforeTheAnswer: Story = {
+    play: async ({ canvas }) => {
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Approve' },
+            WAIT,
+        );
+        const clock = fakeWaits();
+        const answers = heldAnswers();
+        button.click();
+        await clock.advance(SHOWN);
+        await expect(spinner(button)).toBeVisible();
+        edit([callback('Undo', 'approve')]);
+        const undo = await canvas.findByRole('button', { name: 'Undo' });
+        await expect(undo).not.toHaveAttribute('aria-busy');
+        answers[0].resolve({});
+        await clock.advance(SHOWN);
+        await expect(undo).not.toHaveAttribute('aria-busy');
+        await expect(clock.left()).toBe(0);
+
+        // Used again before an old answer: that one doesn't end this wait.
+        undo.click();
+        await rendered();
+        edit([callback('Redo', 'approve')]);
+        const redo = await canvas.findByRole('button', { name: 'Redo' });
+        redo.click();
+        await clock.advance(SHOWN);
+        answers[1].reject(refusal('Conflict', 'over'));
+        await clock.advance(LIMIT);
+        await expect(spinner(redo)).toBeVisible();
+        answers[2].resolve({});
+        await clock.advance(LIMIT);
+        await expect(redo).not.toHaveAttribute('aria-busy');
+        await expect(use).toHaveBeenCalledTimes(3);
+    },
+    render: (args) => <Edited {...args} />,
+};
+
+/** The bot changes nothing: usable again after a while. */
+export const NothingChanges: Story = {
+    play: async ({ canvas }) => {
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Approve' },
+            WAIT,
+        );
+        const clock = fakeWaits();
+        button.click();
+        await clock.advance(LIMIT - 1);
+        await expect(spinner(button)).toBeVisible();
+        button.click();
+        await expect(use).toHaveBeenCalledOnce();
+        await clock.advance(1);
+        await expect(spinner(button)).toBeNull();
+        await expect(button).not.toHaveAttribute('aria-disabled');
+        await expect(clock.left()).toBe(0);
+        button.click();
+        await expect(use).toHaveBeenCalledTimes(2);
+    },
+};
+
+/** An error ends the wait at once, whether it showed or not. */
+export const ErrorEndsTheWait: Story = {
+    play: async ({ canvas }) => {
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Approve' },
+            WAIT,
+        );
+        const clock = fakeWaits();
+        const answers = heldAnswers();
+        for (const [index, ms] of [50, SHOWN].entries()) {
+            button.click();
+            await clock.advance(ms);
+            await expect(canvas.queryByRole('alert')).toBeNull();
+            answers[index].reject(refusal('ButtonOver', 'over'));
+            await expect(await canvas.findByRole('alert')).toHaveTextContent(
+                'This button can no longer be used.',
+            );
+            await expect(button).not.toHaveAttribute('aria-busy');
+            await expect(spinner(button)).toBeNull();
+            await expect(clock.left()).toBe(0);
+        }
+    },
+};
+
+/** Works once: its check mark as soon as the server answers. */
+export const OnceDoesNotWait: Story = {
+    args: {
+        payload: { actions: [callback('Approve', 'approve', { once: true })] },
+    },
+    play: async ({ canvas }) => {
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Approve' },
+            WAIT,
+        );
+        const clock = fakeWaits();
+        button.click();
+        button.click();
+        await waitFor(() =>
+            expect(button.querySelector('.lucide-check')).toBeVisible(),
+        );
+        await expect(button).toHaveAttribute('aria-disabled', 'true');
+        await expect(button).not.toHaveAttribute('aria-busy');
+        await expect(clock.left()).toBe(0);
+        await expect(use).toHaveBeenCalledOnce();
+    },
+};
+
+/** The message is removed while a button waits: no timer stays behind. */
+export const RemovedWhileWaiting: Story = {
+    play: async ({ canvas }) => {
+        const find = () =>
+            canvas.findByRole('button', { name: 'Approve' }, WAIT);
+        const first = await find();
+        const clock = fakeWaits();
+        const answers = heldAnswers();
+        // Removed after the answer, then before it.
+        first.click();
+        answers[0].resolve({});
+        await rendered();
+        await expect(clock.left()).toBe(2);
+        edit([]);
+        await waitFor(() => expect(first).not.toBeInTheDocument());
+        await waitFor(() => expect(clock.left()).toBe(0));
+
+        edit([callback('Approve', 'approve')]);
+        const second = await find();
+        second.click();
+        await expect(clock.left()).toBe(1);
+        edit([]);
+        await waitFor(() => expect(second).not.toBeInTheDocument());
+        await waitFor(() => expect(clock.left()).toBe(0));
+        answers[1].resolve({});
+        await rendered();
+        await expect(clock.left()).toBe(0);
+    },
+    render: (args) => <Edited {...args} />,
+};
+
+/** The settings wait for their own work, not for the message. */
+export const SettingsWait: Story = {
+    args: {
+        payload: {
+            actions: [
+                action('Set up', { type: 'settings' }),
+                callback('Later', 'later'),
+            ],
+        },
+    },
+    parameters: { admin: true },
+    play: async ({ args, canvas, canvasElement }) => {
+        const button = await canvas.findByRole(
+            'button',
+            { name: 'Set up' },
+            WAIT,
+        );
+        const before = layout(canvasElement);
+        const clock = fakeWaits();
+        let opened: () => void = () => undefined;
+        const settings = args.onSettings as ReturnType<typeof fn>;
+        settings.mockReturnValueOnce(
+            new Promise<void>((resolve) => (opened = resolve)),
+        );
+        button.click();
+        button.click();
+        await clock.advance(SHOWN - 1);
+        await expect(spinner(button)).toBeNull();
+        await clock.advance(1);
+        await expect(spinner(button)).toBeVisible();
+        await expect(layout(canvasElement)).toEqual(before);
+        edit([action('Set up', { type: 'settings' })]);
+        await clock.advance(LIMIT);
+        await expect(spinner(button)).toBeVisible();
+        opened();
+        await waitFor(() => expect(spinner(button)).toBeNull());
+        await expect(button).not.toHaveAttribute('aria-disabled');
+        await expect(clock.left()).toBe(0);
+        await expect(settings).toHaveBeenCalledOnce();
+    },
+    render: (args) => <Edited {...args} />,
 };
 
 const openForm = fn();
