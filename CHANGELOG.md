@@ -45,7 +45,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fix
 
+#### translations
+- say that a bot that doesn't answer may have been removed (#103) ([36b951c](https://github.com/busypeopleapp/web/commit/36b951ca200f57ff6a9889d9609a868ffa1ba2fc))
+
 #### ui
+- say that a bot that doesn't answer may have been removed (#103) ([36b951c](https://github.com/busypeopleapp/web/commit/36b951ca200f57ff6a9889d9609a868ffa1ba2fc))
 - keep the buttons of a bot's message from flickering on click (#95) ([652d706](https://github.com/busypeopleapp/web/commit/652d706e3a3ed988db8e62ba64cb8dba10692a43))
 
 
