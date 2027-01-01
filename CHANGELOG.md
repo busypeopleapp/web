@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### tooling
 - update glob to a version without known vulnerabilities (#101) ([4e654fd](https://github.com/busypeopleapp/web/commit/4e654fdd7a21fd2380a5c124dd7f5cbf2590df74))
 
+### Docs
+
+#### documentation
+- add a banner to the README (#102) ([ca4bb5b](https://github.com/busypeopleapp/web/commit/ca4bb5b61ce10835d01a499e2c53e245c9fd81a3))
+
 ### Feat
 
 #### app
