@@ -254,8 +254,23 @@ export const Edited: Story = {
         message: message({ edited_at: '2026-06-01T12:01:00Z' }),
     },
     play: async ({ args, canvas }) => {
-        await userEvent.click(canvas.getByRole('button', { name: '(edited)' }));
+        await userEvent.click(
+            await canvas.findByRole('button', { name: '(edited)' }, WAIT),
+        );
         await expect(args.onHistory).toHaveBeenCalled();
+    },
+};
+
+/** A bot changes its messages as it works: nothing says so. */
+export const EditedByABot: Story = {
+    args: {
+        can: can({ history: true }),
+        message: message({ author: BOT, edited_at: '2026-06-01T12:01:00Z' }),
+    },
+    play: async ({ canvas }) => {
+        await expect(canvas.queryByText('(edited)')).toBeNull();
+        await expect(await canvas.findByText('Memo', {}, WAIT)).toBeVisible();
+        await expect(canvas.queryByText('(edited)')).toBeNull();
     },
 };
 
