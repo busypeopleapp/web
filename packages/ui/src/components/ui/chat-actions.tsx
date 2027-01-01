@@ -313,7 +313,7 @@ function BotActions({
                     ? __('This button can no longer be used.')
                     : refusal === 'away'
                       ? __(
-                            '%s doesn’t answer right now. Try again later.',
+                            '%s doesn’t answer right now, or was removed from the channel.',
                             nameOf(member),
                         )
                       : (refusalText(err) ??

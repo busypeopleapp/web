@@ -226,7 +226,7 @@ export default function BotFormsProvider({
             closed,
             problem: !closed
                 ? __(
-                      '%s doesn’t answer right now. Try again later.',
+                      '%s doesn’t answer right now, or was removed from the channel.',
                       form.button.name,
                   )
                 : form.session.form

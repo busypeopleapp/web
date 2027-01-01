@@ -597,7 +597,8 @@ export const NoFirstForm: Story = {
     },
 };
 
-const AWAY = 'Requests doesn’t answer right now. Try again later.';
+const AWAY =
+    'Requests doesn’t answer right now, or was removed from the channel.';
 const OVER =
     'This form can no longer be sent. What you typed is still here: you can copy it.';
 /** A 409 of this type, with the server's reason. */
