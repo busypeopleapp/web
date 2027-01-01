@@ -1,4 +1,8 @@
-import type { ActionStyle } from '@busypeople/lib/chats/actions';
+import {
+    type ActionStyle,
+    type IActionIcon,
+    readActionIcon,
+} from '@busypeople/lib/chats/actions';
 
 /**
  * The forms that the buttons of bots' messages open (bot forms protocol,
@@ -133,6 +137,7 @@ export interface IFormInfo {
 export interface IFormSubmit {
     /** A question asked before sending. */
     confirm?: FormText;
+    icon?: IActionIcon;
     id: string;
     label: FormText;
     style?: ActionStyle;
@@ -145,6 +150,7 @@ export interface IFormSubmit {
 }
 
 export interface IFormCancel {
+    icon?: IActionIcon;
     type: 'cancel';
     visibleIf?: undefined;
 }
@@ -293,7 +299,7 @@ function readItem(value: unknown): FormItem {
     const visibleIf = condition(item.visible_if);
     switch (item.type) {
         case 'cancel':
-            return { type: 'cancel' };
+            return { icon: readActionIcon(item.icon), type: 'cancel' };
         case 'info':
             return {
                 callout: known(CALLOUTS, item.callout),
@@ -304,6 +310,7 @@ function readItem(value: unknown): FormItem {
         case 'submit':
             return {
                 confirm: optionalText(item.confirm),
+                icon: readActionIcon(item.icon),
                 id: string(item.id),
                 label: text(item.label),
                 style: known(STYLES, item.style),
