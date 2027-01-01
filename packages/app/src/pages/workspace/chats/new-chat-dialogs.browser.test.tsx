@@ -52,8 +52,9 @@ function render(Dialog: typeof NewChannelDialog) {
         chats: { chatsPost: create },
         ready: true,
         workspaces: {
+            workspacesMembersBatchGet: () =>
+                Promise.resolve({ data: { list: [BOT] } }),
             workspacesMembersGet: search,
-            workspacesMembersUserIdGet: () => Promise.resolve({ data: BOT }),
         },
     } as unknown as IAPIValue;
     root.render(
@@ -87,6 +88,10 @@ async function choose(visibility: RegExp) {
 async function pickBot() {
     await page.getByRole('textbox', { name: 'Members' }).fill('helper');
     await page.getByRole('button', { name: /@helper/ }).click();
+    // Its badge, once its name is read.
+    await expect
+        .element(page.getByRole('list', { name: 'Picked people' }))
+        .toHaveTextContent('Helper Bot');
 }
 
 describe('NewChannelDialog', () => {
