@@ -5,10 +5,13 @@ import {
     isAllowed,
     licenceList,
     LICENSE_TEXTS,
+    listPackages,
     thirdPartyNotice,
     withoutText,
 } from '@busypeople/githooks/licenses';
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it } from 'vitest';
 
 const pkg = (
@@ -122,5 +125,20 @@ describe('@busypeople/githooks/licenses', () => {
             );
             expect(notice).toContain('Copyright (c) 2018 Daniel Miessler');
         });
+    });
+
+    it('ships the licenses of what PDF.js includes, no GPL font', ({
+        expect,
+    }) => {
+        const pdfjs = listPackages().filter((p) => p.name === 'pdfjs-dist');
+        const [{ text }] = licenceList(pdfjs, []);
+        expect(text).toContain('PDFium Authors');
+        expect(text).toContain('Adobe');
+        expect(text).not.toContain('LIBERATION');
+        const shipped = readFileSync(
+            join(import.meta.dirname, '../../ui/src/lib/pdf-files.ts'),
+            'utf-8',
+        );
+        expect(shipped).not.toMatch(/import .*Liberation/);
     });
 });

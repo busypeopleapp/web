@@ -11,6 +11,7 @@ const GENERATED_GLOBS = [
     'packages/ui/src/assets/call-effects/*.tflite',
     'packages/ui/src/assets/call-effects/*.mjs',
     'packages/ui/src/assets/call-effects/MEDIAPIPE_NOTICE.txt',
+    'packages/ui/src/lib/pdf-cmaps.ts',
     '**/dist/**',
     '**/storybook-static/**',
     '**/coverage/**',

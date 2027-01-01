@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { formatBytes } from '@busypeople/lib/numbers/format';
 import type { FilesFileOutput } from '@busypeople/server/client/api';
@@ -167,6 +167,11 @@ const useContentURL = (
         id: string | null;
         url: string | null;
     }>({ error: false, id: null, url: null });
+    const [attempt, setAttempt] = useState(0);
+    const retry = useCallback(() => {
+        setState({ error: false, id: null, url: null });
+        setAttempt((n) => n + 1);
+    }, []);
 
     useEffect(() => {
         if (!files || !id) return;
@@ -181,10 +186,12 @@ const useContentURL = (
         return () => {
             cancelled = true;
         };
-    }, [files, id]);
+    }, [/* effect dep */ attempt, files, id]);
 
     // Ignore a result that belongs to a previous file id.
-    return state.id === id ? state : { error: false, id, url: null };
+    return state.id === id
+        ? { ...state, retry }
+        : { error: false, id, retry, url: null };
 };
 
 interface IFileNodeOptions {

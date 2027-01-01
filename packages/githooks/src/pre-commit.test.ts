@@ -64,6 +64,7 @@ describe('@busypeople/githooks/pre-commit', () => {
                 'packages/ui/src/assets/call-effects/selfie_multiclass_256x256.tflite',
                 true,
             ],
+            ['packages/ui/src/lib/pdf-cmaps.ts', true],
             ['packages/ui/src/assets/call-backgrounds/jungle.webp', false],
             ['apps/web/dist/index.html', true],
             ['packages/ui/storybook-static/index.html', true],

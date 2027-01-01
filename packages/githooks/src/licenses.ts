@@ -72,6 +72,23 @@ export const LICENSE_TEXTS: Readonly<Record<string, string>> = {
     strictdom: 'strictdom.txt',
 };
 
+/**
+ * The licenses of what packages include from others and the app ships, in
+ * their own folders. Of PDF.js: its character maps, its Foxit fonts and its
+ * image decoders (see packages/ui/src/lib/pdf-files.ts). Its Liberation
+ * fonts (GPL) are not shipped.
+ */
+export const INCLUDED_LICENSES: Readonly<Record<string, readonly string[]>> = {
+    'pdfjs-dist': [
+        'cmaps/LICENSE',
+        'standard_fonts/LICENSE_FOXIT',
+        'wasm/LICENSE_JBIG2',
+        'wasm/LICENSE_OPENJPEG',
+        'wasm/LICENSE_PDFJS_JBIG2',
+        'wasm/LICENSE_PDFJS_OPENJPEG',
+    ],
+};
+
 /** The packages shipped modified, and how: Apache-2.0 asks to say so. */
 const MODIFICATIONS: Readonly<Record<string, string>> = {
     '@mediapipe/tasks-vision':
@@ -260,7 +277,12 @@ export function licenceList(
             modification: MODIFICATIONS[pkg.name] ?? '',
             name: pkg.name,
             source: packageSource(pkg.paths[0]),
-            text: readTexts(licenseFiles(pkg)),
+            text: readTexts([
+                ...licenseFiles(pkg),
+                ...(INCLUDED_LICENSES[pkg.name] ?? []).map((file) =>
+                    join(pkg.paths[0], file),
+                ),
+            ]),
             version: pkg.versions.join(', '),
         })),
         ...data.map(({ license, licenseFile, name, source }) => ({

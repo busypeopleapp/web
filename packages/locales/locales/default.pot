@@ -13936,10 +13936,11 @@ msgstr ""
 #: packages/ui/src/components/ui/chat-timeline.tsx:348
 #: packages/ui/src/components/ui/chat-timeline.tsx:367
 #: packages/ui/src/components/ui/emoji-picker.tsx:144
+#: packages/ui/src/components/ui/file-viewer.tsx:204
 #: packages/ui/src/components/ui/reauth-dialog.tsx:232
 #: packages/ui/src/components/ui/reminder-details.tsx:444
 #: packages/ui/src/components/ui/rich-text-editor-embed-pickers.tsx:416
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:390
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:391
 #: packages/app/src/pages/workspace/members/choice-picker.tsx:71
 msgid "Loading…"
 msgstr ""
@@ -14106,7 +14107,7 @@ msgstr ""
 #: packages/ui/src/components/ui/add-factor-dialog.tsx:467
 #: packages/ui/src/components/ui/dialog.tsx:123
 #: packages/ui/src/components/ui/keyboard-shortcuts.tsx:98
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:148
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:149
 #: packages/ui/src/components/ui/sheet.tsx:178
 #: packages/app/src/pages/workspace/calendar/event-popover.tsx:226
 msgid "Close"
@@ -14344,7 +14345,7 @@ msgid "Done."
 msgstr ""
 
 #: packages/ui/src/components/ui/bot-form-window.tsx:188
-#: packages/ui/src/components/ui/chat-actions.tsx:397
+#: packages/ui/src/components/ui/chat-actions.tsx:501
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -15391,30 +15392,30 @@ msgstr ""
 msgid "Take the picture"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:118
+#: packages/ui/src/components/ui/chat-actions.tsx:191
 msgid "“%1$s” used by %2$s, %3$s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:211
+#: packages/ui/src/components/ui/chat-actions.tsx:286
 #: packages/ui/src/components/ui/chat-message.tsx:1093
 msgid "Sending…"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:220
+#: packages/ui/src/components/ui/chat-actions.tsx:294
 msgctxt "chat-action"
 msgid "Sent to the bot."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:237
+#: packages/ui/src/components/ui/chat-actions.tsx:319
 msgid "The bot could not be reached. Try again."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:256
+#: packages/ui/src/components/ui/chat-actions.tsx:338
 msgctxt "chat-action"
 msgid "%s (expired)"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-actions.tsx:433
+#: packages/ui/src/components/ui/chat-actions.tsx:537
 msgid "Buttons of the message"
 msgstr ""
 
@@ -15423,56 +15424,62 @@ msgstr ""
 msgid "Add to the message"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:232
 #: packages/ui/src/components/ui/chat-attachments.tsx:235
+#: packages/ui/src/components/ui/chat-attachments.tsx:238
 #: packages/ui/src/components/ui/chat-voice-recorder.tsx:164
 #: packages/ui/src/components/ui/chat-voice-recorder.tsx:168
 msgid "Pause"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:232
 #: packages/ui/src/components/ui/chat-attachments.tsx:235
+#: packages/ui/src/components/ui/chat-attachments.tsx:238
 msgid "Play"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:263
+#: packages/ui/src/components/ui/chat-attachments.tsx:266
 msgid "Playback speed: %s×"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:266
+#: packages/ui/src/components/ui/chat-attachments.tsx:269
 msgid "Playback speed"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:277
-#: packages/ui/src/components/ui/chat-attachments.tsx:393
-#: packages/ui/src/components/ui/chat-attachments.tsx:446
+#: packages/ui/src/components/ui/chat-attachments.tsx:280
+#: packages/ui/src/components/ui/chat-attachments.tsx:396
+#: packages/ui/src/components/ui/chat-attachments.tsx:440
 msgid "Not available."
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:318
+#: packages/ui/src/components/ui/chat-attachments.tsx:321
+#: packages/ui/src/components/ui/chat-attachments.tsx:468
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:605
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:626
 msgid "Open %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:450
+#: packages/ui/src/components/ui/chat-attachments.tsx:493
+#: packages/ui/src/components/ui/file-viewer.tsx:295
 msgid "Download %s"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:453
+#: packages/ui/src/components/ui/chat-attachments.tsx:496
+#: packages/ui/src/components/ui/file-viewer.tsx:298
+#: packages/ui/src/components/ui/file-viewer.tsx:312
 #: packages/ui/src/components/ui/recovery-codes.tsx:94
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:609
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:636
 #: packages/app/src/pages/common/encryption/recovery-key-step.tsx:83
 msgid "Download"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:523
+#: packages/ui/src/components/ui/chat-attachments.tsx:573
 msgid "Image %1$d of %2$d"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:539
+#: packages/ui/src/components/ui/chat-attachments.tsx:589
 msgid "Previous"
 msgstr ""
 
-#: packages/ui/src/components/ui/chat-attachments.tsx:547
+#: packages/ui/src/components/ui/chat-attachments.tsx:597
 msgid "Next"
 msgstr ""
 
@@ -16970,6 +16977,60 @@ msgstr ""
 msgid "They can answer, but not join the call: guest access is off in this workspace."
 msgstr ""
 
+#: packages/ui/src/components/ui/file-viewer-pdf.tsx:45
+#: packages/ui/src/components/ui/pagination.tsx:65
+msgid "Page %d"
+msgstr ""
+
+#: packages/ui/src/components/ui/file-viewer-pdf.tsx:105
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: packages/ui/src/components/ui/file-viewer-pdf.tsx:108
+#: packages/ui/src/components/ui/file-viewer-pdf.tsx:110
+#: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:254
+#: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:306
+#: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:309
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:580
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:583
+msgid "Zoom out"
+msgstr ""
+
+#: packages/ui/src/components/ui/file-viewer-pdf.tsx:126
+#: packages/ui/src/components/ui/file-viewer-pdf.tsx:128
+#: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:273
+#: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:338
+#: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:341
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:591
+#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:594
+msgid "Zoom in"
+msgstr ""
+
+#: packages/ui/src/components/ui/file-viewer-pdf.tsx:135
+#: packages/ui/src/components/ui/file-viewer-pdf.tsx:137
+msgid "Fit to width"
+msgstr ""
+
+#: packages/ui/src/components/ui/file-viewer-text.tsx:95
+msgid "This file is long: only its first %s show. Download it to read it all."
+msgstr ""
+
+#: packages/ui/src/components/ui/file-viewer.tsx:154
+msgid "This PDF is protected by a password: download it to open it."
+msgstr ""
+
+#: packages/ui/src/components/ui/file-viewer.tsx:158
+msgid "This file is not a text: it can’t be shown."
+msgstr ""
+
+#: packages/ui/src/components/ui/file-viewer.tsx:160
+msgid "This file is damaged: it can’t be shown."
+msgstr ""
+
+#: packages/ui/src/components/ui/file-viewer.tsx:161
+msgid "This file could not be read."
+msgstr ""
+
 #: packages/ui/src/components/ui/guest-approval.tsx:63
 msgid "Tell what should change."
 msgstr ""
@@ -18462,7 +18523,7 @@ msgstr ""
 msgid "Managed by the group"
 msgstr ""
 
-#: packages/ui/src/components/ui/markdown-view.tsx:55
+#: packages/ui/src/components/ui/markdown-view.tsx:35
 msgid "Nothing written yet."
 msgstr ""
 
@@ -19382,10 +19443,6 @@ msgstr ""
 #: packages/ui/src/components/ui/pagination.tsx:46
 msgctxt "pagination"
 msgid "Previous"
-msgstr ""
-
-#: packages/ui/src/components/ui/pagination.tsx:65
-msgid "Page %d"
 msgstr ""
 
 #: packages/ui/src/components/ui/pagination.tsx:80
@@ -20324,24 +20381,8 @@ msgctxt "diagram"
 msgid "Zoom"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:254
-#: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:306
-#: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:309
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:580
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:583
-msgid "Zoom out"
-msgstr ""
-
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:270
 msgid "%d%%"
-msgstr ""
-
-#: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:273
-#: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:338
-#: packages/ui/src/components/ui/rich-text-editor-source-dialog.tsx:341
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:591
-#: packages/app/src/pages/workspace/calendar/calendar-board.tsx:594
-msgid "Zoom in"
 msgstr ""
 
 #: packages/ui/src/components/ui/rich-text-editor-embed-views.tsx:278
@@ -20436,49 +20477,49 @@ msgstr ""
 msgid "A page you can't open."
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:129
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:130
 #: packages/app/src/pages/workspace/emoji/add-dialog.tsx:262
 msgid "Image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:324
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:325
 msgid "View full size"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:376
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:377
 msgid "You can't see this image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:381
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:382
 msgid "Image deleted"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:386
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:387
 msgid "Image unavailable"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:413
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:415
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:414
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:416
 msgid "Expand the image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:456
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:457
 msgid "Drag or use arrow keys to resize, double-click to restore the original size"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:461
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:462
 msgid "Resize image"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:600
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:566
 msgid "You can't see this file"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:602
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:568
 msgid "File deleted"
 msgstr ""
 
-#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:604
+#: packages/ui/src/components/ui/rich-text-editor-file-views.tsx:570
 msgid "Download failed"
 msgstr ""
 
@@ -22066,7 +22107,7 @@ msgid "%s is done."
 msgstr ""
 
 #: packages/ui/src/hooks/bot-forms/provider.tsx:228
-#: packages/ui/src/components/ui/chat-actions.tsx:232
+#: packages/ui/src/components/ui/chat-actions.tsx:314
 msgid "%s doesn’t answer right now. Try again later."
 msgstr ""
 
@@ -22075,7 +22116,7 @@ msgid "This form can no longer be sent. What you typed is still here: you can co
 msgstr ""
 
 #: packages/ui/src/hooks/bot-forms/provider.tsx:236
-#: packages/ui/src/components/ui/chat-actions.tsx:230
+#: packages/ui/src/components/ui/chat-actions.tsx:312
 msgid "This button can no longer be used."
 msgstr ""
 

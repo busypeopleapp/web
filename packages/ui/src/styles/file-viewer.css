@@ -1,0 +1,228 @@
+/*
+ * The file viewer. Its texts: highlight.js's classes in the theme's colors,
+ * where the code blocks of the editor are always dark. Its PDFs: what the
+ * elements PDF.js makes need to be in place, instead of its own stylesheet
+ * (168 KB, mostly for tools the viewer doesn't have).
+ */
+[data-slot='file-viewer-code'] {
+    --code-comment: #59636e;
+    --code-keyword: #cf222e;
+    --code-name: #116329;
+    --code-string: #0a3069;
+    --code-title: #6639ba;
+    --code-type: #953800;
+    --code-value: #0550ae;
+
+    [class*='hljs-'] {
+        background: none;
+        color: inherit;
+    }
+
+    .hljs-comment,
+    .hljs-formula,
+    .hljs-quote {
+        color: var(--code-comment);
+    }
+
+    .hljs-doctag,
+    .hljs-keyword,
+    .hljs-operator,
+    .hljs-template-tag,
+    .hljs-type {
+        color: var(--code-keyword);
+    }
+
+    .hljs-addition,
+    .hljs-name,
+    .hljs-selector-tag,
+    .hljs-tag .hljs-name {
+        color: var(--code-name);
+    }
+
+    .hljs-link,
+    .hljs-meta .hljs-string,
+    .hljs-regexp,
+    .hljs-string {
+        color: var(--code-string);
+    }
+
+    .hljs-title {
+        color: var(--code-title);
+    }
+
+    .hljs-built_in,
+    .hljs-bullet,
+    .hljs-symbol {
+        color: var(--code-type);
+    }
+
+    .hljs-attr,
+    .hljs-attribute,
+    .hljs-code,
+    .hljs-literal,
+    .hljs-meta,
+    .hljs-number,
+    .hljs-section,
+    .hljs-selector-attr,
+    .hljs-selector-class,
+    .hljs-selector-id,
+    .hljs-template-variable,
+    .hljs-variable {
+        color: var(--code-value);
+    }
+
+    .hljs-deletion {
+        color: var(--code-keyword);
+    }
+
+    .hljs-emphasis {
+        font-style: italic;
+    }
+
+    .hljs-section,
+    .hljs-strong {
+        font-weight: 600;
+    }
+
+    .csv-column-1 {
+        color: var(--code-value);
+    }
+
+    .csv-column-2 {
+        color: var(--code-name);
+    }
+
+    .csv-column-3 {
+        color: var(--code-title);
+    }
+
+    .csv-column-4 {
+        color: var(--code-type);
+    }
+
+    .csv-column-5 {
+        color: var(--code-keyword);
+    }
+}
+
+.dark [data-slot='file-viewer-code'] {
+    --code-comment: #9198a1;
+    --code-keyword: #ff7b72;
+    --code-name: #7ee787;
+    --code-string: #a5d6ff;
+    --code-title: #d2a8ff;
+    --code-type: #ffa657;
+    --code-value: #79c0ff;
+}
+
+[data-slot='file-viewer-pdf'] {
+    .page {
+        --scale-round-x: 1px;
+        --scale-round-y: 1px;
+        --total-scale-factor: calc(
+            var(--scale-factor, 1) * var(--user-unit, 1)
+        );
+        background: white;
+        direction: ltr;
+        margin: 0 auto 0.75rem;
+        position: relative;
+    }
+
+    .canvasWrapper {
+        height: 100%;
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .canvasWrapper canvas {
+        height: 100%;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: 100%;
+    }
+
+    /* The text, transparent over its drawing: to select, and to be read. */
+    .textLayer {
+        --text-scale-factor: calc(
+            var(--total-scale-factor) * var(--min-font-size, 1)
+        );
+        color-scheme: only light;
+        forced-color-adjust: none;
+        inset: 0;
+        line-height: 1;
+        overflow: clip;
+        position: absolute;
+        text-align: initial;
+        text-size-adjust: none;
+        transform-origin: 0 0;
+    }
+
+    .textLayer :is(span, br) {
+        color: transparent;
+        cursor: text;
+        position: absolute;
+        transform-origin: 0 0;
+        white-space: pre;
+    }
+
+    .textLayer > :not(.markedContent),
+    .textLayer .markedContent span:not(.markedContent) {
+        font-size: calc(var(--text-scale-factor) * var(--font-height, 0));
+        transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1))
+            scale(calc(1 / var(--min-font-size, 1)));
+        z-index: 1;
+    }
+
+    .textLayer .markedContent {
+        display: contents;
+    }
+
+    .textLayer ::selection {
+        background: color-mix(in srgb, AccentColor, transparent 60%);
+    }
+
+    /* Keeps a selection from jumping to the end of the page. */
+    .textLayer .endOfContent {
+        cursor: default;
+        inset: 100% 0 0;
+        position: absolute;
+        user-select: none;
+    }
+
+    .textLayer.selecting .endOfContent {
+        top: 0;
+    }
+
+    /* Its links; not its notes nor its attached files. */
+    .annotationLayer {
+        inset: 0;
+        pointer-events: none;
+        position: absolute;
+        transform-origin: 0 0;
+    }
+
+    .annotationLayer > :not(.linkAnnotation) {
+        display: none;
+    }
+
+    .annotationLayer .linkAnnotation {
+        pointer-events: auto;
+        position: absolute;
+        transform-origin: 0 0;
+        z-index: 2;
+    }
+
+    .annotationLayer .linkAnnotation > a {
+        inset: 0;
+        position: absolute;
+    }
+
+    .annotationLayer .linkAnnotation > a[href]:hover {
+        background: rgb(255 255 0 / 0.2);
+    }
+
+    .annotationLayer .linkAnnotation > a:focus-visible {
+        outline: 2px solid #0550ae;
+    }
+}
