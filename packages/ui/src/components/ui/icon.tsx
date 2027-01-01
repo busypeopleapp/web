@@ -1,6 +1,6 @@
-import { DynamicIcon, type IconName, iconNames } from 'lucide-react/dynamic';
+import { isLucideIcon } from '@busypeople/ui/lib/lucide-icons';
 
-const lucideIconNameSet = new Set<string>(iconNames);
+import { DynamicIcon, type IconName } from 'lucide-react/dynamic';
 
 type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
@@ -26,7 +26,7 @@ interface IIconProps extends React.SVGProps<SVGSVGElement> {
  * icon set is not bundled upfront.
  */
 function Icon({ default: DefaultIcon, lucide, ...svgProps }: IIconProps) {
-    if (!lucide || !lucideIconNameSet.has(lucide)) {
+    if (!lucide || !isLucideIcon(lucide)) {
         return <DefaultIcon {...svgProps} />;
     }
     return (

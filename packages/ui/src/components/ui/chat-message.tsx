@@ -37,6 +37,7 @@ import useAPI from '@busypeople/ui/hooks/api/use';
 import useShortcodeEmoji from '@busypeople/ui/hooks/emoji/use-shortcode';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import {
+    useMember,
     useMemberName,
     useMembers,
 } from '@busypeople/ui/hooks/members/use-member';
@@ -244,6 +245,45 @@ function ChatSystemMessage({ message }: { message: Message }) {
         >
             {text}
         </div>
+    );
+}
+
+/**
+ * "(edited)", under a message someone changed. Not under a bot's: changing
+ * its messages is how it works. Nothing until the author is known.
+ */
+function EditedMark({
+    author,
+    onHistory,
+}: {
+    author: null | string | undefined;
+    /** Shows the edit history; absent, the user may not see it. */
+    onHistory?: () => void;
+}) {
+    const { __ } = useI18N();
+    const { workspaces: api } = useAPI();
+    const { workspace } = useWorkspace();
+    const { error, former, member } = useMember(
+        api,
+        workspace?.id ?? '',
+        author,
+    );
+    if (member ? member.kind === 'bot' : !error && !former) return null;
+    return (
+        <button
+            className={cn(
+                'self-start',
+                'text-muted-foreground',
+                'text-xs',
+                onHistory && ['cursor-pointer', 'hover:underline'],
+            )}
+            disabled={!onHistory}
+            title={onHistory && __('See the edit history')}
+            type="button"
+            onClick={onHistory}
+        >
+            {__('(edited)')}
+        </button>
     );
 }
 
@@ -603,23 +643,10 @@ function ChatMessage({
                     onSettings={onSettings}
                 />
                 {message.edited_at && (
-                    <button
-                        className={cn(
-                            'self-start',
-                            'text-muted-foreground',
-                            'text-xs',
-                            can.history && 'cursor-pointer',
-                            can.history && 'hover:underline',
-                        )}
-                        disabled={!can.history}
-                        title={
-                            can.history ? __('See the edit history') : undefined
-                        }
-                        type="button"
-                        onClick={onHistory}
-                    >
-                        {__('(edited)')}
-                    </button>
+                    <EditedMark
+                        author={message.author}
+                        onHistory={can.history ? onHistory : undefined}
+                    />
                 )}
                 <Reactions
                     canReact={can.react && !!onReact}

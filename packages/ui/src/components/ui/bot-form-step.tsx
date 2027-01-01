@@ -2,7 +2,7 @@ import * as React from 'react';
 import { type Resolver, useForm, useWatch } from 'react-hook-form';
 import Markdown, { type Components } from 'react-markdown';
 
-import type { ActionStyle } from '@busypeople/lib/chats/actions';
+import type { ActionStyle, IActionIcon } from '@busypeople/lib/chats/actions';
 import {
     type BrokenRule,
     type FormCallout,
@@ -37,6 +37,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@busypeople/ui/components/alert-dialog';
+import { BotButtonLabel } from '@busypeople/ui/components/bot-button-label';
 import { BotFormInput } from '@busypeople/ui/components/bot-form-input';
 import { Button, type IButtonProps } from '@busypeople/ui/components/button';
 import {
@@ -448,9 +449,9 @@ function BotFormStep({
         (item): item is IFormSubmit =>
             item.type === 'submit' && item.style === 'primary',
     );
-    const cancel = (
+    const cancelOf = (icon?: IActionIcon) => (
         <Button key="cancel" type="button" variant="ghost" onClick={onCancel}>
-            {__('Cancel')}
+            <BotButtonLabel icon={icon}>{__('Cancel')}</BotButtonLabel>
         </Button>
     );
     // A form without this button gets one, in its last row of buttons.
@@ -475,13 +476,15 @@ function BotFormStep({
             variant={item.style ? VARIANTS[item.style] : 'outline'}
             onClick={() => press(item)}
         >
-            {formText(item.label, locale?.code)}
+            <BotButtonLabel icon={item.icon}>
+                {formText(item.label, locale?.code)}
+            </BotButtonLabel>
         </Button>
     );
 
     const itemOf = (item: FormItem, index: number) => {
         if (item.type === 'info') return <InfoItem item={item} key={index} />;
-        if (item.type === 'cancel') return cancel;
+        if (item.type === 'cancel') return cancelOf(item.icon);
         if (item.type === 'submit') return over ? null : buttonOf(item);
         return (
             <BotFormInput
@@ -538,7 +541,7 @@ function BotFormStep({
                                 key={index}
                             >
                                 {shown.items.map(itemOf)}
-                                {lacksCancel && shown === lastRow && cancel}
+                                {lacksCancel && shown === lastRow && cancelOf()}
                             </div>
                         );
                     }
@@ -563,7 +566,9 @@ function BotFormStep({
                     );
                 })}
                 {lacksCancel && !lastRow && (
-                    <div className={cn('flex', 'justify-end')}>{cancel}</div>
+                    <div className={cn('flex', 'justify-end')}>
+                        {cancelOf()}
+                    </div>
                 )}
             </div>
             <div

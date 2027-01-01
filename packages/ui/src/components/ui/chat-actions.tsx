@@ -12,6 +12,7 @@ import {
 import { botRefusal, refusalText } from '@busypeople/lib/chats/refusal';
 import { describeError } from '@busypeople/lib/error/describe';
 import { DateTime } from '@busypeople/lib/time/types';
+import { BotButtonLabel } from '@busypeople/ui/components/bot-button-label';
 import { Button, type IButtonProps } from '@busypeople/ui/components/button';
 import {
     Tooltip,
@@ -37,7 +38,7 @@ import { pageOfTarget } from '@busypeople/ui/lib/action-page';
 import { isBot } from '@busypeople/ui/lib/member';
 import { cn } from '@busypeople/ui/lib/utils';
 
-import { Check, ExternalLink, LoaderCircle } from 'lucide-react';
+import { LoaderCircle } from 'lucide-react';
 
 /** The longest a browser's timer waits; past it, it fires at once. */
 const TIMER_MAX_MS = 2 ** 31 - 1;
@@ -353,10 +354,13 @@ function BotActions({
             variant: action.style ? VARIANTS[action.style] : 'outline',
         } as const;
 
+        const { icon } = action;
+        const content = <BotButtonLabel icon={icon}>{label}</BotButtonLabel>;
+
         if (past) {
             return (
                 <Button {...look} disabled key={index} type="button">
-                    {label}
+                    {content}
                 </Button>
             );
         }
@@ -364,7 +368,7 @@ function BotActions({
         // Said as disabled but still in the keyboard's way: the focus stays
         // on it when it is used, expires, or the bot disables it.
         const used = !action.disabled && !!action.used;
-        const off = (icon: React.ReactNode = null) => (
+        const off = (sign?: 'used') => (
             <Button
                 {...look}
                 aria-describedby={used ? `${id}-used-${index}` : undefined}
@@ -373,8 +377,9 @@ function BotActions({
                 key={index}
                 type="button"
             >
-                {icon}
-                {label}
+                <BotButtonLabel icon={icon} sign={sign}>
+                    {label}
+                </BotButtonLabel>
             </Button>
         );
         // Can be used, or waits: the same size, the spinner over the label,
@@ -382,10 +387,10 @@ function BotActions({
         const usable = (
             key: string,
             onClick: () => void,
-            Icon?: typeof ExternalLink,
+            sign?: 'external',
         ) => {
             const waiting = waits.has(key);
-            const hidden = waits.get(key) && 'opacity-0';
+            const hidden = waits.get(key);
             return (
                 <Button
                     {...look}
@@ -400,8 +405,9 @@ function BotActions({
                     type="button"
                     onClick={waiting ? undefined : onClick}
                 >
-                    {Icon && <Icon aria-hidden className={cn(hidden)} />}
-                    <span className={cn(hidden)}>{label}</span>
+                    <BotButtonLabel hidden={hidden} icon={icon} sign={sign}>
+                        {label}
+                    </BotButtonLabel>
                     {hidden && (
                         <span
                             className={cn(
@@ -426,7 +432,7 @@ function BotActions({
         };
 
         if (action.disabled) return off();
-        if (used) return off(<Check aria-hidden />);
+        if (used) return off('used');
         if (expired) return off();
         const { target } = action;
 
@@ -445,7 +451,7 @@ function BotActions({
             const use = `callback:${key}`;
             if (!waits.has(use)) {
                 if (action.once && done.has(key)) {
-                    return off(<Check aria-hidden />);
+                    return off('used');
                 }
                 if (!canAct) return off();
             }
@@ -476,13 +482,13 @@ function BotActions({
                         });
                     }}
                 >
-                    {label}
+                    {content}
                 </Button>
             );
         }
 
         if (target.type === 'settings') {
-            return usable('settings', () => void openSettings(), ExternalLink);
+            return usable('settings', () => void openSettings(), 'external');
         }
 
         if (target.type === 'url') {
@@ -495,8 +501,9 @@ function BotActions({
                                 rel="noopener noreferrer"
                                 target="_blank"
                             >
-                                <ExternalLink aria-hidden />
-                                {label}
+                                <BotButtonLabel icon={icon} sign="external">
+                                    {label}
+                                </BotButtonLabel>
                                 <span className={cn('sr-only')}>
                                     {__('(opens in a new tab)')}
                                 </span>
@@ -516,9 +523,9 @@ function BotActions({
         return (
             <Button {...look} asChild key={index} onClick={follow}>
                 {Link ? (
-                    <Link href={href}>{label}</Link>
+                    <Link href={href}>{content}</Link>
                 ) : (
-                    <a href={href}>{label}</a>
+                    <a href={href}>{content}</a>
                 )}
             </Button>
         );

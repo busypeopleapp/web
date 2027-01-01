@@ -4,6 +4,9 @@ const ACTIONS_MAX = 5;
 /** The language every button is named in. */
 const DEFAULT_LOCALE = 'en_US';
 
+/** The shape of Lucide's names. */
+const ICON = /^[a-z0-9-]{1,64}$/;
+
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 /** What using a button does. */
@@ -24,7 +27,15 @@ export type ActionTarget =
 /** How a button looks; plain without one. */
 export type ActionStyle = 'danger' | 'info' | 'primary';
 
+/** A Lucide icon beside a button's name: it only decorates. */
+export interface IActionIcon {
+    /** Its shape is right, but Lucide may have none of this name. */
+    name: string;
+    position: 'left' | 'right';
+}
+
 interface IActionLook {
+    icon?: IActionIcon;
     /** What it shows, by locale. */
     name: Readonly<Record<string, string>>;
     style?: ActionStyle;
@@ -78,6 +89,15 @@ function readURL(value: unknown): null | string {
         : null;
 }
 
+/** The icon of a button, on the left unless it says right; else none. */
+export function readActionIcon(value: unknown): IActionIcon | undefined {
+    if (!isFields(value)) return undefined;
+    const { name, position } = value;
+    return typeof name === 'string' && ICON.test(name)
+        ? { name, position: position === 'right' ? 'right' : 'left' }
+        : undefined;
+}
+
 /** What a button does, or what a form opens at its end; null: unknown. */
 export function readActionTarget(value: unknown): ActionTarget | null {
     if (!isFields(value)) return null;
@@ -126,6 +146,8 @@ function readAction(value: unknown): MessageAction | null {
     if (style === 'danger' || style === 'info' || style === 'primary') {
         look.style = style;
     }
+    const icon = readActionIcon(value.icon);
+    if (icon) look.icon = icon;
     if (value.disabled === true) return { ...look, disabled: true };
 
     const target = readActionTarget(value.target);

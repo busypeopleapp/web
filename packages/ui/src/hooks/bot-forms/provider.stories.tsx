@@ -1430,6 +1430,84 @@ export const SmallScreen: Story = {
     },
 };
 
+/** The icons of its buttons; the Cancel we add has none. */
+export const Icons: Story = {
+    args: {
+        form: formOf(
+            'Report',
+            [input('text', 'name', 'Name')],
+            [
+                send({
+                    icon: { name: 'arrow-right', position: 'right' },
+                    label: text('Next'),
+                }),
+                send({
+                    icon: { name: 'not-an-icon' },
+                    id: 'skip',
+                    label: text('Skip'),
+                    style: undefined,
+                }),
+                { icon: { name: 'x' }, type: 'cancel' },
+            ],
+        ),
+    },
+    play: async ({ args, canvasElement }) => {
+        open.mockImplementation(() => answers({ form: args.form }));
+        const view = await press(canvasElement);
+        const next = view.getByRole('button', { name: 'Next' });
+        await waitFor(() =>
+            expect(next.lastElementChild).toHaveClass('lucide-arrow-right'),
+        );
+        await expect(next.lastElementChild).toHaveAttribute(
+            'aria-hidden',
+            'true',
+        );
+        await expect(
+            view.getByRole('button', { name: 'Skip' }).querySelector('svg'),
+        ).toBeNull();
+        await waitFor(() =>
+            expect(
+                view.getByRole('button', { name: 'Cancel' }).firstElementChild,
+            ).toHaveClass('lucide-x'),
+        );
+    },
+};
+
+/**
+ * A form without a Cancel button gets ours, without an icon. Beside a long
+ * label, an icon keeps its size.
+ */
+export const OurCancelHasNoIcon: Story = {
+    args: {
+        form: formOf(
+            'Report',
+            [input('text', 'name', 'Name')],
+            [
+                send({
+                    icon: { name: 'send' },
+                    label: text(
+                        'Send the report to everyone who asked for it this week',
+                    ),
+                }),
+            ],
+        ),
+    },
+    play: async ({ args, canvasElement }) => {
+        open.mockImplementation(() => answers({ form: args.form }));
+        const view = await press(canvasElement);
+        const button = view.getByRole('button', { name: /^Send the report/ });
+        await waitFor(() =>
+            expect(button.firstElementChild).toHaveClass('lucide-send'),
+        );
+        await expect(getComputedStyle(button.firstElementChild!).width).toBe(
+            '16px',
+        );
+        await expect(
+            view.getByRole('button', { name: 'Cancel' }).querySelector('svg'),
+        ).toBeNull();
+    },
+};
+
 /** Switches the story below to French. */
 function InFrench({ children }: React.PropsWithChildren) {
     const { setLocale } = useI18N();

@@ -187,6 +187,25 @@ const layout = (canvasElement: HTMLElement) =>
         return { height, width, x, y };
     });
 
+const LEFT = { icon: { name: 'bot' } };
+const RIGHT = { icon: { name: 'arrow-right', position: 'right' } };
+
+/** Waits for a button to show these, in order: its icons, and `label`. */
+const shows = (button: HTMLElement, ...parts: string[]) =>
+    waitFor(() =>
+        expect(
+            [...button.children]
+                .filter((child) => !child.matches('.absolute, .sr-only'))
+                .map((child) =>
+                    child.tagName === 'svg'
+                        ? /lucide-(\S+)/.exec(
+                              child.getAttribute('class') ?? '',
+                          )?.[1]
+                        : 'label',
+                ),
+        ).toEqual(parts),
+    );
+
 const meta: Meta<typeof ChatActions> = {
     args: {
         author: BOT,
@@ -999,9 +1018,12 @@ export const Past: Story = {
         past: true,
         payload: {
             actions: [
-                callback('Approve', 'approve', { style: 'primary' }),
+                callback('Approve', 'approve', {
+                    ...LEFT,
+                    style: 'primary',
+                }),
                 action('Report', { type: 'url', url: 'https://example.com' }),
-                disabled('Closed'),
+                disabled('Closed', RIGHT),
             ],
         },
     },
@@ -1015,6 +1037,17 @@ export const Past: Story = {
         await expect(
             canvas.getByRole('button', { name: 'Report' }),
         ).toBeDisabled();
+        // The icons are the ones of that version.
+        await shows(
+            canvas.getByRole('button', { name: 'Approve' }),
+            'bot',
+            'label',
+        );
+        await shows(
+            canvas.getByRole('button', { name: 'Closed' }),
+            'label',
+            'arrow-right',
+        );
         await expect(canvas.queryByRole('link')).toBeNull();
     },
 };
@@ -1028,9 +1061,9 @@ export const Narrow: Story = {
                 callback(
                     'Approve the request and tell everyone who asked for it',
                     'b',
-                    { style: 'info' },
+                    { ...RIGHT, style: 'info' },
                 ),
-                callback('Refuse', 'c', { style: 'danger' }),
+                callback('Refuse', 'c', { ...LEFT, style: 'danger' }),
                 callback('Later', 'd'),
             ],
         },
@@ -1046,6 +1079,175 @@ export const Narrow: Story = {
         await canvas.findByRole('button', { name: 'Refuse' }, WAIT);
         const box = canvas.getByTestId('narrow');
         await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth);
+    },
+};
+
+/** The bot's icon on each kind of button, which keeps its name. */
+export const Icons: Story = {
+    args: {
+        payload: {
+            actions: [
+                callback('Approve', 'a', { ...LEFT, style: 'primary' }),
+                action('Refuse', { key: 'b', type: 'form' }, RIGHT),
+                action('Page', { id: ITEM, type: 'page' }, LEFT),
+                action(
+                    'Report',
+                    { type: 'url', url: 'https://example.com' },
+                    LEFT,
+                ),
+                action(
+                    'Site',
+                    { type: 'url', url: 'https://example.com' },
+                    RIGHT,
+                ),
+            ],
+        },
+    },
+    play: async ({ canvas }) => {
+        const approve = await canvas.findByRole(
+            'button',
+            { name: 'Approve' },
+            WAIT,
+        );
+        await shows(approve, 'bot', 'label');
+        await shows(
+            canvas.getByRole('button', { name: 'Refuse' }),
+            'label',
+            'arrow-right',
+        );
+        const link = (name: string) => canvas.getByRole('link', { name });
+        await shows(link('Page'), 'bot', 'label');
+        await shows(
+            link('Report (opens in a new tab)'),
+            'bot',
+            'label',
+            'external-link',
+        );
+        await shows(
+            link('Site (opens in a new tab)'),
+            'external-link',
+            'label',
+            'arrow-right',
+        );
+    },
+};
+
+/** The same, on the buttons that manage the integration. */
+export const IconsForAdmins: Story = {
+    args: {
+        payload: {
+            actions: [
+                action('Set up', { type: 'settings' }, LEFT),
+                action('Integration', { type: 'integration' }, RIGHT),
+                action('Reminders', { type: 'reminders' }, LEFT),
+            ],
+        },
+    },
+    parameters: { admin: true },
+    play: async ({ canvas }) => {
+        await shows(
+            await canvas.findByRole('button', { name: 'Set up' }, WAIT),
+            'bot',
+            'label',
+            'external-link',
+        );
+        await shows(
+            canvas.getByRole('link', { name: 'Integration' }),
+            'label',
+            'arrow-right',
+        );
+        await shows(
+            canvas.getByRole('link', { name: 'Reminders' }),
+            'bot',
+            'label',
+        );
+    },
+};
+
+/**
+ * Waiting, the icon hides with the label; used, our check takes its place.
+ * The button keeps its size all along.
+ */
+export const IconsWhileUsed: Story = {
+    args: {
+        payload: {
+            actions: [
+                callback('Approve', 'a', { ...LEFT, once: true }),
+                callback('Next', 'b', { ...RIGHT, once: true }),
+            ],
+        },
+    },
+    play: async ({ canvas, canvasElement }) => {
+        const approve = await canvas.findByRole(
+            'button',
+            { name: 'Approve' },
+            WAIT,
+        );
+        const next = canvas.getByRole('button', { name: 'Next' });
+        await shows(approve, 'bot', 'label');
+        await shows(next, 'label', 'arrow-right');
+        const before = layout(canvasElement);
+        const clock = fakeWaits();
+        const answers = heldAnswers();
+        approve.click();
+        next.click();
+        await clock.advance(SHOWN);
+        for (const [button, icon] of [
+            [approve, '.lucide-bot'],
+            [next, '.lucide-arrow-right'],
+        ] as const) {
+            await expect(spinner(button)).toBeVisible();
+            await expect(button.querySelector(icon)).toHaveClass('opacity-0');
+        }
+        await expect(layout(canvasElement)).toEqual(before);
+
+        for (const { resolve } of answers) resolve({});
+        await shows(approve, 'check', 'label');
+        await shows(next, 'label', 'check');
+        await expect(layout(canvasElement)).toEqual(before);
+        // As the message then says it.
+        const used = { at: '2026-12-29T10:00:00Z', by: ANN };
+        edit([
+            callback('Approve', 'a', { ...LEFT, once: true, used }),
+            callback('Next', 'b', { ...RIGHT, once: true, used }),
+        ]);
+        await canvas.findByText(/“Next” used by Ann Lee/, {}, WAIT);
+        await shows(approve, 'check', 'label');
+        await shows(next, 'label', 'check');
+        await expect(layout(canvasElement)).toEqual(before);
+    },
+    render: (args) => <Edited {...args} />,
+};
+
+/** Disabled, expired, or not for this person: greyed out with the label. */
+export const IconsOfUnusable: Story = {
+    args: {
+        canAct: false,
+        payload: {
+            actions: [
+                disabled('Closed', LEFT),
+                callback('Old', 'a', { ...RIGHT, expires_at: later(-1000) }),
+                callback('Approve', 'b', LEFT),
+                disabled('Plain', { icon: { name: 'not-an-icon' } }),
+            ],
+        },
+    },
+    play: async ({ canvas }) => {
+        const closed = await canvas.findByRole(
+            'button',
+            { name: 'Closed' },
+            WAIT,
+        );
+        const old = canvas.getByRole('button', { name: 'Old (expired)' });
+        const approve = canvas.getByRole('button', { name: 'Approve' });
+        await shows(closed, 'bot', 'label');
+        await shows(old, 'label', 'arrow-right');
+        await shows(approve, 'bot', 'label');
+        await shows(canvas.getByRole('button', { name: 'Plain' }), 'label');
+        for (const button of [closed, old, approve]) {
+            await expect(button).toHaveClass('opacity-50');
+            await expect(button).toHaveAttribute('aria-disabled', 'true');
+        }
     },
 };
 

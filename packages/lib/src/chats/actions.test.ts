@@ -142,6 +142,66 @@ describe('messageActions', () => {
     });
 });
 
+describe('the icon of a button', () => {
+    const target = { type: 'reminders' };
+    const left = { name: 'arrow-down-0-1', position: 'left' };
+
+    it.concurrent('is on the left unless it says right', ({ expect }) => {
+        const name = left.name;
+        for (const [icon, wanted] of [
+            [{ name }, left],
+            [{ name, position: 'left' }, left],
+            [
+                { name, position: 'right' },
+                { name, position: 'right' },
+            ],
+            [{ name, position: 'top' }, left],
+            [{ name, position: null }, left],
+            [{ color: 'red', name }, left],
+        ]) {
+            expect(read(target, { icon })[0].icon).toEqual(wanted);
+        }
+    });
+
+    it.concurrent('never hides the button when it is wrong', ({ expect }) => {
+        for (const icon of [
+            undefined,
+            null,
+            'bot',
+            [],
+            {},
+            { position: 'right' },
+            { name: 1 },
+            { name: '' },
+            { name: 'ArrowRight' },
+            { name: 'bot\n' },
+            { name: 'https://example.com/icon.svg' },
+            { name: 'a'.repeat(65) },
+        ]) {
+            expect(read(target, { icon })).toEqual([
+                { name, once: false, target },
+            ]);
+        }
+        expect(
+            read(target, { icon: { name: 'a'.repeat(64) } })[0].icon,
+        ).toBeDefined();
+    });
+
+    it.concurrent('stays on a disabled one', ({ expect }) => {
+        expect(
+            messageActions({
+                actions: [
+                    { disabled: true, icon: { name: left.name }, name },
+                    { disabled: true, icon: { name: 'No' }, name },
+                ],
+            }),
+        ).toEqual([
+            { disabled: true, icon: left, name },
+            { disabled: true, name },
+        ]);
+    });
+});
+
 describe('a disabled button', () => {
     it.concurrent('is read without a target', ({ expect }) => {
         const normal = { name, target: { type: 'reminders' } };
@@ -162,7 +222,7 @@ describe('a disabled button', () => {
         ]);
     });
 
-    it.concurrent('keeps nothing but its name and style', ({ expect }) => {
+    it.concurrent('keeps nothing but its looks', ({ expect }) => {
         expect(
             read(
                 { type: 'settings' },
