@@ -16,19 +16,37 @@ const CHANNEL_NAME_MAX = 80;
 
 const channelName = z.string().trim().min(1).max(CHANNEL_NAME_MAX);
 
-/** The new channel form. */
-export const channelSchema = zChatsPostChatInput
-    .pick({ description: true, members: true, members_can_invite: true })
-    .extend({
-        description: z.string().max(4096),
-        members: z.array(z.uuid()).max(500),
-        members_can_invite: z.boolean(),
-        name: channelName,
-        visibility: z.enum(['public', 'closed', 'private']),
-    });
-export type ChannelValues = z.infer<typeof channelSchema>;
+/**
+ * The new channel form. `bots` are the ids of the bots picked, even those
+ * removed since: one left in `members` can't be in a private channel.
+ */
+export function channelSchema(messages: { botInPrivate: string }) {
+    return zChatsPostChatInput
+        .pick({ description: true, members: true, members_can_invite: true })
+        .extend({
+            bots: z.array(z.string()),
+            description: z.string().max(4096),
+            members: z.array(z.uuid()).max(500),
+            members_can_invite: z.boolean(),
+            name: channelName,
+            visibility: z.enum(['public', 'closed', 'private']),
+        })
+        .refine(
+            (v) =>
+                v.visibility !== 'private' ||
+                !v.members.some((id) => v.bots.includes(id)),
+            {
+                message: messages.botInPrivate,
+                path: ['members'],
+                // Said even while the name is still missing.
+                when: () => true,
+            },
+        );
+}
+export type ChannelValues = z.infer<ReturnType<typeof channelSchema>>;
 
 export const channelDefaults: ChannelValues = {
+    bots: [],
     description: '',
     members: [],
     members_can_invite: false,
