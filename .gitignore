@@ -10,6 +10,7 @@ packages/locales/src/generated/
 packages/ui/src/assets/call-effects/*.tflite
 packages/ui/src/assets/call-effects/*.mjs
 packages/ui/src/assets/call-effects/MEDIAPIPE_NOTICE.txt
+packages/ui/src/lib/pdf-cmaps.ts
 
 # Build, test and tool output
 dist

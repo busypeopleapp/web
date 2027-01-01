@@ -178,6 +178,7 @@ overrides:
   glob@13: ^14.0.6
   mermaid>katex: ^0.19.4
   minimatch@10: ^11.0.10
+  pdfjs-dist>@napi-rs/canvas: '-'
 
 importers:
 
@@ -753,6 +754,9 @@ importers:
       mermaid:
         specifier: ^11.17.2
         version: 11.17.2
+      pdfjs-dist:
+        specifier: ^6.5.438
+        version: 6.5.438
       prosemirror-collab:
         specifier: ^1.3.1
         version: 1.3.1
@@ -6610,6 +6614,10 @@ packages:
   pathval@2.0.1:
     resolution: {integrity: sha512-//nshmD55c46FuFw26xV/xFAaB5HF9Xdap7HJBBnrKdAd6/GxDBaNA1870O79+9ueg61cZLSVc+OaFlfmObYVQ==}
     engines: {node: '>= 14.16'}
+
+  pdfjs-dist@6.5.438:
+    resolution: {integrity: sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==}
+    engines: {node: '>=22.13.0 || >=24'}
 
   perfect-debounce@2.1.0:
     resolution: {integrity: sha512-LjgdTytVFXeUgtHZr9WYViYSM/g8MkcTPYDlPa3cDqMirHjKiSZPYd6DoL7pK8AJQr+uWkQvCjHNdiMqsrJs+g==}
@@ -13954,6 +13962,8 @@ snapshots:
   pathe@2.0.3: {}
 
   pathval@2.0.1: {}
+
+  pdfjs-dist@6.5.438: {}
 
   perfect-debounce@2.1.0: {}
 

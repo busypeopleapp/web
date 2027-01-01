@@ -1473,6 +1473,62 @@ export const RendersStoredFiles: Story = {
     },
 };
 
+const attachmentDoc: RichTextEditorValue = {
+    content: [
+        {
+            attrs: {
+                'busypeople.file': 'stored-notes',
+                mimeType: 'text/plain',
+                name: 'notes.txt',
+                size: 5,
+            },
+            type: 'attachment',
+        },
+    ],
+    type: 'doc',
+};
+
+/** A click on a file's card opens it in the viewer. */
+export const ViewsFile: Story = {
+    args: { files: fakeFiles(), readOnly: true, value: attachmentDoc },
+    play: async function ({ args, canvas, canvasElement }) {
+        const card = await canvas.findByRole('button', {
+            name: 'Open notes.txt',
+        });
+        await expect(args.files && args.files.download).not.toHaveBeenCalled();
+        await userEvent.click(card);
+        const dialog = await within(
+            canvasElement.ownerDocument.body,
+        ).findByRole('dialog', { name: 'notes.txt' });
+        await waitFor(() =>
+            expect(args.files && args.files.download).toHaveBeenCalledWith(
+                'stored-notes',
+            ),
+        );
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(dialog).not.toBeInTheDocument());
+        await waitFor(() => expect(card).toHaveFocus());
+    },
+};
+
+/** While editing, a click selects the card, and a button opens the file. */
+export const ViewsFileWhileEditing: Story = {
+    args: { files: fakeFiles(), value: attachmentDoc },
+    play: async function ({ args, canvas, canvasElement }) {
+        await userEvent.click(await canvas.findByText('notes.txt'));
+        const body = within(canvasElement.ownerDocument.body);
+        await expect(body.queryByRole('dialog')).toBeNull();
+        const open = canvas.getByRole('button', { name: 'Open notes.txt' });
+        await userEvent.click(open);
+        const dialog = await body.findByRole('dialog', { name: 'notes.txt' });
+        // The viewer's keys aren't the editor's.
+        await userEvent.keyboard('x{Backspace}{Escape}');
+        await waitFor(() => expect(dialog).not.toBeInTheDocument());
+        await expect(canvas.getByText('notes.txt')).toBeVisible();
+        await expect(args.onChange).not.toHaveBeenCalled();
+    },
+};
+
 /**
  * Files the user can't read, or deleted: placeholders, never loaded nor
  * downloaded.

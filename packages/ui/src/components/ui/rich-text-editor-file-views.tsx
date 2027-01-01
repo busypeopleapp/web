@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { describeError } from '@busypeople/lib/error/describe';
+import { viewerKind } from '@busypeople/lib/files/viewer';
 import { formatBytes } from '@busypeople/lib/numbers/format';
 import { Button } from '@busypeople/ui/components/button';
+import { FileViewer } from '@busypeople/ui/components/file-viewer';
 import {
     Tooltip,
     TooltipContent,
     TooltipProvider,
     TooltipTrigger,
 } from '@busypeople/ui/components/tooltip';
+import useFileOpener from '@busypeople/ui/hooks/files/use-file-opener';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
-import useLogger from '@busypeople/ui/hooks/logger/use';
 import { useFileAvailability } from '@busypeople/ui/hooks/references/use';
 import useEditorEditable from '@busypeople/ui/hooks/use-editor-editable';
 import {
@@ -513,46 +514,68 @@ const ImageView = ({
     );
 };
 
-const AttachmentView = ({ extension, node, selected }: ReactNodeViewProps) => {
+const AttachmentView = ({
+    editor,
+    extension,
+    node,
+    selected,
+}: ReactNodeViewProps) => {
     const { __ } = useI18N();
     const { getFiles } = extension.options as IFileNodeOptions;
     const id = node.attrs[FILE_ATTR] as string | null;
     const name = (node.attrs.name as string | null) ?? '';
     const size = node.attrs.size as number | null;
-    const { getLogger } = useLogger();
-    const [downloading, setDownloading] = useState(false);
-    const [failed, setFailed] = useState(false);
+    const mimeType = (node.attrs.mimeType as string | null) ?? '';
     const availability = useFileAvailability(id);
     const unavailable =
         availability === 'restricted' || availability === 'deleted';
 
-    const download = () => {
-        const files = getFiles();
-        if (!files || !id) return;
-        setDownloading(true);
-        setFailed(false);
-        files
-            .download(id)
-            .then((blob) => {
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = name;
-                link.click();
-                window.setTimeout(() => URL.revokeObjectURL(url), 0);
-            })
-            .catch((err: unknown) => {
-                getLogger(
-                    '@busypeople/ui/components/ui/rich-text-editor-file-views:download',
-                ).debug('failed to download attachment', {
-                    error: describeError(err),
-                    fileId: id,
-                });
-                setFailed(true);
-            })
-            .finally(() => setDownloading(false));
-    };
+    const [wanted, setWanted] = useState(false);
+    const content = useContentURL(getFiles(), wanted ? id : null);
+    const { download, downloading, error, open, setOpen, url } = useFileOpener(
+        name,
+        content,
+        () => setWanted(true),
+    );
+    const editable = useEditorEditable(editor);
+    const viewable =
+        !!id && !unavailable && viewerKind(mimeType, name) !== null;
 
+    const view = (e: React.MouseEvent<HTMLButtonElement>) => {
+        // Safari doesn't on a click: the focus comes back.
+        e.currentTarget.focus();
+        setOpen(true);
+    };
+    const layout = ['flex', 'flex-1', 'gap-3', 'items-center', 'min-w-0'];
+    const about = (
+        <>
+            <FileIcon
+                className={cn('shrink-0', 'size-5', 'text-muted-foreground')}
+            />
+            <span className={cn('flex', 'flex-1', 'flex-col', 'min-w-0')}>
+                <span className={cn('font-medium', 'text-sm', 'truncate')}>
+                    {name}
+                </span>
+                <span
+                    className={cn(
+                        'text-xs',
+                        error ? 'text-destructive' : 'text-muted-foreground',
+                    )}
+                >
+                    {availability === 'restricted'
+                        ? __("You can't see this file")
+                        : availability === 'deleted'
+                          ? __('File deleted')
+                          : error
+                            ? __('Download failed')
+                            : size !== null && formatBytes(size)}
+                </span>
+            </span>
+        </>
+    );
+
+    // A click on the card opens the file; while editing, it selects the card,
+    // and a button opens the file.
     return (
         <NodeViewWrapper
             className={cn('my-2')}
@@ -577,34 +600,38 @@ const AttachmentView = ({ extension, node, selected }: ReactNodeViewProps) => {
                 )}
                 contentEditable={false}
             >
-                <FileIcon
-                    className={cn(
-                        'shrink-0',
-                        'size-5',
-                        'text-muted-foreground',
-                    )}
-                />
-                <div className={cn('flex', 'flex-1', 'flex-col', 'min-w-0')}>
-                    <span className={cn('font-medium', 'text-sm', 'truncate')}>
-                        {name}
-                    </span>
-                    <span
+                {viewable && !editable ? (
+                    <button
+                        aria-label={__('Open %s', name)}
                         className={cn(
-                            'text-xs',
-                            failed
-                                ? 'text-destructive'
-                                : 'text-muted-foreground',
+                            'cursor-pointer',
+                            'focus-visible:ring-[3px]',
+                            'focus-visible:ring-ring/50',
+                            'outline-none',
+                            'rounded-md',
+                            'text-left',
+
+                            layout,
                         )}
+                        type="button"
+                        onClick={view}
                     >
-                        {availability === 'restricted'
-                            ? __("You can't see this file")
-                            : availability === 'deleted'
-                              ? __('File deleted')
-                              : failed
-                                ? __('Download failed')
-                                : size !== null && formatBytes(size)}
-                    </span>
-                </div>
+                        {about}
+                    </button>
+                ) : (
+                    <div className={cn(layout)}>{about}</div>
+                )}
+                {viewable && editable && (
+                    <Button
+                        aria-label={__('Open %s', name)}
+                        size="icon-sm"
+                        type="button"
+                        variant="ghost"
+                        onClick={view}
+                    >
+                        <ExpandIcon className={cn('size-4')} />
+                    </Button>
+                )}
                 <Button
                     aria-label={__('Download')}
                     disabled={!id || downloading || unavailable}
@@ -620,6 +647,17 @@ const AttachmentView = ({ extension, node, selected }: ReactNodeViewProps) => {
                     )}
                 </Button>
             </div>
+            {viewable && (
+                <FileViewer
+                    downloading={downloading}
+                    error={error}
+                    file={{ mimeType, name, size }}
+                    open={open}
+                    url={url}
+                    onDownload={download}
+                    onOpenChange={setOpen}
+                />
+            )}
         </NodeViewWrapper>
     );
 };

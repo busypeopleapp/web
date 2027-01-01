@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { fileKind, formatClock } from '@busypeople/lib/chats/attachments';
+import { viewerKind } from '@busypeople/lib/files/viewer';
 import { formatBytes } from '@busypeople/lib/numbers/format';
 import type { ChatsAttachmentOutput } from '@busypeople/server/client/api';
 import { Button } from '@busypeople/ui/components/button';
@@ -10,7 +11,9 @@ import {
     DialogDescription,
     DialogTitle,
 } from '@busypeople/ui/components/dialog';
+import { FileViewer } from '@busypeople/ui/components/file-viewer';
 import { Skeleton } from '@busypeople/ui/components/skeleton';
+import useFileOpener from '@busypeople/ui/hooks/files/use-file-opener';
 import useFileURL from '@busypeople/ui/hooks/files/use-file-url';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useStorage from '@busypeople/ui/hooks/storage/use';
@@ -408,66 +411,111 @@ function MediaFile({ file }: { file: MessageFile }) {
     );
 }
 
-/** Another file: its name and size; a click downloads it. */
+/**
+ * Another file: its name and size, and a button to download it; a click
+ * opens it in the viewer, when it can show it.
+ */
 function FileCard({ file }: { file: MessageFile }) {
     const { __ } = useI18N();
     const [wanted, setWanted] = React.useState(false);
-    const { error, url } = useFileURL(
+    const content = useFileURL(
         wanted ? file.id : null,
         undefined,
         secretOf(file),
     );
-    const link = React.useRef<HTMLAnchorElement>(null);
-
-    // Downloaded: saved under its name.
-    React.useEffect(() => {
-        if (url && wanted) link.current?.click();
-    }, [url, wanted]);
+    const { download, downloading, error, open, setOpen, url } = useFileOpener(
+        file.name,
+        content,
+        () => setWanted(true),
+    );
+    const viewable = viewerKind(file.mime_type, file.name) !== null;
+    const about = (
+        <>
+            <FileIcon
+                className={cn('shrink-0', 'size-5', 'text-muted-foreground')}
+            />
+            <span className={cn('flex', 'flex-1', 'flex-col', 'min-w-0')}>
+                <span className={cn('text-sm', 'truncate')}>{file.name}</span>
+                <span className={cn('text-muted-foreground', 'text-xs')}>
+                    {error ? __('Not available.') : formatBytes(file.size)}
+                </span>
+            </span>
+        </>
+    );
+    const layout = [
+        'flex',
+        'flex-1',
+        'gap-2',
+        'items-center',
+        'min-w-0',
+        'p-2',
+    ];
 
     return (
         <div
             className={cn(
                 'border',
                 'flex',
-                'gap-2',
                 'items-center',
                 'max-w-sm',
-                'p-2',
+                'pr-2',
                 'rounded-md',
             )}
             data-slot="chat-file"
         >
-            <FileIcon
-                className={cn('shrink-0', 'size-5', 'text-muted-foreground')}
-            />
-            <div className={cn('flex', 'flex-1', 'flex-col', 'min-w-0')}>
-                <span className={cn('text-sm', 'truncate')}>{file.name}</span>
-                <span className={cn('text-muted-foreground', 'text-xs')}>
-                    {error ? __('Not available.') : formatBytes(file.size)}
-                </span>
-            </div>
+            {viewable ? (
+                <button
+                    aria-label={__('Open %s', file.name)}
+                    className={cn(
+                        'cursor-pointer',
+                        'focus-visible:ring-[3px]',
+                        'focus-visible:ring-ring/50',
+                        'hover:bg-accent',
+                        'outline-none',
+                        'rounded-md',
+                        'text-left',
+
+                        layout,
+                    )}
+                    type="button"
+                    onClick={(e) => {
+                        // Safari doesn't on a click: the focus comes back.
+                        e.currentTarget.focus();
+                        setOpen(true);
+                    }}
+                >
+                    {about}
+                </button>
+            ) : (
+                <div className={cn(layout)}>{about}</div>
+            )}
             <Button
                 aria-label={__('Download %s', file.name)}
-                disabled={wanted && !url && !error}
+                disabled={downloading}
                 size="icon-sm"
                 title={__('Download')}
                 variant="ghost"
-                onClick={() => (url ? link.current?.click() : setWanted(true))}
+                onClick={download}
             >
-                {wanted && !url && !error ? (
+                {downloading ? (
                     <LoaderCircle className={cn('animate-spin')} />
                 ) : (
                     <Download />
                 )}
             </Button>
-            {url && (
-                <a
-                    aria-hidden
-                    className={cn('hidden')}
-                    download={file.name}
-                    href={url}
-                    ref={link}
-                    tabIndex={-1}
+            {viewable && (
+                <FileViewer
+                    downloading={downloading}
+                    error={error}
+                    file={{
+                        mimeType: file.mime_type,
+                        name: file.name,
+                        size: file.size,
+                    }}
+                    open={open}
+                    url={url}
+                    onDownload={download}
+                    onOpenChange={setOpen}
                 />
             )}
         </div>
@@ -476,8 +524,8 @@ function FileCard({ file }: { file: MessageFile }) {
 
 /**
  * A message's files: images as thumbnails (a viewer with the previous and
- * next ones), videos and audio played in the page, other files to
- * download. Content is read with the user's session.
+ * next ones), videos and audio played in the page, other files to open in
+ * the viewer or to download. Content is read with the user's session.
  */
 export function ChatAttachments({ files }: { files: MessageFile[] }) {
     const { __ } = useI18N();
@@ -503,7 +551,9 @@ export function ChatAttachments({ files }: { files: MessageFile[] }) {
                 </div>
             )}
             {others.map((file) =>
-                fileKind(file.mime_type) === 'file' ? (
+                fileKind(file.mime_type) === 'file' ||
+                // Source files some browsers take for a video.
+                viewerKind(file.mime_type, file.name) === 'text' ? (
                     <FileCard file={file} key={file.id} />
                 ) : (
                     <MediaFile file={file} key={file.id} />

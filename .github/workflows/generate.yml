@@ -40,3 +40,4 @@ jobs:
             packages/server/src/zod/
             packages/locales/src/generated/
             packages/ui/src/assets/call-effects/
+            packages/ui/src/lib/pdf-cmaps.ts

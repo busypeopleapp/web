@@ -98,7 +98,8 @@ export function primeFileURL(workspace: string, id: string, blob: Blob) {
  * with the user's session: the file itself, or a thumbnail for showing it
  * `width` pixels wide, among the widths the server makes (the file itself
  * when none fits, or the image, `sourceWidth` wide, is no wider). `null`
- * until downloaded; `error` when it can't be. A private chat's file
+ * until downloaded; `error` when it can't be, and `retry` to try again. A
+ * private chat's file
  * (`encrypted`) is decrypted with its key, whatever the width.
  */
 export default function useFileURL(
@@ -106,7 +107,7 @@ export default function useFileURL(
     width?: number,
     encrypted?: IEncrypted,
     sourceWidth?: null | number,
-): { error: boolean; url: null | string } {
+): { error: boolean; retry: () => void; url: null | string } {
     const { files: api } = useAPI();
     const settings = usePublicSettings();
     const { workspace } = useWorkspace();
@@ -116,6 +117,11 @@ export default function useFileURL(
         key: null | string;
         url: null | string;
     }>({ error: false, key: null, url: null });
+    const [attempt, setAttempt] = React.useState(0);
+    const retry = React.useCallback(() => {
+        setState({ error: false, key: null, url: null });
+        setAttempt((n) => n + 1);
+    }, []);
     // A thumbnail the server has, from its settings once read.
     const size =
         encrypted || !width
@@ -152,10 +158,20 @@ export default function useFileURL(
         return () => {
             cancelled = true;
         };
-    }, [api, id, key, secret, secretType, size, waiting, workspaceId]);
+    }, [
+        api,
+        /* effect dep */ attempt,
+        id,
+        key,
+        secret,
+        secretType,
+        size,
+        waiting,
+        workspaceId,
+    ]);
 
     // A result of another file is ignored.
     return state.key === key
-        ? { error: state.error, url: state.url }
-        : { error: false, url: null };
+        ? { error: state.error, retry, url: state.url }
+        : { error: false, retry, url: null };
 }
