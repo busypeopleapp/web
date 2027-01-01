@@ -13,7 +13,8 @@ overrides:
   '@hey-api/json-schema-ref-parser>js-yaml': ^4.3.2
   '@hey-api/shared>cross-spawn': ^7.1.1
   '@hey-api/shared>semver': ^7.8.6
-  glob@13: ^14.0.6
+  '@openapitools/openapi-generator-cli>glob': ^15.0.14
+  glob@13: ^15.0.14
   mermaid>katex: ^0.19.4
   minimatch@10: ^11.0.10
   # Draws PDFs in Node.js: the app only shows them in browsers.
