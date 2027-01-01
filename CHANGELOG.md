@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Feat
+
+#### lib
+- view PDF, text and other files in the page (#96) ([fed6467](https://github.com/busypeopleapp/web/commit/fed646746932058238ce53847d60e20be2502b74))
+
+#### tooling
+- view PDF, text and other files in the page (#96) ([fed6467](https://github.com/busypeopleapp/web/commit/fed646746932058238ce53847d60e20be2502b74))
+
+#### translations
+- view PDF, text and other files in the page (#96) ([fed6467](https://github.com/busypeopleapp/web/commit/fed646746932058238ce53847d60e20be2502b74))
+
+#### ui
+- view PDF, text and other files in the page (#96) ([fed6467](https://github.com/busypeopleapp/web/commit/fed646746932058238ce53847d60e20be2502b74))
+
 ### Fix
 
 #### ui
