@@ -42,6 +42,11 @@ import { Check, ExternalLink, LoaderCircle } from 'lucide-react';
 /** The longest a browser's timer waits; past it, it fires at once. */
 const TIMER_MAX_MS = 2 ** 31 - 1;
 
+/** How long a button works before it looks like it: a fast one never does. */
+const WAIT_SHOWN_MS = 300;
+/** How long a button told to the bot waits for it to change the message. */
+const WAIT_BOT_MS = 3000;
+
 const VARIANTS: Record<ActionStyle, IButtonProps['variant']> = {
     danger: 'destructive',
     info: 'info',
@@ -81,6 +86,74 @@ function useExpiry(actions: MessageAction[]): [number, () => void] {
         return () => clearTimeout(timer);
     }, [actions, now, refresh]);
     return [now, refresh];
+}
+
+/** One use of a button, from its click to the end of its wait. */
+interface IUse {
+    key: string;
+    timers: ReturnType<typeof setTimeout>[];
+}
+
+/** The buttons being used: each only once at a time, others stay usable. */
+function useWaits() {
+    // The ref: a double click comes before the next render.
+    const uses = React.useRef(new Map<string, IUse>());
+    // By button, whether its wait shows yet.
+    const [waits, setWaits] = React.useState<ReadonlyMap<string, boolean>>(
+        () => new Map(),
+    );
+
+    /** Ends a use, unless it is over: the button may be in another one. */
+    const end = React.useCallback((use: IUse) => {
+        if (uses.current.get(use.key) !== use) return;
+        use.timers.forEach(clearTimeout);
+        uses.current.delete(use.key);
+        setWaits((w) => {
+            const left = new Map(w);
+            left.delete(use.key);
+            return left;
+        });
+    }, []);
+
+    /** Starts a use; null when the button is already in one. */
+    const start = React.useCallback((key: string): IUse | null => {
+        if (uses.current.has(key)) return null;
+        const show = (shown: boolean) =>
+            setWaits((w) => new Map(w).set(key, shown));
+        const use = {
+            key,
+            timers: [setTimeout(() => show(true), WAIT_SHOWN_MS)],
+        };
+        uses.current.set(key, use);
+        show(false);
+        return use;
+    }, []);
+
+    /** Ends a use later, unless it is over by then, or already. */
+    const endIn = React.useCallback(
+        (use: IUse, ms: number) => {
+            if (uses.current.get(use.key) !== use) return;
+            use.timers.push(setTimeout(() => end(use), ms));
+        },
+        [end],
+    );
+
+    /** Ends the uses of the buttons that tell the bot. */
+    const endCallbacks = React.useCallback(() => {
+        for (const use of [...uses.current.values()]) {
+            if (use.key.startsWith('callback:')) end(use);
+        }
+    }, [end]);
+
+    React.useEffect(() => {
+        const all = uses.current;
+        return () => {
+            all.forEach((use) => use.timers.forEach(clearTimeout));
+            all.clear();
+        };
+    }, []);
+
+    return { end, endCallbacks, endIn, start, waits };
 }
 
 /** Who used the callbacks and forms that work once, and when, under the buttons. */
@@ -158,13 +231,15 @@ function BotActions({
     const { member } = useMember(membersAPI, workspaceId, author);
     const [now, refreshNow] = useExpiry(actions);
 
-    // The buttons being used, and the ones that work once just used: until
-    // the message says by whom. The ref: a double click comes before the
-    // next render.
-    const busy = React.useRef(new Set<string>());
-    const [pending, setPending] = React.useState<ReadonlySet<string>>(
-        () => new Set(),
-    );
+    const { end, endCallbacks, endIn, start, waits } = useWaits();
+    // The bot changed the buttons: the ones that told it have waited enough,
+    // even if the server hasn't answered yet. Before the new ones show.
+    React.useLayoutEffect(endCallbacks, [
+        /* effect dep */ actions,
+        endCallbacks,
+    ]);
+
+    // The ones that work once just used: until the message says by whom.
     const [done, setDone] = React.useState<ReadonlySet<string>>(
         () => new Set(),
     );
@@ -193,51 +268,58 @@ function BotActions({
     if (!member || !isBot(member)) return null;
     const integration = member.bot.integration;
 
-    const run = async (key: string, work: () => Promise<void>) => {
-        if (busy.current.has(key)) return;
-        busy.current.add(key);
-        setPending(new Set(busy.current));
+    const openSettings = async () => {
+        const use = start('settings');
+        if (!use) return;
         setError(null);
         try {
-            await work();
+            await onSettings!(integration);
         } finally {
-            busy.current.delete(key);
-            setPending(new Set(busy.current));
+            end(use);
         }
     };
 
-    const tellBot = (key: string, once: boolean) =>
-        run(`callback:${key}`, async () => {
-            setStatus(__('Sending…'));
-            try {
-                await api.chatsIdMessagesMessageIdActionsPost(
-                    workspaceId,
-                    chatId,
-                    messageId,
-                    { key },
-                );
-                if (once) setDone((d) => new Set(d).add(key));
-                setStatus(__p('chat-action', 'Sent to the bot.'));
-            } catch (err) {
-                getLogger('@busypeople/ui/components/ui/chat-actions').debug(
-                    'failed to use a button',
-                    { chat: chatId, messageId, ...describeError(err) },
-                );
-                setStatus('');
-                const refusal = botRefusal(err);
-                setError(
-                    refusal === 'over'
-                        ? __('This button can no longer be used.')
-                        : refusal === 'away'
-                          ? __(
-                                '%s doesn’t answer right now. Try again later.',
-                                nameOf(member),
-                            )
-                          : (refusalText(err) ??
-                            __('The bot could not be reached. Try again.')),
-                );
+    const tellBot = async (key: string, once: boolean) => {
+        const use = start(`callback:${key}`);
+        if (!use) return;
+        setError(null);
+        setStatus(__('Sending…'));
+        try {
+            await api.chatsIdMessagesMessageIdActionsPost(
+                workspaceId,
+                chatId,
+                messageId,
+                { key },
+            );
+            setStatus(__p('chat-action', 'Sent to the bot.'));
+            if (once) {
+                setDone((d) => new Set(d).add(key));
+                end(use);
+            } else {
+                // The bot acts after the answer, and may change nothing.
+                endIn(use, WAIT_BOT_MS);
             }
-        });
+        } catch (err) {
+            end(use);
+            getLogger('@busypeople/ui/components/ui/chat-actions').debug(
+                'failed to use a button',
+                { chat: chatId, messageId, ...describeError(err) },
+            );
+            setStatus('');
+            const refusal = botRefusal(err);
+            setError(
+                refusal === 'over'
+                    ? __('This button can no longer be used.')
+                    : refusal === 'away'
+                      ? __(
+                            '%s doesn’t answer right now. Try again later.',
+                            nameOf(member),
+                        )
+                      : (refusalText(err) ??
+                        __('The bot could not be reached. Try again.')),
+            );
+        }
+    };
 
     const shown = actions.map((action, index) => {
         if (isAdminAction(action) && !workspaceAdmin) return null;
@@ -282,10 +364,9 @@ function BotActions({
         // Said as disabled but still in the keyboard's way: the focus stays
         // on it when it is used, expires, or the bot disables it.
         const used = !action.disabled && !!action.used;
-        const off = (icon: React.ReactNode = null, waiting = false) => (
+        const off = (icon: React.ReactNode = null) => (
             <Button
                 {...look}
-                aria-busy={waiting || undefined}
                 aria-describedby={used ? `${id}-used-${index}` : undefined}
                 aria-disabled
                 className={cn(look.className, 'cursor-default', 'opacity-50')}
@@ -296,12 +377,53 @@ function BotActions({
                 {label}
             </Button>
         );
-        const waiting = (
-            <LoaderCircle
-                aria-hidden
-                className={cn('animate-spin', 'motion-reduce:animate-none')}
-            />
-        );
+        // Can be used, or waits: the same size, the spinner over the label,
+        // which keeps its room and is still read.
+        const usable = (
+            key: string,
+            onClick: () => void,
+            Icon?: typeof ExternalLink,
+        ) => {
+            const waiting = waits.has(key);
+            const hidden = waits.get(key) && 'opacity-0';
+            return (
+                <Button
+                    {...look}
+                    aria-busy={waiting || undefined}
+                    aria-disabled={waiting || undefined}
+                    className={cn(
+                        look.className,
+                        'relative',
+                        hidden && ['cursor-default', 'opacity-50'],
+                    )}
+                    key={index}
+                    type="button"
+                    onClick={waiting ? undefined : onClick}
+                >
+                    {Icon && <Icon aria-hidden className={cn(hidden)} />}
+                    <span className={cn(hidden)}>{label}</span>
+                    {hidden && (
+                        <span
+                            className={cn(
+                                'absolute',
+                                'flex',
+                                'inset-0',
+                                'items-center',
+                                'justify-center',
+                            )}
+                        >
+                            <LoaderCircle
+                                aria-hidden
+                                className={cn(
+                                    'animate-spin',
+                                    'motion-reduce:animate-none',
+                                )}
+                            />
+                        </span>
+                    )}
+                </Button>
+            );
+        };
 
         if (action.disabled) return off();
         if (used) return off(<Check aria-hidden />);
@@ -320,19 +442,14 @@ function BotActions({
 
         if (target.type === 'callback') {
             const { key } = target;
-            if (pending.has(`callback:${key}`)) return off(waiting, true);
-            if (action.once && done.has(key)) return off(<Check aria-hidden />);
-            if (!canAct) return off();
-            return (
-                <Button
-                    {...look}
-                    key={index}
-                    type="button"
-                    onClick={() => void tellBot(key, action.once)}
-                >
-                    {label}
-                </Button>
-            );
+            const use = `callback:${key}`;
+            if (!waits.has(use)) {
+                if (action.once && done.has(key)) {
+                    return off(<Check aria-hidden />);
+                }
+                if (!canAct) return off();
+            }
+            return usable(use, () => void tellBot(key, action.once));
         }
 
         if (target.type === 'form') {
@@ -365,20 +482,7 @@ function BotActions({
         }
 
         if (target.type === 'settings') {
-            if (pending.has('settings')) return off(waiting, true);
-            return (
-                <Button
-                    {...look}
-                    key={index}
-                    type="button"
-                    onClick={() =>
-                        void run('settings', () => onSettings!(integration))
-                    }
-                >
-                    <ExternalLink aria-hidden />
-                    {label}
-                </Button>
-            );
+            return usable('settings', () => void openSettings(), ExternalLink);
         }
 
         if (target.type === 'url') {
