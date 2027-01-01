@@ -563,6 +563,7 @@ function BotActions({
                     {error && (
                         <p
                             className={cn('text-destructive', 'text-xs')}
+                            data-dim-not
                             role="alert"
                         >
                             {error}

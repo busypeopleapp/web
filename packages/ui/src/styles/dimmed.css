@@ -1,0 +1,62 @@
+/*
+ * A message its bot dimmed (`useDimmed`), once what it asks for is done:
+ * `data-dimmed` on the message, `data-dim` on the parts that grey, which
+ * leaves out the actions over it. As usual again while the pointer is in it,
+ * and while it says that one of its buttons failed. Not for the focus: a
+ * form gives it back to its button when it closes, often just before the bot
+ * dims the message, which would then not show it.
+ *
+ * Opacity alone would take secondary texts and filled buttons under a
+ * contrast of 4.5:1: they get greys of their own, for each theme.
+ */
+:root {
+    --dim-button: 0.29 0 0;
+    --dim-text: 0.34 0 0;
+}
+
+.dark {
+    --dim-button: 0.37 0 0;
+    --dim-text: 0.82 0 0;
+}
+
+[data-dim] {
+    transition:
+        filter 200ms,
+        opacity 200ms;
+}
+
+[data-dimmed]:not(:hover, :has([data-dim-not])) [data-dim] {
+    --color-amber-300: oklch(var(--dim-text));
+    --color-amber-700: oklch(var(--dim-text));
+    --destructive: var(--dim-text);
+    --muted-foreground: var(--dim-text);
+    --primary: var(--dim-text);
+
+    color: oklch(var(--dim-text));
+    filter: grayscale(1);
+    opacity: 0.75;
+
+    /* The usual rings are too light to be seen once dimmed. */
+    :focus-visible {
+        --tw-ring-color: transparent;
+
+        outline: 2px solid oklch(var(--foreground));
+        outline-offset: 2px;
+    }
+
+    /* Still to be used: darker than the text around, and than a disabled
+       one, which keeps the opacity it has in any message. */
+    [data-slot='button'] {
+        --color-sky-700: oklch(var(--dim-button));
+        --destructive: var(--dim-button);
+        --primary: var(--dim-button);
+
+        &[data-variant='outline'] {
+            color: oklch(var(--foreground));
+        }
+
+        &:is(:disabled, [aria-disabled='true']) {
+            opacity: calc(0.5 / 0.75);
+        }
+    }
+}

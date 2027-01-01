@@ -750,6 +750,173 @@ export const BotButtonsReadOnlyWorkspace: Story = {
     },
 };
 
+/** A request that is over, and all it may show. */
+const OVER = {
+    author: BOT,
+    body: [
+        `~~Request from Ana~~ **Handled** by <@${BOB}>, see <@${ME}>`,
+        'The [report](https://example.com) and `code`',
+        '> What was asked',
+    ].join('\n\n'),
+    files: [
+        {
+            id: 'f1',
+            mime_type: 'application/pdf',
+            name: 'report.pdf',
+            size: 2048,
+        },
+    ],
+    payload: {
+        actions: [
+            {
+                name: { en_US: 'Reopen' },
+                style: 'primary',
+                target: { key: 'reopen', type: 'callback' },
+            },
+            {
+                name: { en_US: 'Delete it' },
+                style: 'danger',
+                target: { key: 'delete', type: 'callback' },
+            },
+            {
+                name: { en_US: 'Explain' },
+                style: 'info',
+                target: { key: 'explain', type: 'callback' },
+            },
+            {
+                name: { en_US: 'My reminders' },
+                target: { type: 'reminders' },
+            },
+            { disabled: true, name: { en_US: 'Approved' } },
+        ],
+        dimmed: true,
+    },
+    reactions: [{ emoji: '👍', users: [ANN] }],
+    thread_replies_count: 2,
+} as Partial<Message>;
+
+const rowOf = (element: HTMLElement) =>
+    element.querySelector<HTMLElement>('[data-slot="chat-message"]')!;
+
+/** Whether each part of a message that may grey does. */
+const greyed = (element: HTMLElement) =>
+    [...element.querySelectorAll('[data-dim]')].map(
+        (part) => getComputedStyle(part).filter !== 'none',
+    );
+
+/**
+ * Dimmed by its bot, once it is over: greyed, and all of it still works. It
+ * stays so with the focus in it, which shows.
+ */
+export const Dimmed: Story = {
+    args: {
+        can: can({ act: true, quote: true, react: true, thread: true }),
+        message: message(OVER),
+        onQuote: fn(),
+        onReact: fn(() => Promise.resolve()),
+        onThread: fn(),
+    },
+    play: async ({ args, canvas, canvasElement }) => {
+        const reopen = await canvas.findByRole(
+            'button',
+            { name: 'Reopen' },
+            WAIT,
+        );
+        const row = rowOf(canvasElement);
+        await waitFor(() => expect(row).toHaveAttribute('data-dimmed'));
+        await waitFor(() => expect(greyed(row)).toEqual([true, true]));
+        // Not like a disabled one.
+        const opacity = (button: HTMLElement) =>
+            getComputedStyle(button).opacity;
+        await expect(opacity(reopen)).toBe('1');
+        await expect(reopen).not.toHaveAttribute('aria-disabled');
+        await expect(
+            Number(opacity(canvas.getByRole('button', { name: 'Approved' }))),
+        ).toBeLessThan(0.7);
+        // The actions over it don't grey.
+        await expect(
+            row
+                .querySelector('[data-slot="chat-message-actions"]')!
+                .closest('[data-dim]'),
+        ).toBeNull();
+
+        await userEvent.click(
+            canvas.getByRole('button', { name: /2 replies/ }),
+        );
+        await expect(args.onThread).toHaveBeenCalledOnce();
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Ann Lee reacted with 👍' }),
+        );
+        await expect(args.onReact).toHaveBeenCalledOnce();
+
+        (canvasElement.ownerDocument.activeElement as HTMLElement).blur();
+        await waitFor(() => expect(greyed(row)).toEqual([true, true]));
+        await userEvent.tab();
+        const focused = canvasElement.ownerDocument.activeElement!;
+        await expect(focused.closest('[data-dim]')).not.toBeNull();
+        await expect(getComputedStyle(focused).outlineStyle).toBe('solid');
+        await expect(greyed(row)).toEqual([true, true]);
+    },
+};
+
+/** Not dimmed: said otherwise, or not by a bot. */
+export const NotDimmed: Story = {
+    play: async ({ canvas, canvasElement }) => {
+        await canvas.findByText('Ann Lee', {}, WAIT);
+        await expect(await canvas.findAllByText('Memo', {}, WAIT)).toHaveLength(
+            2,
+        );
+        await expect(canvasElement.querySelector('[data-dimmed]')).toBeNull();
+        await expect(greyed(canvasElement)).not.toContain(true);
+    },
+    render: (args) => (
+        <>
+            {[
+                message({ author: ANN, payload: { dimmed: true } }),
+                message({ author: BOT, id: 'm2', payload: { dimmed: 'true' } }),
+                message({ author: BOT, id: 'm3', payload: { dimmed: false } }),
+            ].map((m) => (
+                <ChatMessage {...args} key={m.id} message={m} />
+            ))}
+        </>
+    ),
+};
+
+let update: (payload: object) => void = () => undefined;
+
+/** Dimmed, then not, while it shows: nothing moves. */
+export const DimmedLive: Story = {
+    args: { can: can({ act: true }) },
+    play: async ({ canvas, canvasElement }) => {
+        await canvas.findByRole('button', { name: 'Reopen' }, WAIT);
+        const row = rowOf(canvasElement);
+        const boxes = () =>
+            [...row.querySelectorAll('*')].map((e) => {
+                const { height, width, x, y } = e.getBoundingClientRect();
+                return [x, y, width, height];
+            });
+        const before = boxes();
+        await expect(greyed(row)).toEqual([false, false]);
+        for (const dimmed of [true, false]) {
+            update({ ...OVER.payload, dimmed: dimmed || undefined });
+            await waitFor(() => expect(greyed(row)).toEqual([dimmed, dimmed]));
+            await expect(boxes()).toEqual(before);
+        }
+    },
+    render: function Live(args) {
+        const [payload, setPayload] = React.useState<object>({
+            ...OVER.payload,
+            dimmed: undefined,
+        });
+        React.useEffect(() => {
+            update = setPayload;
+        }, []);
+        return (
+            <ChatMessage {...args} message={message({ ...OVER, payload })} />
+        );
+    },
+};
+
 /** Deleted: its buttons go with its text. */
 export const BotButtonsDeleted: Story = {
     args: {

@@ -34,6 +34,7 @@ import {
 } from '@busypeople/ui/components/user';
 import { ViaAppBadge } from '@busypeople/ui/components/via-app-badge';
 import useAPI from '@busypeople/ui/hooks/api/use';
+import useDimmed from '@busypeople/ui/hooks/chats/use-dimmed';
 import useShortcodeEmoji from '@busypeople/ui/hooks/emoji/use-shortcode';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import {
@@ -476,6 +477,7 @@ function ChatMessage({
         ...(call?.bots ?? []),
     ]);
     const reactionFailure = useReactionFailureMessage();
+    const dimmed = useDimmed(message.author, message.payload);
     const [error, setError] = React.useState<string | null>(null);
 
     const mention = React.useCallback(
@@ -744,11 +746,12 @@ function ChatMessage({
                 mentionsMe && 'border-amber-500',
                 mentionsMe && 'border-l-2',
             )}
+            data-dimmed={deleted ? undefined : dimmed}
             data-former={message.author ? undefined : true}
             data-message={message.id}
             data-slot="chat-message"
         >
-            <div className={cn('relative', 'shrink-0', 'w-10')}>
+            <div className={cn('relative', 'shrink-0', 'w-10')} data-dim>
                 {/* No author: a former member's, a blank avatar. */}
                 {header ? (
                     <UserAvatar
@@ -779,7 +782,10 @@ function ChatMessage({
                     </time>
                 )}
             </div>
-            <div className={cn('flex', 'flex-1', 'flex-col', 'min-w-0')}>
+            <div
+                className={cn('flex', 'flex-1', 'flex-col', 'min-w-0')}
+                data-dim
+            >
                 {header && (
                     <div className={cn('flex', 'gap-2', 'items-baseline')}>
                         <User
@@ -842,6 +848,7 @@ function ChatMessage({
                 {error && (
                     <p
                         className={cn('text-destructive', 'text-xs')}
+                        data-dim-not
                         role="alert"
                     >
                         {error}

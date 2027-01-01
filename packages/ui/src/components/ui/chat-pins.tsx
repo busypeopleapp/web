@@ -19,6 +19,7 @@ import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { User } from '@busypeople/ui/components/user';
 import { ViaAppBadge } from '@busypeople/ui/components/via-app-badge';
 import useAPI from '@busypeople/ui/hooks/api/use';
+import useDimmed from '@busypeople/ui/hooks/chats/use-dimmed';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
 import useRealtime from '@busypeople/ui/hooks/realtime/use';
@@ -27,6 +28,29 @@ import useWorkspaceState from '@busypeople/ui/hooks/workspace/use-state';
 import { cn } from '@busypeople/ui/lib/utils';
 
 import { PinOff } from 'lucide-react';
+
+/** A pinned message, in a frame, with what the panel does with it. */
+function PinnedFrame({
+    children,
+    message,
+}: React.PropsWithChildren<{ message: PinnedMessage['message'] }>) {
+    return (
+        <div
+            className={cn(
+                'border',
+                'flex',
+                'flex-col',
+                'gap-1',
+                'p-3',
+                'rounded-md',
+            )}
+            data-dimmed={useDimmed(message.author, message.payload)}
+            data-slot="chat-pin"
+        >
+            {children}
+        </div>
+    );
+}
 
 interface IChatPinsProps {
     /** The user may use the buttons that tell a bot. */
@@ -170,67 +194,61 @@ function ChatPins({
                         </p>
                     )}
                     {pins?.map((p) => (
-                        <div
-                            className={cn(
-                                'border',
-                                'flex',
-                                'flex-col',
-                                'gap-1',
-                                'p-3',
-                                'rounded-md',
-                            )}
-                            data-slot="chat-pin"
-                            key={p.message.id}
-                        >
+                        <PinnedFrame key={p.message.id} message={p.message}>
                             <div
-                                className={cn(
-                                    'flex',
-                                    'gap-2',
-                                    'items-baseline',
-                                    'text-xs',
-                                )}
+                                className={cn('flex', 'flex-col', 'gap-1')}
+                                data-dim
                             >
-                                <User
-                                    api={workspacesAPI}
-                                    className={cn('font-medium')}
-                                    id={p.message.author}
-                                    workspaceId={workspaceId}
-                                />
-                                <ViaAppBadge
-                                    className={cn('self-center')}
-                                    via={p.message.via_app}
-                                />
-                                <time
-                                    className={cn('text-muted-foreground')}
-                                    dateTime={p.message.created_at}
+                                <div
+                                    className={cn(
+                                        'flex',
+                                        'gap-2',
+                                        'items-baseline',
+                                        'text-xs',
+                                    )}
                                 >
-                                    {when(p.message.created_at)}
-                                </time>
-                            </div>
-                            <p
-                                className={cn(
-                                    'line-clamp-4',
-                                    'text-sm',
-                                    'whitespace-pre-wrap',
-                                )}
-                            >
-                                <ChatExcerpt
-                                    body={
-                                        (reveal
-                                            ? reveal(p.message).body
-                                            : p.message.body) ?? ''
-                                    }
+                                    <User
+                                        api={workspacesAPI}
+                                        className={cn('font-medium')}
+                                        id={p.message.author}
+                                        workspaceId={workspaceId}
+                                    />
+                                    <ViaAppBadge
+                                        className={cn('self-center')}
+                                        via={p.message.via_app}
+                                    />
+                                    <time
+                                        className={cn('text-muted-foreground')}
+                                        dateTime={p.message.created_at}
+                                    >
+                                        {when(p.message.created_at)}
+                                    </time>
+                                </div>
+                                <p
+                                    className={cn(
+                                        'line-clamp-4',
+                                        'text-sm',
+                                        'whitespace-pre-wrap',
+                                    )}
+                                >
+                                    <ChatExcerpt
+                                        body={
+                                            (reveal
+                                                ? reveal(p.message).body
+                                                : p.message.body) ?? ''
+                                        }
+                                    />
+                                </p>
+                                <ChatActions
+                                    author={p.message.author}
+                                    canAct={canAct && !readOnly}
+                                    chatId={chatId}
+                                    messageId={p.message.id}
+                                    payload={p.message.payload}
+                                    onNavigate={() => onOpenChange(false)}
+                                    onSettings={onSettings}
                                 />
-                            </p>
-                            <ChatActions
-                                author={p.message.author}
-                                canAct={canAct && !readOnly}
-                                chatId={chatId}
-                                messageId={p.message.id}
-                                payload={p.message.payload}
-                                onNavigate={() => onOpenChange(false)}
-                                onSettings={onSettings}
-                            />
+                            </div>
                             <div
                                 className={cn(
                                     'flex',
@@ -260,7 +278,7 @@ function ChatPins({
                                     {__('Open')}
                                 </Button>
                             </div>
-                        </div>
+                        </PinnedFrame>
                     ))}
                 </div>
             </SheetContent>

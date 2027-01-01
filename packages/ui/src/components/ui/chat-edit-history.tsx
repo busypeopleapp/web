@@ -19,6 +19,7 @@ import {
 import { Skeleton } from '@busypeople/ui/components/skeleton';
 import { User } from '@busypeople/ui/components/user';
 import useAPI from '@busypeople/ui/hooks/api/use';
+import useDimmed from '@busypeople/ui/hooks/chats/use-dimmed';
 import useShortcodeEmoji from '@busypeople/ui/hooks/emoji/use-shortcode';
 import useI18N from '@busypeople/ui/hooks/i18n/use';
 import useLogger from '@busypeople/ui/hooks/logger/use';
@@ -28,6 +29,24 @@ import {
 } from '@busypeople/ui/hooks/members/use-member';
 import useWorkspace from '@busypeople/ui/hooks/workspace/use';
 import { cn } from '@busypeople/ui/lib/utils';
+
+/** A version of the message: dimmed if it was then. */
+function Version({
+    author,
+    children,
+    payload,
+}: React.PropsWithChildren<{
+    author: null | string | undefined;
+    payload: unknown;
+}>) {
+    return (
+        <li data-dimmed={useDimmed(author, payload)}>
+            <div className={cn('flex', 'flex-col', 'gap-1')} data-dim>
+                {children}
+            </div>
+        </li>
+    );
+}
 
 interface IChatEditHistoryProps {
     chatId: string;
@@ -155,9 +174,10 @@ function ChatEditHistory({
                 {history && (
                     <ol className={cn('flex', 'flex-col', 'gap-4')}>
                         {edits.map((edit) => (
-                            <li
-                                className={cn('flex', 'flex-col', 'gap-1')}
+                            <Version
+                                author={history.message.author}
                                 key={edit.version}
+                                payload={edit.payload}
                             >
                                 <div
                                     className={cn(
@@ -210,7 +230,7 @@ function ChatEditHistory({
                                     past
                                     payload={edit.payload}
                                 />
-                            </li>
+                            </Version>
                         ))}
                     </ol>
                 )}
