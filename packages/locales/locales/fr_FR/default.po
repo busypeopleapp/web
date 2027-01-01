@@ -6740,15 +6740,15 @@ msgstr ""
 "Choisissez une discussion dans le menu, ou commencez-en une nouvelle depuis "
 "celui-ci."
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:56
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:57
 msgid "Picked people"
 msgstr "Personnes choisies"
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:98
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:99
 msgid "No one else can be added."
 msgstr "Personne d’autre ne peut être ajouté."
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:98
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:99
 msgid "Add people…"
 msgstr "Ajouter des personnes…"
 
@@ -6790,7 +6790,9 @@ msgstr "Vous seul le voyez."
 msgid ""
 "Bots can’t be in a private channel. Remove them, or choose another "
 "visibility."
-msgstr "Les bots ne peuvent pas être dans un canal privé. Retirez-les, ou choisissez une autre visibilité."
+msgstr ""
+"Les bots ne peuvent pas être dans un canal privé. Retirez-les, ou choisissez "
+"une autre visibilité."
 
 #: packages/app/src/pages/workspace/chats/new-chat-dialogs.tsx:129
 #: packages/app/src/pages/workspace/chats/details/settings-tab.tsx:76
@@ -16439,7 +16441,7 @@ msgstr "Retirer %s de l’appel ?"
 #: packages/ui/src/components/ui/verified-domains.tsx:350
 #: packages/app/src/pages/workspace/members/members-card.tsx:284
 #: packages/app/src/pages/workspace/integrations/page.tsx:341
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:69
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:70
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:108
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:110
 #: packages/app/src/pages/admin/users/inspector.tsx:1382
@@ -24422,8 +24424,8 @@ msgstr "%s a terminé."
 
 #: packages/ui/src/hooks/bot-forms/provider.tsx:228
 #: packages/ui/src/components/ui/chat-actions.tsx:315
-msgid "%s doesn’t answer right now. Try again later."
-msgstr "%s ne répond pas pour le moment. Réessayez plus tard."
+msgid "%s doesn’t answer right now, or was removed from the channel."
+msgstr "%s ne répond pas pour le moment ou a été retiré du canal."
 
 #: packages/ui/src/hooks/bot-forms/provider.tsx:233
 msgid ""
@@ -24847,6 +24849,9 @@ msgstr "En dehors des heures de travail : les appels sont indisponibles."
 #: packages/ui/src/lib/rich-text-files.ts:104
 msgid "The file exceeds the maximum upload size of %s."
 msgstr "Le fichier dépasse la taille maximale d’envoi de %s."
+
+#~ msgid "%s doesn’t answer right now. Try again later."
+#~ msgstr "%s ne répond pas pour le moment. Réessayez plus tard."
 
 #~ msgid ""
 #~ "This form can no longer be sent (%s). What you typed is still here: you "

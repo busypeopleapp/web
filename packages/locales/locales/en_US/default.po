@@ -6144,15 +6144,15 @@ msgstr ""
 msgid "Pick a chat in the menu, or start a new one from there."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:56
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:57
 msgid "Picked people"
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:98
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:99
 msgid "No one else can be added."
 msgstr ""
 
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:98
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:99
 msgid "Add people…"
 msgstr ""
 
@@ -15369,7 +15369,7 @@ msgstr ""
 #: packages/ui/src/components/ui/verified-domains.tsx:350
 #: packages/app/src/pages/workspace/members/members-card.tsx:284
 #: packages/app/src/pages/workspace/integrations/page.tsx:341
-#: packages/app/src/pages/workspace/chats/member-picks.tsx:69
+#: packages/app/src/pages/workspace/chats/member-picks.tsx:70
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:108
 #: packages/app/src/pages/workspace/calendar/attendee-list.tsx:110
 #: packages/app/src/pages/admin/users/inspector.tsx:1382
@@ -23013,7 +23013,7 @@ msgstr ""
 
 #: packages/ui/src/hooks/bot-forms/provider.tsx:228
 #: packages/ui/src/components/ui/chat-actions.tsx:315
-msgid "%s doesn’t answer right now. Try again later."
+msgid "%s doesn’t answer right now, or was removed from the channel."
 msgstr ""
 
 #: packages/ui/src/hooks/bot-forms/provider.tsx:233

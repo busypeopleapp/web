@@ -744,7 +744,7 @@ export const Refused: Story = {
             ['ButtonOver', 'This button can no longer be used.'],
             [
                 'BotUnavailable',
-                'Memo doesn’t answer right now. Try again later.',
+                'Memo doesn’t answer right now, or was removed from the channel.',
             ],
             // An older server says it for all, and a newer one says more.
             ['Conflict', 'The server’s reason'],
