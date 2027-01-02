@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+<a name="unreleased"></a>
+
+## [Unreleased]
+
+### Fix
+
+#### app
+- make the links easier to read in the dark theme (#104) ([eb76e49](https://github.com/busypeopleapp/web/commit/eb76e49d92acebf161f2473de727c0dc1ecdfbed))
+
+#### ui
+- make the links easier to read in the dark theme (#104) ([eb76e49](https://github.com/busypeopleapp/web/commit/eb76e49d92acebf161f2473de727c0dc1ecdfbed))
+
+
 <a name="v1.22.0"></a>
 
 ## [v1.22.0] - 2027-01-02
@@ -789,6 +802,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - restore the generated files into packages/ in CI (#1) ([31b4be9](https://github.com/busypeopleapp/web/commit/31b4be9f302809a621280a6c2c95fe447b160999))
 
 
+[Unreleased]: https://github.com/busypeopleapp/web/compare/v1.22.0...HEAD
 [v1.22.0]: https://github.com/busypeopleapp/web/compare/v1.21.0...v1.22.0
 [v1.21.0]: https://github.com/busypeopleapp/web/compare/v1.20.0...v1.21.0
 [v1.20.0]: https://github.com/busypeopleapp/web/compare/v1.19.1...v1.20.0
