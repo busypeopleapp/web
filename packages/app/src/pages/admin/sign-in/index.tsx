@@ -307,7 +307,7 @@ function ProviderSetup({ id }: { id: string }) {
                         'hover:underline',
                         'inline-flex',
                         'items-center',
-                        'text-primary',
+                        'text-link',
                         'underline-offset-4',
                     )}
                     href={console}

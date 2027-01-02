@@ -20,6 +20,8 @@
     --destructive: 0.577 0.245 27.325;
     --foreground: 0.145 0 0;
     --input: 0.922 0 0;
+    /* Links and other text in color. */
+    --link: 0.205 0 0;
     --muted-foreground: 0.556 0 0;
     --muted: 0.97 0 0;
     --popover-foreground: 0.145 0 0;

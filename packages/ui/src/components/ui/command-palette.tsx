@@ -258,7 +258,7 @@ function CommandPalette({
                                 className={cn(
                                     'cursor-pointer',
                                     'lg:hidden',
-                                    'text-primary',
+                                    'text-link',
                                     'text-sm',
                                 )}
                             >
@@ -272,7 +272,7 @@ function CommandPalette({
                                     'border-b',
                                     'px-4',
                                     'py-2',
-                                    'text-primary',
+                                    'text-link',
                                     'text-xs',
                                 )}
                                 data-slot="command-palette-context"

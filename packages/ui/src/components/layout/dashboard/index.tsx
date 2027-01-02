@@ -1032,7 +1032,7 @@ function CopyBreadcrumb({ copy, current, label }: ICopyBreadcrumbProps) {
                             current && 'text-foreground',
                             state === 'copied' && [
                                 'bg-primary/15',
-                                'text-primary',
+                                'text-link',
                             ],
                         )}
                         type="button"
@@ -1455,7 +1455,7 @@ function PageHeader({
                                         className={cn(
                                             'hover:underline',
                                             'self-start',
-                                            'text-primary',
+                                            'text-link',
                                             'text-sm',
                                         )}
                                         type="button"

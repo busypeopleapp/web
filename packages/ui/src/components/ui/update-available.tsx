@@ -29,7 +29,7 @@ function UpdateAvailableButton({
     return (
         <Button
             aria-label={label}
-            className={cn('relative', 'text-primary', className)}
+            className={cn('relative', 'text-link', className)}
             data-slot="update-available"
             size="icon"
             title={label}

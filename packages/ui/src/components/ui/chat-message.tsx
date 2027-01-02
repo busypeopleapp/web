@@ -118,7 +118,7 @@ function MentionChip({ me, mention, name }: IMentionChipProps) {
                 mine && 'text-amber-700',
                 mine && 'dark:text-amber-300',
                 !mine && 'bg-primary/10',
-                !mine && 'text-primary',
+                !mine && 'text-link',
             )}
             data-slot="chat-mention"
         >
@@ -668,7 +668,7 @@ function ChatMessage({
                             'items-center',
                             'pt-1',
                             'self-start',
-                            'text-primary',
+                            'text-link',
                             'text-xs',
                         )}
                         data-slot="chat-thread-summary"

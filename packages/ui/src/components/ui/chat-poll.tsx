@@ -268,7 +268,7 @@ function ChatPoll({
                                             aria-label={__('Your vote')}
                                             className={cn(
                                                 'size-3.5',
-                                                'text-primary',
+                                                'text-link',
                                             )}
                                         />
                                     )}

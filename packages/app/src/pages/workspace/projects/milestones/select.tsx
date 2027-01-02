@@ -325,7 +325,7 @@ export const MilestoneSelect = ({
                                     isCreate && [
                                         'border-t',
                                         'mt-1',
-                                        'text-primary',
+                                        'text-link',
                                     ],
                                     isCreate && creating && 'opacity-50',
                                 )}

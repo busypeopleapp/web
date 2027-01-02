@@ -176,7 +176,7 @@ function MessageLink({
     href?: string;
 }) {
     const { linkComponent: Link, pageOf } = useReferences();
-    const className = cn('break-all', 'text-primary', 'underline');
+    const className = cn('break-all', 'text-link', 'underline');
     const page = href ? pageOf(href) : null;
     if (page !== null && Link) {
         return (

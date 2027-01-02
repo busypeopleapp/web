@@ -106,7 +106,7 @@ export function CalendarMiniMonth({
                                     'text-muted-foreground',
                                 inRange && 'bg-accent',
                                 d.hasSame(today, 'day') && 'font-bold',
-                                d.hasSame(today, 'day') && 'text-primary',
+                                d.hasSame(today, 'day') && 'text-link',
                                 d.hasSame(selected, 'day') && 'bg-primary',
                                 d.hasSame(selected, 'day') &&
                                     'text-primary-foreground',

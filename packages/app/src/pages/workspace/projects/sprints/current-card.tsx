@@ -232,7 +232,7 @@ export const CurrentSprintCard = () => {
                         <Link
                             className={cn(
                                 'hover:underline',
-                                'text-primary',
+                                'text-link',
                                 'text-sm',
                                 'w-fit',
                             )}
