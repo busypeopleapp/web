@@ -104,7 +104,7 @@ function Target({
                 className ?? [
                     'font-medium',
                     'hover:no-underline',
-                    'text-primary',
+                    'text-link',
                     'underline',
                     'underline-offset-4',
                 ],

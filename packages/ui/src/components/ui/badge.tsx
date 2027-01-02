@@ -55,7 +55,7 @@ const badgeVariants = cva(
                 ),
                 link: cn(
                     '[a&]:hover:underline',
-                    'text-primary',
+                    'text-link',
                     'underline-offset-4',
                 ),
                 outline: cn(

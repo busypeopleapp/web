@@ -24,6 +24,19 @@ const meta: Meta<typeof ChatMarkdown> = {
 export default meta;
 type Story = StoryObj<typeof ChatMarkdown>;
 
+/** The relative luminance (WCAG) of a CSS color, in any notation. */
+function luminance(color: string) {
+    const context = document.createElement('canvas').getContext('2d')!;
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((v) =>
+        v / 255 <= 0.04045
+            ? v / 255 / 12.92
+            : ((v / 255 + 0.055) / 1.055) ** 2.4,
+    );
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
 export const Formatting: Story = {
     args: {
         body: [
@@ -56,6 +69,37 @@ export const Formatting: Story = {
         await expect(canvasElement.querySelector('pre')).toHaveTextContent(
             'const a = 1;',
         );
+    },
+};
+
+/** Links stay readable (WCAG AA: 4.5) on every surface, in both themes. */
+export const LinkContrast: Story = {
+    args: { body: 'A [link](https://example.com)' },
+    play: async ({ canvasElement }) => {
+        const root = document.documentElement;
+        const wasDark = root.classList.contains('dark');
+        const link = within(canvasElement).getByRole('link');
+        try {
+            for (const dark of [false, true]) {
+                root.classList.toggle('dark', dark);
+                // Colors may fade from a theme to the other: go to their end.
+                document.getAnimations().forEach((a) => a.finish());
+                const text = luminance(getComputedStyle(link).color);
+                for (const surface of ['background', 'card', 'muted']) {
+                    const value = getComputedStyle(root).getPropertyValue(
+                        `--${surface}`,
+                    );
+                    const behind = luminance(`oklch(${value})`);
+                    const [low, high] = [text, behind].sort((x, y) => x - y);
+                    await expect(
+                        (high + 0.05) / (low + 0.05),
+                        `${dark ? 'dark' : 'light'}, on ${surface}`,
+                    ).toBeGreaterThan(4.5);
+                }
+            }
+        } finally {
+            root.classList.toggle('dark', wasDark);
+        }
     },
 };
 

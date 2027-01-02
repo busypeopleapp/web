@@ -89,11 +89,7 @@ const buttonVariants = cva(
                     'hover:bg-sky-800',
                     'text-white',
                 ),
-                link: cn(
-                    'hover:underline',
-                    'text-primary',
-                    'underline-offset-4',
-                ),
+                link: cn('hover:underline', 'text-link', 'underline-offset-4'),
                 outline: cn(
                     'bg-background',
                     'border',

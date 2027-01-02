@@ -27,7 +27,7 @@ function PlainText({ className, text }: IPlainTextProps) {
                             'focus-visible:ring-ring',
                             'hover:no-underline',
                             'rounded-xs',
-                            'text-primary',
+                            'text-link',
                             'underline',
                             'underline-offset-2',
                         )}

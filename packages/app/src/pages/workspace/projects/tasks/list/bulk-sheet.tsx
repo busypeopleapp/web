@@ -251,7 +251,7 @@ const ProjectTasksListBulkSheet = ({
                                     'gap-1',
                                     'items-center',
                                     'min-h-8',
-                                    'text-primary',
+                                    'text-link',
                                     'text-sm',
                                 )}
                                 type="button"

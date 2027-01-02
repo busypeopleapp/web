@@ -310,7 +310,7 @@ export function DateMentionView(props: NodeViewProps) {
             {remind && (
                 <Bell
                     aria-label={__('Date with a reminder')}
-                    className={cn('size-3', 'text-primary')}
+                    className={cn('size-3', 'text-link')}
                     role="img"
                 />
             )}

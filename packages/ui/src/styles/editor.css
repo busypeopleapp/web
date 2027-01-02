@@ -65,13 +65,9 @@
   }
 
   [data-slot="rich-text-editor"] .tiptap a {
-    color: var(--color-primary);
+    color: var(--color-link);
     text-decoration: underline;
     text-underline-offset: 2px;
-  }
-  /* Dark theme: a softer tone than the primary, easier to read. */
-  .dark [data-slot="rich-text-editor"] .tiptap a {
-    color: color-mix(in oklab, var(--color-primary) 55%, var(--color-foreground));
   }
   /* Chips (references, widgets) keep their own look: a light tint. */
   [data-slot="rich-text-editor"] .tiptap [data-slot="reference-chip"] a {

@@ -224,12 +224,7 @@ function Confirm({
             <p className={cn('flex', 'gap-2', 'items-start')}>
                 <BellRing
                     aria-hidden
-                    className={cn(
-                        'mt-0.5',
-                        'shrink-0',
-                        'size-4',
-                        'text-primary',
-                    )}
+                    className={cn('mt-0.5', 'shrink-0', 'size-4', 'text-link')}
                 />
                 <span>{said}</span>
             </p>

@@ -72,6 +72,7 @@
     --color-popover-foreground: oklch(var(--popover-foreground));
     --color-primary: oklch(var(--primary));
     --color-primary-foreground: oklch(var(--primary-foreground));
+    --color-link: oklch(var(--link));
     --color-secondary: oklch(var(--secondary));
     --color-secondary-foreground: oklch(var(--secondary-foreground));
     --color-muted: oklch(var(--muted));

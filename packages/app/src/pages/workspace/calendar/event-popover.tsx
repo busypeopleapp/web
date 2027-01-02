@@ -259,7 +259,7 @@ function Peek({
                             'break-all',
                             'hover:underline',
                             'min-w-0',
-                            'text-primary',
+                            'text-link',
                         )}
                         href={link}
                         rel="noreferrer"

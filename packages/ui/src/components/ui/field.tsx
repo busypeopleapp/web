@@ -228,7 +228,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<'p'>) {
     return (
         <p
             className={cn(
-                '[&>a:hover]:text-primary',
+                '[&>a:hover]:text-link',
                 '[&>a]:underline',
                 '[&>a]:underline-offset-4',
                 '[[data-variant=legend]+&]:-mt-1.5',
